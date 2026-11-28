@@ -4,7 +4,7 @@ import { domainOf, identifyTrustBoundary } from './trustModel';
 import { lookalike } from './lookalike';
 import type { AnalysisResult, EvidenceQuality, ParsedEmail, Rule, Signal } from '../types';
 
-export const ENGINE_VERSION = '1.0.1';
+export const ENGINE_VERSION = '1.0.2';
 const weight = { low: 1, medium: 2, high: 3 };
 const org = (d: string) => getDomain(d, { allowPrivateDomains: true }) ?? d;
 export function analyze(email: ParsedEmail, receiver = ''): AnalysisResult {
@@ -57,13 +57,24 @@ export function analyze(email: ParsedEmail, receiver = ''): AnalysisResult {
     ['gmail.com', 'outlook.com', 'yahoo.com', 'hotmail.com', 'libero.it'].includes(email.fromDomain)
   )
     add(rules.bec, email.from);
+  for (const token of email.displayName.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) ?? []) {
+    const claimed = token.split('@').pop()!.toLowerCase();
+    if (email.fromDomain && org(claimed) !== org(email.fromDomain)) {
+      add(rules.impersonation, token + ' → ' + email.from);
+      break;
+    }
+  }
   const other = (s: string) => domainOf(s) && email.fromDomain && org(domainOf(s)) !== org(email.fromDomain);
   if (other(email.replyTo)) add(rules.reply, email.replyTo);
   if (other(email.returnPath)) add(rules.bounce, email.returnPath);
   if (full && !h.some((x) => x.key === 'dkim-signature')) add(rules.dkim, 'DKIM-Signature');
   if (/\b(urgente|urgently|immediately|immediato|urgent)\b/i.test(email.subject + ' ' + email.textBody))
     add(rules.urgency, 'Subject / Body');
-  for (const link of email.links) if (link.mismatch) add(rules.link, link.label + ' → ' + link.target);
+  for (const link of email.links) {
+    if (link.mismatch) add(rules.link, link.label + ' → ' + link.target);
+    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(link.host) || /^\[[0-9a-f:]+\]$/i.test(link.host))
+      add(rules.ipLink, link.target);
+  }
   for (const d of [email.fromDomain, ...email.links.map((l) => l.host)]) {
     const similar = lookalike(d);
     if (similar) add(rules.lookalike, similar);

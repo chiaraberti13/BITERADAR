@@ -84,6 +84,29 @@ describe('labelled synthetic corpus', () => {
       message(pass, trace, from, 'Content-Type: text/html', '', '<a href="https://a.example/">https://a.example/</a>'),
       'no-signal'
     ],
+    [
+      'display name impersonation',
+      message(pass, trace, 'From: "assistenza@banca.example" <mail@riva.example>'),
+      'suspicious',
+      'identity.display'
+    ],
+    [
+      'display name echoes own address',
+      message(pass, trace, 'From: "desk@riva.example" <desk@riva.example>'),
+      'no-signal'
+    ],
+    [
+      'link to IPv4 literal',
+      message(pass, trace, from, 'Content-Type: text/html', '', '<a href="http://203.0.113.9/login">Accedi</a>'),
+      'suspicious',
+      'link.ip'
+    ],
+    [
+      'link to IPv6 literal',
+      message(pass, trace, from, 'Content-Type: text/html', '', '<a href="http://[2001:db8::9]/go">Vai</a>'),
+      'suspicious',
+      'link.ip'
+    ],
     ['empty body', message(trace, from), 'insufficient-data']
   ];
   it('publishes labelled corpus metrics', async () => {
@@ -101,7 +124,8 @@ describe('labelled synthetic corpus', () => {
       'internal hop',
       'Outlook',
       'folded',
-      'anchor same'
+      'anchor same',
+      'display name echoes own address'
     ]);
     const outcomes = await Promise.all(
       cases.map(async ([name, raw, expected]) => ({ name, expected, actual: (await run(raw)).outcome }))
