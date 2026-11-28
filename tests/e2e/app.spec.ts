@@ -170,3 +170,34 @@ test('an unresponsive DNS lookup times out and can be retried', async ({ page })
   await expect(page.getByText('La consultazione DNS ha superato il limite di tempo. Riprova.')).toBeVisible();
   await expect(lookup).toBeEnabled();
 });
+
+test.describe('analysis recovery', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('a failed worker load is distinct from an incomplete message and can be retried', async ({ page }) => {
+    const worker = '**/assets/parser.worker-*.js';
+    await page.route(worker, (route) => route.abort(), { times: 1 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Estratto incompleto' }).click();
+    await expect(page.getByRole('alert')).toContainText('Impossibile avviare l’analisi locale');
+    const retry = page.getByRole('button', { name: 'Analizza messaggio' });
+    await expect(retry).toBeEnabled();
+    await retry.click();
+    await expect(
+      page.getByRole('region', { name: 'Risultato' }).getByRole('heading', { name: /Dati insufficienti/ })
+    ).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+  });
+
+  test('an analysis timeout preserves the input and re-enables analysis', async ({ page }) => {
+    await page.route('**/assets/parser.worker-*.js', () => {});
+    await page.goto('/');
+    await page.clock.install();
+    await page.getByRole('button', { name: 'Estratto incompleto' }).click();
+    await expect(page.getByRole('button', { name: /Analisi in corso/ })).toBeDisabled();
+    await page.clock.fastForward(6001);
+    await expect(page.getByRole('alert')).toContainText('L’analisi ha superato il limite di tempo');
+    await expect(page.getByLabel('Email grezza o header originali')).toHaveValue('Puoi verificare questo messaggio?');
+    await expect(page.getByRole('button', { name: 'Analizza messaggio' })).toBeEnabled();
+  });
+});

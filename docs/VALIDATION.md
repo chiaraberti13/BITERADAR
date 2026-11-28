@@ -47,3 +47,22 @@ Il test della campagna usa nove casi distinti e una sequenza di risposte nota. I
 **English.** Run `npm run build` and then `node scripts/benchmark-mobile.mjs` after installing Chromium for Playwright. The script serves the production build on loopback, starts three fresh browser contexts with simulated mobile latency, bandwidth and CPU throttling, and records time to the first synthetic analysis and to service-worker control. It reports page-target transfer bytes separately from cached response body bytes and checks that the sample can be analyzed after an offline reload. The HTTP preview serves uncompressed files. Use the same environment when comparing changes.
 
 **Italiano.** Dopo aver installato Chromium per Playwright, esegui `npm run build` e `node scripts/benchmark-mobile.mjs`. Lo script avvia la build di produzione su loopback, apre tre contesti nuovi con latenza, banda e CPU mobile simulate e misura il tempo alla prima analisi sintetica e all'attivazione del service worker. Distingue i byte trasferiti dal target pagina dai byte dei corpi salvati in cache e verifica l'analisi dopo un riavvio offline. Il server di anteprima invia file senza compressione. Confronta le modifiche nello stesso ambiente.
+
+## Screen-reader smoke test / Prova con lettore di schermo
+
+**English.** Use a desktop screen reader with a browser and record their versions, the app commit, the interface language and the words announced at each step. Run the sequence once in Italian and once in English with a suitable speech voice.
+
+**Italiano.** Usa un lettore di schermo desktop con un browser e registra le loro versioni, il commit, la lingua dell’interfaccia e le parole annunciate a ogni passo. Ripeti la sequenza in italiano e in inglese con una voce adatta.
+
+| Passo / Step                                                                                                                 | Riscontro atteso / Expected result                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Da tastiera avvia Conferma biblioteca / Start Library confirmation using the keyboard                                        | Il lettore annuncia l’esito e la copertura quando arrivano. / The reader announces the outcome and coverage when they arrive.                                            |
+| Passa a Report e raggiungi l’anteprima modificabile / Open Report and reach the editable preview                             | Il lettore identifica il controllo e legge il contenuto. / The reader identifies the control and reads the content.                                                      |
+| Torna all’analizzatore, cancella e avvia Estratto incompleto / Return to the analyzer, clear it and start Incomplete extract | Il lettore annuncia i dati insufficienti e la nuova copertura. / The reader announces insufficient data and the updated coverage.                                        |
+| Apri Spot the Phish e rispondi al primo caso / Open Spot the Phish and answer the first case                                 | Il verdetto della risposta e il passo successivo sono raggiungibili da tastiera e leggibili. / The answer feedback and next step are reachable by keyboard and readable. |
+
+### Analysis recovery / Ripresa dell’analisi
+
+**English.** The browser suite simulates a worker load failure and a timeout. An operational error leaves the input available for retry. A parsed message with incomplete headers can still receive the “Insufficient data” outcome.
+
+**Italiano.** La suite browser simula un mancato caricamento del worker e un timeout. In caso di errore operativo, l’input resta disponibile per riprovare. Un messaggio analizzato con intestazioni incomplete può comunque ricevere l’esito «Dati insufficienti».

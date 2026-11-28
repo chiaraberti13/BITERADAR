@@ -14,6 +14,12 @@ export const it = {
     language: 'Lingua',
     theme: 'Tema'
   },
+  analysisErrors: {
+    input: 'Usa testo non vuoto o un file entro il limite di 5 MiB.',
+    unreadable: 'Impossibile leggere il messaggio. Prova a incollare solo le intestazioni.',
+    unavailable: 'Impossibile avviare l’analisi locale. Riprova. Se il problema persiste, riapri l’app.',
+    timeout: 'L’analisi ha superato il limite di tempo. Riprova con le sole intestazioni.'
+  },
   dns: {
     idle: '',
     loading: 'Consultazione DNS in corso…',

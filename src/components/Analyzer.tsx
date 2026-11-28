@@ -1,18 +1,20 @@
 import { lazy, useRef, useState, useEffect } from 'react';
 import { useStore } from '../store';
+import { uiMessages } from '../i18n';
 import { examples } from '../content/examples';
 import { outcomes, type Language } from '../types';
 import type { ParseResponse, ParseRequest } from '../worker/parser.worker';
 import { displayedFile } from '../worker/thunderbird';
 const Results = lazy(() => import('./Results').then((m) => ({ default: m.Results })));
 const max = 5 * 1024 * 1024;
+type AnalysisError = keyof ReturnType<typeof uiMessages>['analysisErrors'];
 export function Analyzer({ lang }: { lang: Language }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const [raw, setRaw] = useState(''),
     [file, setFile] = useState<File | null>(null),
     [receiver, setReceiver] = useState(''),
     [mode, setMode] = useState('file'),
-    [status, setStatus] = useState(''),
+    [status, setStatus] = useState<'' | 'busy' | AnalysisError>(''),
     [over, setOver] = useState(false);
   const result = useStore((s) => s.analysis),
     setResult = useStore((s) => s.setAnalysis);
@@ -44,7 +46,7 @@ export function Analyzer({ lang }: { lang: Language }) {
     setMode('file');
     setRaw('');
     setFile(f.size <= max ? f : null);
-    if (f.size > max) setStatus('error');
+    if (f.size > max) setStatus('input');
   }
   useEffect(() => {
     if (location.protocol !== 'moz-extension:') return;
@@ -53,11 +55,11 @@ export function Analyzer({ lang }: { lang: Language }) {
       (f) => {
         if (live) {
           if (f.size <= max) setFile(f);
-          else setStatus('error');
+          else setStatus('input');
         }
       },
       () => {
-        if (live) setStatus('error');
+        if (live) setStatus('unreadable');
       }
     );
     return () => {
@@ -68,26 +70,32 @@ export function Analyzer({ lang }: { lang: Language }) {
     reset();
     const id = generation.current;
     setStatus('busy');
-    function finish(error = false) {
+    function finish(error: AnalysisError | '' = '') {
       if (id !== generation.current) return;
       stop();
-      setStatus(error ? 'error' : '');
+      setStatus(error);
     }
     try {
       if (typeof source === 'string' ? !source.trim() || source.length > max : source.size > max) {
-        finish(true);
+        finish('input');
         return;
       }
-      const input = typeof source === 'string' ? source : await source.arrayBuffer();
+      let input: string | ArrayBuffer;
+      try {
+        input = typeof source === 'string' ? source : await source.arrayBuffer();
+      } catch {
+        finish('unreadable');
+        return;
+      }
       if (id !== generation.current) return;
       const w = new Worker(new URL('../worker/parser.worker.ts', import.meta.url), { type: 'module' });
       worker.current = w;
-      timer.current = setTimeout(() => finish(true), 6000);
-      w.onerror = () => finish(true);
+      timer.current = setTimeout(() => finish('timeout'), 6000);
+      w.onerror = () => finish('unavailable');
       w.onmessage = ({ data }: MessageEvent<ParseResponse>) => {
         if (id !== generation.current) return;
         if (data.ok) setResult(data.result);
-        finish(!data.ok);
+        finish(data.ok ? '' : 'unreadable');
       };
       w.postMessage(
         {
@@ -98,7 +106,7 @@ export function Analyzer({ lang }: { lang: Language }) {
         typeof input === 'string' ? [] : [input]
       );
     } catch {
-      finish(true);
+      finish('unavailable');
     }
   }
   return (
@@ -234,14 +242,7 @@ export function Analyzer({ lang }: { lang: Language }) {
               {t('Cancella analisi', 'Clear analysis')}
             </button>
           </div>
-          {status === 'error' && (
-            <p role="alert">
-              {t(
-                'Dati insufficienti. Il formato è illeggibile o supera i limiti. Prova con i soli header.',
-                'Insufficient data. The format is unreadable or exceeds limits. Try pasting only the headers.'
-              )}
-            </p>
-          )}
+          {status && status !== 'busy' && <p role="alert">{uiMessages(lang).analysisErrors[status]}</p>}
         </section>
         <aside className="card examples">
           <h2>{t('Prova un esempio', 'Try a sample')}</h2>

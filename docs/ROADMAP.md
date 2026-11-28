@@ -78,3 +78,18 @@ Base sincronizzata `7c7a682` (merge di `0d643f9`). La [CI sul merge](https://git
 - **BR-06 — BLOCKED.** Mancano i dati di cinque partecipanti reali. Riprendere dal kit bilingue e raccogliere risposte e punteggi anonimi prima di calcolare le metriche.
 
 Avanzamento del backlog canonico: 10 attività DONE su 12 ID (BR-01–BR-12), con due verifiche sul campo bloccate.
+
+## Verifica successiva e ripresa
+
+Base sincronizzata `69dcd7b` con [CI verde](https://github.com/chiaraberti13/BITERADAR/actions/runs/46183020232). Nessuna voce READY_TO_CLOSE. Dall’errore intermittente registrato nell’ultima sessione emergeva una lacuna certa: un problema di avvio del worker o un timeout veniva presentato con lo stesso messaggio generico riservato agli input illeggibili. La modifica distingue queste condizioni e mantiene il limite di sei secondi.
+
+| ID    | Area                 | Stato | Priorità | Costo | Dipendenze | Criterio di chiusura ed evidenza                                                                                                                                                                                                                |
+| ----- | -------------------- | ----- | -------- | ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR-13 | Ripresa dell’analisi | DONE  | P2       | Breve | BR-03      | Messaggi IT/EN distinti per guasto di avvio e timeout. Il controllo torna disponibile e conserva l’input. Due prove Chromium simulano rispettivamente il caricamento fallito e il timeout, più esito per intestazioni incomplete dopo il retry. |
+
+- **BR-05 — BLOCKED.** Il nuovo tentativo con `dbus-run-session -- true` è terminato con «Failed to open socket: Operation not permitted». Il [protocollo con lettore di schermo](VALIDATION.md#screen-reader-smoke-test--prova-con-lettore-di-schermo) specifica ora i quattro controlli IT/EN e i dati da registrare. Riprendere da una postazione che disponga di lettore di schermo, voce e browser.
+- **BR-06 — BLOCKED.** Il [kit IT/EN](../public/awareness-kit.md) ora esplicita criteri per le tre domande e denominatori per risposte mancanti e punteggi appaiati. Riprendere con cinque volontari per raccogliere le risposte effettive.
+
+Verifiche locali: 53 test Vitest, 21 test Chromium e build superati. «Estratto incompleto» ha superato anche otto ripetizioni durante il benchmark, con tre riavvii offline riusciti. La causa del precedente episodio intermittente resta indeterminata.
+
+Avanzamento aggiornato: 11 attività DONE su 13 ID (BR-01–BR-13).

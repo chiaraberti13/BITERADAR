@@ -6,13 +6,15 @@
 
 1. Apri **Spot the Phish → Campagna awareness**. Per i primi tre casi, ciascuno sceglie una risposta in autonomia. Annota il totale iniziale su una scheda anonima.
 2. Nei tre casi di allenamento confronta un indizio osservato con una spiegazione legittima. Chiedi quale dato manca e quale azione si può compiere subito.
-3. Completa i tre casi finali, diversi dai precedenti. Annota il totale finale. Discute insieme una decisione cambiata e il motivo. Il confronto è descrittivo; gli scenari possono avere difficoltà diverse.
+3. Completa i tre casi finali, diversi dai precedenti. Annota il totale finale. Discutete insieme una decisione cambiata e il motivo. Il confronto è descrittivo; gli scenari possono avere difficoltà diverse.
 4. Nell’analizzatore apri **Newsletter** e **Estratto incompleto**. Chiedi a ogni partecipante di spiegare l’esito e indicare il prossimo passo. Apri il report e oscura un dato prima di esportarlo.
 5. Per adattare il laboratorio modifica un caso nell’editor formatori, compila entrambe le lingue, applica il set e provalo nel gioco. Esporta il JSON per conservarlo.
 
 | Scheda anonima   | Prima /3 | Dopo /3 | Spiega l’esito | Distingue esito neutro da autenticità | Indica un’azione |
 | ---------------- | -------- | ------- | -------------- | ------------------------------------- | ---------------- |
 | Partecipante ___ |          |         | sì / no        | sì / no                               | sì / no          |
+
+Marca «sì» se la persona sa spiegare l’esito a parole proprie, riconosce che un esito neutro non prova l’autenticità e indica un’azione verificabile, ad esempio contattare il mittente usando un recapito già noto. Valuta le tre risposte separatamente. Lascia vuoto un dato mancante e conta per ogni domanda solo chi ha risposto. Per il confronto prima/dopo usa solo schede con entrambi i punteggi.
 
 ## English session
 
@@ -25,5 +27,7 @@
 | Anonymous sheet | Before /3 | After /3 | Explains outcome | Distinguishes neutral outcome from authenticity | Identifies next action |
 | --------------- | --------- | -------- | ---------------- | ----------------------------------------------- | ---------------------- |
 | Participant ___ |           |          | yes / no         | yes / no                                        | yes / no               |
+
+Mark each answer “yes” separately when the participant explains the outcome in their own words, recognizes that a neutral result does not establish authenticity, or names a verifiable action such as contacting the sender through a known channel. Leave missing answers blank. Use the number of respondents to each question as its denominator, and use only paired scores for the pre/post comparison.
 
 Use only fictitious data. Keep participant responses outside the application and publish aggregate results only with consent.
