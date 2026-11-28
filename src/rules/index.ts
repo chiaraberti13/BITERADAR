@@ -66,6 +66,18 @@ export const rules = {
     ),
     bi('Piccola attività con casella personale.', 'Small business using a personal mailbox.')
   ),
+  impersonation: rule(
+    'identity.display',
+    'display',
+    'medium',
+    bi('Il nome visualizzato mostra un altro indirizzo', 'Display name shows a different address'),
+    bi(
+      'Il testo del mittente richiama un indirizzo che non è quello reale.',
+      'The sender label cites an address that is not the real one.'
+    ),
+    bi('Chiunque può scrivere qualsiasi testo nel nome visualizzato.', 'Anyone can put any text in a display name.'),
+    bi('Firma o alias citato da un servizio di inoltro.', 'Signature or alias quoted by a forwarding service.')
+  ),
   reply: rule(
     'identity.reply',
     'reply',
@@ -92,6 +104,18 @@ export const rules = {
     bi('Il lettore si aspetta di aprire un altro sito.', 'The reader expects a different website.'),
     bi('La destinazione non viene visitata.', 'The destination is never visited.'),
     bi('Reindirizzamento per statistiche.', 'Click tracking redirect.')
+  ),
+  ipLink: rule(
+    'link.ip',
+    'link-ip',
+    'medium',
+    bi('Un link punta a un indirizzo IP', 'A link points to an IP address'),
+    bi(
+      'Un indirizzo numerico nasconde il nome del sito di destinazione.',
+      'A numeric address hides the destination site name.'
+    ),
+    bi('La destinazione non viene visitata.', 'The destination is never visited.'),
+    bi('Strumento interno o ambiente di prova.', 'Internal or testing tool.')
   ),
   lookalike: rule(
     'link.confusable',
