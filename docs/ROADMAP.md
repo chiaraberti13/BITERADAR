@@ -99,3 +99,12 @@ Avanzamento aggiornato: 11 attività DONE su 13 ID (BR-01–BR-13).
 **BR-14 — DONE.** Priorità P2, costo breve, collegata a BR-05. In Spot the Phish la regione live esiste prima della risposta. In allenamento annuncia il titolo del feedback, nel pre-test conferma la registrazione senza esporre la soluzione. Tab raggiunge il pulsante successivo e Invio sposta il focus sul titolo del nuovo caso o del risultato. Playwright verifica la persistenza del nodo, il focus e l’assenza di spoiler. La verifica locale ha superato 53 test Vitest, 22 test Chromium, formattazione, tipi, lint e build.
 
 BR-05 resta BLOCKED per la prova vocale con tecnologia assistiva. BR-06 resta BLOCKED fino alla raccolta dei dati da cinque partecipanti. Avanzamento corrente: 12 attività DONE su 14 ID (BR-01–BR-14).
+
+## Laboratorio virtuale e lavoro residuo
+
+Rieseguite 9 prove Playwright sul codice di `7514531`: cinque percorsi guidati, aggiornamento della regione live dell’analizzatore, navigazione e feedback del gioco, esportazione HTML/PDF e conteggio separato dei punteggi della campagna. I riscontri riguardano dati sintetici, albero di accessibilità, focus e calcolo dei punteggi.
+
+- **BR-05 — BLOCKED.** Eseguire il [protocollo IT/EN](VALIDATION.md#screen-reader-smoke-test--prova-con-lettore-di-schermo) su un desktop fisico o virtuale con un lettore di schermo reale. Registrare gli annunci effettivi di esito, copertura, anteprima e gioco. L’ambiente di esecuzione corrente rifiuta il socket Unix necessario a D-Bus.
+- **BR-06 — BLOCKED.** Eseguire il [laboratorio bilingue](../public/awareness-kit.md) anche da remoto, con almeno cinque volontari non esperti e consenzienti. Raccogliere le risposte anonime alle tre domande di comprensione e i punteggi individuali appaiati prima e dopo. Il conteggio su risposte prestabilite è già verificato.
+
+Stato corrente del backlog: **12 attività DONE su 14 ID**. Le due attività aperte sono verifiche sul campo. Eventuali difetti osservati vanno registrati con evidenza e criterio di correzione.
