@@ -14,6 +14,19 @@ export const en: UiMessages = {
     language: 'Language',
     theme: 'Theme'
   },
+  dns: {
+    idle: '',
+    loading: 'Looking up DNS…',
+    error: 'DNS service unavailable. Try again.',
+    timeout: 'DNS lookup timed out. Try again.'
+  },
+  report: {
+    draftProtected:
+      'Manual edits are preserved. To change the included fields or automatic redaction, reset the preview.',
+    originalLanguage: 'The edited report keeps its original language.',
+    discardEdits: 'Reset preview and discard manual edits',
+    redacted: '[REDACTED]'
+  },
   outcome: {
     strongRisk: 'Strong risk signals',
     suspicious: 'Suspicious elements to verify',

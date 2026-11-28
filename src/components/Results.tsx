@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import DOMPurify from 'dompurify';
 import { outcomes, type AnalysisResult, type Language } from '../types';
 import { defang, ips } from '../lib/indicators';
+import { uiMessages } from '../i18n';
 import { lookupDomain } from '../lib/dns';
 import { Glossary } from './Glossary';
 import { Report } from './Report';
@@ -10,10 +11,21 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const [tab, setTab] = useState('evidence'),
     [html, setHtml] = useState(false),
-    [dns, setDns] = useState(''),
+    [dns, setDns] = useState<
+      { status: 'idle' | 'loading' | 'error' | 'timeout' } | { status: 'success'; records: string }
+    >({
+      status: 'idle'
+    }),
     [copied, setCopied] = useState('');
   const abort = useRef<AbortController | null>(null);
-  useEffect(() => () => abort.current?.abort(), []);
+  useEffect(
+    () => () => {
+      abort.current?.abort();
+      abort.current = null;
+    },
+    []
+  );
+  const dnsMessages = uiMessages(lang).dns;
   const { email: e, coverage: c } = r;
   const indicators = [
     ...new Set(
@@ -70,7 +82,7 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
             [c.hasHtmlBody, t('Corpo HTML', 'HTML body')],
             [c.attachmentsAnalyzed, t('Metadati allegati', 'Attachment metadata')],
             [!!c.extractedLinks, 'URL · ' + c.extractedLinks],
-            [!!dns && dns.startsWith('SPF'), t('Consultazione DNS', 'DNS lookup')]
+            [dns.status === 'success', t('Consultazione DNS', 'DNS lookup')]
           ].map(([ok, label]) => (
             <li key={String(label)}>
               {ok ? '✔' : '—'} {label}
@@ -243,26 +255,32 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
             )}
           </p>
           <button
-            disabled={!e.fromDomain}
+            disabled={!e.fromDomain || dns.status === 'loading'}
             onClick={async () => {
               abort.current?.abort();
               const ctl = new AbortController();
               abort.current = ctl;
-              setDns('…');
+              setDns({ status: 'loading' });
+              const timeout = setTimeout(() => {
+                ctl.abort();
+                if (abort.current === ctl) setDns({ status: 'timeout' });
+              }, 8000);
               try {
                 const value = await lookupDomain(e.fromDomain, ctl.signal);
-                if (!ctl.signal.aborted) setDns(value);
+                if (!ctl.signal.aborted) setDns({ status: 'success', records: value });
               } catch {
-                if (!ctl.signal.aborted) setDns(t('Servizio non disponibile.', 'Service unavailable.'));
+                if (!ctl.signal.aborted) setDns({ status: 'error' });
+              } finally {
+                clearTimeout(timeout);
               }
             }}
           >
             {t('Consulta DNS per ', 'Look up DNS for ') + defang(e.fromDomain)}
           </button>
-          <pre role="status">{dns}</pre>
+          <pre role="status">{dns.status === 'success' ? dns.records : dnsMessages[dns.status]}</pre>
         </section>
       )}
-      {tab === 'report' && <Report result={r} lang={lang} key={lang} />}
+      <Report result={r} lang={lang} active={tab === 'report'} />
     </section>
   );
 }

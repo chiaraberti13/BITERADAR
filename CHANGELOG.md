@@ -4,7 +4,9 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
-Use this section only for changes already merged into `main` but not yet included in a tagged release.
+- Preserve manual report redactions across detail tabs and interface language changes, with an explicit preview reset.
+- Follow keyboard order in the mobile navigation and restore focus when the menu is dismissed.
+- Include visible URLs from both MIME body alternatives and bound the user-initiated DNS lookup.
 
 ## [1.0.0] — 2026-11-27
 

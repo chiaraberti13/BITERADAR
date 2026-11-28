@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
@@ -12,6 +12,8 @@ export default function App() {
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'analyzer');
   const [custom, setCustom] = useState<Scenario[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const content = useRef<HTMLElement>(null);
   useEffect(() => {
     const onHash = () => {
       setRoute(location.hash.slice(1) || 'analyzer');
@@ -22,7 +24,11 @@ export default function App() {
   }, []);
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuToggle.current?.focus();
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
@@ -46,7 +52,7 @@ export default function App() {
         href="#content"
         onClick={(e) => {
           e.preventDefault();
-          document.getElementById('content')?.focus();
+          content.current?.focus();
         }}
       >
         {t.app.skipToContent}
@@ -57,6 +63,17 @@ export default function App() {
             <img src="/favicon.svg" alt="" width="38" height="38" />
             Bite<span>Radar</span>
           </a>
+          <button
+            ref={menuToggle}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            aria-label={menuOpen ? (it ? 'Chiudi il menu' : 'Close menu') : it ? 'Apri il menu' : 'Open menu'}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
+          </button>
           <nav
             id="primary-nav"
             className={'primary-nav' + (menuOpen ? ' open' : '')}
@@ -67,7 +84,11 @@ export default function App() {
                 key={r}
                 href={'#' + r}
                 aria-current={current === r ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  setMenuOpen(false);
+                  content.current?.focus();
+                }}
               >
                 {label}
               </a>
@@ -87,19 +108,9 @@ export default function App() {
               {theme === 'dark' ? '☼' : '☾'}
             </button>
           </div>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="primary-nav"
-            aria-label={menuOpen ? (it ? 'Chiudi il menu' : 'Close menu') : it ? 'Apri il menu' : 'Open menu'}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
-          </button>
         </div>
       </header>
-      <main id="content" tabIndex={-1}>
+      <main id="content" tabIndex={-1} ref={content}>
         <Suspense fallback={<p role="status">{it ? 'Caricamento…' : 'Loading…'}</p>}>
           {current === 'analyzer' ? (
             <Analyzer lang={lang} />

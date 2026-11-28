@@ -135,3 +135,38 @@ test('outcome and coverage update the existing live region and clear with the an
   await page.getByRole('button', { name: 'Cancella analisi' }).click();
   await expect(status).toBeEmpty();
 });
+
+test('mobile navigation follows the keyboard and returns focus when dismissed', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Apri il menu' });
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Analizzatore' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Spot the Phish' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page).toHaveURL(/#game$/);
+});
+
+test('an unresponsive DNS lookup times out and can be retried', async ({ page }) => {
+  await page.route('https://dns.google/resolve?**', () => {});
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
+  await page.getByRole('button', { name: 'IOC / DNS' }).click();
+  await page.clock.install();
+  const lookup = page.getByRole('button', { name: /Consulta DNS per/ });
+  await lookup.click();
+  await expect(lookup).toBeDisabled();
+  await expect(page.getByText('Consultazione DNS in corso…')).toBeVisible();
+  await page.clock.fastForward(8001);
+  await expect(page.getByText('La consultazione DNS ha superato il limite di tempo. Riprova.')).toBeVisible();
+  await expect(lookup).toBeEnabled();
+});

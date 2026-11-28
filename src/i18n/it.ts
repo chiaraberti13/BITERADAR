@@ -14,6 +14,19 @@ export const it = {
     language: 'Lingua',
     theme: 'Tema'
   },
+  dns: {
+    idle: '',
+    loading: 'Consultazione DNS in corso…',
+    error: 'Servizio DNS non disponibile. Riprova.',
+    timeout: 'La consultazione DNS ha superato il limite di tempo. Riprova.'
+  },
+  report: {
+    draftProtected:
+      'Le modifiche manuali sono conservate. Per cambiare i campi inclusi o l’oscuramento automatico, ripristina l’anteprima.',
+    originalLanguage: 'Il report modificato conserva la lingua originale.',
+    discardEdits: 'Ripristina anteprima e scarta modifiche manuali',
+    redacted: '[OSCURATO]'
+  },
   outcome: {
     strongRisk: 'Segnali forti di rischio',
     suspicious: 'Elementi sospetti da verificare',

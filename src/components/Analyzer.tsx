@@ -129,7 +129,7 @@ export function Analyzer({ lang }: { lang: Language }) {
           <h2>{t('Messaggio da esaminare', 'Message to inspect')}</h2>
           <div className="tabs">
             {[
-              ['file', t('Carica un file', 'Upload a file')],
+              ['file', t('Apri un file', 'Open a file')],
               ['paste', t('Incolla testo', 'Paste text')]
             ].map(([k, v]) => (
               <button
@@ -182,7 +182,7 @@ export function Analyzer({ lang }: { lang: Language }) {
               <textarea
                 rows={7}
                 maxLength={max}
-                placeholder={'From: …\\nSubject: …'}
+                placeholder={'From: …\nSubject: …'}
                 value={raw}
                 onChange={(e) => {
                   reset();

@@ -1,22 +1,26 @@
 import { useState, useRef } from 'react';
+import { uiMessages } from '../i18n';
 import type { AnalysisResult, Language } from '../types';
 import { reportText, asMarkdown, asHtml, DEFAULT_FIELDS, DEFAULT_REDACTION } from '../report';
 
 import { download } from '../report/download';
-export function Report({ result, lang }: { result: AnalysisResult; lang: Language }) {
+export function Report({ result, lang, active }: { result: AnalysisResult; lang: Language; active: boolean }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
+  const messages = uiMessages(lang).report;
   const [fields, setFields] = useState(DEFAULT_FIELDS),
     [redact, setRedact] = useState(true);
-  const [manual, setManual] = useState<string | null>(null);
+  const [manual, setManual] = useState<{ text: string; language: Language } | null>(null);
   const area = useRef<HTMLTextAreaElement>(null);
+  if (!active) return null;
   const text =
-    manual ??
+    manual?.text ??
     reportText(
       result,
       lang,
       fields,
       redact ? DEFAULT_REDACTION : { redactRecipients: false, redactPrivateIps: false, redactUrlQueryParams: false }
     );
+  const reportLanguage = manual?.language ?? lang;
   return (
     <section className="card">
       <h2>{t('Anteprima del report', 'Report preview')}</h2>
@@ -26,7 +30,7 @@ export function Report({ result, lang }: { result: AnalysisResult; lang: Languag
           'Check names, addresses and case IDs. Automatic redaction can leave personal details.'
         )}
       </p>
-      <fieldset>
+      <fieldset disabled={manual !== null}>
         <legend>{t('Campi inclusi', 'Included fields')}</legend>
         {(Object.keys(fields) as (keyof typeof fields)[]).map((k, i) => (
           <label key={k}>
@@ -35,7 +39,6 @@ export function Report({ result, lang }: { result: AnalysisResult; lang: Languag
               checked={fields[k]}
               onChange={(e) => {
                 setFields({ ...fields, [k]: e.target.checked });
-                setManual(null);
               }}
             />
             {
@@ -52,18 +55,35 @@ export function Report({ result, lang }: { result: AnalysisResult; lang: Languag
         <input
           type="checkbox"
           checked={redact}
+          disabled={manual !== null}
           onChange={(e) => {
             setRedact(e.target.checked);
-            setManual(null);
           }}
         />
         {t('Oscura i dati personali', 'Redact personal data')}
       </label>
+      {manual && (
+        <div className="report-draft">
+          <p role="status">
+            {messages.draftProtected} {reportLanguage !== lang && messages.originalLanguage}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setManual(null);
+              area.current?.focus();
+            }}
+          >
+            {messages.discardEdits}
+          </button>
+        </div>
+      )}
       <textarea
         aria-label={t('Anteprima modificabile', 'Editable preview')}
         ref={area}
+        lang={reportLanguage}
         value={text}
-        onChange={(e) => setManual(e.target.value)}
+        onChange={(e) => setManual({ text: e.target.value, language: reportLanguage })}
         rows={12}
       />
       <div className="actions">
@@ -71,7 +91,13 @@ export function Report({ result, lang }: { result: AnalysisResult; lang: Languag
           onClick={() => {
             const a = area.current;
             if (a && a.selectionEnd > a.selectionStart)
-              setManual(text.slice(0, a.selectionStart) + t('[OSCURATO]', '[REDACTED]') + text.slice(a.selectionEnd));
+              setManual({
+                text:
+                  text.slice(0, a.selectionStart) +
+                  uiMessages(reportLanguage).report.redacted +
+                  text.slice(a.selectionEnd),
+                language: reportLanguage
+              });
           }}
         >
           {t('Oscura selezione', 'Redact selection')}
@@ -79,12 +105,16 @@ export function Report({ result, lang }: { result: AnalysisResult; lang: Languag
         <button onClick={() => download(new Blob([asMarkdown(text)], { type: 'text/markdown' }), 'biteradar.md')}>
           Markdown ↓
         </button>
-        <button onClick={() => download(new Blob([asHtml(text, lang)], { type: 'text/html' }), 'biteradar.html')}>
+        <button
+          onClick={() => download(new Blob([asHtml(text, reportLanguage)], { type: 'text/html' }), 'biteradar.html')}
+        >
           HTML ↓
         </button>
         <button onClick={() => window.print()}>{t('Stampa / PDF', 'Print / PDF')}</button>
       </div>
-      <pre className="print-report">{text}</pre>
+      <pre className="print-report" lang={reportLanguage}>
+        {text}
+      </pre>
     </section>
   );
 }

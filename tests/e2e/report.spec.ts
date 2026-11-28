@@ -31,6 +31,14 @@ test('HTML and printed PDF preserve the redacted preview', async ({ page }, info
   const expected = await preview.inputValue();
   expect(expected).toContain('KEEP-214 [OSCURATO]');
   expect(expected).not.toMatch(/CASE-PRIVATE|EXCLUDED-BODY|private@lab/);
+  await expect(page.getByLabel('Traccia di consegna')).toBeDisabled();
+  await page.getByRole('button', { name: 'Messaggio', exact: true }).click();
+  await expect(preview).toBeHidden();
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: 'Report', exact: true }).click();
+  const editedPreview = page.getByLabel('Editable preview');
+  await expect(editedPreview).toHaveValue(expected);
+  await expect(editedPreview).toHaveAttribute('lang', 'it');
   const pending = page.waitForEvent('download');
   await page.getByRole('button', { name: 'HTML ↓' }).click();
   const html = await readFile((await (await pending).path())!, 'utf8');
@@ -39,9 +47,14 @@ test('HTML and printed PDF preserve the redacted preview', async ({ page }, info
     html
   );
   expect(exported).toBe(expected);
+  expect(html).toContain('<html lang="it">');
   const path = info.outputPath('report.pdf');
   await page.pdf({ path, format: 'A4', displayHeaderFooter: false });
   const pdf = execFileSync('pdftotext', ['-layout', path, '-'], { encoding: 'utf8' });
   const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
   expect(normalize(pdf)).toBe(normalize(expected));
+  await page.getByRole('button', { name: 'Reset preview and discard manual edits' }).click();
+  await expect(editedPreview).toBeFocused();
+  await expect(editedPreview).toHaveAttribute('lang', 'en');
+  await expect(page.getByLabel('Delivery trace')).toBeEnabled();
 });

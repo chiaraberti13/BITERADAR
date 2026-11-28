@@ -101,6 +101,7 @@ export function readContent(html: string, plain: string) {
     );
     parser.end(html);
   }
-  for (const m of (plain || body).matchAll(/https?:\/\/[^\s<>"']+/gi)) add(m[0].replace(/[.,;)]+$/, ''), '');
+  for (const text of [plain, body])
+    for (const m of text.matchAll(/https?:\/\/[^\s<>"']+/gi)) add(m[0].replace(/[.,;)]+$/, ''), '');
   return { textBody: plain || body.trim(), safeHtml, links };
 }

@@ -43,6 +43,12 @@ it('decodes MIME transfer encoding and retains only passive HTML structure', asy
   expect(readContent('<p>leggi &lt;nota&gt;</p>', '').safeHtml).toContain('&lt;nota&gt;');
   expect(() => readContent('<div>'.repeat(140), '')).toThrow();
 });
+it('collects visible URLs from both MIME alternatives without duplicating shared links', () => {
+  const plain = 'https://plain.example/ https://shared.example/';
+  const content = readContent('<p>https://shared.example/ https://html.example/</p>', plain);
+  expect(content.textBody).toBe(plain);
+  expect(content.links.map((link) => link.host)).toEqual(['plain.example', 'shared.example', 'html.example']);
+});
 afterEach(() => vi.unstubAllGlobals());
 it('sends only the selected domain to the resolver and filters DNS replies', async () => {
   const request = vi.fn().mockResolvedValue({
