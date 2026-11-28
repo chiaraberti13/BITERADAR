@@ -50,7 +50,7 @@ flowchart TD
 - **Motore di regole deterministico e versionato** — Ogni regola documenta _evidenza → interpretazione → gravità → qualità dell'evidenza → limiti → spiegazioni legittime_. I gruppi di correlazione evitano che segnali correlati si sommino; il punteggio non è mai mostrato come probabilità o percentuale. Include la **regola BEC** (nome visualizzato aziendale + provider gratuito).
 - **Isolamento dei contenuti ostili** — Vista testuale di default; l'HTML, quando aperto, è sanificato e reso dentro un `<iframe sandbox="">` con CSP propria stringente e senza risorse esterne; il parsing gira in un **Web Worker** con limiti di risorse.
 - **Privacy by design, imposta tecnicamente** — Nessun upload, nessuna persistenza. Le uniche richieste di rete sono elencate nella pagina privacy e bloccate dalla CSP dell'app (`connect-src`). I report hanno anteprima obbligatoria con oscuramento automatico + manuale prima dell'esportazione.
-- **Bilingue (IT/EN) e accessibile** — WCAG 2.1 AA, accesso completo da tastiera, annunci per screen reader e `prefers-reduced-motion`.
+- **Bilingue (IT/EN) e accessibile** — Navigazione da tastiera, annunci dinamici e supporto a `prefers-reduced-motion`. Consulta [verifiche e limiti di accessibilità](ACCESSIBILITY.md).
 
 ## Stack tecnologico
 
@@ -99,7 +99,7 @@ npm run typecheck # controllo dei tipi TypeScript
 npm run lint      # ESLint
 ```
 
-**Versione candidata.** Sono disponibili analisi locale, report Markdown/HTML e stampa PDF, 24 scenari, sfida UTC, modalità offline e laboratorio formatori. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
+**Versione stabile 1.0.0.** Sono disponibili analisi locale, report Markdown/HTML e stampa PDF, 24 scenari, sfida UTC, modalità offline e laboratorio formatori. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
 
 ## Etica e uso consapevole
 

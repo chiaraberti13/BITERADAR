@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://github.com/chiaraberti13/BITERADAR/actions/workflows/verify.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/status-v1.0.0-22D3EE?style=flat-square" alt="Release candidate">
+  <img src="https://img.shields.io/badge/status-v1.0.0-22D3EE?style=flat-square" alt="Stable version 1.0.0">
   <img src="https://img.shields.io/badge/category-CYBERSECURITY-22D3EE?style=flat-square" alt="Cybersecurity">
   <img src="https://img.shields.io/badge/stack-React%20%2B%20TypeScript-8B949E?style=flat-square" alt="React and TypeScript">
   <img src="https://img.shields.io/badge/privacy-100%25%20client--side-2EA043?style=flat-square" alt="Client-side only">
@@ -50,7 +50,7 @@ flowchart TD
 - **Deterministic, versioned rule engine** — Each rule documents _evidence → interpretation → severity → evidence quality → limits → legitimate explanations_. Correlation groups prevent related signals from stacking; the score is never shown as a probability or percentage. Includes the **BEC rule** (corporate display name + free provider).
 - **Hostile-content isolation** — Text view by default; HTML, when opened, is sanitised and rendered inside an `<iframe sandbox="">` with its own strict CSP and no external resources; parsing runs in a **Web Worker** with resource limits.
 - **Privacy by design, enforced** — No upload, no persistence. The only network requests are listed in the privacy page and enforced by the app CSP (`connect-src`). Reports get a mandatory preview with automatic + manual redaction before export.
-- **Bilingual (IT/EN) and accessible** — WCAG 2.1 AA, full keyboard access, screen-reader announcements and `prefers-reduced-motion`.
+- **Bilingual (IT/EN) and accessible** — Keyboard navigation, live announcements and `prefers-reduced-motion`. See [accessibility testing and limitations](ACCESSIBILITY.md).
 
 ## Tech stack
 
@@ -99,7 +99,7 @@ npm run typecheck # TypeScript type-check
 npm run lint      # ESLint
 ```
 
-**Release candidate.** Local analysis, Markdown/HTML reports and print to PDF, 24 scenarios, the UTC challenge, offline mode and the trainer workshop are available. Build the Thunderbird package with `npm run package:thunderbird`.
+**Stable version 1.0.0.** Local analysis, Markdown/HTML reports and print to PDF, 24 scenarios, the UTC challenge, offline mode and the trainer workshop are available. Build the Thunderbird package with `npm run package:thunderbird`.
 
 ## Ethics & safe use
 
