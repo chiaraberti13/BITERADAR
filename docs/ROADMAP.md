@@ -93,3 +93,9 @@ Base sincronizzata `69dcd7b` con [CI verde](https://github.com/chiaraberti13/BIT
 Verifiche locali: 53 test Vitest, 21 test Chromium e build superati. «Estratto incompleto» ha superato anche otto ripetizioni durante il benchmark, con tre riavvii offline riusciti. La causa del precedente episodio intermittente resta indeterminata.
 
 Avanzamento aggiornato: 11 attività DONE su 13 ID (BR-01–BR-13).
+
+## Accessibilità del gioco
+
+**BR-14 — DONE.** Priorità P2, costo breve, collegata a BR-05. In Spot the Phish la regione live esiste prima della risposta. In allenamento annuncia il titolo del feedback, nel pre-test conferma la registrazione senza esporre la soluzione. Tab raggiunge il pulsante successivo e Invio sposta il focus sul titolo del nuovo caso o del risultato. Playwright verifica la persistenza del nodo, il focus e l’assenza di spoiler. La verifica locale ha superato 53 test Vitest, 22 test Chromium, formattazione, tipi, lint e build.
+
+BR-05 resta BLOCKED per la prova vocale con tecnologia assistiva. BR-06 resta BLOCKED fino alla raccolta dei dati da cinque partecipanti. Avanzamento corrente: 12 attività DONE su 14 ID (BR-01–BR-14).

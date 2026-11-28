@@ -14,6 +14,9 @@ export const it = {
     language: 'Lingua',
     theme: 'Tema'
   },
+  game: {
+    answerRecorded: 'Risposta registrata.'
+  },
   analysisErrors: {
     input: 'Usa testo non vuoto o un file entro il limite di 5 MiB.',
     unreadable: 'Impossibile leggere il messaggio. Prova a incollare solo le intestazioni.',

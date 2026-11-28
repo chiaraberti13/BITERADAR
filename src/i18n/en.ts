@@ -14,6 +14,9 @@ export const en: UiMessages = {
     language: 'Language',
     theme: 'Theme'
   },
+  game: {
+    answerRecorded: 'Answer recorded.'
+  },
   analysisErrors: {
     input: 'Use non-empty text or a file within the 5 MiB limit.',
     unreadable: 'The message could not be read. Try pasting only the headers.',

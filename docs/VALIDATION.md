@@ -66,3 +66,9 @@ Il test della campagna usa nove casi distinti e una sequenza di risposte nota. I
 **English.** The browser suite simulates a worker load failure and a timeout. An operational error leaves the input available for retry. A parsed message with incomplete headers can still receive the “Insufficient data” outcome.
 
 **Italiano.** La suite browser simula un mancato caricamento del worker e un timeout. In caso di errore operativo, l’input resta disponibile per riprovare. Un messaggio analizzato con intestazioni incomplete può comunque ricevere l’esito «Dati insufficienti».
+
+### Game feedback / Feedback del gioco
+
+**English.** Use Tab to reach an answer and press Enter. Check that the screen reader announces the reasoned answer in practice or only “Answer recorded” during the campaign pre-test. Tab to the next action and press Enter. Focus should move to the next case or to the final score heading.
+
+**Italiano.** Usa Tab per raggiungere una risposta e premi Invio. Verifica che il lettore annunci la risposta motivata in allenamento o soltanto «Risposta registrata» durante il pre-test della campagna. Raggiungi l’azione successiva con Tab e premi Invio. Il focus deve passare al titolo del nuovo caso o del risultato finale.

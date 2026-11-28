@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SCENARIOS, dailyScenario, type GameAnswer, type Scenario } from '../content/dailyChallenge';
+import { uiMessages } from '../i18n';
 import { download } from '../report/download';
 import type { Language } from '../types';
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
@@ -11,6 +12,13 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
     [picks, setPicks] = useState<GameAnswer[]>([]),
     [day, setDay] = useState(() => new Date()),
     [notice, setNotice] = useState('');
+  const heading = useRef<HTMLHeadingElement>(null);
+  const advancing = useRef(false);
+  useEffect(() => {
+    if (!advancing.current) return;
+    advancing.current = false;
+    heading.current?.focus();
+  }, [index]);
   const pool =
     mode === 'daily'
       ? [dailyScenario(day)!]
@@ -22,6 +30,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
   const s = pool[index],
     picked = picks[index],
     complete = index >= pool.length;
+  const showFeedback = mode !== 'campaign' || index >= 3;
   const score = picks.filter((p, i) => p === pool[i]?.answer).length;
   const labels = [
     t('Legittima', 'Legitimate'),
@@ -106,7 +115,9 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
         <section className="card game-card">
           {complete ? (
             <>
-              <h2>{t('Sessione completata', 'Session complete')}</h2>
+              <h2 ref={heading} tabIndex={-1}>
+                {t('Sessione completata', 'Session complete')}
+              </h2>
               <p className="score">
                 {score} / {pool.length}
               </p>
@@ -130,7 +141,9 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                     : t('Scenario', 'Scenario')}{' '}
                 · {index + 1}/{pool.length}
               </small>
-              <h2>{s.title[lang]}</h2>
+              <h2 ref={heading} tabIndex={-1}>
+                {s.title[lang]}
+              </h2>
               <blockquote>{s.observed[lang]}</blockquote>
               {answers.map((a, i) => (
                 <button
@@ -143,13 +156,20 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                   {labels[i]}
                 </button>
               ))}
+              <div role="status">
+                {picked &&
+                  (showFeedback ? (
+                    <h3>
+                      {t('Risposta motivata', 'Reasoned answer')} · {labels[answers.indexOf(s.answer)]}
+                    </h3>
+                  ) : (
+                    <span className="sr-only">{uiMessages(lang).game.answerRecorded}</span>
+                  ))}
+              </div>
               {picked && (
-                <div aria-live="polite">
-                  {(mode !== 'campaign' || index >= 3) && (
+                <>
+                  {showFeedback && (
                     <>
-                      <h3>
-                        {t('Risposta motivata', 'Reasoned answer')} · {labels[answers.indexOf(s.answer)]}
-                      </h3>
                       <p>{s.whyItMatters[lang]}</p>
                       <p>{s.whatYouCannotConclude[lang]}</p>
                       <p>
@@ -157,10 +177,16 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                       </p>
                     </>
                   )}
-                  <button className="primary" onClick={() => setIndex(index + 1)}>
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      advancing.current = true;
+                      setIndex(index + 1);
+                    }}
+                  >
                     {index + 1 === pool.length ? t('Vedi risultato', 'View result') : t('Prossimo caso', 'Next case')} →
                   </button>
-                </div>
+                </>
               )}
             </>
           )}

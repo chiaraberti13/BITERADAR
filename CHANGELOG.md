@@ -4,6 +4,8 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Announce game feedback through a persistent status region and focus the next case or final result when advancing.
+
 - Distinguish local analysis startup failures and timeouts from incomplete messages and retain the input for retry.
 
 - Rule engine `1.0.2`: flag a display name that cites an email address outside the real sender's organisational domain (`identity.display`), and flag links whose host is a bare IPv4 or IPv6 literal (`link.ip`). Both are medium-severity, reported-quality signals and never raise a strong-risk outcome on their own.

@@ -201,3 +201,24 @@ test.describe('analysis recovery', () => {
     await expect(page.getByRole('button', { name: 'Analizza messaggio' })).toBeEnabled();
   });
 });
+
+test('game feedback updates an existing status and advancing focuses the next heading', async ({ page }) => {
+  await page.goto('/#game');
+  const card = page.locator('.game-card');
+  const status = card.getByRole('status');
+  await expect(status).toBeEmpty();
+  const originalStatus = await status.elementHandle();
+  await card.getByRole('button', { name: 'Legittima', exact: true }).press('Enter');
+  await expect(status.getByRole('heading', { name: /Risposta motivata/ })).toBeVisible();
+  expect(await status.evaluate((node, original) => node === original, originalStatus)).toBe(true);
+  await page.keyboard.press('Tab');
+  await expect(card.getByRole('button', { name: /Prossimo caso/ })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(card.getByRole('heading', { level: 2 })).toBeFocused();
+  await expect(status).toBeEmpty();
+
+  await page.getByRole('button', { name: 'Campagna awareness' }).click();
+  await card.getByRole('button', { name: 'Legittima', exact: true }).press('Enter');
+  await expect(status).toHaveText('Risposta registrata.');
+  await expect(card.getByRole('heading', { name: /Risposta motivata/ })).toHaveCount(0);
+});
