@@ -108,3 +108,15 @@ Rieseguite 9 prove Playwright sul codice di `7514531`: cinque percorsi guidati, 
 - **BR-06 — BLOCKED.** Eseguire il [laboratorio bilingue](../public/awareness-kit.md) anche da remoto, con almeno cinque volontari non esperti e consenzienti. Raccogliere le risposte anonime alle tre domande di comprensione e i punteggi individuali appaiati prima e dopo. Il conteggio su risposte prestabilite è già verificato.
 
 Stato corrente del backlog: **12 attività DONE su 14 ID**. Le due attività aperte sono verifiche sul campo. Eventuali difetti osservati vanno registrati con evidenza e criterio di correzione.
+
+## Preparazione del rilascio 1.1.0 (29 novembre 2026)
+
+Le migliorie accumulate dopo `v1.0.0` (regole `identity.display` e `link.ip` con engine `1.0.2`, distinzione guasto/timeout dell'analisi, accessibilità del gioco e della navigazione mobile, conservazione delle maschere nel report) sono confezionate come **1.1.0**. In questa tranche di preparazione: `package.json` e `package-lock.json` passano a `1.1.0`; il `CHANGELOG` consolida la sezione `[Unreleased]` in `## [1.1.0] — 2026-11-29` ordinata per area; `[Unreleased]` resta vuota per il lavoro futuro.
+
+I badge e il testo "versione stabile" dei README restano a `v1.0.0`: non si dichiara un nuovo stabile prima della validazione, secondo AGENTS.md. Il tag `v1.1.0`, la GitHub Release e il bump dei badge README sono rinviati alla chiusura positiva dei gate.
+
+| ID    | Area    | Stato          | Priorità | Costo | Dipendenze | Criterio di chiusura ed evidenza                                                                                                                                                                                                                                                             |
+| ----- | ------- | -------------- | -------- | ----- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR-15 | Release | READY_TO_CLOSE | P1       | Breve | BR-03      | Versione `1.1.0` in `package.json`/lockfile e CHANGELOG datato pronti sul commit candidato. Chiusura: CI completa verde sul commit, Lighthouse e audit riconfermati, corrispondenza Vercel ↔ commit, poi tag `v1.1.0`, Release e bump dei badge README. Verifiche a carico della maintainer. |
+
+Passi residui per la release (da eseguire dopo i test della maintainer): 1) far passare la CI completa e i gate finali sul commit candidato; 2) aggiornare i badge e il testo "versione stabile" dei due README a `v1.1.0`; 3) creare il tag annotato `v1.1.0` sul commit validato; 4) pubblicare la GitHub Release con le note dal CHANGELOG; 5) verificare che il deployment pubblico corrisponda al commit taggato.
