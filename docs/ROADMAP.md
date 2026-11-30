@@ -2,6 +2,10 @@
 
 [Competenze](COMPETENZE.md) · [Protocollo di validazione](VALIDATION.md) · [Changelog](../CHANGELOG.md)
 
+## Obiettivi del prodotto
+
+BiteRadar aiuta a leggere un'email sospetta e a capire cosa dimostra, cosa nasconde e cosa resta da verificare, con un gioco "Spot the Phish" per allenarsi. È deterministico, bilingue IT/EN e interamente lato client: nessun upload, nessun backend, nessun verdetto verde. Risolve il problema di distinguere messaggi legittimi e phishing senza competenze forensi. Il pubblico comprende utenti non esperti che vogliono imparare, formatori, e valutatori/recruiter che devono coglierne valore e cura professionale al primo sguardo. Ogni proposta è filtrata su chiarezza didattica, onestà dei limiti e qualità da portfolio.
+
 ## Assessment del 28 novembre 2026
 
 BiteRadar è un progetto maturo. La versione stabile [v1.0.0](https://github.com/chiaraberti13/BITERADAR/tree/v1.0.0) è taggata sul commit `0146a7f`. La pagina GitHub Releases risultava vuota. La roadmap precedente, rimossa dopo il rilascio, è consultabile integralmente [nel tag](https://github.com/chiaraberti13/BITERADAR/blob/v1.0.0/docs/ROADMAP.md). Le fasi sotto conservano i risultati e i criteri ancora pertinenti.
@@ -120,3 +124,15 @@ I badge e il testo "versione stabile" dei README restano a `v1.0.0`: non si dich
 | BR-15 | Release | READY_TO_CLOSE | P1       | Breve | BR-03      | Versione `1.1.0` in `package.json`/lockfile e CHANGELOG datato pronti sul commit candidato. Chiusura: CI completa verde sul commit, Lighthouse e audit riconfermati, corrispondenza Vercel ↔ commit, poi tag `v1.1.0`, Release e bump dei badge README. Verifiche a carico della maintainer. |
 
 Passi residui per la release (da eseguire dopo i test della maintainer): 1) far passare la CI completa e i gate finali sul commit candidato; 2) aggiornare i badge e il testo "versione stabile" dei due README a `v1.1.0`; 3) creare il tag annotato `v1.1.0` sul commit validato; 4) pubblicare la GitHub Release con le note dal CHANGELOG; 5) verificare che il deployment pubblico corrisponda al commit taggato.
+
+## Sessione didattica e portfolio (30 novembre 2026)
+
+Obiettivo: rendere l'app comprensibile al primo sguardo per utenti non esperti e per valutatori/recruiter, e curata a livello professionale. Baseline su `773c27b`: 53 test Vitest, 22 test Chromium (con `CHROMIUM_PATH`), typecheck, lint e build verdi da installazione con lockfile; 0 vulnerabilità.
+
+**Analisi critica (UX Designer + UX Writer + Product Lead).** La demo pubblica apriva direttamente sul riquadro di caricamento file: chi non conosce il dominio non trovava nessuna spiegazione di cosa fosse BiteRadar, perché conti e come leggere gli esiti (`App.tsx` non mostra una presentazione; `src/components/Analyzer.tsx:126` aveva solo un titolo e una riga). La tagline canonica `app.tagline` era definita in `src/i18n/it.ts:7` ma non renderizzata in nessun componente. Mancava progressive disclosure introduttiva per i non esperti.
+
+| ID    | Area                 | Stato        | Priorità | Costo | Dipendenze | Criterio di chiusura ed evidenza                                                                                                                                                                                                                                                                                                                                                                    |
+| ----- | -------------------- | ------------ | -------- | ----- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR-16 | Onboarding didattico | FEATURE_DONE | P1       | M     | —          | Landing dell'analizzatore con tagline canonica, caratteristiche chiave, sezione "Come funziona in tre passi" e legenda dei quattro esiti in linguaggio semplice. Prima: solo titolo + una riga sopra il drop-file. Dopo: il progetto si capisce in ~30 s senza gergo. Bilingue IT/EN. 22 test Chromium e scansioni axe WCAG 2.2 AA (390/768/1280) superati; nessun nuovo `role="status"`; build OK. |
+
+La modifica è additiva e non cambia la logica di analisi: nessun rischio di regressione sul motore. Prossime opportunità didattiche candidate (da valutare): collegamenti contestuali dalla legenda alla Guida, e microcopy degli stati vuoti/errore già coperti ma rivedibili. Avanzamento backlog: **13 DONE/FEATURE_DONE su 16 ID** (BR-15 release in attesa dei gate; BR-05/BR-06 bloccate sul campo).
