@@ -4,6 +4,8 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Rewrite the 24 "Spot the Phish" scenarios with concrete, observable cues and professional, role-based wording in place of whimsical invented brand names; apply the same cleanup to the community set.
+- Fix the Business Email Compromise guide source, which pointed at a dead IC3 path (`/CrimeInfo/BusinessEmailCompromise` → `/CrimeInfo/BEC`).
 - Read guides inside the app: the guide page now opens each guide as an in-app article (`#guide/<slug>`) with a step-by-step layout and an authoritative-source link, instead of linking out to a separate static page that 404s under the dev server.
 - Introduce a consistent inline SVG icon set and apply it across the analyzer landing (steps, outcome legend, drop zone) and the guide, replacing placeholder glyphs; add depth to cards. Accessibility unchanged (decorative icons are `aria-hidden`; axe WCAG 2.2 AA clean).
 - Add a didactic landing to the analyzer: product tagline, key-property chips, a three-step "how it works" and a plain-language legend of the four outcomes, so non-experts and reviewers grasp the tool at a glance.
