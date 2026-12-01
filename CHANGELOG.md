@@ -4,6 +4,8 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Read guides inside the app: the guide page now opens each guide as an in-app article (`#guide/<slug>`) with a step-by-step layout and an authoritative-source link, instead of linking out to a separate static page that 404s under the dev server.
+- Introduce a consistent inline SVG icon set and apply it across the analyzer landing (steps, outcome legend, drop zone) and the guide, replacing placeholder glyphs; add depth to cards. Accessibility unchanged (decorative icons are `aria-hidden`; axe WCAG 2.2 AA clean).
 - Add a didactic landing to the analyzer: product tagline, key-property chips, a three-step "how it works" and a plain-language legend of the four outcomes, so non-experts and reviewers grasp the tool at a glance.
 - Reorganise the guide page into a progressive beginner → intermediate → advanced learning hub, each guide carrying a level badge and a one-line goal, reflected in the generated IT/EN static pages.
 - Add a bilingual project card (`docs/PORTFOLIO.md`) for CV and portfolio use and refresh the repository screenshots.

@@ -44,7 +44,8 @@ export default function App() {
     ['guide', it ? 'Guida' : 'Guide'],
     ['trainer', it ? 'Formatori' : 'Trainers']
   ];
-  const current = routes.some(([r]) => r === route) || route === 'privacy' ? route : 'analyzer';
+  const baseRoute = route.split('/')[0];
+  const current = routes.some(([r]) => r === baseRoute) || baseRoute === 'privacy' ? baseRoute : 'analyzer';
   return (
     <>
       <a
@@ -119,7 +120,7 @@ export default function App() {
           ) : current === 'trainer' ? (
             <Trainer lang={lang} custom={custom} onSave={setCustom} />
           ) : (
-            <Guide lang={lang} privacy={current === 'privacy'} />
+            <Guide lang={lang} privacy={current === 'privacy'} path={route} />
           )}
         </Suspense>
       </main>
