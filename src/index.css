@@ -229,32 +229,70 @@ p {
   padding: 0;
   margin: 0 0 0.5rem;
   display: grid;
-  gap: 1rem;
+  gap: 1.1rem;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+.steps.steps-stack {
+  grid-template-columns: 1fr;
+  gap: 1.3rem;
 }
 .steps li {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.85rem;
   align-items: flex-start;
 }
+.steps .step-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 11px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+.steps .step-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+/* Numbered badge used by the in-app guide article's procedure. */
 .steps .step-n {
   flex: 0 0 auto;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 2rem;
+  height: 2rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--deep);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
   color: var(--accent);
   font-weight: 700;
 }
 .steps strong {
-  display: block;
-  margin-bottom: 0.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+.step-index {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 .steps p {
   margin: 0;
-  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.steps-stack p {
+  font-size: 1rem;
 }
 .outcome-legend {
   list-style: none;
@@ -262,39 +300,60 @@ p {
   margin: 0;
   display: grid;
   gap: 0.6rem;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
 }
 .outcome-legend li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.65rem;
+  align-items: center;
   border: 1px solid var(--line);
   border-left-width: 4px;
-  border-radius: 8px;
-  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
   background: var(--field);
 }
 .outcome-legend .ico {
-  font-weight: 700;
-  margin-right: 0.45rem;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+}
+.outcome-legend .ico svg {
+  width: 1.55rem;
+  height: 1.55rem;
 }
 .outcome-legend .lbl {
   font-weight: 620;
 }
 .outcome-legend .mean {
-  display: block;
+  grid-column: 2;
   color: var(--muted);
   font-size: 0.9rem;
-  margin-top: 0.2rem;
+  margin-top: 0.1rem;
 }
 .outcome-legend .o-risk {
   border-left-color: #ed685e;
 }
+.outcome-legend .o-risk .ico {
+  color: #ed685e;
+}
 .outcome-legend .o-susp {
-  border-left-color: #d6a14b;
+  border-left-color: var(--gold);
+}
+.outcome-legend .o-susp .ico {
+  color: var(--gold);
 }
 .outcome-legend .o-none {
   border-left-color: var(--muted);
 }
+.outcome-legend .o-none .ico {
+  color: var(--muted);
+}
 .outcome-legend .o-insuff {
   border-left-color: var(--accent);
+}
+.outcome-legend .o-insuff .ico {
+  color: var(--accent);
 }
 .workspace,
 .game-layout {
@@ -314,6 +373,10 @@ p {
   padding: clamp(18px, 3vw, 30px);
   margin-bottom: 1rem;
   min-width: 0;
+  box-shadow: 0 1px 2px rgba(5, 10, 25, 0.16);
+}
+.onboarding {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--panel)), var(--panel) 160px);
 }
 .card h2,
 .verdict h2 {
@@ -366,10 +429,28 @@ dt {
 .drop button {
   margin: 0.5rem;
 }
+/* Inline icon system (decorative SVG, sized to the text around them). */
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.17em;
+  flex: 0 0 auto;
+}
+.icon.flip {
+  transform: scaleX(-1);
+}
 .mail-icon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 14px;
   color: var(--accent);
-  font-size: 2.15rem;
-  line-height: 1.15;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.mail-icon svg {
+  width: 1.7rem;
+  height: 1.7rem;
 }
 .examples {
   border-top: 3px solid var(--accent);
@@ -689,6 +770,93 @@ footer {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: var(--ink);
+  margin: 0;
+  transition:
+    border-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.guide-card:hover,
+.guide-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px rgba(5, 10, 25, 0.8);
+}
+.guide-card-title {
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.guide-card:hover .guide-card-title,
+.guide-card:focus-visible .guide-card-title {
+  color: var(--accent);
+}
+.guide-card .guide-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.guide-article {
+  max-width: 48rem;
+}
+.guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 560;
+}
+.guide-back:hover {
+  color: var(--accent);
+}
+.guide-article .intro {
+  margin-top: 1.2rem;
+}
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.4rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.guide-source,
+.guide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 600;
+}
+.guide-cta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.guide-source {
+  color: var(--ink);
+}
+.guide-source:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .guide-card .level-badge {
   display: inline-flex;

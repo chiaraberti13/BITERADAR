@@ -150,3 +150,14 @@ Obiettivo: didattica a livelli progressivi, valorizzazione professionale per CV/
 | BR-19 | Valorizzazione portfolio | FEATURE_DONE | P2       | S      | —          | `docs/PORTFOLIO.md` bilingue (problema, soluzione, competenze dimostrate, risultati verificati, tecnologie, riga CV) con soli dati riproducibili; screenshot `assets/analyzer.png` e `assets/guide.png` aggiornati; link dai due README. La liveness della demo non è verificabile da questo ambiente (proxy blocca `vercel.app`): registrata in VALIDATION.md, non rimisurata qui. |
 
 Avanzamento backlog: **16 DONE/FEATURE_DONE su 19 ID** (BR-15 release in attesa dei gate; BR-05/BR-06 bloccate sul campo).
+
+## Revisione visiva e correzione link guida (1 dicembre 2026)
+
+Riscontro dalla maintainer: visivi poco professionali ("glifi da terminale", card piatte) e **link delle guide non funzionanti**. Verifica: `vercel.json` non ha un rewrite SPA, quindi le pagine `/learn/...` sono servite solo se presenti nel build; in `npm run dev` non sono generate (solo da `npm run build`), da cui il 404. Causa confermata.
+
+| ID    | Area                 | Stato        | Priorità | Costo | Dipendenze | Criterio di chiusura ed evidenza                                                                                                                                                                                                                                                                                                     |
+| ----- | -------------------- | ------------ | -------- | ----- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BR-20 | Link guida in-app    | FEATURE_DONE | P0       | M     | —          | Le guide si leggono nell'app: hub → articolo `#guide/<slug>` con procedura "passo per passo", fonte ufficiale e CTA all'analizzatore. Niente più navigazione a pagine statiche che danno 404 nel dev server. Routing App esteso (`baseRoute`); 22 test Chromium verdi.                                                               |
+| BR-21 | Sistema iconografico | FEATURE_DONE | P1       | M     | —          | Set di icone SVG coerenti (`src/components/icons.tsx`) al posto dei glifi `▲◇○? ✉` e dei numeri nei cerchi, su landing e guida; profondità sulle card. Accessibilità invariata (icone decorative `aria-hidden`). Axe WCAG 2.2 AA 0 violazioni e nessuno scroll orizzontale su `#analyzer`, `#guide`, `#guide/<slug>` a 390/768/1280. |
+
+Le pagine statiche `/learn` restano generate (deep-link/SEO/offline) ma non sono più il percorso primario in-app. Avanzamento backlog: **18 DONE/FEATURE_DONE su 21 ID**.

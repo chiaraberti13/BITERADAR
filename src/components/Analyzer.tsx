@@ -5,6 +5,16 @@ import { examples } from '../content/examples';
 import { outcomes, type Language } from '../types';
 import type { ParseResponse, ParseRequest } from '../worker/parser.worker';
 import { displayedFile } from '../worker/thunderbird';
+import {
+  UploadIcon,
+  SearchIcon,
+  ShieldCheckIcon,
+  RiskIcon,
+  SuspiciousIcon,
+  NeutralIcon,
+  UnknownIcon,
+  MailIcon
+} from './icons';
 const Results = lazy(() => import('./Results').then((m) => ({ default: m.Results })));
 const max = 5 * 1024 * 1024;
 type AnalysisError = keyof ReturnType<typeof uiMessages>['analysisErrors'];
@@ -137,11 +147,16 @@ export function Analyzer({ lang }: { lang: Language }) {
         <h2 id="how-it-works">{t('Come funziona, in tre passi', 'How it works, in three steps')}</h2>
         <ol className="steps">
           <li>
-            <span className="step-n" aria-hidden="true">
-              1
+            <span className="step-icon" aria-hidden="true">
+              <UploadIcon />
             </span>
             <div>
-              <strong>{t('Apri o incolla', 'Open or paste')}</strong>
+              <strong>
+                <span className="step-index" aria-hidden="true">
+                  1
+                </span>
+                {t('Apri o incolla', 'Open or paste')}
+              </strong>
               <p>
                 {t(
                   'Carica un file .eml o .msg, oppure incolla le intestazioni originali del messaggio.',
@@ -151,11 +166,16 @@ export function Analyzer({ lang }: { lang: Language }) {
             </div>
           </li>
           <li>
-            <span className="step-n" aria-hidden="true">
-              2
+            <span className="step-icon" aria-hidden="true">
+              <SearchIcon />
             </span>
             <div>
-              <strong>{t('Leggi le evidenze', 'Read the evidence')}</strong>
+              <strong>
+                <span className="step-index" aria-hidden="true">
+                  2
+                </span>
+                {t('Leggi le evidenze', 'Read the evidence')}
+              </strong>
               <p>
                 {t(
                   'Ogni indizio spiega cosa significa, quanto è affidabile e cosa non riesce a dimostrare.',
@@ -165,11 +185,16 @@ export function Analyzer({ lang }: { lang: Language }) {
             </div>
           </li>
           <li>
-            <span className="step-n" aria-hidden="true">
-              3
+            <span className="step-icon" aria-hidden="true">
+              <ShieldCheckIcon />
             </span>
             <div>
-              <strong>{t('Verifica prima di agire', 'Verify before acting')}</strong>
+              <strong>
+                <span className="step-index" aria-hidden="true">
+                  3
+                </span>
+                {t('Verifica prima di agire', 'Verify before acting')}
+              </strong>
               <p>
                 {t(
                   'Nel dubbio, contatta il mittente con un recapito che conosci già: non fidarti del messaggio stesso.',
@@ -183,7 +208,7 @@ export function Analyzer({ lang }: { lang: Language }) {
         <ul className="outcome-legend">
           <li className="o-risk">
             <span className="ico" aria-hidden="true">
-              ▲
+              <RiskIcon />
             </span>
             <span className="lbl">{t('Segnali forti di rischio', 'Strong risk signals')}</span>
             <span className="mean">
@@ -192,7 +217,7 @@ export function Analyzer({ lang }: { lang: Language }) {
           </li>
           <li className="o-susp">
             <span className="ico" aria-hidden="true">
-              ◇
+              <SuspiciousIcon />
             </span>
             <span className="lbl">{t('Elementi sospetti', 'Suspicious elements')}</span>
             <span className="mean">
@@ -201,7 +226,7 @@ export function Analyzer({ lang }: { lang: Language }) {
           </li>
           <li className="o-none">
             <span className="ico" aria-hidden="true">
-              ○
+              <NeutralIcon />
             </span>
             <span className="lbl">{t('Nessun segnale evidente', 'No obvious signal')}</span>
             <span className="mean">
@@ -213,7 +238,7 @@ export function Analyzer({ lang }: { lang: Language }) {
           </li>
           <li className="o-insuff">
             <span className="ico" aria-hidden="true">
-              ?
+              <UnknownIcon />
             </span>
             <span className="lbl">{t('Dati insufficienti', 'Insufficient data')}</span>
             <span className="mean">
@@ -260,7 +285,7 @@ export function Analyzer({ lang }: { lang: Language }) {
               }}
             >
               <span aria-hidden="true" className="mail-icon">
-                ✉
+                <MailIcon />
               </span>
               <strong>{file?.name ?? t('Trascina qui il messaggio', 'Drop your message here')}</strong>
               <small>.EML / .MSG · 5 MiB max</small>
