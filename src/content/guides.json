@@ -1,9 +1,14 @@
 [
   {
     "slug": "headers",
+    "level": "base",
     "title": {
       "it": "Come leggere gli header originali",
       "en": "How to read original email headers"
+    },
+    "goal": {
+      "it": "Trovare e incollare le intestazioni originali dal tuo client di posta.",
+      "en": "Find and paste the original headers from your mail client."
     },
     "sections": [
       {
@@ -23,9 +28,14 @@
   },
   {
     "slug": "authentication",
+    "level": "advanced",
     "title": {
       "it": "SPF, DKIM, DMARC e allineamento",
       "en": "SPF, DKIM, DMARC and alignment"
+    },
+    "goal": {
+      "it": "Capire cosa provano davvero SPF, DKIM e DMARC e quando l’allineamento conta.",
+      "en": "Understand what SPF, DKIM and DMARC really prove and when alignment matters."
     },
     "sections": [
       {
@@ -45,9 +55,14 @@
   },
   {
     "slug": "payments",
+    "level": "intermediate",
     "title": {
       "it": "Verificare un cambio di IBAN",
       "en": "Verifying a bank account change"
+    },
+    "goal": {
+      "it": "Gestire una richiesta di cambio IBAN anche quando l’autenticazione è superata.",
+      "en": "Handle a bank-change request even when authentication passes."
     },
     "sections": [
       {
