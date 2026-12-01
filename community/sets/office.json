@@ -12,8 +12,8 @@
         "en": "Workshop registration"
       },
       "observed": {
-        "it": "La segreteria del Laboratorio Arco invia il riepilogo che avevi richiesto. La tua area personale riporta la stessa iscrizione e gli stessi orari.",
-        "en": "Arc Workshop sends the summary you requested. Your independently opened account shows the same registration and schedule."
+        "it": "La segreteria di un corso a cui ti sei iscritto invia il riepilogo che avevi richiesto. La tua area personale, aperta in autonomia, riporta la stessa iscrizione e gli stessi orari.",
+        "en": "The office of a course you enrolled in sends the summary you requested. Your account, opened on your own, shows the same registration and schedule."
       },
       "whyItMatters": {
         "it": "I dati della pratica coincidono con un’operazione confermata fuori dalla posta.",
@@ -62,8 +62,8 @@
         "en": "Registry renewal"
       },
       "observed": {
-        "it": "Un avviso chiede un pagamento per rinnovare il registro del Circolo Vela. La tesoreria, chiamata al recapito già noto, conferma che non esiste un rinnovo e che la richiesta è fraudolenta.",
-        "en": "A notice requests payment to renew Sail Club’s registry. The treasury, reached at its saved number, confirms there is no renewal and the request is fraudulent."
+        "it": "Un avviso chiede un pagamento per rinnovare l’iscrizione a un registro professionale. L’ente, chiamato al recapito già noto, conferma che non esiste alcun rinnovo in corso e che la richiesta è fraudolenta.",
+        "en": "A notice requests payment to renew a professional registry membership. The body, reached at its saved number, confirms there is no renewal under way and the request is fraudulent."
       },
       "whyItMatters": {
         "it": "La verifica indipendente si riferisce proprio al pagamento richiesto.",

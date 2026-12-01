@@ -78,6 +78,6 @@
         "en": "Share only necessary evidence in the report. An IOC (indicator of compromise), such as a domain or hash, becomes meaningful when connected to an observed event. Review the preview for names and case numbers."
       }
     ],
-    "source": "https://www.ic3.gov/CrimeInfo/BusinessEmailCompromise"
+    "source": "https://www.ic3.gov/CrimeInfo/BEC"
   }
 ]

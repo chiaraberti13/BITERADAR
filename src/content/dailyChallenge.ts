@@ -15,218 +15,218 @@ const rows: [string, string, string, string, GameAnswer, string, string][] = [
   [
     'Prestito rinnovato',
     'Renewed loan',
-    'Hai rinnovato un libro. La ricevuta riporta lo stesso prestito già visibile nel tuo account Biblioteca Riva.',
-    'You renewed a book. The receipt matches the loan in your independently opened Riva Library account.',
+    'Ricevi la ricevuta del rinnovo di un libro in biblioteca. Accedendo per conto tuo all’area utente, trovi lo stesso prestito e la stessa scadenza indicati nell’email.',
+    'You receive a receipt for a renewed library book. When you sign in to your account on your own, you find the same loan and due date shown in the email.',
     'legitimate',
-    'La conferma indipendente collega messaggio e operazione.',
-    'Independent confirmation links the message to the transaction.'
+    'Una conferma ottenuta fuori dall’email collega il messaggio a un’operazione reale.',
+    'Confirmation obtained outside email links the message to a real transaction.'
   ],
   [
-    'Buono del circolo',
-    'Club voucher',
-    'Un buono del Circolo Gesso richiede la password della tua casella. La segreteria conferma che il buono è inventato.',
-    'A Chalk Club voucher asks for your mailbox password. The club office confirms the offer is fabricated.',
+    'Reset password non richiesto',
+    'Unrequested password reset',
+    'Arriva un avviso di reimpostazione password che non hai chiesto. Il pulsante porta a un dominio simile a quello del tuo provider ma registrato di recente. L’help desk, contattato al recapito noto, conferma che nessun reset è stato avviato per il tuo account.',
+    'A password-reset notice you never requested arrives. The button points to a domain that resembles your provider’s but was registered recently. The help desk, reached at its known number, confirms no reset was started for your account.',
     'phishing',
-    'Una fonte indipendente smentisce la richiesta di credenziali.',
-    'An independent source disowns the credential request.'
+    'Un dominio quasi identico e la smentita indipendente indicano un furto di credenziali.',
+    'A near-identical domain plus independent denial point to credential theft.'
   ],
   [
-    'Cambio IBAN',
-    'New bank details',
-    'Studio Ninfea annuncia un nuovo IBAN. L’email è firmata, ma non hai ancora chiamato il tuo referente.',
-    'Waterlily Studio announces new bank details. The message is signed but you have not called your contact.',
+    'Cambio IBAN fornitore',
+    'Supplier bank-detail change',
+    'Un fornitore con cui lavori comunica un nuovo IBAN per le prossime fatture. Il messaggio è firmato e ben scritto, ma non hai ancora parlato con il referente in anagrafica.',
+    'A supplier you work with sends new bank details for upcoming invoices. The message is signed and well written, but you have not yet spoken to the contact on file.',
     'verify-elsewhere',
-    'Una firma non autorizza il cambio di coordinate.',
-    'A signature does not authorize a change in bank details.'
+    'Autenticazione e tono curato non dimostrano che chi scrive possa autorizzare il cambio.',
+    'Authentication and a polished tone do not prove the sender is authorised to change the details.'
   ],
   [
-    'Promemoria urgente',
-    'Urgent reminder',
-    'Una scadenza urgente coincide con la prenotazione che hai verificato direttamente nell’agenda del Centro Selce.',
-    'An urgent deadline matches the reservation you independently checked in Flint Centre’s calendar.',
+    'Promemoria di scadenza',
+    'Deadline reminder',
+    'Un promemoria segnala una scadenza imminente. Coincide con un appuntamento che hai preso tu e che ritrovi nella tua agenda, aperta in autonomia.',
+    'A reminder flags an imminent deadline. It matches an appointment you booked yourself and can see in your own calendar.',
     'legitimate',
-    'La scadenza è coerente con un impegno verificato.',
-    'The deadline matches a verified commitment.'
+    'La scadenza corrisponde a un impegno che puoi verificare per conto tuo.',
+    'The deadline matches a commitment you can verify on your own.'
   ],
   [
-    'Supporto in chat',
-    'Chat support',
-    'Un finto tecnico chiede il codice monouso. Il tuo help desk verifica l’identificativo e conferma l’impersonificazione.',
-    'A purported technician asks for a one-time code. Your help desk checks the case ID and confirms impersonation.',
+    'Codice usa-e-getta richiesto',
+    'One-time code requested',
+    'Una persona che dice di essere l’assistenza IT ti chiede al telefono il codice monouso appena ricevuto via SMS. L’help desk verifica e conferma che non esiste alcun intervento aperto a tuo nome.',
+    'Someone claiming to be IT support asks you over the phone for the one-time code you just got by SMS. The help desk checks and confirms there is no open case in your name.',
     'phishing',
-    'Il caso risulta inventato e il codice è personale.',
-    'The case is fabricated and the code is personal.'
+    'Un codice di verifica è personale e nessun servizio legittimo lo chiede a voce.',
+    'A verification code is personal and no legitimate service asks for it by voice.'
   ],
   [
     'Fattura inattesa',
     'Unexpected invoice',
-    'Officina Luna invia un PDF. È un fornitore abituale, ma non riconosci il numero d’ordine.',
-    'Moon Workshop sends a PDF. It is a regular supplier but the purchase order is unfamiliar.',
+    'Un fornitore abituale allega una fattura in PDF, ma il numero d’ordine non corrisponde a nessun acquisto che riconosci.',
+    'A regular supplier attaches a PDF invoice, but the purchase-order number does not match any order you recognise.',
     'verify-elsewhere',
-    'Il rapporto commerciale non convalida questo ordine.',
-    'A supplier relationship does not validate this order.'
+    'Un rapporto commerciale consolidato non convalida da solo questo specifico ordine.',
+    'An established business relationship does not by itself validate this specific order.'
   ],
   [
-    'Recapito newsletter',
+    'Mittente della newsletter',
     'Newsletter sender',
-    'La newsletter che hai richiesto usa un dominio di rimbalzo diverso. Il bollettino è identico a quello nel portale ufficiale.',
-    'Your subscribed newsletter uses a different bounce domain. Its bulletin matches the one in the official portal.',
+    'Una newsletter a cui sei iscritto arriva da un dominio di rimbalzo diverso dal mittente. Lo stesso numero è pubblicato, identico, nell’archivio del sito ufficiale.',
+    'A newsletter you subscribed to arrives with a bounce domain different from the sender. The same issue is published, identical, in the official site’s archive.',
     'legitimate',
-    'Il dominio di rimbalzo è compatibile con un distributore.',
-    'A separate bounce domain is consistent with a mailing vendor.'
+    'Un dominio di rimbalzo separato è tipico di un servizio di invio esterno.',
+    'A separate bounce domain is typical of an external mailing service.'
   ],
   [
-    'Archivio condiviso',
-    'Shared archive',
-    'Una notifica di Archivio Corallo richiede il login su un altro dominio. Il proprietario conferma di non avere condiviso nulla.',
-    'A Coral Archive notice asks you to sign in on another domain. The owner confirms nothing was shared.',
+    'Documento condiviso',
+    'Shared document',
+    'Una notifica di documento condiviso ti invita ad accedere su un dominio diverso da quello del servizio. La persona indicata come mittente conferma di non aver condiviso nulla.',
+    'A shared-document notice invites you to sign in on a domain different from the service’s. The person named as sender confirms they shared nothing.',
     'phishing',
-    'La smentita e la destinazione diversa si rafforzano.',
-    'The denial and the different destination reinforce each other.'
+    'La destinazione anomala e la smentita diretta si rafforzano a vicenda.',
+    'The anomalous destination and the direct denial reinforce each other.'
   ],
   [
     'Nuova responsabile',
     'New manager',
-    'Una persona si presenta come direttrice da una casella gratuita. Ti chiede l’elenco dei fornitori.',
-    'Someone using a free mailbox introduces herself as the new director and asks for the supplier list.',
+    'Qualcuno si presenta come nuova responsabile da una casella gratuita e chiede con urgenza l’elenco completo dei fornitori. Il ruolo non risulta ancora comunicato da canali interni.',
+    'Someone introduces themselves as the new manager from a free mailbox and urgently asks for the full supplier list. The role has not yet been announced through internal channels.',
     'verify-elsewhere',
-    'Il ruolo dichiarato non è stato confermato.',
-    'The claimed role is unconfirmed.'
+    'Il nome visualizzato non prova il ruolo, e l’urgenza serve a ridurre i controlli.',
+    'A display name does not prove the role, and urgency is used to cut corners.'
   ],
   [
-    'Ticket chiuso',
-    'Closed ticket',
-    'Il Reply-To è esterno. Aprendo il portale già noto ritrovi il tuo ticket, il testo e la risposta.',
-    'Reply-To is external. Your bookmarked portal shows the same ticket, text and reply.',
-    'legitimate',
-    'Il portale conferma l’evento e il contenuto.',
-    'The portal confirms the event and content.'
-  ],
-  [
-    'Pratica di rimborso',
-    'Refund case',
-    'Un avviso di rimborso chiede il PIN. Il registro dell’emittente e l’operatore confermano una falsa pratica.',
-    'A refund notice asks for your PIN. The issuer’s register and operator confirm a fabricated case.',
+    'Bonifico del fornitore',
+    'Supplier wire request',
+    'Una richiesta di bonifico arriva dal dominio del fornitore con DMARC superato. Il reparto sicurezza del fornitore, contattato a parte, conferma che quella casella è stata compromessa.',
+    'A wire request comes from the supplier’s domain with DMARC passing. The supplier’s security team, contacted separately, confirms that mailbox was compromised.',
     'phishing',
-    'Il controllo esterno conferma l’inganno.',
-    'The independent check confirms deception.'
+    'Un account compromesso invia posta correttamente autenticata: l’autenticazione non è una garanzia di legittimità.',
+    'A compromised account sends properly authenticated mail: authentication is not a guarantee of legitimacy.'
   ],
   [
-    'Invito di calendario',
+    'Risposta a un ticket',
+    'Ticket reply',
+    'Una risposta a un tuo ticket ha il Reply-To su un dominio esterno. Aprendo il portale di assistenza dai tuoi segnalibri, ritrovi lo stesso ticket, lo stesso testo e la stessa risposta.',
+    'A reply to your ticket has its Reply-To on an external domain. Opening the support portal from your own bookmark, you find the same ticket, text and reply.',
+    'legitimate',
+    'Il portale già noto conferma in modo indipendente evento e contenuto.',
+    'The already-known portal independently confirms the event and content.'
+  ],
+  [
+    'Invito in calendario',
     'Calendar invite',
-    'Un invito arriva da un organizzatore sconosciuto. Esiste una riunione simile ma l’orario è diverso.',
-    'An unknown organizer sends an invitation. A similar meeting exists but the time differs.',
+    'Ricevi un invito in calendario da un organizzatore che non conosci. Esiste davvero una riunione su quel tema, ma a un orario diverso da quello indicato.',
+    'You receive a calendar invite from an organiser you do not know. A meeting on that topic really exists, but at a different time from the one shown.',
     'verify-elsewhere',
-    'Il contesto è plausibile ma manca la conferma.',
-    'The context is plausible but unconfirmed.'
+    'Il contesto è plausibile, ma un dettaglio che non torna richiede una conferma.',
+    'The context is plausible, but a detail that does not add up calls for confirmation.'
   ],
   [
-    'Avviso inoltrato',
-    'Forwarded notice',
-    'La lista altera la firma originale. Nel registro ufficiale trovi lo stesso avviso firmato dal coordinatore.',
-    'A list changes the original signature. The official register contains the same notice signed by the coordinator.',
+    'Avviso inoltrato in lista',
+    'Forwarded list notice',
+    'Un avviso inoltrato da una mailing list risulta con DKIM non più valido, perché la lista ha modificato il corpo. Nel registro ufficiale trovi lo stesso avviso firmato dal coordinatore.',
+    'A notice forwarded by a mailing list shows DKIM no longer valid, because the list changed the body. In the official register you find the same notice signed by the coordinator.',
     'legitimate',
-    'Gli inoltri possono cambiare il contenuto firmato.',
-    'Forwarding can change the signed content.'
+    'Gli inoltri di lista rompono spesso una firma valida senza che il contenuto sia falso.',
+    'List forwarding often breaks a valid signature without the content being fake.'
   ],
   [
-    'Messaggio del fornitore',
-    'Supplier message',
-    'DMARC passa sul dominio del fornitore. Il suo reparto sicurezza conferma che questa richiesta di bonifico è partita da un account rubato.',
-    'DMARC passes for the supplier. Its security team confirms this transfer request came from a stolen account.',
-    'phishing',
-    'Un account compromesso può inviare posta autenticata.',
-    'A compromised account can send authenticated mail.'
-  ],
-  [
-    'Foto del corso',
-    'Course photos',
-    'Un collega invia un archivio senza spiegazioni dopo un corso. Il nome file coincide con il titolo del corso.',
-    'A colleague sends an unexplained archive after a course. Its filename matches the course title.',
+    'Richiesta di pagamento autenticata',
+    'Authenticated payment request',
+    'Una richiesta di pagamento supera SPF, DKIM e DMARC sul dominio atteso. La cifra e il destinatario, però, sono insoliti e la tua procedura prevede una seconda approvazione mai avvenuta.',
+    'A payment request passes SPF, DKIM and DMARC on the expected domain. The amount and payee, though, are unusual, and your process requires a second approval that never happened.',
     'verify-elsewhere',
-    'Il nome file è un dato modificabile.',
-    'A filename can be chosen freely.'
+    'L’autenticazione conferma il dominio, non la correttezza o l’autorizzazione della richiesta.',
+    'Authentication confirms the domain, not that the request is correct or authorised.'
   ],
   [
-    'Modulo bilingue',
-    'Bilingual form',
-    'Una mail contiene errori di traduzione. La scuola contattata dal numero in rubrica conferma il modulo e la consegna.',
-    'A message contains translation mistakes. The school, called at its saved number, confirms the form and delivery.',
+    'Allegato senza contesto',
+    'Unexplained attachment',
+    'Un collega ti invia un archivio compresso senza una riga di spiegazione. Il nome del file richiama un progetto reale, ma nessuno ti aveva annunciato quella consegna.',
+    'A colleague sends you a compressed archive with no explanation. The filename references a real project, but nobody told you to expect that delivery.',
+    'verify-elsewhere',
+    'Un nome file è scelto liberamente e non prova l’origine dell’allegato.',
+    'A filename is freely chosen and does not prove where the attachment came from.'
+  ],
+  [
+    'Modulo con errori di lingua',
+    'Form with language errors',
+    'Una comunicazione di un ente contiene evidenti errori di traduzione. Chiamando l’ente al numero in rubrica, confermano di aver inviato proprio quel modulo.',
+    'A message from an institution contains clear translation mistakes. Calling the institution at its saved number, they confirm they sent exactly that form.',
     'legitimate',
-    'Una traduzione imperfetta ha scarso valore da sola.',
-    'Translation errors alone carry little weight.'
+    'Errori di lingua da soli non bastano a giudicare un messaggio confermato per altra via.',
+    'Language mistakes alone are not enough to judge a message confirmed through another channel.'
   ],
   [
-    'Accesso al portale',
-    'Portal access',
-    'Il portale segnalato usa lettere somiglianti. Il titolare del servizio e il SOC confermano una copia non autorizzata.',
-    'The advertised portal uses lookalike letters. The service owner and SOC confirm an unauthorized copy.',
+    'Portale con dominio simile',
+    'Lookalike portal',
+    'Un link ti porta a un portale il cui dominio usa caratteri che somigliano a lettere latine. Il titolare del servizio e il SOC confermano che si tratta di una copia non autorizzata.',
+    'A link takes you to a portal whose domain uses characters resembling Latin letters. The service owner and the SOC confirm it is an unauthorised copy.',
     'phishing',
-    'La somiglianza è accompagnata da una conferma indipendente.',
-    'Visual similarity is backed by independent confirmation.'
+    'La somiglianza visiva del dominio, confermata da chi gestisce il servizio, rivela l’inganno.',
+    'The domain’s visual similarity, confirmed by the service operator, reveals the deception.'
   ],
   [
-    'Inoltro in lista',
-    'Mailing-list forward',
-    'Un messaggio della lista ha DMARC fallito e header ARC. Non hai l’originale né una conferma del moderatore.',
-    'A list message shows DMARC failure and ARC headers. You lack the original and moderator confirmation.',
+    'Messaggio di lista senza originale',
+    'List message without original',
+    'Un messaggio ricevuto tramite lista mostra DMARC fallito e header ARC. Non disponi del messaggio originale né di una conferma del moderatore.',
+    'A message received via a list shows DMARC failing and ARC headers. You have neither the original message nor a confirmation from the moderator.',
     'verify-elsewhere',
-    'La presenza di ARC non convalida la catena.',
-    'The presence of ARC does not validate its chain.'
+    'La presenza di ARC è contesto sui passaggi intermedi, non una prova della catena.',
+    'ARC headers are context about intermediate hops, not proof of the chain.'
   ],
   [
     'Ricevuta senza firma',
     'Unsigned receipt',
-    'Nessuna firma DKIM. Il tuo ordine esiste e l’esercente conferma l’invio di questa ricevuta al banco.',
-    'No DKIM signature. Your order exists and the merchant confirms sending this receipt at the counter.',
+    'Una ricevuta d’acquisto non ha firma DKIM. Il tuo ordine però esiste e l’esercente, interpellato di persona, conferma di aver inviato proprio quella ricevuta.',
+    'A purchase receipt has no DKIM signature. Your order, however, exists and the merchant, asked in person, confirms having sent that exact receipt.',
     'legitimate',
-    'Una firma assente non annulla la verifica indipendente.',
-    'An absent signature does not invalidate independent verification.'
+    'L’assenza di firma non annulla una verifica indipendente che collega messaggio e acquisto.',
+    'A missing signature does not cancel an independent check linking the message to the purchase.'
   ],
   [
-    'Portale stipendi',
-    'Payroll portal',
-    'Il testo del link promette il portale paghe. Il SOC ha identificato la destinazione come una copia che raccoglie password.',
-    'The link label promises the payroll portal. The SOC identified its destination as a copy collecting passwords.',
+    'Link al portale paghe',
+    'Payroll portal link',
+    'Il testo di un link promette il portale delle buste paga. Il SOC ha analizzato la destinazione reale e l’ha identificata come una pagina che raccoglie password.',
+    'A link’s label promises the payroll portal. The SOC analysed the real destination and identified it as a page that harvests passwords.',
     'phishing',
-    'L’identificazione indipendente sostiene l’esito.',
-    'Independent identification supports the outcome.'
+    'L’etichetta di un link può differire dalla destinazione, qui riconosciuta come fraudolenta.',
+    'A link’s label can differ from its destination, here identified as fraudulent.'
   ],
   [
-    'Archivio protetto',
-    'Protected archive',
-    'Un archivio cifrato è atteso, ma il mittente ti manda una password diversa da quella concordata.',
-    'An encrypted archive is expected, but the sender gives a different password from the agreed one.',
+    'Archivio protetto da password',
+    'Password-protected archive',
+    'Attendi un archivio cifrato da un contatto. Il mittente però ti invia una password diversa da quella concordata in precedenza.',
+    'You are expecting an encrypted archive from a contact. The sender, however, gives you a password different from the one agreed earlier.',
     'verify-elsewhere',
-    'Lo scostamento dalla procedura richiede conferma.',
-    'The departure from the agreement needs confirmation.'
+    'Uno scostamento dalla procedura concordata va chiarito prima di aprire il contenuto.',
+    'A departure from the agreed procedure must be clarified before opening the content.'
   ],
   [
     'Link di tracciamento',
     'Tracking link',
-    'Il link della newsletter passa da un dominio diverso. L’editore conferma la campagna e puoi leggere l’articolo dalla sua home.',
-    'A newsletter link uses another domain. The publisher confirms the campaign and the article is on its homepage.',
+    'Il link di una newsletter passa da un dominio di tracciamento diverso dall’editore. L’editore conferma la campagna e lo stesso articolo è raggiungibile dalla sua home page.',
+    'A newsletter link routes through a tracking domain different from the publisher. The publisher confirms the campaign and the same article is reachable from its homepage.',
     'legitimate',
-    'Un link di tracciamento può essere legittimo.',
-    'A tracking link can be legitimate.'
+    'Un reindirizzamento di tracciamento è una pratica comune e qui è confermato dall’editore.',
+    'A tracking redirect is common practice and is confirmed here by the publisher.'
   ],
   [
-    'Avviso di consegna',
-    'Delivery notice',
-    'Una richiesta di sblocco spedizione usa un codice che il corriere conferma come parte di una campagna fraudolenta.',
-    'A delivery-release request uses a code the courier confirms belongs to a fraudulent campaign.',
+    'Sblocco di una consegna',
+    'Delivery release',
+    'Una richiesta di sblocco di un pacco chiede un piccolo pagamento e indica un codice spedizione. Il corriere, contattato a parte, conferma che quel codice appartiene a una campagna fraudolenta in corso.',
+    'A parcel-release request asks for a small payment and quotes a shipment code. The courier, contacted separately, confirms that code belongs to an ongoing fraudulent campaign.',
     'phishing',
-    'Il corriere ha verificato lo specifico identificativo.',
-    'The courier checked the specific identifier.'
+    'Il corriere ha verificato proprio quell’identificativo e lo ha ricondotto a una frode.',
+    'The courier checked that exact identifier and traced it to a fraud.'
   ],
   [
-    'Header incollati',
-    'Pasted headers',
-    'Ricevi solo una schermata con SPF pass e una richiesta di dati. Mancano il messaggio originale e il dominio verificato.',
-    'You receive only a screenshot showing SPF pass and a data request. The original message and checked domain are missing.',
+    'Solo uno screenshot',
+    'Only a screenshot',
+    'Qualcuno ti gira soltanto una schermata che mostra «SPF pass» e ti chiede dei dati. Mancano il messaggio originale e il dominio effettivamente verificato.',
+    'Someone forwards you only a screenshot showing “SPF pass” and asks you for data. The original message and the domain actually checked are missing.',
     'verify-elsewhere',
-    'Una schermata non stabilisce il confine di fiducia.',
-    'A screenshot does not establish the trust boundary.'
+    'Una schermata non permette di stabilire quale ricevente abbia verificato cosa.',
+    'A screenshot does not let you establish which receiver verified what.'
   ]
 ];
 const limits = {
