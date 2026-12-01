@@ -5,6 +5,9 @@ All notable changes to BiteRadar are documented in this file. The project follow
 ## [Unreleased]
 
 - Add a didactic landing to the analyzer: product tagline, key-property chips, a three-step "how it works" and a plain-language legend of the four outcomes, so non-experts and reviewers grasp the tool at a glance.
+- Reorganise the guide page into a progressive beginner → intermediate → advanced learning hub, each guide carrying a level badge and a one-line goal, reflected in the generated IT/EN static pages.
+- Add a bilingual project card (`docs/PORTFOLIO.md`) for CV and portfolio use and refresh the repository screenshots.
+- Resolve the critical `cross-spawn` dependency advisory (GHSA-ghv9-86vm-4v8m); `npm audit` reports zero vulnerabilities.
 
 ## [1.1.0] — 2026-11-29
 

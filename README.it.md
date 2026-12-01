@@ -125,4 +125,4 @@ studiato, modificato e ridistribuito mantenendo l'avviso di copyright e licenza.
 
 ## Verifica e materiali
 
-[Protocollo e limiti dei parser](docs/VALIDATION.md) · [Kit per scuole e PMI](public/awareness-kit.md)
+[Scheda progetto (CV / portfolio)](docs/PORTFOLIO.md) · [Protocollo e limiti dei parser](docs/VALIDATION.md) · [Kit per scuole e PMI](public/awareness-kit.md)

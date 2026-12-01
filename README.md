@@ -125,4 +125,4 @@ redistribute the project while preserving the copyright and licence notice.
 
 ## Verification and materials
 
-[Protocol and parser limitations](docs/VALIDATION.md) · [Workshop kit](public/awareness-kit.md)
+[Project card (CV / portfolio)](docs/PORTFOLIO.md) · [Protocol and parser limitations](docs/VALIDATION.md) · [Workshop kit](public/awareness-kit.md)

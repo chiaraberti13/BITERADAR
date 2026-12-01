@@ -685,6 +685,58 @@ footer {
   }
 }
 
+.guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.guide-card .level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--field);
+}
+/* A coloured dot marks the level; the text label carries the meaning so colour is never the only cue. */
+.guide-card .level-badge::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.guide-card .level-badge.level-base {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.guide-card .level-badge.level-base::before {
+  background: var(--accent);
+}
+.guide-card .level-badge.level-intermediate {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+}
+.guide-card .level-badge.level-intermediate::before {
+  background: var(--gold);
+}
+.guide-card .level-badge.level-advanced {
+  border-color: color-mix(in srgb, #ed685e 60%, var(--line));
+}
+.guide-card .level-badge.level-advanced::before {
+  background: #ed685e;
+}
+.guide-card .guide-goal {
+  color: var(--ink);
+  font-weight: 560;
+  margin: 0 0 0.5rem;
+}
+
 .report-draft {
   margin-block: 1rem;
   padding: 0.75rem 1rem;
