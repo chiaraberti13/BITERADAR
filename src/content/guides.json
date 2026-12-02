@@ -46,8 +46,8 @@
           "it": "1. Esportare il sorgente completo (mai uno screenshot)",
           "en": "1. Export the full message source (never a screenshot)"
         },
-        "it": "Ciò che vedi nel client di posta è solo la copertina: il nome visualizzato può essere scritto liberamente da chiunque. Per analizzare davvero un’email servono i file .eml/.msg oppure il blocco completo delle intestazioni originali: su Gmail usa “Mostra originale”, su Outlook “Visualizza dettagli messaggio” o “Intestazioni Internet”, su Thunderbird “Visualizza sorgente”.",
-        "en": "What you see in a mail client is only the cover page: anyone can type any display name. Real triage requires an .eml/.msg file or the complete raw header block: use “Show original” in Gmail, “View message details” / “Internet headers” in Outlook, or “View source” in Thunderbird.",
+        "it": "Ciò che vedi nel client di posta è solo la copertina: il nome visualizzato può essere scritto liberamente da chiunque. Per analizzare davvero un’email servono i file .eml/.msg oppure il blocco completo delle intestazioni originali: su Outlook usa “Visualizza dettagli messaggio” o “Intestazioni Internet”, su Thunderbird “Visualizza sorgente”.",
+        "en": "What you see in a mail client is only the cover page: anyone can type any display name. Real triage requires an .eml/.msg file or the complete raw header block: use “View message details” / “Internet headers” in Outlook, or “View source” in Thunderbird.",
         "pro": {
           "it": "Nota tecnica (DFIR): conserva l’ordine esatto delle righe dall’alto verso il basso e il formato grezzo UTF-8/CRLF. I parser MIME e la ricostruzione del confine di fiducia (trust boundary) dipendono dalla posizione relativa degli header Received e Authentication-Results.",
           "en": "Technical note (DFIR): preserve exact top-to-bottom line order and raw CRLF structure. MIME parsers and trust-boundary reconstruction depend on the relative ordering of Received and Authentication-Results headers."
@@ -684,7 +684,7 @@
           "it": "1. Scrivere “POSTA CERTIFICATA” nell’oggetto non la rende una PEC",
           "en": "1. Putting “CERTIFIED MAIL” in the subject line proves nothing"
         },
-        "it": "Una vera PEC viene imbustata e firmata digitalmente dal gestore certificato (con file smime.p7s e daticert.xml) e ricevuta sulla tua casella PEC. Un truffatore può inviare una normalissima email su Gmail o Outlook aziendale inserendo nell’oggetto “POSTA CERTIFICATA: Avviso di pagamento urgente” per spaventare il destinatario.",
+        "it": "Una vera PEC viene imbustata e firmata digitalmente dal gestore certificato (con file smime.p7s e daticert.xml) e ricevuta sulla tua casella PEC. Un truffatore può inviare una normalissima email a una casella aziendale ordinaria inserendo nell’oggetto “POSTA CERTIFICATA: Avviso di pagamento urgente” per spaventare il destinatario.",
         "en": "Genuine certified email arrives wrapped and digitally signed by an accredited provider (including smime.p7s and daticert.xml) into a certified inbox. Attackers routinely send plain email to standard addresses with “CERTIFIED NOTICE” in the subject to trigger panic.",
         "pro": {
           "it": "Nota tecnica (MIME Forensics): in BiteRadar l’apertura di una busta PEC mostra la struttura reale delle parti annidate (postacert.eml + daticert.xml) separandola da normali messaggi HTML mascherati con loghi istituzionali.",
@@ -770,8 +770,8 @@
       {
         "term": "Living off Trusted Sites (LOTS)",
         "def": {
-          "it": "Ospitare moduli o link malevoli dentro SharePoint, Google Docs, Canva o servizi cloud legittimi per superare i filtri.",
-          "en": "Hosting deceptive lures inside genuine SharePoint, Google Docs, Canva or cloud SaaS workspaces to bypass filters."
+          "it": "Ospitare moduli o link malevoli dentro SharePoint, Canva o servizi cloud legittimi per superare i filtri.",
+          "en": "Hosting deceptive lures inside genuine SharePoint, Canva or cloud SaaS workspaces to bypass filters."
         }
       }
     ],
@@ -781,8 +781,8 @@
           "it": "1. Quando la notifica cloud è autentica, ma il file condiviso è una trappola",
           "en": "1. When the cloud notification is genuine, but the shared document is a lure"
         },
-        "it": "L’email di avviso “Mario ha condiviso un documento con te” può provenire davvero dai server ufficiali di Google o Microsoft con SPF e DKIM perfetti. Dentro il PDF o il documento condiviso, però, si trova un pulsante verso un sito esterno di furto credenziali.",
-        "en": "A notification reading “Alex shared a document with you” may genuinely arrive from Google or Microsoft servers with flawless SPF and DKIM. Inside the shared file, however, sits a button leading out to a credential-harvesting site.",
+        "it": "L’email di avviso “Mario ha condiviso un documento con te” può provenire davvero dai server ufficiali di un servizio di condivisione con SPF e DKIM perfetti. Dentro il PDF o il documento condiviso, però, si trova un pulsante verso un sito esterno di furto credenziali.",
+        "en": "A notification reading “Alex shared a document with you” may genuinely arrive from a file-sharing provider’s own servers with flawless SPF and DKIM. Inside the shared file, however, sits a button leading out to a credential-harvesting site.",
         "pro": {
           "it": "Nota tecnica (SaaS Abuse): gli indicatori di autenticazione passano perché l’infrastruttura inviante è davvero il tenant cloud legittimo; il controllo deve spostarsi sul contesto della condivisione (mittente esterno non atteso, redirect fuori piattaforma).",
           "en": "Technical note (SaaS Abuse): header auth checks pass because the legitimate cloud platform sent the notification; triage must evaluate sharing context and outbound destinations inside the shared artifact."
@@ -793,8 +793,8 @@
           "it": "2. Riconoscere le schermate di consenso OAuth malevole",
           "en": "2. Recognizing malicious OAuth permission prompts"
         },
-        "it": "Invece di chiederti la password, l’attacco ti porta alla schermata ufficiale di Microsoft o Google per autorizzare un’app dal nome plausibile (es. “PDF Reader Pro” o “HR Viewer”) chiedendo il permesso di leggere e inviare email al posto tuo o accedere a tutti i file di Drive/OneDrive.",
-        "en": "Instead of asking for your password, the lure opens the genuine Microsoft or Google consent prompt for an app named “PDF Reader Pro” or “HR Viewer” requesting rights to read/send your email or access all cloud files.",
+        "it": "Invece di chiederti la password, l’attacco ti porta alla schermata di consenso del tuo provider per autorizzare un’app dal nome plausibile (es. “PDF Reader Pro” o “HR Viewer”) chiedendo il permesso di leggere e inviare email al posto tuo o accedere a tutti i file nello spazio cloud.",
+        "en": "Instead of asking for your password, the lure opens the provider’s genuine consent prompt for an app named “PDF Reader Pro” or “HR Viewer” requesting rights to read/send your email or access all cloud files.",
         "pro": {
           "it": "Nota tecnica (Cloud Security / IAM): i permessi delegati come Mail.ReadWrite, Mail.Send e Files.Read.All restano attivi anche dopo il cambio password finché il token di aggiornamento OAuth dell’applicazione aziendale non viene revocato dal portale tenant.",
           "en": "Technical note (Cloud Security / IAM): delegated scopes like Mail.ReadWrite, Mail.Send and Files.Read.All survive password resets until the enterprise application registration and OAuth refresh tokens are revoked."
@@ -816,8 +816,8 @@
     "myths": [
       {
         "myth": {
-          "it": "“La schermata è sul sito vero di Microsoft/Google e non ho digitato la password, quindi sono al sicuro.”",
-          "en": "“The prompt is hosted on the real Microsoft/Google domain and I didn’t type a password, so I’m safe.”"
+          "it": "“La schermata è sul sito vero del provider e non ho digitato la password, quindi sono al sicuro.”",
+          "en": "“The prompt is hosted on the provider’s real domain and I didn’t type a password, so I’m safe.”"
         },
         "reality": {
           "it": "Accettare un consenso OAuth affida all’app esterna un token permanente per leggere casella, contatti e file cloud senza mai conoscere la tua password.",
@@ -990,8 +990,8 @@
         "it": "Controllare oggi i record MX, SPF o DMARC di un dominio è utile per verificare se un’azienda ha una policy protettiva pubblicata adesso, ma non dimostra con certezza quale configurazione fosse attiva giorni o mesi fa al momento esatto dell’invio dell’email.",
         "en": "Querying a domain’s MX, SPF or DMARC records today helps verify whether an organization currently publishes protective policies, but it never proves what DNS state was live days or months ago when the message was delivered.",
         "pro": {
-          "it": "Nota tecnica (Privacy & Architecture): per mantenere un perimetro di rete trasparente, BiteRadar non effettua alcuna chiamata DNS automatica. La query verso Google DNS-over-HTTPS parte solo su clic esplicito dell’analista e resta esclusa dal calcolo deterministico del verdetto.",
-          "en": "Technical note (Privacy & Architecture): to keep network behavior strictly transparent, BiteRadar triggers zero automatic DNS requests. Google DNS-over-HTTPS is queried only on explicit user click and is strictly excluded from the deterministic verdict engine."
+          "it": "Nota tecnica (Privacy & Architecture): per mantenere un perimetro di rete trasparente, BiteRadar non effettua alcuna chiamata DNS automatica. Solo su richiesta, Cloudflare DNS-over-HTTPS riceve il dominio del mittente e vede il tuo indirizzo IP. Nel controllo esteso può ricevere anche il dominio di firma e il selettore DKIM. I risultati restano esclusi dal calcolo dell’esito.",
+          "en": "Technical note (Privacy & Architecture): to keep network behavior strictly transparent, BiteRadar triggers zero automatic DNS requests. On request, Cloudflare DNS-over-HTTPS receives the sender domain and sees your IP address. The extended check can also send the DKIM signing domain and selector. The results stay outside the outcome calculation."
         }
       },
       {

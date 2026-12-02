@@ -326,8 +326,8 @@ export function Results({
           <h3>DNS over HTTPS</h3>
           <p>
             {t(
-              'Su richiesta, Google DNS riceve il dominio del mittente e il tuo IP. I record di oggi non provano cosa fosse pubblicato all’invio.',
-              'On request, Google DNS receives the sender domain and your IP. Today’s records do not establish what was published at delivery.'
+              'Su richiesta, Cloudflare DNS riceve il dominio del mittente e vede il tuo IP. Il controllo esteso può inviare anche il dominio di firma e il selettore DKIM. I record di oggi non provano cosa fosse pubblicato all’invio.',
+              'On request, Cloudflare DNS receives the sender domain and sees your IP. The extended check can also send the DKIM signing domain and selector. Today’s records do not establish what was published at delivery.'
             )}
           </p>
           <div className="actions">

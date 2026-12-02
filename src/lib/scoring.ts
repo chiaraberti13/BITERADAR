@@ -59,7 +59,6 @@ export function analyze(email: ParsedEmail, receiver = ''): AnalysisResult {
   if (
     /\b(ceo|cfo|direttore|amministrazione|direzione|director|finance|contabilità|payroll)\b/i.test(email.displayName) &&
     [
-      'gmail.com',
       'outlook.com',
       'hotmail.com',
       'live.com',

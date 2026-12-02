@@ -30,8 +30,8 @@
       "answer": "phishing",
       "guideSlug": "social-engineering",
       "clues": {
-        "from": "\"Ufficio Borse di Studio\" <segreteria.borse2026@gmail.com>",
-        "auth": "spf=pass · dkim=pass · dmarc=pass (header.from=gmail.com)",
+        "from": "\"Ufficio Borse di Studio\" <segreteria.borse2026@outlook.com>",
+        "auth": "spf=pass · dkim=pass · dmarc=pass (header.from=outlook.com)",
         "link": "hxxps://forms-raccolta-dati[.]example/borsa-iban",
         "context": {
           "it": "Webmail gratuita + richiesta urgente di codice fiscale e IBAN fuori dal portale d’ateneo.",

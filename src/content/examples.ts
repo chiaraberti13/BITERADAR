@@ -15,8 +15,8 @@ const specimens = [
     },
     build: (lang: Language) =>
       [
-        'Authentication-Results: mx.google.com; dkim=pass header.i=@biblioteca.example header.s=sel2026; spf=pass (google.com: domain of notifiche@biblioteca.example designates 198.51.100.14 as permitted sender) smtp.mailfrom=notifiche@biblioteca.example; dmarc=pass (p=REJECT sp=REJECT) header.from=biblioteca.example',
-        'Received: from mail.biblioteca.example (mail.biblioteca.example [198.51.100.14]) by mx.google.com with ESMTPS id k19si402190wrm; Wed, 04 Mar 2026 09:42:11 +0000',
+        'Authentication-Results: in1-smtp.messagingengine.com; dkim=pass header.i=@biblioteca.example header.s=sel2026; spf=pass (receiver.example: domain of notifiche@biblioteca.example designates 198.51.100.14 as permitted sender) smtp.mailfrom=notifiche@biblioteca.example; dmarc=pass (p=REJECT sp=REJECT) header.from=biblioteca.example',
+        'Received: from mail.biblioteca.example (mail.biblioteca.example [198.51.100.14]) by in1-smtp.messagingengine.com with ESMTPS id k19si402190wrm; Wed, 04 Mar 2026 09:42:11 +0000',
         'Received: from prestiti-app02.internal (10.24.8.19) by mail.biblioteca.example with ESMTP; Wed, 04 Mar 2026 09:42:09 +0000',
         'DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=biblioteca.example; s=sel2026; h=from:to:subject:date:message-id; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=; b=SyntheticDkimSignatureExampleOnly',
         'Date: Wed, 04 Mar 2026 09:42:09 +0000',
@@ -40,8 +40,8 @@ const specimens = [
     },
     build: (lang: Language) =>
       [
-        'Authentication-Results: mx.google.com; spf=fail (google.com: domain of bounce@officina.example does not designate 198.51.100.42 as permitted sender) smtp.mailfrom=bounce@officina.example; dkim=none; dmarc=fail (p=REJECT) header.from=officina.example',
-        'Received: from vps-relay-09.mailer-esterno.example ([198.51.100.42]) by mx.google.com with ESMTP id q7si918273wra; Wed, 04 Mar 2026 11:15:04 +0000',
+        'Authentication-Results: in1-smtp.messagingengine.com; spf=fail (receiver.example: domain of bounce@officina.example does not designate 198.51.100.42 as permitted sender) smtp.mailfrom=bounce@officina.example; dkim=none; dmarc=fail (p=REJECT) header.from=officina.example',
+        'Received: from vps-relay-09.mailer-esterno.example ([198.51.100.42]) by in1-smtp.messagingengine.com with ESMTP id q7si918273wra; Wed, 04 Mar 2026 11:15:04 +0000',
         'Received: from localhost ([127.0.0.1]) by vps-relay-09.mailer-esterno.example with SMTP; Wed, 04 Mar 2026 11:15:02 +0000',
         'Date: Wed, 04 Mar 2026 11:15:02 +0000',
         'Message-ID: <20260304111502.8812@mailer-esterno.example>',
@@ -69,12 +69,12 @@ const specimens = [
     },
     build: (lang: Language) =>
       [
-        'Authentication-Results: mx.google.com; dkim=pass header.i=@gmail.com header.s=20230601; spf=pass (google.com: domain of ufficio.esempio@gmail.com designates 203.0.113.18 as permitted sender) smtp.mailfrom=ufficio.esempio@gmail.com; dmarc=pass (p=NONE) header.from=gmail.com',
-        'Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [203.0.113.18]) by mx.google.com with ESMTPS id p4si551920wmb; Wed, 04 Mar 2026 14:08:22 +0000',
-        'DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20230601; h=from:to:subject:date:message-id; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=; b=SyntheticGmailDkimExampleOnly',
+        'Authentication-Results: in1-smtp.messagingengine.com; dkim=pass header.i=@outlook.com header.s=20230601; spf=pass (receiver.example: domain of ufficio.esempio@outlook.com designates 203.0.113.18 as permitted sender) smtp.mailfrom=ufficio.esempio@outlook.com; dmarc=pass (p=NONE) header.from=outlook.com',
+        'Received: from relay.webmail.example (relay.webmail.example [203.0.113.18]) by in1-smtp.messagingengine.com with ESMTPS id p4si551920wmb; Wed, 04 Mar 2026 14:08:22 +0000',
+        'DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com; s=20230601; h=from:to:subject:date:message-id; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=; b=SyntheticMailDkimExampleOnly',
         'Date: Wed, 04 Mar 2026 14:08:20 +0000',
-        'Message-ID: <CAL-9928174@mail.gmail.com>',
-        'From: "Direzione" <ufficio.esempio@gmail.com>',
+        'Message-ID: <CAL-9928174@mail.outlook.com>',
+        'From: "Direzione" <ufficio.esempio@outlook.com>',
         'To: learner@lab.example',
         'Subject: ' +
           (lang === 'it'
@@ -96,9 +96,9 @@ const specimens = [
     },
     build: (lang: Language) =>
       [
-        'Authentication-Results: mx.google.com; dkim=pass header.i=@spazio.example header.s=esp2026; spf=pass (google.com: domain of bounce@mailer.example designates 192.0.2.88 as permitted sender) smtp.mailfrom=bounce@mailer.example; dmarc=pass (p=QUARANTINE) header.from=spazio.example',
-        'ARC-Seal: i=1; a=rsa-sha256; cv=none; d=mx.google.com; s=arc-2024; b=SyntheticArcSealExampleOnly',
-        'Received: from out88.mailer.example (out88.mailer.example [192.0.2.88]) by mx.google.com with ESMTPS id r12si773100wrc; Wed, 04 Mar 2026 08:00:15 +0000',
+        'Authentication-Results: in1-smtp.messagingengine.com; dkim=pass header.i=@spazio.example header.s=esp2026; spf=pass (receiver.example: domain of bounce@mailer.example designates 192.0.2.88 as permitted sender) smtp.mailfrom=bounce@mailer.example; dmarc=pass (p=QUARANTINE) header.from=spazio.example',
+        'ARC-Seal: i=1; a=rsa-sha256; cv=none; d=in1-smtp.messagingengine.com; s=arc-2024; b=SyntheticArcSealExampleOnly',
+        'Received: from out88.mailer.example (out88.mailer.example [192.0.2.88]) by in1-smtp.messagingengine.com with ESMTPS id r12si773100wrc; Wed, 04 Mar 2026 08:00:15 +0000',
         'DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=spazio.example; s=esp2026; h=from:to:subject:list-id:date; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=; b=SyntheticEspDkimExampleOnly',
         'Date: Wed, 04 Mar 2026 08:00:12 +0000',
         'Message-ID: <issue-42-20260304@spazio.example>',

@@ -18,5 +18,5 @@
   "icons": {
     "192": "icon-192.png"
   },
-  "content_security_policy": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'self' https://dns.google/resolve; img-src 'self' data: blob:; frame-src 'self'; base-uri 'none'; form-action 'none'"
+  "content_security_policy": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'self' https://cloudflare-dns.com/dns-query; img-src 'self' data: blob:; frame-src 'self'; base-uri 'none'; form-action 'none'"
 }

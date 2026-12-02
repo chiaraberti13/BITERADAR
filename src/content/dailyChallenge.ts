@@ -214,8 +214,8 @@ const rows: Row[] = [
   {
     title: bi('Nuova responsabile', 'New manager'),
     observed: bi(
-      'Un messaggio da una casella Gmail porta il nome visualizzato della “Nuova Direttrice Operativa” e chiede con urgenza l’elenco aggiornato di fornitori e stipendi perché “non ha ancora accesso alla VPN”.',
-      'A message from a Gmail mailbox carries the display name “New Operations Director” and urgently asks for the updated supplier and payroll list because she “does not have VPN access yet”.'
+      'Un messaggio da una casella di webmail personale porta il nome visualizzato della “Nuova Direttrice Operativa” e chiede con urgenza l’elenco aggiornato di fornitori e stipendi perché “non ha ancora accesso alla VPN”.',
+      'A message from a personal webmail account carries the display name “New Operations Director” and urgently asks for the updated supplier and payroll list because she “does not have VPN access yet”.'
     ),
     answer: 'verify-elsewhere',
     why: bi(
@@ -224,8 +224,8 @@ const rows: Row[] = [
     ),
     guideSlug: 'payments',
     clues: {
-      from: '"Direttrice Operativa" <direzione.op.2026@gmail.com>',
-      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=gmail.com)',
+      from: '"Direttrice Operativa" <direzione.op.2026@outlook.com>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=outlook.com)',
       context: bi(
         'Casella gratuita esterna + richiesta di dati riservati in urgenza.',
         'Free external webmail + urgent request for sensitive records.'

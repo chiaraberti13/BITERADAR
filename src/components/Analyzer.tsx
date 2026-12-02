@@ -214,8 +214,8 @@ export function Analyzer({ lang }: { lang: Language }) {
             <summary>{t('Servizio di ricezione e guida agli header', 'Receiving service and header guide')}</summary>
             <p>
               {t(
-                'Gmail: Mostra originale. Outlook: Visualizza dettagli messaggio. Thunderbird: Visualizza sorgente. Copia le intestazioni nell’ordine originale.',
-                'Gmail: Show original. Outlook: View message details. Thunderbird: View source. Copy the headers in their original order.'
+                'Outlook: Visualizza dettagli messaggio. Thunderbird: Visualizza sorgente. Copia le intestazioni nell’ordine originale.',
+                'Outlook: View message details. Thunderbird: View source. Copy the headers in their original order.'
               )}
             </p>
             <label>

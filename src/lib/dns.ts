@@ -6,13 +6,17 @@ const VALID_DOMAIN = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i
 
 async function dohQuery(name: string, type: 'TXT' | 'MX', signal: AbortSignal) {
   // eslint-disable-next-line no-restricted-syntax -- sole opt-in resolver in the published inventory
-  const response = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type, {
-    signal,
-    credentials: 'omit',
-    referrerPolicy: 'no-referrer',
-    cache: 'no-store',
-    redirect: 'error'
-  });
+  const response = await fetch(
+    'https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=' + type,
+    {
+      headers: { Accept: 'application/dns-json' },
+      signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-store',
+      redirect: 'error'
+    }
+  );
   if (!response.ok) throw Error('dns');
   const data = (await response.json()) as { Status: number; Answer?: { type: number; data: string }[] };
   if (![0, 3].includes(data.Status)) throw Error('dns');

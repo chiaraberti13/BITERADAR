@@ -10,8 +10,8 @@ import { inspectFile } from '../worker/attachments';
 import { iocJson } from '../report';
 import { RULES, ruleGuideSlug } from '../rules';
 import guides from '../content/guides.json';
-const trace = 'Received: from relay.example by mx.google.com; Wed, 4 Mar 2026 12:00:00 +0000';
-const auth = 'Authentication-Results: mx.google.com; ';
+const trace = 'Received: from relay.example by in1-smtp.messagingengine.com; Wed, 4 Mar 2026 12:00:00 +0000';
+const auth = 'Authentication-Results: in1-smtp.messagingengine.com; ';
 const from = 'From: desk@riva.example';
 const pass = auth + 'dmarc=pass header.from=riva.example';
 const fail = auth + 'dmarc=fail header.from=riva.example';
@@ -28,7 +28,11 @@ describe('labelled synthetic corpus', () => {
     }
   const cases: [string, string, string, string?][] = [
     ['untrusted result', message(trace, fail, from), 'suspicious', 'auth.dmarc.fail'],
-    ['different service', message(fail.replace('mx.google.com', 'unlisted.example'), trace, from), 'suspicious'],
+    [
+      'different service',
+      message(fail.replace('in1-smtp.messagingengine.com', 'unlisted.example'), trace, from),
+      'suspicious'
+    ],
     ['body quotation', message(trace, from, '', fail), 'insufficient-data'],
     ['missing From', message(pass, trace), 'insufficient-data'],
     ['duplicate From', message(pass, trace, from, from), 'insufficient-data'],
@@ -59,17 +63,21 @@ describe('labelled synthetic corpus', () => {
       'body.urgency'
     ],
     ['ARC context', message(fail, trace, 'ARC-Seal: i=1; cv=pass', from), 'strong-risk'],
-    ['internal hop', message('Received: from mx.google.com by mx.google.com', pass, trace, from), 'no-signal'],
+    [
+      'internal hop',
+      message('Received: from in1-smtp.messagingengine.com by in1-smtp.messagingengine.com', pass, trace, from),
+      'no-signal'
+    ],
     [
       'suffix impersonation',
-      message(pass, trace.replace('mx.google.com', 'mx.google.com.example'), from),
+      message(pass, trace.replace('in1-smtp.messagingengine.com', 'in1-smtp.messagingengine.com.example'), from),
       'insufficient-data'
     ],
     [
       'Outlook',
       message(
-        pass.replace('mx.google.com', 'in.protection.outlook.com'),
-        trace.replace('mx.google.com', 'in.protection.outlook.com'),
+        pass.replace('in1-smtp.messagingengine.com', 'in.protection.outlook.com'),
+        trace.replace('in1-smtp.messagingengine.com', 'in.protection.outlook.com'),
         from
       ),
       'no-signal'
@@ -159,7 +167,7 @@ describe('labelled synthetic corpus', () => {
     });
 });
 it('explicit receiving host binds to delivery trace', async () => {
-  const raw = message(pass, trace, from).replaceAll('mx.google.com', 'mx.inbox.example');
+  const raw = message(pass, trace, from).replaceAll('in1-smtp.messagingengine.com', 'mx.inbox.example');
   expect((await run(raw, 'mx.inbox.example')).outcome).toBe('no-signal');
 });
 it('redacts and quotes reports', async () => {
@@ -215,7 +223,7 @@ it('detects typosquatting, invisible display names, and Received timestamp anoma
   const jump = await run(
     message(
       pass,
-      'Received: from hop2.example by mx.google.com; Wed, 4 Mar 2026 11:00:00 +0000',
+      'Received: from hop2.example by in1-smtp.messagingengine.com; Wed, 4 Mar 2026 11:00:00 +0000',
       'Received: from origin.example by hop2.example; Wed, 4 Mar 2026 12:00:00 +0000',
       from
     )
@@ -257,9 +265,13 @@ it('attachment metadata and modern smuggling/container flags', async () => {
   expect(validSlugs.has(ruleGuideSlug('unknown.rule'))).toBe(true);
 
   const commentedBoundary = await run(
-    message('Authentication-Results: mx.google.com (edge-01); dmarc=fail header.from=riva.example', trace, from)
+    message(
+      'Authentication-Results: in1-smtp.messagingengine.com (edge-01); dmarc=fail header.from=riva.example',
+      trace,
+      from
+    )
   );
-  expect(commentedBoundary.boundary).toBe('mx.google.com');
+  expect(commentedBoundary.boundary).toBe('in1-smtp.messagingengine.com');
   expect(commentedBoundary.outcome).toBe('strong-risk');
 
   const protonBec = await run(

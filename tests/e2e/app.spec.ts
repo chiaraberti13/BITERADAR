@@ -8,8 +8,8 @@ test('local analysis, isolated body, redacted report and clearing', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: 'Incolla testo' }).click();
   const message = [
-    'Authentication-Results: mx.google.com; dmarc=fail header.from=riva.example',
-    'Received: from relay.example by mx.google.com',
+    'Authentication-Results: in1-smtp.messagingengine.com; dmarc=fail header.from=riva.example',
+    'Received: from relay.example by in1-smtp.messagingengine.com',
     'From: me@riva.example',
     'To: learner@lab.example',
     'Content-Type: text/html',
@@ -94,7 +94,7 @@ test('trainer applies a bilingual set and checks it through the game', async ({ 
 test('selected collection is editable and playable', async ({ page }) => {
   await page.goto('/#trainer');
   await page.getByRole('button', { name: /Segreteria e fornitori/ }).click();
-  const rows = JSON.parse(await page.getByLabel('JSON').inputValue());
+  const rows = JSON.parse(await page.getByRole('textbox', { name: 'JSON', exact: true }).inputValue());
   expect(rows).toHaveLength(3);
   await page.getByRole('link', { name: 'Spot the Phish →' }).click();
   await page.getByRole('button', { name: 'Set del formatore' }).click();
@@ -157,7 +157,7 @@ test('mobile navigation follows the keyboard and returns focus when dismissed', 
 });
 
 test('an unresponsive DNS lookup times out and can be retried', async ({ page }) => {
-  await page.route('https://dns.google/resolve?**', () => {});
+  await page.route('https://cloudflare-dns.com/dns-query?**', () => {});
   await page.goto('/');
   await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
   await page.getByRole('button', { name: 'IOC / DNS' }).click();

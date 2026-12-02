@@ -9,8 +9,8 @@ test('HTML and printed PDF preserve the redacted preview', async ({ page }, info
     .getByLabel('Email grezza o header originali')
     .fill(
       [
-        'Authentication-Results: mx.google.com; dmarc=pass header.from=riva.example',
-        'Received: from relay.example by mx.google.com',
+        'Authentication-Results: in1-smtp.messagingengine.com; dmarc=pass header.from=riva.example',
+        'Received: from relay.example by in1-smtp.messagingengine.com',
         'From: sender@riva.example',
         'To: private@lab.example',
         'Subject: KEEP-214 CASE-PRIVATE',

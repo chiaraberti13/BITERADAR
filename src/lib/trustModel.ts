@@ -12,7 +12,6 @@ function hostClause(value: string, clause: 'from' | 'by') {
 }
 
 function family(host: string) {
-  if (host === 'mx.google.com') return 'google';
   if (/^(?:[a-z0-9-]+\.)+protection\.outlook\.com$/.test(host)) return 'outlook';
   if (/^(?:[a-z0-9-]+\.)*messagingengine\.com$/.test(host)) return 'fastmail';
   if (/^(?:[a-z0-9-]+\.)*(?:icloud\.com|me\.com)$/.test(host) && host.includes('mail')) return 'icloud';

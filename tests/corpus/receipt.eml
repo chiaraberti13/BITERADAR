@@ -1,5 +1,5 @@
-Authentication-Results: mx.google.com; dmarc=pass header.from=riva.example
-Received: from relay.example by mx.google.com; Wed, 4 Mar 2026 12:00:00 +0000
+Authentication-Results: mx01.aruba.it; dmarc=pass header.from=riva.example
+Received: from relay.example by mx01.aruba.it; Wed, 4 Mar 2026 12:00:00 +0000
 From: Biblioteca Riva <prestiti@riva.example>
 To: learner@lab.example
 Subject: Ricevuta sintetica

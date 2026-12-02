@@ -15,18 +15,18 @@ it('reads equivalent EML and compound Outlook fixtures, including a small-stream
   expect(msg.textBody).toBe(eml.textBody.trim());
 });
 it('returns insufficient coverage for a quoted or commented method and flags conflicting trusted records', async () => {
-  const trace = '\r\nReceived: from relay.example by mx.google.com\r\nFrom: a@riva.example';
+  const trace = '\r\nReceived: from relay.example by in1-smtp.messagingengine.com\r\nFrom: a@riva.example';
   for (const note of [
     '(notes; dmarc=pass header.from=riva.example; end)',
     '"notes; dmarc=pass header.from=riva.example; end"'
   ]) {
-    const r = analyze(await parse('Authentication-Results: mx.google.com; ' + note + trace));
+    const r = analyze(await parse('Authentication-Results: in1-smtp.messagingengine.com; ' + note + trace));
     expect(r.outcome).toBe('insufficient-data');
   }
   expect(
     analyze(
       await parse(
-        'Authentication-Results: mx.google.com; dmarc=pass header.from=riva.example\r\nAuthentication-Results: mx.google.com; dmarc=fail header.from=riva.example' +
+        'Authentication-Results: in1-smtp.messagingengine.com; dmarc=pass header.from=riva.example\r\nAuthentication-Results: in1-smtp.messagingengine.com; dmarc=fail header.from=riva.example' +
           trace
       )
     ).outcome
@@ -73,9 +73,10 @@ it('sends only the selected domain to the resolver and filters DNS replies', asy
   vi.stubGlobal('fetch', request);
   expect(await lookupDomain('riva.example', new AbortController().signal)).toContain('DMARC');
   expect(request.mock.calls.map((x) => x[0])).toEqual([
-    'https://dns.google/resolve?name=riva.example&type=TXT',
-    'https://dns.google/resolve?name=_dmarc.riva.example&type=TXT'
+    'https://cloudflare-dns.com/dns-query?name=riva.example&type=TXT',
+    'https://cloudflare-dns.com/dns-query?name=_dmarc.riva.example&type=TXT'
   ]);
+  expect(request.mock.calls[0][1].headers).toEqual({ Accept: 'application/dns-json' });
   await expect(lookupDomain('learner@riva.example', new AbortController().signal)).rejects.toThrow();
   expect(request).toHaveBeenCalledTimes(2);
 });
