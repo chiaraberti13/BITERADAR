@@ -1,5 +1,29 @@
 import type { Scenario } from './dailyChallenge';
 import type { Localized } from '../types';
+function validLocalized(v: unknown, maxLen = 4000): boolean {
+  if (!v || typeof v !== 'object') return false;
+  const row = v as Record<string, unknown>;
+  return ['it', 'en'].every((l) => typeof row[l] === 'string' && row[l].length > 0 && row[l].length <= maxLen);
+}
+
+function validClues(c: unknown): boolean {
+  if (c === undefined) return true;
+  if (!c || typeof c !== 'object') return false;
+  const row = c as Record<string, unknown>;
+  return (
+    typeof row.from === 'string' &&
+    row.from.length > 0 &&
+    row.from.length <= 512 &&
+    typeof row.auth === 'string' &&
+    row.auth.length > 0 &&
+    row.auth.length <= 512 &&
+    ['replyTo', 'returnPath', 'link', 'attachment'].every(
+      (k) => row[k] === undefined || (typeof row[k] === 'string' && (row[k] as string).length <= 512)
+    ) &&
+    validLocalized(row.context, 1000)
+  );
+}
+
 export function validScenario(s: unknown): s is Scenario {
   if (!s || typeof s !== 'object') return false;
   const row = s as Record<string, unknown>;
@@ -10,10 +34,9 @@ export function validScenario(s: unknown): s is Scenario {
     [1, 2, 3].includes(Number(row.level)) &&
     typeof row.level === 'number' &&
     ['legitimate', 'phishing', 'verify-elsewhere'].includes(String(row.answer)) &&
-    ['title', 'observed', 'whyItMatters', 'safeAction', 'whatYouCannotConclude'].every((k) => {
-      const v = row[k] as Record<string, unknown> | null;
-      return v && ['it', 'en'].every((l) => typeof v[l] === 'string' && v[l].length > 0 && v[l].length <= 4000);
-    })
+    (row.guideSlug === undefined || (typeof row.guideSlug === 'string' && row.guideSlug.length <= 128)) &&
+    validClues(row.clues) &&
+    ['title', 'observed', 'whyItMatters', 'safeAction', 'whatYouCannotConclude'].every((k) => validLocalized(row[k]))
   );
 }
 

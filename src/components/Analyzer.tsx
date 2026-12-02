@@ -143,113 +143,6 @@ export function Analyzer({ lang }: { lang: Language }) {
           <li>{t('Nessun semaforo verde', 'No green light')}</li>
         </ul>
       </header>
-      <section className="card onboarding" aria-labelledby="how-it-works">
-        <h2 id="how-it-works">{t('Come funziona, in tre passi', 'How it works, in three steps')}</h2>
-        <ol className="steps">
-          <li>
-            <span className="step-icon" aria-hidden="true">
-              <UploadIcon />
-            </span>
-            <div>
-              <strong>
-                <span className="step-index" aria-hidden="true">
-                  1
-                </span>
-                {t('Apri o incolla', 'Open or paste')}
-              </strong>
-              <p>
-                {t(
-                  'Carica un file .eml o .msg, oppure incolla le intestazioni originali del messaggio.',
-                  'Load an .eml or .msg file, or paste the message’s original headers.'
-                )}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="step-icon" aria-hidden="true">
-              <SearchIcon />
-            </span>
-            <div>
-              <strong>
-                <span className="step-index" aria-hidden="true">
-                  2
-                </span>
-                {t('Leggi le evidenze', 'Read the evidence')}
-              </strong>
-              <p>
-                {t(
-                  'Ogni indizio spiega cosa significa, quanto è affidabile e cosa non riesce a dimostrare.',
-                  'Each clue explains what it means, how reliable it is and what it cannot prove.'
-                )}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="step-icon" aria-hidden="true">
-              <ShieldCheckIcon />
-            </span>
-            <div>
-              <strong>
-                <span className="step-index" aria-hidden="true">
-                  3
-                </span>
-                {t('Verifica prima di agire', 'Verify before acting')}
-              </strong>
-              <p>
-                {t(
-                  'Nel dubbio, contatta il mittente con un recapito che conosci già: non fidarti del messaggio stesso.',
-                  'When in doubt, reach the sender through a channel you already know — never trust the message itself.'
-                )}
-              </p>
-            </div>
-          </li>
-        </ol>
-        <h3>{t('Come leggere gli esiti', 'How to read the outcomes')}</h3>
-        <ul className="outcome-legend">
-          <li className="o-risk">
-            <span className="ico" aria-hidden="true">
-              <RiskIcon />
-            </span>
-            <span className="lbl">{t('Segnali forti di rischio', 'Strong risk signals')}</span>
-            <span className="mean">
-              {t('Più indizi concordano: trattalo come pericoloso.', 'Several clues agree: treat it as dangerous.')}
-            </span>
-          </li>
-          <li className="o-susp">
-            <span className="ico" aria-hidden="true">
-              <SuspiciousIcon />
-            </span>
-            <span className="lbl">{t('Elementi sospetti', 'Suspicious elements')}</span>
-            <span className="mean">
-              {t('Qualcosa non torna: verifica prima di fidarti.', 'Something is off: verify before trusting.')}
-            </span>
-          </li>
-          <li className="o-none">
-            <span className="ico" aria-hidden="true">
-              <NeutralIcon />
-            </span>
-            <span className="lbl">{t('Nessun segnale evidente', 'No obvious signal')}</span>
-            <span className="mean">
-              {t(
-                'Nessun indizio chiaro, ma non è una garanzia di autenticità.',
-                'No clear clue — but not a guarantee of authenticity.'
-              )}
-            </span>
-          </li>
-          <li className="o-insuff">
-            <span className="ico" aria-hidden="true">
-              <UnknownIcon />
-            </span>
-            <span className="lbl">{t('Dati insufficienti', 'Insufficient data')}</span>
-            <span className="mean">
-              {t(
-                'Mancano intestazioni: serve il messaggio originale completo.',
-                'Headers are missing: the full original message is needed.'
-              )}
-            </span>
-          </li>
-        </ul>
-      </section>
       <div className="workspace">
         <section className="card input-card">
           <h2>{t('Messaggio da esaminare', 'Message to inspect')}</h2>
@@ -371,23 +264,149 @@ export function Analyzer({ lang }: { lang: Language }) {
             )}
           </p>
           {examples.map((ex, i) => (
-            <button
-              key={i}
-              onClick={() => {
-                const input = ex.message(lang);
-                setFile(null);
-                setRaw(input);
-                setMode('paste');
-                void run(input);
-              }}
-            >
-              <span>{ex.title[lang]}</span>
-              <span aria-hidden="true">↗</span>
-            </button>
+            <div className="example-item" key={i}>
+              <button
+                onClick={() => {
+                  const input = ex.message(lang);
+                  setFile(null);
+                  setRaw(input);
+                  setMode('paste');
+                  void run(input);
+                }}
+              >
+                <span>{ex.title[lang]}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <p className="example-summary">{ex.summary[lang]}</p>
+            </div>
           ))}
         </aside>
       </div>
-      {result && <Results result={result} lang={lang} />}
+      {result && (
+        <Results
+          result={result}
+          lang={lang}
+          onInspectNested={(bytes, name) => {
+            const nestedFile = new File([bytes.slice()], name, { type: 'message/rfc822' });
+            setRaw('');
+            setFile(nestedFile);
+            setMode('file');
+            void run(nestedFile);
+          }}
+        />
+      )}
+      <details className="card onboarding onboarding-panel">
+        <summary>
+          {t('Come funziona in tre passi e legenda degli esiti', 'How it works in three steps and outcome legend')}
+        </summary>
+        <section aria-labelledby="how-it-works">
+          <h2 id="how-it-works">{t('Come funziona, in tre passi', 'How it works, in three steps')}</h2>
+          <ol className="steps">
+            <li>
+              <span className="step-icon" aria-hidden="true">
+                <UploadIcon />
+              </span>
+              <div>
+                <strong>
+                  <span className="step-index" aria-hidden="true">
+                    1
+                  </span>
+                  {t('Apri o incolla', 'Open or paste')}
+                </strong>
+                <p>
+                  {t(
+                    'Carica un file .eml o .msg, oppure incolla le intestazioni originali del messaggio.',
+                    'Load an .eml or .msg file, or paste the message’s original headers.'
+                  )}
+                </p>
+              </div>
+            </li>
+            <li>
+              <span className="step-icon" aria-hidden="true">
+                <SearchIcon />
+              </span>
+              <div>
+                <strong>
+                  <span className="step-index" aria-hidden="true">
+                    2
+                  </span>
+                  {t('Leggi le evidenze', 'Read the evidence')}
+                </strong>
+                <p>
+                  {t(
+                    'Ogni indizio spiega cosa significa, quanto è affidabile e cosa non riesce a dimostrare.',
+                    'Each clue explains what it means, how reliable it is and what it cannot prove.'
+                  )}
+                </p>
+              </div>
+            </li>
+            <li>
+              <span className="step-icon" aria-hidden="true">
+                <ShieldCheckIcon />
+              </span>
+              <div>
+                <strong>
+                  <span className="step-index" aria-hidden="true">
+                    3
+                  </span>
+                  {t('Verifica prima di agire', 'Verify before acting')}
+                </strong>
+                <p>
+                  {t(
+                    'Nel dubbio, contatta il mittente con un recapito che conosci già: non fidarti del messaggio stesso.',
+                    'When in doubt, reach the sender through a channel you already know — never trust the message itself.'
+                  )}
+                </p>
+              </div>
+            </li>
+          </ol>
+          <h3>{t('Come leggere gli esiti', 'How to read the outcomes')}</h3>
+          <ul className="outcome-legend">
+            <li className="o-risk">
+              <span className="ico" aria-hidden="true">
+                <RiskIcon />
+              </span>
+              <span className="lbl">{t('Segnali forti di rischio', 'Strong risk signals')}</span>
+              <span className="mean">
+                {t('Più indizi concordano: trattalo come pericoloso.', 'Several clues agree: treat it as dangerous.')}
+              </span>
+            </li>
+            <li className="o-susp">
+              <span className="ico" aria-hidden="true">
+                <SuspiciousIcon />
+              </span>
+              <span className="lbl">{t('Elementi sospetti', 'Suspicious elements')}</span>
+              <span className="mean">
+                {t('Qualcosa non torna: verifica prima di fidarti.', 'Something is off: verify before trusting.')}
+              </span>
+            </li>
+            <li className="o-none">
+              <span className="ico" aria-hidden="true">
+                <NeutralIcon />
+              </span>
+              <span className="lbl">{t('Nessun segnale evidente', 'No obvious signal')}</span>
+              <span className="mean">
+                {t(
+                  'Nessun indizio chiaro, ma non è una garanzia di autenticità.',
+                  'No clear clue — but not a guarantee of authenticity.'
+                )}
+              </span>
+            </li>
+            <li className="o-insuff">
+              <span className="ico" aria-hidden="true">
+                <UnknownIcon />
+              </span>
+              <span className="lbl">{t('Dati insufficienti', 'Insufficient data')}</span>
+              <span className="mean">
+                {t(
+                  'Mancano intestazioni: serve il messaggio originale completo.',
+                  'Headers are missing: the full original message is needed.'
+                )}
+              </span>
+            </li>
+          </ul>
+        </section>
+      </details>
     </>
   );
 }

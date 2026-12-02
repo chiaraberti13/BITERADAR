@@ -61,7 +61,7 @@ export default function App() {
       <header className="mast">
         <div className="bar">
           <a className="brand" href="#analyzer" onClick={() => setMenuOpen(false)}>
-            <img src="/favicon.svg" alt="" width="38" height="38" />
+            <img src="/favicon.svg" alt="" width="30" height="30" />
             Bite<span>Radar</span>
           </a>
           <button
@@ -125,7 +125,7 @@ export default function App() {
         </Suspense>
       </main>
       <footer>
-        <span>BiteRadar · {it ? 'Laboratorio di analisi email' : 'Email analysis lab'}</span>
+        <span>{t.app.footer}</span>
         <a href="#privacy">Privacy</a>
       </footer>
     </>

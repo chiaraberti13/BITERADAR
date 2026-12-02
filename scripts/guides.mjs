@@ -15,8 +15,25 @@ for (const guide of guides)
     const other = lang === 'en' ? 'it' : 'en';
     await mkdir(dir, { recursive: true });
     const badge = '<p class="level-badge level-' + guide.level + '">' + escape(levelLabel[guide.level][lang]) + '</p>';
+    const audience = guide.audience ? '<p class="guide-audience">' + escape(guide.audience[lang]) + '</p>' : '';
     const goal = '<p class="guide-goal">' + escape(guide.goal[lang]) + '</p>';
-    const contents = guide.sections.map((p) => '<p>' + escape(p[lang]) + '</p>').join('');
+    const contents = guide.sections
+      .map(
+        (p) =>
+          (p.heading ? '<h2 class="guide-step-title">' + escape(p.heading[lang]) + '</h2>' : '') +
+          '<p>' +
+          escape(p[lang]) +
+          '</p>' +
+          (p.pro ? '<p class="guide-pro">' + escape(p.pro[lang]) + '</p>' : '')
+      )
+      .join('');
+    const checklist =
+      guide.checklist && guide.checklist[lang]?.length
+        ? '<ul class="guide-checklist">' +
+          guide.checklist[lang].map((item) => '<li>' + escape(item) + '</li>').join('') +
+          '</ul>'
+        : '';
+    const sourceText = guide.sourceLabel ? escape(guide.sourceLabel) : lang === 'it' ? 'Fonte' : 'Source';
     await writeFile(
       dir + '/index.html',
       '<!doctype html><html lang="' +
@@ -31,12 +48,14 @@ for (const guide of guides)
         title +
         '</h1></header><article class="card guide-card">' +
         badge +
+        audience +
         goal +
         contents +
+        checklist +
         '<a href="' +
         escape(guide.source) +
         '" rel="noreferrer">' +
-        (lang === 'it' ? 'Fonte' : 'Source') +
+        sourceText +
         '</a></article><a href="/#analyzer">' +
         (lang === 'it' ? 'Apri analizzatore' : 'Open analyzer') +
         '</a> · <a hreflang="' +

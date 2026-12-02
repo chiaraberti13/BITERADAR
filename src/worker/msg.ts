@@ -118,20 +118,28 @@ export function readMsg(input: ArrayBuffer) {
     }
     return '';
   }
-  const attachments = [];
+  const attachments: { name: string; type: string; bytes: Uint8Array; embeddedNote?: boolean }[] = [];
   for (const entry of fields.values()) {
     if (!entry.name.startsWith('__attach_version1.0_')) continue;
     if (attachments.length >= 64) invalid();
     const f = children(entry),
       content = f.get('__substg1.0_37010102');
-    if (!content) throw Error('msg'); // Embedded messages and OLE objects are unsupported.
+    if (!content) {
+      attachments.push({
+        name: prop(f, '3707') || prop(f, '3704') || 'embedded-object.ole',
+        type: prop(f, '370E') || 'application/x-ole-storage',
+        bytes: new Uint8Array(),
+        embeddedNote: true
+      });
+      continue;
+    }
     attachments.push({ name: prop(f, '3707') || prop(f, '3704'), type: prop(f, '370E'), bytes: stream(content) });
   }
   const html = fields.get('__substg1.0_10130102');
   return {
     headers: prop(fields, '007D'),
     subject: prop(fields, '0037'),
-    from: prop(fields, '5D01') || prop(fields, '0C1F'),
+    from: prop(fields, '5D01') || prop(fields, '39FE') || prop(fields, '0C1F'),
     displayName: prop(fields, '0C1A'),
     text: prop(fields, '1000'),
     html: prop(fields, '1013') || (html ? new TextDecoder().decode(stream(html)) : ''),

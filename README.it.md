@@ -45,12 +45,12 @@ flowchart TD
 
 ## Funzionalità
 
-- **Modello di fiducia** — Contano solo gli `Authentication-Results` aggiunti dal _ricevente fidato_; tutto ciò che è sotto il confine di fiducia è marcato _"riportato, non verificabile"_. Header di autenticazione in conflitto vengono segnalati come possibile contraffazione. Basato su [RFC 8601](https://www.rfc-editor.org/rfc/rfc8601) e [RFC 8617](https://www.rfc-editor.org/rfc/rfc8617) (ARC).
-- **Quattro esiti + copertura dell'analisi** — 🔴 segnali forti di rischio · 🟠 elementi sospetti da verificare · ⚪ nessun segnale evidente rilevato · ❔ dati insufficienti. Ogni esito ha icona, etichetta testuale e frase di sintesi: il significato non dipende mai dal solo colore. Un pannello di copertura dichiara sempre cosa è stato analizzato e cosa no.
-- **Motore di regole deterministico e versionato** — Ogni regola documenta _evidenza → interpretazione → gravità → qualità dell'evidenza → limiti → spiegazioni legittime_. I gruppi di correlazione evitano che segnali correlati si sommino; il punteggio non è mai mostrato come probabilità o percentuale. Include la **regola BEC** (nome visualizzato aziendale + provider gratuito).
+- **Modello di fiducia e timeline degli hop** — Contano solo gli `Authentication-Results` aggiunti dal _ricevente fidato_; tutto ciò che è sotto il confine di fiducia è marcato _"riportato, non verificabile"_. Header in conflitto, salti temporali anomali negli header `Received` e contesto `ARC` / `List-Id` sono evidenziati esplicitamente. Basato su [RFC 8601](https://www.rfc-editor.org/rfc/rfc8601) e [RFC 8617](https://www.rfc-editor.org/rfc/rfc8617) (ARC).
+- **Quattro esiti + copertura dell'analisi** — Segnali forti di rischio · Elementi sospetti da verificare · Nessun segnale evidente rilevato · Dati insufficienti. Ogni esito usa icona geometrica, etichetta testuale e sintesi in linguaggio chiaro: il significato non dipende mai dal solo colore. Un pannello di copertura dichiara sempre cosa è stato analizzato e cosa no.
+- **Motore di regole deterministico e versionato (`1.1.0`)** — Ogni regola documenta _evidenza → interpretazione → gravità → qualità dell'evidenza → limiti → spiegazioni legittime_. Copre BEC, caratteri Unicode invisibili/bidi, typosquatting ASCII, IDN Punycode, open-redirect, schemi URI pericolosi, marker statici per contenitori/PDF/HTML smuggling e ri-analisi di `.eml`/`.msg` annidati.
 - **Isolamento dei contenuti ostili** — Vista testuale di default; l'HTML, quando aperto, è sanificato e reso dentro un `<iframe sandbox="">` con CSP propria stringente e senza risorse esterne; il parsing gira in un **Web Worker** con limiti di risorse.
-- **Privacy by design, imposta tecnicamente** — Nessun upload, nessuna persistenza. Le uniche richieste di rete sono elencate nella pagina privacy e bloccate dalla CSP dell'app (`connect-src`). I report hanno anteprima obbligatoria con oscuramento automatico + manuale prima dell'esportazione.
-- **Bilingue (IT/EN) e accessibile** — Navigazione da tastiera, annunci dinamici e supporto a `prefers-reduced-motion`. Consulta [verifiche e limiti di accessibilità](ACCESSIBILITY.md).
+- **Privacy by design, imposta tecnicamente** — Nessun upload, nessuna persistenza. Le query DNS-over-HTTPS opzionali (SPF, DMARC e verifica estesa MX/MTA-STS/BIMI/DKIM) partono solo su clic esplicito e sono bloccate dalla CSP (`connect-src`). I report includono oscuramento automatico + manuale prima dell'esportazione in Markdown, HTML, PDF o `IOC JSON`.
+- **Formazione progressiva, bilingue (IT/EN) e accessibile** — 12 guide in-app (4 per livello: base, intermedio, avanzato), scenari Spot the Phish con telemetria, header grezzi simulati e riepilogo per competenza, e laboratorio Formatori a 3 pacchetti settoriali con editor guidato. Navigazione da tastiera e supporto a `prefers-reduced-motion`; consulta [verifiche e limiti di accessibilità](ACCESSIBILITY.md).
 
 ## Stack tecnologico
 
@@ -88,18 +88,18 @@ Regole e scenari sono tenuti come **dati**, separati da logica e UI: aggiungere 
 
 ## Avvio rapido
 
-Richiede Node.js 24 LTS (vedi `.nvmrc`) e npm.
+Richiede Node.js 22+ LTS (vedi `.nvmrc`) e npm.
 
 ```bash
 npm ci            # installa le versioni esatte di package-lock.json
-npm run dev       # avvia solo su loopback: http://127.0.0.1:3000
-npm run build     # build di produzione
+npm run dev       # avvia il server di sviluppo sulla porta 3000
+npm run build     # build di produzione + guide statiche + service worker offline
 npm test          # esegue i test (Vitest)
 npm run typecheck # controllo dei tipi TypeScript
 npm run lint      # ESLint
 ```
 
-**Versione stabile 1.0.0.** Sono disponibili analisi locale, report Markdown/HTML e stampa PDF, 24 scenari, sfida UTC, modalità offline e laboratorio formatori. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
+**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.1.0`, dell'hub da 12 guide e del laboratorio formatori). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 24 scenari, sfida UTC, modalità offline e laboratorio formatori. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
 
 ## Etica e uso consapevole
 

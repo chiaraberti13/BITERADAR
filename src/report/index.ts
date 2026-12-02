@@ -100,3 +100,41 @@ export function asHtml(text: string, lang: Language) {
     '</pre></html>'
   );
 }
+
+export function iocJson(result: AnalysisResult, options = DEFAULT_REDACTION) {
+  const { email } = result;
+  const links = email.links.map((l) => {
+    const cleanTarget = options.redactUrlQueryParams ? l.target.replace(/([?#]).*$/, '$1[REDACTED]') : l.target;
+    return {
+      host: defang(l.host),
+      ...(l.nestedHost ? { nestedHost: defang(l.nestedHost) } : {}),
+      target: defang(cleanTarget),
+      mismatch: l.mismatch
+    };
+  });
+  return JSON.stringify(
+    {
+      tool: 'BiteRadar',
+      engineVersion: result.engineVersion,
+      outcome: result.outcome,
+      boundary: result.boundary,
+      fromDomain: email.fromDomain ? defang(email.fromDomain) : null,
+      replyToDomain: email.replyTo ? defang(email.replyTo.split('@').pop() ?? '') : null,
+      signals: result.signals.map((s) => ({
+        id: s.rule.id,
+        severity: s.rule.severity,
+        quality: s.evidenceQuality
+      })),
+      links,
+      attachments: email.attachments.map((a) => ({
+        name: a.name,
+        signature: a.signature,
+        size: a.size,
+        sha256: a.sha256,
+        flags: a.flags
+      }))
+    },
+    null,
+    2
+  );
+}

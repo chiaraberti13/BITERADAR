@@ -20,15 +20,25 @@ function rule(
     legitimateExplanations: { it: [legitimate.it], en: [legitimate.en] }
   };
 }
+
 export const rules = {
   dmarc: rule(
     'auth.dmarc.fail',
     'auth-from',
     'high',
     bi('DMARC fallito per il dominio From', 'DMARC failed for the From domain'),
-    bi('Il ricevente riporta un problema di autenticazione.', 'The receiver reports an authentication problem.'),
-    bi('Nessuna firma viene ricalcolata.', 'Signatures are not recalculated.'),
-    bi('Un inoltro può modificare il messaggio.', 'Forwarding can modify a message.')
+    bi(
+      'Il server ricevente segnala che il messaggio non ha superato né SPF né DKIM allineati al dominio visibile nel campo From: è un indicatore forte di possibile spoofing del mittente.',
+      'The receiving server reports that the message passed neither aligned SPF nor aligned DKIM for the visible From domain — a strong indicator of potential sender spoofing.'
+    ),
+    bi(
+      'BiteRadar si basa sull’header Authentication-Results emesso al confine di fiducia e non ricalcola le firme crittografiche.',
+      'BiteRadar relies on the Authentication-Results header stamped at the trust boundary and does not recompute cryptographic signatures.'
+    ),
+    bi(
+      'Inoltri automatici o mailing list legacy che riscrivono il messaggio senza sigillare ARC possono causare un fail legittimo.',
+      'Auto-forwarding or legacy mailing lists that alter the message without ARC sealing can trigger a benign failure.'
+    )
   ),
   alignment: rule(
     'auth.alignment',
@@ -36,11 +46,17 @@ export const rules = {
     'medium',
     bi('Identità autenticata su un altro dominio', 'A different domain authenticated'),
     bi(
-      'Il dominio autenticato differisce da quello visibile.',
-      'The authenticated domain differs from the visible sender.'
+      'SPF o DKIM sono tecnicamente validi, ma per un dominio organizzativo diverso da quello mostrato all’utente nel campo From (disallineamento di identità).',
+      'SPF or DKIM technically passed, but for a different organizational domain than the one shown to the user in From (identity misalignment).'
     ),
-    bi('Confronto organizzativo con la Public Suffix List.', 'Organisational comparison uses the Public Suffix List.'),
-    bi('Servizio di invio esterno.', 'External mailing service.')
+    bi(
+      'Il confronto organizzativo si basa sulla Public Suffix List: sottodomini dello stesso dominio risultano allineati, domini terzi no.',
+      'Organizational matching uses the Public Suffix List: subdomains of the same organization align, whereas third-party domains do not.'
+    ),
+    bi(
+      'Fornitori SaaS o piattaforme CRM che inviano per conto del cliente senza configurare un sottodominio DKIM/Return-Path dedicato.',
+      'SaaS vendors or CRM platforms sending on a client’s behalf without a dedicated aligned DKIM or Return-Path subdomain.'
+    )
   ),
   conflict: rule(
     'auth.conflict',
@@ -48,23 +64,35 @@ export const rules = {
     'medium',
     bi('Risultati di autenticazione discordanti', 'Conflicting authentication results'),
     bi(
-      'Due header riportano esiti diversi per la stessa identità.',
-      'Two headers report different results for the same identity.'
+      'Due intestazioni Authentication-Results riportano esiti opposti (pass e fail) per la stessa identità: può indicare un header iniettato prima del confine di fiducia o un passaggio su gateway intermedio.',
+      'Two Authentication-Results headers report opposite outcomes (pass and fail) for the same identity — a sign of pre-boundary header injection or intermediate gateway re-evaluation.'
     ),
-    bi('Gli header esterni al confine possono essere inventati.', 'Headers outside the boundary can be fabricated.'),
-    bi('Gateway intermedi.', 'Intermediate gateways.')
+    bi(
+      'Solo gli header aggiunti dal ricevente sul confine di fiducia sono attendibili; quelli precedenti possono essere forgiati dal mittente.',
+      'Only headers stamped by the receiver at the trust boundary are trustworthy; earlier headers can be forged by the sender.'
+    ),
+    bi(
+      'Gateway antispam aziendali in cascata con regole locali diverse da quelle del provider finale.',
+      'Cascaded corporate mail gateways applying different local policy checks before final delivery.'
+    )
   ),
   bec: rule(
     'identity.role',
     'identity',
     'medium',
     bi('Ruolo aziendale su casella gratuita', 'Business role on a free mailbox'),
-    bi('Chiunque può dichiarare quel ruolo nel nome visualizzato.', 'Anyone can claim this role in a display name.'),
     bi(
-      'L’autenticazione del provider non identifica la persona.',
-      'Provider authentication cannot identify the person.'
+      'Il nome visualizzato richiama una funzione aziendale (es. Direzione, Amministrazione, Finance), ma l’indirizzo reale appartiene a un provider gratuito. Pattern tipico di BEC (Business Email Compromise) e frodi sui pagamenti.',
+      'The display name claims a corporate role (e.g. Executive, Finance, Payroll), while the actual address belongs to a free webmail provider — a classic BEC and payment-fraud pattern.'
     ),
-    bi('Piccola attività con casella personale.', 'Small business using a personal mailbox.')
+    bi(
+      'SPF, DKIM e DMARC possono risultare comunque validi perché l’attaccante usa legittimamente una casella gratuita reale; la tecnica non verifica la persona.',
+      'SPF, DKIM and DMARC may still pass because the attacker genuinely owns the free mailbox; technical authentication cannot verify human identity.'
+    ),
+    bi(
+      'Consulenti esterni o piccole attività che operano legittimamente tramite webmail personale.',
+      'Independent contractors or small businesses legitimately operating via personal webmail.'
+    )
   ),
   impersonation: rule(
     'identity.display',
@@ -72,38 +100,125 @@ export const rules = {
     'medium',
     bi('Il nome visualizzato mostra un altro indirizzo', 'Display name shows a different address'),
     bi(
-      'Il testo del mittente richiama un indirizzo che non è quello reale.',
-      'The sender label cites an address that is not the real one.'
+      'Nel campo visualizzato (Display Name) è stato inserito un indirizzo email appartenente a un dominio diverso da quello reale del mittente, sfruttando i client che mostrano solo il nome.',
+      'An email address from a different domain was placed inside the Display Name field to mislead clients that hide the underlying address.'
     ),
-    bi('Chiunque può scrivere qualsiasi testo nel nome visualizzato.', 'Anyone can put any text in a display name.'),
-    bi('Firma o alias citato da un servizio di inoltro.', 'Signature or alias quoted by a forwarding service.')
+    bi(
+      'Il Display Name è testo libero secondo RFC 5322: non è coperto da alcun controllo di autenticazione DMARC.',
+      'Display Name is free-form text under RFC 5322 and is not constrained by DMARC alignment.'
+    ),
+    bi(
+      'Alcuni sistemi di inoltro o helpdesk citano l’indirizzo del richiedente nel campo nome visualizzato.',
+      'Some forwarding tools or helpdesks quote the requester’s address inside the display name.'
+    )
+  ),
+  invisibleChars: rule(
+    'identity.invisible',
+    'invisible',
+    'medium',
+    bi('Caratteri Unicode invisibili o bidirezionali', 'Invisible or bidirectional Unicode characters'),
+    bi(
+      'Il nome visualizzato contiene caratteri di controllo invisibili o bidirezionali (zero-width / bidi override) spesso impiegati per eludere filtri testuali o mascherare l’ordine reale dei caratteri.',
+      'The display name contains zero-width or bidirectional Unicode control characters often used to evade filters or invert apparent text order.'
+    ),
+    bi(
+      'Il controllo ispeziona esclusivamente i codepoint del testo estratto senza interpretare layout esterni.',
+      'Detection checks extracted text codepoints locally without rendering external formatting.'
+    ),
+    bi(
+      'Testi copiati da editor o firme automatiche contenenti marcatori di direzione per lingue miste (RTL/LTR).',
+      'Signatures copied from rich editors carrying harmless directional markers for mixed-script text.'
+    )
   ),
   reply: rule(
     'identity.reply',
     'reply',
     'medium',
     bi('Risposta su un dominio diverso', 'Reply goes to a different domain'),
-    bi('Una risposta potrebbe raggiungere un terzo.', 'A reply may reach a third party.'),
-    bi('Il percorso di risposta da solo è ambiguo.', 'A reply path alone is ambiguous.'),
-    bi('Sistema di ticketing.', 'Ticketing system.')
+    bi(
+      'Se l’utente preme “Rispondi”, il client invierà il messaggio a un dominio diverso rispetto al mittente visibile, deviando risposte riservate o conferme verso terzi.',
+      'Hitting Reply will route the response to a different domain than the visible sender, potentially exfiltrating sensitive replies to a third party.'
+    ),
+    bi(
+      'Un Reply-To su dominio esterno è ambiguo da solo, ma diventa ad alto rischio se combinato con esiti di autenticazione deboli o richieste urgenti.',
+      'An external Reply-To is ambiguous in isolation, but becomes high risk when paired with auth anomalies or urgent requests.'
+    ),
+    bi(
+      'Piattaforme di ticketing, sondaggi o caselle condivise gestite da un fornitore esterno.',
+      'Ticketing systems, survey platforms or shared inboxes operated by an external vendor.'
+    )
+  ),
+  typosquat: rule(
+    'link.typosquat',
+    'typosquat',
+    'medium',
+    bi('Dominio quasi identico (typosquatting)', 'Near-match lookalike domain (typosquatting)'),
+    bi(
+      'Un dominio nei link o nel Reply-To differisce per pochissimi caratteri o sostituzioni visive (es. 1/l, 0/o, rn/m) rispetto al dominio del mittente: tecnica tipica per imitare infrastrutture reali.',
+      'A domain in links or Reply-To differs by only one or two characters or visual ASCII substitutions (e.g. 1/l, 0/o, rn/m) from the sender domain — a common brand/domain impersonation trick.'
+    ),
+    bi(
+      'Il confronto misura distanza di editing e scheletro visivo ASCII rispetto al dominio mittente senza interrogare registri WHOIS.',
+      'Matching compares ASCII visual skeletons and edit distance against the sender domain without external WHOIS lookups.'
+    ),
+    bi(
+      'Aziende che gestiscono marchi con nomi molto simili su domini secondari distinti.',
+      'Organizations operating similarly named brands across separate secondary domains.'
+    )
   ),
   bounce: rule(
     'identity.return',
     'return',
     'low',
     bi('Dominio di rimbalzo diverso', 'Different bounce domain'),
-    bi('Gli errori di consegna tornano altrove.', 'Delivery failures go elsewhere.'),
-    bi('Indizio debole.', 'Weak indication.'),
-    bi('Newsletter distribuita da un fornitore.', 'Newsletter sent by a vendor.')
+    bi(
+      'Il Return-Path (indirizzo di trasporto per gli errori di consegna) appartiene a un dominio diverso dal From visibile. È normale per i distributori email (ESP), ma merita verifica se manca contesto di lista.',
+      'The Return-Path (envelope sender for bounce handling) belongs to a different domain than the visible From. Standard for external ESPs, though worth noting if mailing context is absent.'
+    ),
+    bi(
+      'Indizio a bassa severità: va correlato con List-Id, allineamento DKIM e contenuto del messaggio.',
+      'Low-severity indicator: interpret alongside List-Id headers, DKIM alignment and message context.'
+    ),
+    bi(
+      'Newsletter o comunicazioni transazionali distribuite tramite un provider di invio autorizzato.',
+      'Newsletters or transactional notifications dispatched via an authorized email service provider.'
+    )
   ),
   link: rule(
     'link.mismatch',
     'links',
     'medium',
     bi('Il link mostra un dominio diverso dalla destinazione', 'Link label and destination differ'),
-    bi('Il lettore si aspetta di aprire un altro sito.', 'The reader expects a different website.'),
-    bi('La destinazione non viene visitata.', 'The destination is never visited.'),
-    bi('Reindirizzamento per statistiche.', 'Click tracking redirect.')
+    bi(
+      'Il testo visibile del collegamento assomiglia a un URL legittimo, ma l’attributo href punta a un altro host: tecnica tipica per nascondere pagine di credential harvesting.',
+      'The visible anchor text mimics a trusted URL while the underlying href points to a different host — a common technique to disguise credential-harvesting pages.'
+    ),
+    bi(
+      'BiteRadar estrae e confronta gli URL staticamente senza effettuare alcuna richiesta HTTP verso la destinazione.',
+      'BiteRadar extracts and compares URLs statically without making any HTTP request to the destination.'
+    ),
+    bi(
+      'Link di tracciamento clic usati da piattaforme di email marketing o riscritture sicurezza (URL defense) aziendali.',
+      'Click-tracking wrappers from marketing platforms or corporate secure-email gateway URL rewriters.'
+    )
+  ),
+  redirect: rule(
+    'link.redirect',
+    'redirect',
+    'medium',
+    bi('Schema URI pericoloso o redirect annidato esterno', 'Dangerous URI scheme or external nested redirect'),
+    bi(
+      'Un collegamento incorpora uno schema eseguibile/locale (es. javascript:, data:, ms-msdt:) oppure un parametro redirect (?url=, ?next=) verso un dominio esterno diverso dall’host visibile.',
+      'A link carries a dangerous non-HTTP scheme (e.g. javascript:, data:, ms-msdt:) or a redirect query parameter (?url=, ?next=) pointing to an unrelated external host.'
+    ),
+    bi(
+      'Analisi puramente statica sull’HTML e sui parametri URL estratti, con esecuzione sempre bloccata nella sandbox.',
+      'Purely static inspection over extracted HTML and URL query parameters, with execution strictly blocked in the sandbox.'
+    ),
+    bi(
+      'Link di redirect OAuth/marketing leciti che incapsulano URL di destinazione del partner.',
+      'Legitimate marketing or SSO callbacks wrapping an authorized partner target URL.'
+    )
   ),
   ipLink: rule(
     'link.ip',
@@ -111,38 +226,89 @@ export const rules = {
     'medium',
     bi('Un link punta a un indirizzo IP', 'A link points to an IP address'),
     bi(
-      'Un indirizzo numerico nasconde il nome del sito di destinazione.',
-      'A numeric address hides the destination site name.'
+      'L’URL utilizza un indirizzo IP numerico (IPv4 o IPv6) al posto di un nome a dominio, aggirando i controlli di reputazione sui domini e nascondendo l’identità del server.',
+      'The URL uses a raw numeric IP literal (IPv4 or IPv6) instead of a hostname, bypassing domain-based recognition and obscuring server ownership.'
     ),
-    bi('La destinazione non viene visitata.', 'The destination is never visited.'),
-    bi('Strumento interno o ambiente di prova.', 'Internal or testing tool.')
+    bi(
+      'La presenza di un IP viene rilevata staticamente; l’app non contatta mai l’endpoint.',
+      'The IP literal is detected purely via static parsing; the application never contacts the endpoint.'
+    ),
+    bi(
+      'Pannelli interni temporanei, laboratori didattici o notifiche di apparati di rete locali.',
+      'Internal staging panels, lab exercises or local network-appliance alerts.'
+    )
   ),
   lookalike: rule(
     'link.confusable',
     'idn',
     'medium',
     bi('Caratteri simili a lettere latine', 'Characters resemble Latin letters'),
-    bi('La grafia può confondere due domini.', 'The spelling can make domains look alike.'),
-    bi('Lo scheletro Unicode indica somiglianza visiva.', 'The Unicode skeleton indicates visual similarity.'),
-    bi('Nome legittimo in un’altra lingua.', 'Legitimate name in another language.')
+    bi(
+      'Il dominio contiene caratteri Unicode/IDN (o Punycode xn--) visivamente quasi identici alle lettere latine (attacco omografo), usati per imitare marchi noti.',
+      'The domain uses Unicode/IDN characters (or Punycode xn--) visually similar to Latin letters (homograph attack) to impersonate a familiar brand.'
+    ),
+    bi(
+      'L’analisi applica lo scheletro Unicode (UTR #39) in locale senza interrogare registri esterni.',
+      'Detection applies Unicode confusable skeleton matching (UTR #39) locally without querying external registries.'
+    ),
+    bi(
+      'Domini internazionalizzati legittimi registrati in lingue con alfabeti non latini o segni diacritici.',
+      'Legitimate internationalized domain names registered in non-Latin scripts or accented alphabets.'
+    )
+  ),
+  hopAnomaly: rule(
+    'trace.timestamp',
+    'trace',
+    'low',
+    bi('Salto temporale anomalo nei server Received', 'Backward timestamp jump in Received hops'),
+    bi(
+      'Uno dei salti Received presenta una data precedente di oltre 10 minuti rispetto al nodo precedente nella catena di consegna: possibile sintomo di orologio non sincronizzato o header pre-iniettato.',
+      'A Received hop carries a timestamp more than 10 minutes earlier than the preceding relay — a sign of clock skew or pre-injected headers.'
+    ),
+    bi(
+      'I server di posta con fusi o NTP mal configurati possono generare differenze negative senza intento malevolo.',
+      'Mail relays with misconfigured NTP clocks can produce negative deltas without malicious tampering.'
+    ),
+    bi(
+      'Disallineamento NTP su un gateway intermedio o coda di smistamento interna.',
+      'Harmless NTP clock drift on an intermediate gateway or local relay queue.'
+    )
   ),
   dkim: rule(
     'auth.dkim.missing',
     'dkim',
     'low',
     bi('Firma DKIM assente', 'DKIM signature absent'),
-    bi('Nessuna firma DKIM visibile nel messaggio.', 'There is no visible DKIM signature.'),
-    bi('Un estratto può omettere la firma.', 'An excerpt may omit the signature.'),
-    bi('Server senza firma DKIM.', 'Unsigned legitimate mail.')
+    bi(
+      'Non è presente alcuna intestazione DKIM-Signature nel messaggio analizzato: manca quindi una firma crittografica che leghi contenuto e intestazioni al dominio mittente.',
+      'No DKIM-Signature header was found in the inspected message, meaning there is no cryptographic signature binding body and headers to a sending domain.'
+    ),
+    bi(
+      'Alcuni client o estratti parziali tagliano gli header DKIM prima della copia.',
+      'Some mail clients or partial excerpts strip DKIM headers before export.'
+    ),
+    bi(
+      'Server SMTP datati o notifiche applicative interne che si affidano al solo record SPF.',
+      'Legacy SMTP relays or internal application mailers relying solely on SPF.'
+    )
   ),
   urgency: rule(
     'body.urgency',
     'language',
     'low',
     bi('Richiesta urgente', 'Urgent language'),
-    bi('La pressione può ridurre il tempo per verificare.', 'Pressure can reduce time to check.'),
-    bi('Una parola da sola ha poco peso.', 'A single word has little weight.'),
-    bi('Scadenza reale.', 'Real deadline.')
+    bi(
+      'Il testo contiene marcatori di urgenza immediata: una leva psicologica frequente nel social engineering per spingere la vittima ad agire prima di verificare.',
+      'The message uses immediate-urgency framing — a common social-engineering lever designed to rush the recipient past normal verification.'
+    ),
+    bi(
+      'Segnale contestuale a basso peso: le parole chiave da sole non provano un intento malevolo.',
+      'Low-weight contextual signal: urgency wording alone never proves malicious intent.'
+    ),
+    bi(
+      'Comunicazioni operative reali con scadenze ravvicinate o avvisi di servizio.',
+      'Genuine operational messages with tight deadlines or service alerts.'
+    )
   ),
   file: rule(
     'attachment.flags',
@@ -150,15 +316,50 @@ export const rules = {
     'medium',
     bi('Allegato da esaminare', 'Attachment needs review'),
     bi(
-      'Firma, nome o funzioni incorporate richiedono attenzione.',
-      'Signature, name or embedded features need review.'
+      'I metadati o la firma binaria dell’allegato segnalano strutture potenzialmente attive (es. macro VBA, PDF con azioni o file incorporati, HTML smuggling, ZIP cifrati, ISO/LNK o doppie estensioni).',
+      'Attachment metadata or magic-byte signatures indicate active or high-risk capabilities (e.g. VBA macros, active PDF actions, HTML smuggling, encrypted ZIPs, ISO/LNK containers or double extensions).'
     ),
     bi(
-      'Ispezione limitata dei metadati, nessuna scansione antivirus.',
-      'Limited metadata inspection, no antivirus scan.'
+      'BiteRadar ispeziona esclusivamente i byte iniziali e i metadati in locale, senza eseguire macro né effettuare scansioni antivirus.',
+      'BiteRadar inspects magic bytes and metadata locally without executing macros or running antivirus signatures.'
     ),
-    bi('Documento aziendale con macro.', 'Business document with a macro.')
+    bi(
+      'Moduli aziendali legittimi con macro firmate o pacchetti documentali complessi.',
+      'Legitimate corporate spreadsheets with signed macros or bundled document archives.'
+    )
   )
 };
+
+export function ruleGuideSlug(ruleId: string): string {
+  switch (ruleId) {
+    case 'auth.dmarc.fail':
+    case 'auth.alignment':
+    case 'auth.conflict':
+    case 'auth.dkim.missing':
+      return 'authentication';
+    case 'identity.role':
+    case 'identity.reply':
+      return 'payments';
+    case 'identity.display':
+    case 'identity.invisible':
+    case 'trace.timestamp':
+    case 'identity.return':
+      return 'headers';
+    case 'link.mismatch':
+    case 'link.ip':
+    case 'link.confusable':
+    case 'link.typosquat':
+      return 'links-and-spoofing';
+    case 'link.redirect':
+      return 'oauth-and-cloud-phishing';
+    case 'body.urgency':
+      return 'social-engineering';
+    case 'attachment.flags':
+      return 'attachment-and-container-analysis';
+    default:
+      return 'forensic-triage';
+  }
+}
+
 export const dmarcFailAligned = rules.dmarc;
 export const RULES = Object.values(rules);

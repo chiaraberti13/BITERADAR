@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { uiMessages } from '../i18n';
 import type { AnalysisResult, Language } from '../types';
-import { reportText, asMarkdown, asHtml, DEFAULT_FIELDS, DEFAULT_REDACTION } from '../report';
+import { reportText, asMarkdown, asHtml, iocJson, DEFAULT_FIELDS, DEFAULT_REDACTION } from '../report';
 
 import { download } from '../report/download';
 export function Report({ result, lang, active }: { result: AnalysisResult; lang: Language; active: boolean }) {
@@ -12,14 +12,10 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
   const [manual, setManual] = useState<{ text: string; language: Language } | null>(null);
   const area = useRef<HTMLTextAreaElement>(null);
   if (!active) return null;
-  const text =
-    manual?.text ??
-    reportText(
-      result,
-      lang,
-      fields,
-      redact ? DEFAULT_REDACTION : { redactRecipients: false, redactPrivateIps: false, redactUrlQueryParams: false }
-    );
+  const redactionOpts = redact
+    ? DEFAULT_REDACTION
+    : { redactRecipients: false, redactPrivateIps: false, redactUrlQueryParams: false };
+  const text = manual?.text ?? reportText(result, lang, fields, redactionOpts);
   const reportLanguage = manual?.language ?? lang;
   return (
     <section className="card">
@@ -109,6 +105,13 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
           onClick={() => download(new Blob([asHtml(text, reportLanguage)], { type: 'text/html' }), 'biteradar.html')}
         >
           HTML ↓
+        </button>
+        <button
+          onClick={() =>
+            download(new Blob([iocJson(result, redactionOpts)], { type: 'application/json' }), 'biteradar-ioc.json')
+          }
+        >
+          IOC JSON ↓
         </button>
         <button onClick={() => window.print()}>{t('Stampa / PDF', 'Print / PDF')}</button>
       </div>

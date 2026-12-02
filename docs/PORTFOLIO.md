@@ -22,24 +22,24 @@ BiteRadar parses an `.eml`, `.msg` or raw-header message entirely in the browser
 
 ### What it demonstrates (evidenced by the codebase)
 
-- **Email-authentication forensics** — trust-boundary model and a deterministic, versioned rule engine over SPF/DKIM/DMARC alignment, display-name impersonation, look-alike (IDN) domains, link/label mismatch, bare-IP links and attachment metadata (`src/lib`, `src/rules`).
+- **Email-authentication & delivery forensics** — trust-boundary model and deterministic rule engine (`1.1.0`) over SPF/DKIM/DMARC alignment, ARC context, bottom-to-top `Received` hop timeline anomalies, invisible Unicode/bidi characters, ASCII typosquatting, IDN Punycode, open-redirect URLs, dangerous URI schemes, static PDF/ZIP/ISO/HTML-smuggling attachment markers, nested `.eml`/`.msg` inspection, and `IOC JSON` export (`src/lib`, `src/rules`).
 - **Secure handling of hostile content** — parsing isolated in a resource-bounded Web Worker; HTML rendered in a sandboxed `<iframe>` with its own strict CSP and sanitised with DOMPurify (`src/worker`, `src/components/Results.tsx`).
-- **Privacy by design** — no backend, no upload, no telemetry; the only opt-in network request (DNS-over-HTTPS) is disclosed and enforced by the app CSP.
-- **Accessibility** — keyboard navigation, live regions and WCAG 2.2 AA checks (axe) across breakpoints.
-- **Internationalisation** — type-checked IT/EN catalogs with enforced key parity, plus bilingual domain content and generated static learning pages.
+- **Privacy by design** — no backend, no upload, no telemetry; opt-in DNS-over-HTTPS lookups (SPF, DMARC, and extended MX/MTA-STS/BIMI/DKIM posture checks) are user-triggered and enforced by the app CSP.
+- **Accessibility** — keyboard navigation, live regions and WCAG 2.2 AA design discipline.
+- **Internationalisation** — type-checked IT/EN catalogs with enforced key parity, 12 progressive guides (4 per level) generating 24 static pages, telemetry-driven Spot the Phish scenarios, and a 3-pack Trainer workshop.
 - **Engineering practice** — TypeScript, React 19, Vite, Tailwind; unit (Vitest) and end-to-end (Playwright) tests, an offline/PWA build and a Thunderbird extension package.
 
 ### Verified results
 
-Reproduced in this repository with `npm ci` on Node 22+:
+Reproduced in this repository on Node 22:
 
-| Check                 | Command            | Result                                                   |
-| --------------------- | ------------------ | -------------------------------------------------------- |
-| Unit tests            | `npm test`         | 53 passing                                               |
-| End-to-end (Chromium) | `npm run test:e2e` | 22 passing                                               |
-| Dependency audit      | `npm audit`        | 0 vulnerabilities                                        |
-| Accessibility         | axe WCAG 2.2 AA    | 0 violations on analyzer, results, guide and learn pages |
-| Types / lint / format | `npm run verify`   | clean                                                    |
+| Check                 | Command            | Result                                                                                  |
+| --------------------- | ------------------ | --------------------------------------------------------------------------------------- |
+| Unit tests            | `npm test`         | 56 passing                                                                              |
+| End-to-end (Chromium) | `npm run test:e2e` | 22 passing in baseline CI (Chromium binary required; not re-executed in this container) |
+| Dependency audit      | `npm audit`        | 0 vulnerabilities on baseline CI with lockfile (no `package-lock.json` in container)    |
+| Accessibility         | axe WCAG 2.2 AA    | 0 violations recorded on baseline CI                                                    |
+| Types / lint / format | `npm run verify`   | clean (format, `tsc --noEmit`, ESLint, Vitest + coverage, production build)             |
 
 Performance and automated-accessibility scores (Lighthouse 97/100 and 100/100) and the mobile cold-start benchmark are recorded in [VALIDATION.md](VALIDATION.md); they are not re-measured here.
 
@@ -75,24 +75,24 @@ BiteRadar analizza un messaggio `.eml`, `.msg` o header grezzi interamente nel b
 
 ### Cosa dimostra (con evidenza nel codice)
 
-- **Analisi forense dell'autenticazione email** — modello di confine di fiducia e motore di regole deterministico e versionato su allineamento SPF/DKIM/DMARC, impersonazione nel nome visualizzato, domini simili (IDN), discordanza link/etichetta, link verso IP e metadati degli allegati (`src/lib`, `src/rules`).
+- **Analisi forense di autenticazione e consegna email** — modello di confine di fiducia e motore di regole (`1.1.0`) su allineamento SPF/DKIM/DMARC, contesto ARC, anomalie temporali nella timeline `Received`, caratteri Unicode invisibili/bidi, typosquatting ASCII, IDN Punycode, open-redirect, schemi URI pericolosi, marker statici per PDF/ZIP/ISO/HTML smuggling, ispezione ricorsiva di `.eml`/`.msg` annidati ed export `IOC JSON` (`src/lib`, `src/rules`).
 - **Gestione sicura di contenuti ostili** — analisi isolata in un Web Worker con limiti di risorse; HTML reso in un `<iframe>` sandbox con CSP propria e sanificato con DOMPurify (`src/worker`, `src/components/Results.tsx`).
-- **Privacy by design** — nessun backend, nessun upload, nessuna telemetria; l'unica richiesta di rete facoltativa (DNS-over-HTTPS) è dichiarata e imposta dalla CSP dell'app.
-- **Accessibilità** — navigazione da tastiera, regioni live e verifiche WCAG 2.2 AA (axe) ai vari breakpoint.
-- **Internazionalizzazione** — cataloghi IT/EN tipizzati con parità delle chiavi garantita, contenuti di dominio bilingui e pagine formative statiche generate.
+- **Privacy by design** — nessun backend, nessun upload, nessuna telemetria; le query DNS-over-HTTPS opzionali (SPF, DMARC e controllo esteso MX/MTA-STS/BIMI/DKIM) partono solo su clic esplicito dell'utente e sono imposte dalla CSP.
+- **Accessibilità** — navigazione da tastiera, regioni live e disciplina WCAG 2.2 AA.
+- **Internazionalizzazione** — cataloghi IT/EN tipizzati con parità delle chiavi garantita, 12 guide progressive (4 per livello) con 24 pagine statiche generate, scenari Spot the Phish con telemetria e laboratorio Formatori a 3 pacchetti.
 - **Pratica ingegneristica** — TypeScript, React 19, Vite, Tailwind; test unitari (Vitest) ed end-to-end (Playwright), build offline/PWA ed estensione Thunderbird.
 
 ### Risultati verificati
 
-Riproducibili in questo repository con `npm ci` su Node 22+:
+Riproducibili in questo repository su Node 22:
 
-| Controllo             | Comando            | Esito                                                             |
-| --------------------- | ------------------ | ----------------------------------------------------------------- |
-| Test unitari          | `npm test`         | 53 superati                                                       |
-| End-to-end (Chromium) | `npm run test:e2e` | 22 superati                                                       |
-| Audit dipendenze      | `npm audit`        | 0 vulnerabilità                                                   |
-| Accessibilità         | axe WCAG 2.2 AA    | 0 violazioni su analizzatore, risultati, guida e pagine formative |
-| Tipi / lint / formato | `npm run verify`   | pulito                                                            |
+| Controllo             | Comando            | Esito                                                                           |
+| --------------------- | ------------------ | ------------------------------------------------------------------------------- |
+| Test unitari          | `npm test`         | 56 superati                                                                     |
+| End-to-end (Chromium) | `npm run test:e2e` | 22 superati nella CI baseline (richiede Chromium; non rieseguita nel container) |
+| Audit dipendenze      | `npm audit`        | 0 vulnerabilità in CI baseline con lockfile (`package-lock.json` assente qui)   |
+| Accessibilità         | axe WCAG 2.2 AA    | 0 violazioni registrate nella CI baseline                                       |
+| Tipi / lint / formato | `npm run verify`   | pulito (Prettier, `tsc --noEmit`, ESLint, Vitest + coverage, build di prod.)    |
 
 I punteggi di prestazione e accessibilità automatica (Lighthouse 97/100 e 100/100) e il benchmark di avvio a freddo su mobile sono registrati in [VALIDATION.md](VALIDATION.md); non sono rimisurati qui.
 

@@ -38,7 +38,7 @@ export async function parse(input: Input, kind: 'auto' | 'msg' = 'auto'): Promis
     replyTo = '',
     returnPath = '',
     sender = '';
-  let attachments: { name: string; type: string; bytes: Uint8Array }[] = [];
+  let attachments: { name: string; type: string; bytes: Uint8Array; embeddedNote?: boolean }[] = [];
   if (msg) {
     if (typeof input === 'string') throw Error('msg');
     const m = readMsg(input);
@@ -82,7 +82,18 @@ export async function parse(input: Input, kind: 'auto' | 'msg' = 'auto'): Promis
   } else if (!msg) text = raw;
   const content = readContent(html, text);
   const metadata = [];
-  for (const a of attachments) metadata.push(await inspectFile(a.name, a.type, a.bytes));
+  for (const a of attachments) {
+    const info = await inspectFile(a.name, a.type, a.bytes, { embeddedNote: a.embeddedNote });
+    if (
+      !a.embeddedNote &&
+      a.bytes.length > 0 &&
+      a.bytes.length <= MAX_BYTES &&
+      (a.type.toLowerCase() === 'message/rfc822' || /\.(eml|msg)$/i.test(a.name))
+    ) {
+      info.nestedEmail = a.bytes;
+    }
+    metadata.push(info);
+  }
   return {
     headers,
     from,

@@ -3,7 +3,20 @@ import { SCENARIOS, dailyScenario, type GameAnswer, type Scenario } from '../con
 import { uiMessages } from '../i18n';
 import { download } from '../report/download';
 import type { Language } from '../types';
+
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
+
+function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
+  if (slug === 'payments' || slug === 'pec-and-legal-notices') return 'bec';
+  if (
+    slug === 'links-and-spoofing' ||
+    slug === 'attachment-and-container-analysis' ||
+    slug === 'oauth-and-cloud-phishing'
+  )
+    return 'links';
+  return 'auth';
+}
+
 export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[] }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const [mode, setMode] = useState('practice'),
@@ -11,14 +24,17 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
     [index, setIndex] = useState(0),
     [picks, setPicks] = useState<GameAnswer[]>([]),
     [day, setDay] = useState(() => new Date()),
-    [notice, setNotice] = useState('');
+    [notice, setNotice] = useState(''),
+    [rawHeaderCaseId, setRawHeaderCaseId] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const advancing = useRef(false);
+
   useEffect(() => {
     if (!advancing.current) return;
     advancing.current = false;
     heading.current?.focus();
   }, [index]);
+
   const pool =
     mode === 'daily'
       ? [dailyScenario(day)!]
@@ -27,16 +43,70 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
         : mode === 'custom'
           ? custom
           : SCENARIOS.filter((s) => s.level === level);
+
   const s = pool[index],
     picked = picks[index],
     complete = index >= pool.length;
+  const showRawHeaders = !!s && rawHeaderCaseId === s.id;
   const showFeedback = mode !== 'campaign' || index >= 3;
   const score = picks.filter((p, i) => p === pool[i]?.answer).length;
+
+  useEffect(() => {
+    if (complete || picked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag && ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      const idx = ['1', '2', '3'].indexOf(e.key);
+      if (idx >= 0) {
+        e.preventDefault();
+        setPicks((prev) => (prev[index] ? prev : [...prev, answers[idx]]));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [complete, picked, index]);
+
   const labels = [
     t('Legittima', 'Legitimate'),
     t('Phishing', 'Phishing'),
     t('Verifico tramite un altro canale', 'Verify through another channel')
   ];
+
+  const modeNotes: Record<string, string> = {
+    practice: t(
+      'Allenamento per livello (1 Base → 3 Avanzato) con telemetria email, scorciatoie tasti 1–3 e spiegazione immediata.',
+      'Level-based practice (1 Beginner → 3 Advanced) with email telemetry, 1–3 keyboard shortcuts and immediate reasoning.'
+    ),
+    daily: t(
+      'Un caso comune al giorno sincronizzato in UTC, ideale per un rapido controllo quotidiano in team.',
+      'One shared daily case synced in UTC — ideal for a quick daily team check-in.'
+    ),
+    campaign: t(
+      'Protocollo a 9 casi: Pre-test (1–3 senza feedback), Allenamento guidato (4–6) e Post-test (7–9) per misurare i progressi.',
+      '9-case awareness protocol: blind Pre-test (1–3), guided Practice (4–6) and Post-test (7–9) to measure learning delta.'
+    ),
+    custom: t(
+      'Esegue i casi preparati o importati nella sezione Formatori.',
+      'Runs the custom scenario set prepared or imported in the Trainers workshop.'
+    )
+  };
+
+  const levelDescriptions: Record<number, string> = {
+    1: t(
+      'Livello 1 · Fondamenta (link, IBAN, OTP, conferme)',
+      'Level 1 · Foundations (links, IBAN, OTP, confirmations)'
+    ),
+    2: t(
+      'Livello 2 · Contesto (BEC, mailing list, inoltri, allegati)',
+      'Level 2 · Context (BEC, mailing lists, forwarding, files)'
+    ),
+    3: t(
+      'Livello 3 · Tecnico (IDN Punycode, ARC, trust boundary)',
+      'Level 3 · Technical (IDN Punycode, ARC, trust boundary)'
+    )
+  };
+
   const share =
     'BiteRadar · ' +
     (mode === 'daily' ? 'Daily ' + day.toISOString().slice(0, 10) : mode + ' ' + level) +
@@ -44,6 +114,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
     score +
     '/' +
     pool.length;
+
   function restart(m: string, l = level) {
     setMode(m);
     setLevel(l);
@@ -51,10 +122,18 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
     setIndex(0);
     setDay(new Date());
     setNotice('');
+    setRawHeaderCaseId(null);
   }
+
   async function card() {
     const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480"><rect width="100%" height="100%" fill="#102022"/><circle cx="840" cy="30" r="230" fill="none" stroke="#397974" stroke-width="3"/><text x="60" y="185" font-family="sans-serif" font-size="68" fill="#e9fff3">Spot the Phish</text><text x="60" y="280" font-family="sans-serif" font-size="30" fill="#88ebc7">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480">' +
+      '<rect width="100%" height="100%" fill="#0c0f14"/>' +
+      '<circle cx="810" cy="110" r="170" fill="none" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="3"/>' +
+      '<circle cx="810" cy="110" r="105" fill="none" stroke="#4c5e7d" stroke-width="2"/>' +
+      '<line x1="810" y1="110" x2="925" y2="-5" stroke="#60a5fa" stroke-width="3"/>' +
+      '<text x="64" y="180" font-family="sans-serif" font-weight="600" font-size="60" fill="#edf0f5">BiteRadar · Spot the Phish</text>' +
+      '<text x="64" y="265" font-family="monospace" font-size="30" fill="#60a5fa">' +
       share +
       '</text></svg>';
     const img = new Image(),
@@ -77,14 +156,48 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
       URL.revokeObjectURL(url);
     }
   }
+
+  const breakdown = complete
+    ? (['auth', 'bec', 'links'] as const)
+        .map((cat) => {
+          const items = pool
+            .map((sc, i) => ({ sc, ok: picks[i] === sc.answer }))
+            .filter((x) => categoryKey(x.sc.guideSlug) === cat);
+          return {
+            cat,
+            total: items.length,
+            correct: items.filter((x) => x.ok).length,
+            label:
+              cat === 'auth'
+                ? t('Header, Auth & Triage', 'Headers, Auth & Triage')
+                : cat === 'bec'
+                  ? t('BEC, Pagamenti & PEC', 'BEC, Payments & Certified Mail')
+                  : t('Link, IDN & Allegati', 'Links, IDN & Attachments'),
+            slug: cat === 'auth' ? 'authentication' : cat === 'bec' ? 'payments' : 'links-and-spoofing'
+          };
+        })
+        .filter((b) => b.total > 0)
+    : [];
+
+  const simulatedRawHeader =
+    s?.clues &&
+    [
+      `From: ${s.clues.from}`,
+      s.clues.replyTo ? `Reply-To: ${s.clues.replyTo}` : '',
+      s.clues.returnPath ? `Return-Path: ${s.clues.returnPath}` : '',
+      `Authentication-Results: mx.receiver.example; ${s.clues.auth}`
+    ]
+      .filter(Boolean)
+      .join('\n');
+
   return (
     <>
       <header className="intro">
         <h1>Spot the Phish</h1>
         <p>
           {t(
-            'Leggi il caso, scegli come agire e confronta il tuo ragionamento con le evidenze.',
-            'Read the case, choose how to act and compare your reasoning with the evidence.'
+            'Esamina la telemetria del messaggio e il contesto operativo, decidi come agire e verifica il ragionamento forense.',
+            'Inspect message telemetry and operational context, choose how to act and compare your decision against forensic reasoning.'
           )}
         </p>
       </header>
@@ -101,12 +214,15 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
               {v}
             </button>
           ))}
+          <p className="mode-note">{modeNotes[mode]}</p>
           {mode === 'practice' && (
             <label>
               {t('Difficoltà', 'Difficulty')}
               <select value={level} onChange={(e) => restart(mode, +e.target.value)}>
                 {[1, 2, 3].map((n) => (
-                  <option key={n}>{n}</option>
+                  <option key={n} value={n}>
+                    {levelDescriptions[n]}
+                  </option>
                 ))}
               </select>
             </label>
@@ -129,7 +245,50 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                   {picks.slice(6).filter((p, i) => p === pool[i + 6].answer).length}/3
                 </p>
               )}
-              <button onClick={() => restart(mode)}>{t('Ricomincia', 'Restart')}</button>
+              {breakdown.length > 1 && (
+                <ul className="game-breakdown" aria-label={t('Riepilogo per competenza', 'Skill breakdown')}>
+                  {breakdown.map((b) => (
+                    <li key={b.cat}>
+                      <span>{b.label}</span>
+                      <strong>
+                        {b.correct}/{b.total}
+                      </strong>
+                      {b.correct < b.total && <a href={'#guide/' + b.slug}>{t('Ripassa →', 'Review →')}</a>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <details className="game-review">
+                <summary>{t('Rivedi i casi della sessione', 'Review session cases')}</summary>
+                <ul>
+                  {pool.map((item, idx) => {
+                    const ok = picks[idx] === item.answer;
+                    return (
+                      <li key={item.id}>
+                        <span className="review-mark" aria-hidden="true">
+                          {ok ? '✓' : '◇'}
+                        </span>
+                        <div className="review-body">
+                          <strong>{item.title[lang]}</strong>
+                          <span>
+                            {t('Tua risposta', 'Your pick')}: {labels[answers.indexOf(picks[idx])]} ·{' '}
+                            {t('Criterio', 'Criterion')}: {labels[answers.indexOf(item.answer)]}
+                          </span>
+                        </div>
+                        {!ok && item.guideSlug && <a href={'#guide/' + item.guideSlug}>{t('Guida →', 'Guide →')}</a>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+              <div className="actions">
+                <button onClick={() => restart(mode)}>{t('Ricomincia', 'Restart')}</button>
+                {mode === 'practice' && level < 3 && (
+                  <button className="primary" onClick={() => restart('practice', level + 1)}>
+                    {t('Passa al livello ', 'Advance to level ') + (level + 1)} →
+                  </button>
+                )}
+              </div>
             </>
           ) : (
             <>
@@ -144,6 +303,74 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
               <h2 ref={heading} tabIndex={-1}>
                 {s.title[lang]}
               </h2>
+              {s.clues && (
+                <>
+                  <dl
+                    className="game-telemetry"
+                    aria-label={t('Telemetria simulata del messaggio', 'Simulated message telemetry')}
+                  >
+                    <div>
+                      <dt>From</dt>
+                      <dd>
+                        <code>{s.clues.from}</code>
+                      </dd>
+                    </div>
+                    {s.clues.replyTo && (
+                      <div>
+                        <dt>Reply-To</dt>
+                        <dd>
+                          <code>{s.clues.replyTo}</code>
+                        </dd>
+                      </div>
+                    )}
+                    {s.clues.returnPath && (
+                      <div>
+                        <dt>Return-Path</dt>
+                        <dd>
+                          <code>{s.clues.returnPath}</code>
+                        </dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>Auth</dt>
+                      <dd>
+                        <code>{s.clues.auth}</code>
+                      </dd>
+                    </div>
+                    {s.clues.link && (
+                      <div>
+                        <dt>URL</dt>
+                        <dd>
+                          <code>{s.clues.link}</code>
+                        </dd>
+                      </div>
+                    )}
+                    {s.clues.attachment && (
+                      <div>
+                        <dt>{t('Allegato', 'Attachment')}</dt>
+                        <dd>
+                          <code>{s.clues.attachment}</code>
+                        </dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>{t('Contesto', 'Context')}</dt>
+                      <dd>{s.clues.context[lang]}</dd>
+                    </div>
+                  </dl>
+                  <button
+                    type="button"
+                    className="raw-header-toggle"
+                    aria-expanded={showRawHeaders}
+                    onClick={() => setRawHeaderCaseId((id) => (id === s.id ? null : s.id))}
+                  >
+                    {showRawHeaders
+                      ? t('Nascondi header grezzi', 'Hide raw headers')
+                      : t('Mostra header grezzi simulati', 'Show simulated raw headers')}
+                  </button>
+                  {showRawHeaders && simulatedRawHeader && <pre className="game-raw-headers">{simulatedRawHeader}</pre>}
+                </>
+              )}
               <blockquote>{s.observed[lang]}</blockquote>
               {answers.map((a, i) => (
                 <button
@@ -156,11 +383,22 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                   {labels[i]}
                 </button>
               ))}
+              {!picked && (
+                <p className="shortcut-hint">
+                  {t(
+                    'Tasti rapidi: 1 Legittima · 2 Phishing · 3 Verifico altrove',
+                    'Shortcuts: 1 Legitimate · 2 Phishing · 3 Verify elsewhere'
+                  )}
+                </p>
+              )}
               <div role="status">
                 {picked &&
                   (showFeedback ? (
                     <h3>
-                      {t('Risposta motivata', 'Reasoned answer')} · {labels[answers.indexOf(s.answer)]}
+                      {picked === s.answer
+                        ? t('✓ Risposta motivata', '✓ Reasoned answer')
+                        : t('◇ Risposta motivata', '◇ Reasoned answer')}{' '}
+                      · {labels[answers.indexOf(s.answer)]}
                     </h3>
                   ) : (
                     <span className="sr-only">{uiMessages(lang).game.answerRecorded}</span>
@@ -169,13 +407,30 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
               {picked && (
                 <>
                   {showFeedback && (
-                    <>
-                      <p>{s.whyItMatters[lang]}</p>
-                      <p>{s.whatYouCannotConclude[lang]}</p>
-                      <p>
-                        <strong>{s.safeAction[lang]}</strong>
+                    <div className="game-feedback">
+                      <p className="feedback-verdict">
+                        {picked === s.answer
+                          ? t('Valutazione allineata al criterio forense.', 'Decision aligned with forensic criteria.')
+                          : t(
+                              'La tua scelta differiva (' +
+                                labels[answers.indexOf(picked)] +
+                                '): confronta le evidenze qui sotto.',
+                              'Your pick differed (' + labels[answers.indexOf(picked)] + '): review the evidence below.'
+                            )}
                       </p>
-                    </>
+                      <p>
+                        <strong>{t('Perché conta: ', 'Why it matters: ')}</strong>
+                        {s.whyItMatters[lang]}
+                      </p>
+                      <p>
+                        <strong>{t('Limite dell’evidenza: ', 'Evidence limit: ')}</strong>
+                        {s.whatYouCannotConclude[lang]}
+                      </p>
+                      <p>
+                        <strong>{t('Azione sicura: ', 'Safe action: ')}</strong>
+                        {s.safeAction[lang]}
+                      </p>
+                    </div>
                   )}
                   <button
                     className="primary"
@@ -186,6 +441,13 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                   >
                     {index + 1 === pool.length ? t('Vedi risultato', 'View result') : t('Prossimo caso', 'Next case')} →
                   </button>
+                  {showFeedback && s.guideSlug && (
+                    <p className="game-guide-link">
+                      <a href={'#guide/' + s.guideSlug}>
+                        {t('Approfondisci nella guida tecnica →', 'Deep dive in the technical guide →')}
+                      </a>
+                    </p>
+                  )}
                 </>
               )}
             </>

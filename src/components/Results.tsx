@@ -3,11 +3,21 @@ import DOMPurify from 'dompurify';
 import { outcomes, type AnalysisResult, type Language } from '../types';
 import { defang, ips } from '../lib/indicators';
 import { uiMessages } from '../i18n';
-import { lookupDomain } from '../lib/dns';
+import { extractDkimSelector, lookupDomain, lookupSecurityPosture } from '../lib/dns';
+import { domainOf } from '../lib/trustModel';
+import { ruleGuideSlug } from '../rules';
 import { Glossary } from './Glossary';
 import { Report } from './Report';
 
-export function Results({ result: r, lang }: { result: AnalysisResult; lang: Language }) {
+export function Results({
+  result: r,
+  lang,
+  onInspectNested
+}: {
+  result: AnalysisResult;
+  lang: Language;
+  onInspectNested?: (bytes: Uint8Array, name: string) => void;
+}) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const [tab, setTab] = useState('evidence'),
     [html, setHtml] = useState(false),
@@ -16,22 +26,33 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
     >({
       status: 'idle'
     }),
+    [posture, setPosture] = useState<
+      { status: 'idle' | 'loading' | 'error' | 'timeout' } | { status: 'success'; records: string }
+    >({
+      status: 'idle'
+    }),
     [copied, setCopied] = useState('');
   const abort = useRef<AbortController | null>(null);
+  const postureAbort = useRef<AbortController | null>(null);
   useEffect(
     () => () => {
       abort.current?.abort();
       abort.current = null;
+      postureAbort.current?.abort();
+      postureAbort.current = null;
     },
     []
   );
   const dnsMessages = uiMessages(lang).dns;
   const { email: e, coverage: c } = r;
+  const dkimRef = extractDkimSelector(e.headers);
   const indicators = [
     ...new Set(
       [
         e.fromDomain,
-        ...e.links.map((l) => l.host),
+        domainOf(e.replyTo),
+        domainOf(e.returnPath),
+        ...e.links.flatMap((l) => (l.nestedHost ? [l.host, l.nestedHost] : [l.host])),
         ...ips(
           e.headers
             .filter((h) => h.key === 'received')
@@ -82,7 +103,7 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
             [c.hasHtmlBody, t('Corpo HTML', 'HTML body')],
             [c.attachmentsAnalyzed, t('Metadati allegati', 'Attachment metadata')],
             [!!c.extractedLinks, 'URL · ' + c.extractedLinks],
-            [dns.status === 'success', t('Consultazione DNS', 'DNS lookup')]
+            [dns.status === 'success' || posture.status === 'success', t('Consultazione DNS', 'DNS lookup')]
           ].map(([ok, label]) => (
             <li key={String(label)}>
               {ok ? '✔' : '—'} {label}
@@ -117,6 +138,11 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
               <p>
                 {s.rule.limits[lang]} {s.rule.legitimateExplanations[lang].join(' ')}
               </p>
+              <p className="rule-guide-link">
+                <a href={'#guide/' + ruleGuideSlug(s.rule.id)}>
+                  {t('Approfondisci nella guida tecnica →', 'Deep dive in the technical guide →')}
+                </a>
+              </p>
             </details>
           ))}
           <details>
@@ -124,6 +150,18 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
             <p>
               {t('Ricevente', 'Receiver')} · {r.boundary ?? '—'}
             </p>
+            {r.arcContext && (
+              <p className="arc-context-note">
+                <strong>{t('Contesto lista / ARC: ', 'List / ARC context: ')}</strong>
+                {r.arcContext.cvPass && 'ARC-Seal cv=pass'}
+                {r.arcContext.cvPass && r.arcContext.hasListId ? ' · ' : ''}
+                {r.arcContext.hasListId &&
+                  t(
+                    'List-Id presente (possibile modifica legittima del corpo/oggetto).',
+                    'List-Id present (mailing list may legitimately alter body/subject).'
+                  )}
+              </p>
+            )}
             {r.auth.map((a, i) => (
               <p key={i}>
                 <strong>{a.trusted ? t('Ricevente', 'Receiver') : t('Non verificabile', 'Unverified')}</strong>
@@ -131,6 +169,26 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
                 <code>{a.raw}</code>
               </p>
             ))}
+            {r.hops && r.hops.length > 0 && (
+              <>
+                <h3>{t('Percorso di consegna (origine → ricevente)', 'Delivery timeline (origin → receiver)')}</h3>
+                <ol className="hop-timeline">
+                  {r.hops.map((hop, idx) => (
+                    <li key={idx}>
+                      <code>
+                        {hop.from || '—'} → {hop.by || '—'}
+                      </code>
+                      {hop.timestamp && <span className="hop-time">{hop.timestamp}</span>}
+                      {hop.deltaSec !== null && (
+                        <span className="hop-delta">
+                          {hop.deltaSec >= 0 ? `+${hop.deltaSec}s` : `${hop.deltaSec}s`}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
             {e.headers
               .filter(
                 (h) =>
@@ -236,16 +294,34 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
             <p key={i}>
               <code>
                 {defang(l.label)} → {defang(l.target)}
+                {l.nestedHost ? ` [${t('redirect verso', 'redirects to')} ${defang(l.nestedHost)}]` : ''}
               </code>
             </p>
           ))}
+          {e.dangerousUris && e.dangerousUris.length > 0 && (
+            <p>
+              <strong>{t('Schemi URI non HTTP rimossi: ', 'Non-HTTP URI schemes stripped: ')}</strong>
+              <code>{e.dangerousUris.join(', ')}</code>
+            </p>
+          )}
           <h3>{t('Allegati', 'Attachments')}</h3>
           {e.attachments.map((a, i) => (
-            <p key={i}>
-              {a.name} · {a.size} B · {a.type} · {a.signature} {a.flags.join(', ')}
-              <br />
-              <code>{a.sha256}</code>
-            </p>
+            <div className="attachment-row" key={i}>
+              <p>
+                {a.name ||
+                  (a.type.toLowerCase() === 'message/rfc822'
+                    ? 'nested-message.eml'
+                    : t('allegato senza nome', 'unnamed attachment'))}{' '}
+                · {a.size} B · {a.type} · {a.signature} {a.flags.join(', ')}
+                <br />
+                <code>{a.sha256}</code>
+              </p>
+              {a.nestedEmail && onInspectNested && (
+                <button type="button" onClick={() => onInspectNested(a.nestedEmail!, a.name || 'nested.eml')}>
+                  {t('Analizza messaggio annidato →', 'Inspect nested message →')}
+                </button>
+              )}
+            </div>
           ))}
           <h3>DNS over HTTPS</h3>
           <p>
@@ -254,30 +330,58 @@ export function Results({ result: r, lang }: { result: AnalysisResult; lang: Lan
               'On request, Google DNS receives the sender domain and your IP. Today’s records do not establish what was published at delivery.'
             )}
           </p>
-          <button
-            disabled={!e.fromDomain || dns.status === 'loading'}
-            onClick={async () => {
-              abort.current?.abort();
-              const ctl = new AbortController();
-              abort.current = ctl;
-              setDns({ status: 'loading' });
-              const timeout = setTimeout(() => {
-                ctl.abort();
-                if (abort.current === ctl) setDns({ status: 'timeout' });
-              }, 8000);
-              try {
-                const value = await lookupDomain(e.fromDomain, ctl.signal);
-                if (!ctl.signal.aborted) setDns({ status: 'success', records: value });
-              } catch {
-                if (!ctl.signal.aborted) setDns({ status: 'error' });
-              } finally {
-                clearTimeout(timeout);
-              }
-            }}
-          >
-            {t('Consulta DNS per ', 'Look up DNS for ') + defang(e.fromDomain)}
-          </button>
+          <div className="actions">
+            <button
+              disabled={!e.fromDomain || dns.status === 'loading'}
+              onClick={async () => {
+                abort.current?.abort();
+                const ctl = new AbortController();
+                abort.current = ctl;
+                setDns({ status: 'loading' });
+                const timeout = setTimeout(() => {
+                  ctl.abort();
+                  if (abort.current === ctl) setDns({ status: 'timeout' });
+                }, 8000);
+                try {
+                  const value = await lookupDomain(e.fromDomain, ctl.signal);
+                  if (!ctl.signal.aborted) setDns({ status: 'success', records: value });
+                } catch {
+                  if (!ctl.signal.aborted) setDns({ status: 'error' });
+                } finally {
+                  clearTimeout(timeout);
+                }
+              }}
+            >
+              {t('Consulta DNS per ', 'Look up DNS for ') + defang(e.fromDomain)}
+            </button>
+            <button
+              disabled={!e.fromDomain || posture.status === 'loading'}
+              onClick={async () => {
+                postureAbort.current?.abort();
+                const ctl = new AbortController();
+                postureAbort.current = ctl;
+                setPosture({ status: 'loading' });
+                const timeout = setTimeout(() => {
+                  ctl.abort();
+                  if (postureAbort.current === ctl) setPosture({ status: 'timeout' });
+                }, 8000);
+                try {
+                  const value = await lookupSecurityPosture(e.fromDomain, ctl.signal, dkimRef);
+                  if (!ctl.signal.aborted) setPosture({ status: 'success', records: value });
+                } catch {
+                  if (!ctl.signal.aborted) setPosture({ status: 'error' });
+                } finally {
+                  clearTimeout(timeout);
+                }
+              }}
+            >
+              {t('Verifica MX · MTA-STS · BIMI · DKIM', 'Check MX · MTA-STS · BIMI · DKIM')}
+            </button>
+          </div>
           <pre role="status">{dns.status === 'success' ? dns.records : dnsMessages[dns.status]}</pre>
+          {posture.status !== 'idle' && (
+            <pre>{posture.status === 'success' ? posture.records : dnsMessages[posture.status]}</pre>
+          )}
         </section>
       )}
       <Report result={r} lang={lang} active={tab === 'report'} />

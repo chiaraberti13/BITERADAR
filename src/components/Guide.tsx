@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Language } from '../types';
 import guides from '../content/guides.json';
 import { ArrowLeftIcon, ExternalIcon, SearchIcon } from './icons';
@@ -35,13 +36,21 @@ function PrivacyPage({ it }: { it: boolean }) {
 
 export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; privacy: boolean; path?: string }) {
   const it = lang === 'it';
+  const [levelFilter, setLevelFilter] = useState<'all' | Level>('all');
+
   if (privacy) return <PrivacyPage it={it} />;
 
   const slug = path.startsWith('guide/') ? path.slice(6).replace(/\/+$/, '') : '';
   const selected = guides.find((g) => g.slug === slug);
 
+  const curriculum = [...guides].sort((a, b) => order[a.level as Level] - order[b.level as Level]);
+
   if (selected) {
     const level = selected.level as Level;
+    const pos = curriculum.findIndex((g) => g.slug === selected.slug);
+    const prevGuide = pos > 0 ? curriculum[pos - 1] : null;
+    const nextGuide = pos >= 0 && pos < curriculum.length - 1 ? curriculum[pos + 1] : null;
+
     return (
       <article className="guide-article">
         <p>
@@ -51,10 +60,28 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           </a>
         </p>
         <header className="intro">
-          <p className={'level-badge level-' + level}>{levelLabel[level][lang]}</p>
+          <p className={'level-badge level-' + level}>
+            {levelLabel[level][lang]} · {selected.readingTime[lang]}
+          </p>
+          <p className="guide-audience">{selected.audience[lang]}</p>
           <h1>{selected.title[lang]}</h1>
           <p className="lead">{selected.goal[lang]}</p>
         </header>
+
+        {selected.keyTerms && selected.keyTerms.length > 0 && (
+          <section className="card" aria-labelledby="key-terms-heading">
+            <h2 id="key-terms-heading">{it ? 'Concetti chiave' : 'Key concepts'}</h2>
+            <dl className="guide-terms">
+              {selected.keyTerms.map((item) => (
+                <div className="guide-term-card" key={item.term}>
+                  <dt>{item.term}</dt>
+                  <dd>{item.def[lang]}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         <section className="card">
           <h2>{it ? 'Passo per passo' : 'Step by step'}</h2>
           <ol className="steps steps-stack">
@@ -63,35 +90,122 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                 <span className="step-n" aria-hidden="true">
                   {i + 1}
                 </span>
-                <p>{section[lang]}</p>
+                <div className="guide-step-body">
+                  <h3 className="guide-step-title">{section.heading[lang]}</h3>
+                  <p>{section[lang]}</p>
+                  {section.pro && <p className="guide-pro">{section.pro[lang]}</p>}
+                </div>
               </li>
             ))}
           </ol>
+        </section>
+
+        {selected.myths && selected.myths.length > 0 && (
+          <section className="card" aria-labelledby="myths-heading">
+            <h2 id="myths-heading">{it ? 'Errori comuni e falsi miti' : 'Common myths vs reality'}</h2>
+            <div className="guide-myths">
+              {selected.myths.map((m, idx) => (
+                <div className="guide-myth-item" key={idx}>
+                  <p className="myth-claim">{m.myth[lang]}</p>
+                  <p className="myth-reality">{m.reality[lang]}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="card" aria-labelledby="checklist-heading">
+          {selected.checklist && selected.checklist[lang].length > 0 && (
+            <>
+              <h2 id="checklist-heading">{it ? 'Checklist operativa rapida' : 'Quick verification checklist'}</h2>
+              <ul className="guide-checklist">
+                {selected.checklist[lang].map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </>
+          )}
           <p className="guide-meta">
             <a className="guide-source" href={selected.source} rel="noreferrer">
               <ExternalIcon className="icon" />
-              {it ? 'Fonte ufficiale' : 'Authoritative source'}
+              {selected.sourceLabel || (it ? 'Fonte ufficiale' : 'Authoritative source')}
             </a>
             <a className="guide-cta" href="#analyzer">
               <SearchIcon className="icon" />
               {it ? 'Apri l’analizzatore' : 'Open the analyzer'}
             </a>
+            <a className="guide-cta" href="#game">
+              {it ? 'Allenati in Spot the Phish →' : 'Practice in Spot the Phish →'}
+            </a>
           </p>
+          {(prevGuide || nextGuide) && (
+            <nav className="guide-pager" aria-label={it ? 'Percorso tra le guide' : 'Guide navigation'}>
+              {prevGuide ? (
+                <a href={'#guide/' + prevGuide.slug}>← {prevGuide.title[lang]}</a>
+              ) : (
+                <span aria-hidden="true" />
+              )}
+              {nextGuide && <a href={'#guide/' + nextGuide.slug}>{nextGuide.title[lang]} →</a>}
+            </nav>
+          )}
         </section>
       </article>
     );
   }
 
-  const ordered = [...guides].sort((a, b) => order[a.level as Level] - order[b.level as Level]);
+  const ordered = curriculum.filter((g) => levelFilter === 'all' || g.level === levelFilter);
+
+  const counts = {
+    all: guides.length,
+    base: guides.filter((g) => g.level === 'base').length,
+    intermediate: guides.filter((g) => g.level === 'intermediate').length,
+    advanced: guides.filter((g) => g.level === 'advanced').length
+  };
+
+  const pillars = [
+    {
+      title: it ? 'Isolamento e parsing sicuro' : 'Isolation and safe parsing',
+      body: it
+        ? 'Parsing .eml e .msg eseguito in un Web Worker con timeout; anteprima HTML sanificata da DOMPurify dentro iframe sandbox privo di script o rete.'
+        : 'EML and MSG parsing runs inside a dedicated Web Worker with timeout; HTML previews are sanitized via DOMPurify inside a networkless sandboxed iframe.'
+    },
+    {
+      title: it ? 'Modello di fiducia trasparente' : 'Transparent trust boundary',
+      body: it
+        ? 'Gli header Authentication-Results valgono come verificati solo al confine di ricezione; nessun verdetto “verde”, perché l’autenticazione tecnica non garantisce l’intento.'
+        : 'Authentication-Results count as verified only at the receiving trust boundary; no “green light” verdict, because protocol compliance never guarantees intent.'
+    },
+    {
+      title: it ? 'Standard aperti e zero telemetria' : 'Open standards and zero telemetry',
+      body: it
+        ? 'Allineamento organizzativo via Public Suffix List, rilevazione omografi Unicode UTR #39, hashing SHA-256 locale e redazione automatica di PII prima dell’esportazione.'
+        : 'Organizational alignment via Public Suffix List, Unicode UTR #39 homograph checks, local SHA-256 hashing and automatic PII redaction prior to export.'
+    }
+  ];
+
   return (
     <>
       <header className="intro">
         <h1>{it ? 'Guida all’analisi' : 'Analysis guide'}</h1>
         <p className="lead">
           {it
-            ? 'Tre percorsi dal livello base a quello avanzato per imparare a leggere un’email con metodo. Ogni guida parte da un obiettivo concreto e rimanda a una fonte ufficiale.'
-            : 'Three paths from beginner to advanced to learn how to read an email methodically. Each guide starts from a concrete goal and links to an authoritative source.'}
+            ? 'Dodici percorsi progressivi (4 per livello: Base, Intermedio e Avanzato) pensati per chi parte da zero e arricchiti con note tecniche, falsi miti e checklist operative per analisti SOC, DFIR e sviluppatori.'
+            : 'Twelve progressive paths (4 per level: Beginner, Intermediate and Advanced) designed for newcomers and packed with technical notes, debunked myths and checklists for SOC, DFIR and engineering practitioners.'}
         </p>
+        <div className="guide-filters" role="group" aria-label={it ? 'Filtra per livello' : 'Filter by level'}>
+          {(
+            [
+              ['all', `${it ? 'Tutti i percorsi' : 'All paths'} (${counts.all})`],
+              ['base', `${levelLabel.base[lang]} (${counts.base})`],
+              ['intermediate', `${levelLabel.intermediate[lang]} (${counts.intermediate})`],
+              ['advanced', `${levelLabel.advanced[lang]} (${counts.advanced})`]
+            ] as const
+          ).map(([key, label]) => (
+            <button key={key} aria-pressed={levelFilter === key} onClick={() => setLevelFilter(key)}>
+              {label}
+            </button>
+          ))}
+        </div>
       </header>
       <ol className="guide-list">
         {ordered.map((guide) => {
@@ -99,9 +213,12 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           return (
             <li key={guide.slug}>
               <a className="card guide-card" href={'#guide/' + guide.slug}>
-                <span className={'level-badge level-' + level}>{levelLabel[level][lang]}</span>
+                <span className={'level-badge level-' + level}>
+                  {levelLabel[level][lang]} · {guide.readingTime[lang]}
+                </span>
                 <span className="guide-card-title">{guide.title[lang]}</span>
                 <span className="guide-goal">{guide.goal[lang]}</span>
+                <span className="guide-audience">{guide.audience[lang]}</span>
                 <span className="guide-more">
                   {it ? 'Leggi la guida' : 'Read the guide'}
                   <ArrowLeftIcon className="icon flip" />
@@ -111,6 +228,24 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           );
         })}
       </ol>
+      <section className="card guide-arch" aria-labelledby="arch-heading">
+        <h2 id="arch-heading">
+          {it ? 'Architettura tecnica e principi forensi' : 'Technical architecture & forensic principles'}
+        </h2>
+        <p>
+          {it
+            ? 'BiteRadar è progettato come laboratorio didattico e strumento di triage deterministico: nessuna euristica opaca, nessuna AI esterna, ogni regola espone evidenza, limiti e spiegazioni legittime.'
+            : 'BiteRadar is engineered as a deterministic triage assistant and learning lab: no black-box scoring, no external AI, and every rule surfaces evidence, limits and benign explanations.'}
+        </p>
+        <div className="arch-grid">
+          {pillars.map((item) => (
+            <div className="arch-item" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

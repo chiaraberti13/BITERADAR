@@ -45,12 +45,12 @@ flowchart TD
 
 ## Features
 
-- **Trust model** — Only the `Authentication-Results` added by the _trusted recipient_ count; everything below the trust boundary is marked _"reported, not verifiable"_. Conflicting authentication headers are flagged as a possible forgery. Based on [RFC 8601](https://www.rfc-editor.org/rfc/rfc8601) and [RFC 8617](https://www.rfc-editor.org/rfc/rfc8617) (ARC).
-- **Four outcomes + analysis coverage** — 🔴 strong risk signals · 🟠 suspicious, verify · ⚪ no obvious signals detected · ❔ insufficient data. Each outcome has an icon, a text label and a plain-language summary, so meaning never relies on colour alone. A coverage panel always states what was and was not analysed.
-- **Deterministic, versioned rule engine** — Each rule documents _evidence → interpretation → severity → evidence quality → limits → legitimate explanations_. Correlation groups prevent related signals from stacking; the score is never shown as a probability or percentage. Includes the **BEC rule** (corporate display name + free provider).
+- **Trust model & hop timeline** — Only the `Authentication-Results` added by the _trusted recipient_ count; everything below the trust boundary is marked _"reported, not verifiable"_. Conflicting authentication headers, backward `Received` hop timestamps, and `ARC` / `List-Id` context are surfaced explicitly. Based on [RFC 8601](https://www.rfc-editor.org/rfc/rfc8601) and [RFC 8617](https://www.rfc-editor.org/rfc/rfc8617) (ARC).
+- **Four outcomes + analysis coverage** — Strong risk signals · Suspicious elements to verify · No obvious signals detected · Insufficient data. Each outcome uses a distinct geometric indicator, text label and plain-language summary, so meaning never relies on colour alone. A coverage panel always states what was and was not analysed.
+- **Deterministic, versioned rule engine (`1.1.0`)** — Each rule documents _evidence → interpretation → severity → evidence quality → limits → legitimate explanations_. Covers BEC impersonation, invisible Unicode/bidi overrides, ASCII typosquatting, IDN Punycode, open-redirect URLs, dangerous URI schemes, attachment container/PDF/HTML-smuggling markers, and nested `.eml`/`.msg` re-analysis.
 - **Hostile-content isolation** — Text view by default; HTML, when opened, is sanitised and rendered inside an `<iframe sandbox="">` with its own strict CSP and no external resources; parsing runs in a **Web Worker** with resource limits.
-- **Privacy by design, enforced** — No upload, no persistence. The only network requests are listed in the privacy page and enforced by the app CSP (`connect-src`). Reports get a mandatory preview with automatic + manual redaction before export.
-- **Bilingual (IT/EN) and accessible** — Keyboard navigation, live announcements and `prefers-reduced-motion`. See [accessibility testing and limitations](ACCESSIBILITY.md).
+- **Privacy by design, enforced** — No upload, no persistence. Optional DNS-over-HTTPS queries (SPF, DMARC, and extended MX/MTA-STS/BIMI/DKIM posture check) run only on explicit click and are enforced by CSP (`connect-src`). Reports include automatic + manual redaction before Markdown, HTML, PDF, or `IOC JSON` export.
+- **Progressive training & bilingual UX (IT/EN)** — 12 in-app guides (4 per level: beginner, intermediate, advanced), telemetry-rich Spot the Phish scenarios with raw-header inspection and competency breakdown, and a 3-step Trainer workshop with 3 sector packs and guided builder. Keyboard-accessible with `prefers-reduced-motion`; see [accessibility testing and limitations](ACCESSIBILITY.md).
 
 ## Tech stack
 
@@ -88,18 +88,18 @@ Rules and scenarios are kept as **data**, separate from logic and UI: adding a s
 
 ## Getting started
 
-Requires Node.js 24 LTS (see `.nvmrc`) and npm.
+Requires Node.js 22+ LTS (see `.nvmrc`) and npm.
 
 ```bash
 npm ci            # install the exact versions from package-lock.json
-npm run dev       # start on loopback only: http://127.0.0.1:3000
-npm run build     # production build
+npm run dev       # start on loopback / preview host: http://127.0.0.1:3000
+npm run build     # production build + static guide pages + offline service worker
 npm test          # run the test suite (Vitest)
 npm run typecheck # TypeScript type-check
 npm run lint      # ESLint
 ```
 
-**Stable version 1.0.0.** Local analysis, Markdown/HTML reports and print to PDF, 24 scenarios, the UTC challenge, offline mode and the trainer workshop are available. Build the Thunderbird package with `npm run package:thunderbird`.
+**Stable release v1.0.0** (current `main` includes unreleased v1.1.0+ forensic engine, 12-guide hub, and workshop upgrades). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 24 scenarios, the UTC challenge, offline mode and the trainer workshop are available. Build the Thunderbird package with `npm run package:thunderbird`.
 
 ## Ethics & safe use
 

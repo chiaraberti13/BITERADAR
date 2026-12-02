@@ -37,6 +37,7 @@ export interface Link {
   label: string;
   host: string;
   mismatch: boolean;
+  nestedHost?: string;
 }
 export interface AttachmentInfo {
   name: string;
@@ -45,6 +46,14 @@ export interface AttachmentInfo {
   size: number;
   sha256: string;
   flags: string[];
+  nestedEmail?: Uint8Array;
+}
+export interface ReceivedHop {
+  from: string;
+  by: string;
+  timestamp: string;
+  epochMs: number | null;
+  deltaSec: number | null;
 }
 export interface ParsedEmail {
   headers: Header[];
@@ -58,6 +67,7 @@ export interface ParsedEmail {
   textBody: string;
   safeHtml: string;
   links: Link[];
+  dangerousUris?: string[];
   attachments: AttachmentInfo[];
 }
 export interface AuthMethod {
@@ -79,6 +89,8 @@ export interface AnalysisResult {
   email: ParsedEmail;
   auth: AuthRecord[];
   boundary: string | null;
+  hops?: ReceivedHop[];
+  arcContext?: { hasListId: boolean; cvPass: boolean };
 }
 export const outcomes: Record<Outcome, Localized> = {
   'strong-risk': bi('Segnali forti di rischio', 'Strong risk signals'),

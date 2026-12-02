@@ -5,8 +5,11 @@ import { examples } from '../content/examples';
 import { asMarkdown, reportText, asHtml } from '../report';
 import { dailyScenario, SCENARIOS } from '../content/dailyChallenge';
 import { ips } from './indicators';
-import { lookalike } from './lookalike';
+import { asciiLookalike, hasInvisibleUnicode, lookalike } from './lookalike';
 import { inspectFile } from '../worker/attachments';
+import { iocJson } from '../report';
+import { RULES, ruleGuideSlug } from '../rules';
+import guides from '../content/guides.json';
 const trace = 'Received: from relay.example by mx.google.com; Wed, 4 Mar 2026 12:00:00 +0000';
 const auth = 'Authentication-Results: mx.google.com; ';
 const from = 'From: desk@riva.example';
@@ -175,6 +178,10 @@ it('redacts and quotes reports', async () => {
   expect(text).not.toMatch(/learner@|192\.168|key=secret/);
   expect(asMarkdown(text)).toMatch(/^ {4}/);
   expect(asHtml('<article>', 'it')).toContain('&lt;article&gt;');
+  const json = JSON.parse(iocJson(r));
+  expect(json.engineVersion).toBe(r.engineVersion);
+  expect(json.links[0].target).toContain('[REDACTED]');
+  expect(json.links[0].target).not.toContain('key=secret');
 });
 it('limits input and rejects a truncated MSG', async () => {
   await expect(parse(new ArrayBuffer(513), 'msg')).rejects.toThrow();
@@ -186,9 +193,86 @@ it('daily UTC and factual indicators', () => {
   expect(ips('192.0.2.1 [IPv6:2001:db8::1] 999.2.3.4')).toEqual(['192.0.2.1', '2001:db8::1']);
   expect(lookalike('ordinary.example')).toBe('');
   expect(lookalike('xn--80ak6aa92e.example')).toBeTruthy();
+  expect(asciiLookalike('fornltore.example', 'fornitore.example')).toContain('≈');
+  expect(asciiLookalike('news.example', 'riva.example')).toBe('');
+  expect(hasInvisibleUnicode('Amministrazione\u200B')).toBe(true);
 });
-it('attachment metadata only', async () => {
-  const a = await inspectFile('note.txt', 'text/plain', new TextEncoder().encode('%PDF-1.7 /EmbeddedFile'));
+it('detects typosquatting, invisible display names, and Received timestamp anomalies', async () => {
+  const typo = await run(
+    message(
+      pass.replaceAll('riva.example', 'fornitore.example'),
+      trace,
+      'From: cassa@fornitore.example',
+      'Reply-To: cassa@fornltore.example'
+    )
+  );
+  expect(typo.outcome).toBe('suspicious');
+  expect(typo.signals.map((s) => s.rule.id)).toContain('link.typosquat');
+
+  const bidi = await run(message(pass, trace, 'From: "Dir\u202Eezione" <desk@riva.example>'));
+  expect(bidi.signals.map((s) => s.rule.id)).toContain('identity.invisible');
+
+  const jump = await run(
+    message(
+      pass,
+      'Received: from hop2.example by mx.google.com; Wed, 4 Mar 2026 11:00:00 +0000',
+      'Received: from origin.example by hop2.example; Wed, 4 Mar 2026 12:00:00 +0000',
+      from
+    )
+  );
+  expect(jump.signals.map((s) => s.rule.id)).toContain('trace.timestamp');
+  expect(jump.hops).toHaveLength(2);
+  expect(jump.hops![1].deltaSec).toBe(-3600);
+});
+it('attachment metadata and modern smuggling/container flags', async () => {
+  const a = await inspectFile('note.txt', 'text/plain', new TextEncoder().encode('%PDF-1.7 /EmbeddedFile /OpenAction'));
   expect(a.flags).toContain('PDF /EmbeddedFile');
+  expect(a.flags).toContain('PDF /OpenAction');
   expect(a.sha256).toHaveLength(64);
+
+  const htmlSmug = await inspectFile(
+    'fattura.pdf.html',
+    'text/html',
+    new TextEncoder().encode(
+      '<!doctype html><script>const b = atob("QUJD"); URL.createObjectURL(new Blob([b]));</script>'
+    )
+  );
+  expect(htmlSmug.signature).toBe('HTML');
+  expect(htmlSmug.flags).toContain('double extension');
+  expect(htmlSmug.flags).toContain('HTML/SVG smuggling');
+
+  const encZip = await inspectFile(
+    'archivio.zip',
+    'application/zip',
+    new Uint8Array([80, 75, 3, 4, 20, 0, 1, 0, 8, 0])
+  );
+  expect(encZip.flags).toContain('encrypted ZIP');
+  expect(ruleGuideSlug('attachment.flags')).toBe('attachment-and-container-analysis');
+
+  const validSlugs = new Set(guides.map((g) => g.slug));
+  expect(guides).toHaveLength(12);
+  for (const r of RULES) {
+    expect(validSlugs.has(ruleGuideSlug(r.id))).toBe(true);
+  }
+  expect(validSlugs.has(ruleGuideSlug('unknown.rule'))).toBe(true);
+
+  const commentedBoundary = await run(
+    message('Authentication-Results: mx.google.com (edge-01); dmarc=fail header.from=riva.example', trace, from)
+  );
+  expect(commentedBoundary.boundary).toBe('mx.google.com');
+  expect(commentedBoundary.outcome).toBe('strong-risk');
+
+  const protonBec = await run(
+    message(pass.replace(/riva\.example/g, 'proton.me'), trace, 'From: "Direttore Finanziario" <dir@proton.me>')
+  );
+  expect(protonBec.outcome).toBe('suspicious');
+  expect(protonBec.signals.map((s) => s.rule.id)).toContain('identity.role');
+
+  const svgSmug = await inspectFile(
+    'fattura.svg',
+    'image/svg+xml',
+    new TextEncoder().encode('<svg onload="fetch(\'https://bad.example\')"><foreignObject></foreignObject></svg>')
+  );
+  expect(svgSmug.signature).toBe('SVG');
+  expect(svgSmug.flags).toContain('HTML/SVG smuggling');
 });

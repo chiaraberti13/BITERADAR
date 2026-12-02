@@ -3,7 +3,7 @@ import { expect, it, vi, afterEach } from 'vitest';
 import { parse } from './parse';
 import { readContent } from './html';
 import { analyze } from '../lib/scoring';
-import { lookupDomain } from '../lib/dns';
+import { extractDkimSelector, lookupDomain, lookupSecurityPosture } from '../lib/dns';
 
 it('reads equivalent EML and compound Outlook fixtures, including a small-stream attachment', async () => {
   const fixture = (name: string) => readFile(new URL('../../tests/corpus/' + name, import.meta.url));
@@ -49,6 +49,15 @@ it('collects visible URLs from both MIME alternatives without duplicating shared
   expect(content.textBody).toBe(plain);
   expect(content.links.map((link) => link.host)).toEqual(['plain.example', 'shared.example', 'html.example']);
 });
+it('extracts nested open-redirect targets and detects dangerous URI schemes statically', () => {
+  const content = readContent(
+    '<a href="https://trusted.example/go?next=https://evil.example/login">Vai</a><a href="javascript:alert(1)">Click</a>',
+    ''
+  );
+  expect(content.links[0].nestedHost).toBe('evil.example');
+  expect(content.dangerousUris).toContain('javascript:');
+  expect(content.safeHtml).not.toContain('javascript:');
+});
 afterEach(() => vi.unstubAllGlobals());
 it('sends only the selected domain to the resolver and filters DNS replies', async () => {
   const request = vi.fn().mockResolvedValue({
@@ -69,4 +78,36 @@ it('sends only the selected domain to the resolver and filters DNS replies', asy
   ]);
   await expect(lookupDomain('learner@riva.example', new AbortController().signal)).rejects.toThrow();
   expect(request).toHaveBeenCalledTimes(2);
+});
+it('parses DKIM selectors and queries MX/MTA-STS/BIMI/DKIM posture via DoH', async () => {
+  const sel = extractDkimSelector([{ key: 'dkim-signature', value: 'v=1; a=rsa-sha256; d=riva.example; s=s1;' }]);
+  expect(sel).toEqual({ selector: 's1', domain: 'riva.example' });
+  const request = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      Status: 0,
+      Answer: [
+        { type: 15, data: '10 mx.riva.example.' },
+        { type: 16, data: '"v=STSv1; id=2026"' },
+        { type: 16, data: '"v=BIMI1; l=https://riva.example/logo.svg"' },
+        { type: 16, data: '"v=DKIM1; k=rsa; p=MIIBIjAN"' }
+      ]
+    })
+  });
+  vi.stubGlobal('fetch', request);
+  const res = await lookupSecurityPosture('riva.example', new AbortController().signal, sel);
+  expect(res).toContain('MX · 10 mx.riva.example.');
+  expect(res).toContain('MTA-STS · "v=STSv1; id=2026"');
+  expect(res).toContain('BIMI · "v=BIMI1');
+  expect(res).toContain('DKIM Key · s1._domainkey.riva.example: present');
+
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ Status: 0, Answer: [{ type: 16, data: '"v=DKIM1; p="' }] })
+    })
+  );
+  const revoked = await lookupSecurityPosture('riva.example', new AbortController().signal, sel);
+  expect(revoked).toContain('REVOKED (empty p=)');
 });

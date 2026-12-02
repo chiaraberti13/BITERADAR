@@ -8,9 +8,8 @@
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
-  "packageManager": "npm@11.19.0",
   "scripts": {
-    "dev": "vite --port=3000 --host=127.0.0.1",
+    "dev": "vite --host 0.0.0.0 --port 3000",
     "dev:network": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build && node scripts/guides.mjs && node scripts/offline.mjs",
     "preview": "vite preview",
@@ -28,6 +27,9 @@
     "test:lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
     "dompurify": "^3.5.0",
     "htmlparser2": "^12.0.0",
     "postal-mime": "^2.4.4",

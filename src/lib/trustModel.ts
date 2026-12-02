@@ -1,4 +1,4 @@
-import type { AuthMethod, AuthRecord, ParsedEmail } from '../types';
+import type { AuthMethod, AuthRecord, Header, ParsedEmail, ReceivedHop } from '../types';
 
 export function domainOf(address: string): string {
   return (address.trim().match(/@([a-z0-9.-]+)>?$/i)?.[1] ?? '').toLowerCase();
@@ -10,11 +10,19 @@ function hostClause(value: string, clause: 'from' | 'by') {
   if (/[()]/.test(trace)) return '';
   return trace.match(new RegExp('(?:^|\\s)' + clause + '\\s+([a-z0-9.-]+)(?=\\s|$)', 'i'))?.[1]?.toLowerCase() ?? '';
 }
+
 function family(host: string) {
   if (host === 'mx.google.com') return 'google';
   if (/^(?:[a-z0-9-]+\.)+protection\.outlook\.com$/.test(host)) return 'outlook';
+  if (/^(?:[a-z0-9-]+\.)*messagingengine\.com$/.test(host)) return 'fastmail';
+  if (/^(?:[a-z0-9-]+\.)*(?:icloud\.com|me\.com)$/.test(host) && host.includes('mail')) return 'icloud';
+  if (/^(?:[a-z0-9-]+\.)*proton(?:mail)?\.ch$/.test(host)) return 'proton';
+  if (/^(?:[a-z0-9-]+\.)*yahoodns\.net$/.test(host)) return 'yahoo';
+  if (/^(?:[a-z0-9-]+\.)*(?:aruba\.it|pec\.it|legalmail\.it)$/.test(host) && /mx|pec|relay|mail/.test(host))
+    return 'pec';
   return '';
 }
+
 // Delimiters inside comments or quoted values have no structural meaning.
 function bareResults(value: string) {
   let out = '',
@@ -49,6 +57,7 @@ function bareResults(value: string) {
   }
   return depth || quoted || escaped ? '' : out;
 }
+
 function parseMethods(value: string): AuthMethod[] {
   return bareResults(value)
     .split(';')
@@ -72,6 +81,35 @@ function parseMethods(value: string): AuthMethod[] {
       ];
     });
 }
+
+export function parseReceivedHops(headers: Pick<Header, 'key' | 'value'>[]): ReceivedHop[] {
+  const rawHops = headers
+    .filter((h) => h.key === 'received')
+    .map((h) => {
+      const from = hostClause(h.value, 'from');
+      const by = hostClause(h.value, 'by');
+      const semi = h.value.lastIndexOf(';');
+      const timestamp = semi >= 0 ? h.value.slice(semi + 1).trim() : '';
+      const parsed = timestamp ? Date.parse(timestamp) : NaN;
+      return {
+        from,
+        by,
+        timestamp,
+        epochMs: Number.isFinite(parsed) ? parsed : null
+      };
+    })
+    .reverse(); // Bottom-to-top: origin relay -> final receiving MX
+
+  return rawHops.map((hop, idx) => {
+    const prev = idx > 0 ? rawHops[idx - 1] : null;
+    const deltaSec =
+      hop.epochMs !== null && prev?.epochMs !== null && prev !== null
+        ? Math.round((hop.epochMs - prev.epochMs) / 1000)
+        : null;
+    return { ...hop, deltaSec };
+  });
+}
+
 export function identifyTrustBoundary(email: Pick<ParsedEmail, 'headers'>, receiver = '') {
   const headers = email.headers;
   const first = headers.findIndex((h) => h.key === 'received');
@@ -94,7 +132,7 @@ export function identifyTrustBoundary(email: Pick<ParsedEmail, 'headers'>, recei
   }
   const records: AuthRecord[] = headers.flatMap((h, i) => {
     if (h.key !== 'authentication-results') return [];
-    const service = /^([a-z0-9.-]+)\s*(?:1\s*)?;/i.exec(h.value)?.[1].toLowerCase() ?? '';
+    const service = /^([a-z0-9.-]+)\s*(?:\([^)]*\)\s*)?(?:1\s*)?;/i.exec(h.value)?.[1].toLowerCase() ?? '';
     return [{ service, trusted: i < boundary && belongs(service), methods: parseMethods(h.value), raw: h.value }];
   });
   return {

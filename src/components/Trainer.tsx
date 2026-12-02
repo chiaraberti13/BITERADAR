@@ -1,8 +1,10 @@
-import { useState } from 'react';
-import { SCENARIOS, type Scenario } from '../content/dailyChallenge';
+import { useMemo, useRef, useState } from 'react';
+import { SCENARIOS, type GameAnswer, type Level, type Scenario } from '../content/dailyChallenge';
 import type { Language } from '../types';
 import { download } from '../report/download';
 import { collections, validSet } from '../content/collections';
+import guides from '../content/guides.json';
+
 export function Trainer({
   lang,
   custom,
@@ -12,50 +14,408 @@ export function Trainer({
   custom: Scenario[];
   onSave: (s: Scenario[]) => void;
 }) {
-  const it = lang === 'it',
-    [draft, setDraft] = useState(() => JSON.stringify(custom.length ? custom : [SCENARIOS[0]], null, 2)),
-    [feedback, setFeedback] = useState('');
+  const it = lang === 'it';
+  const [draft, setDraft] = useState(() => JSON.stringify(custom.length ? custom : [SCENARIOS[0]], null, 2));
+  const [feedback, setFeedback] = useState('');
+  const filePicker = useRef<HTMLInputElement>(null);
+
+  // Guided scenario builder state (for non-technical trainers and workshop facilitators)
+  const [newTitleIt, setNewTitleIt] = useState('');
+  const [newTitleEn, setNewTitleEn] = useState('');
+  const [newLevel, setNewLevel] = useState<Level>(2);
+  const [newAnswer, setNewAnswer] = useState<GameAnswer>('verify-elsewhere');
+  const [newObsIt, setNewObsIt] = useState('');
+  const [newObsEn, setNewObsEn] = useState('');
+  const [newWhyIt, setNewWhyIt] = useState('');
+  const [newWhyEn, setNewWhyEn] = useState('');
+  const [newActIt, setNewActIt] = useState('');
+  const [newActEn, setNewActEn] = useState('');
+  const [newFrom, setNewFrom] = useState('');
+  const [newAuth, setNewAuth] = useState('');
+  const [newLink, setNewLink] = useState('');
+  const [newGuideSlug, setNewGuideSlug] = useState('forensic-triage');
+
+  const parsedSet = useMemo(() => {
+    try {
+      const data: unknown = JSON.parse(draft);
+      return validSet(data) ? data : null;
+    } catch {
+      return null;
+    }
+  }, [draft]);
+
   function apply() {
     try {
       const data: unknown = JSON.parse(draft);
       if (!validSet(data)) throw Error();
       onSave(data);
-      setFeedback(it ? 'Set pronto nel gioco.' : 'Set ready in the game.');
+      setFeedback(
+        it
+          ? `Set applicato (${data.length} casi). Apri Spot the Phish e scegli “Set del formatore”.`
+          : `Set applied (${data.length} cases). Open Spot the Phish and pick “Trainer set”.`
+      );
     } catch {
       setFeedback(
         it
-          ? 'Controlla i campi bilingui, i livelli e gli identificativi univoci.'
-          : 'Check bilingual fields, levels and unique IDs.'
+          ? 'Controlla i campi bilingui (it/en), i livelli (1–3) e gli identificativi univoci.'
+          : 'Check bilingual fields (it/en), levels (1–3) and unique IDs.'
       );
     }
   }
+
+  function addGuidedScenario(e: React.FormEvent) {
+    e.preventDefault();
+    const titleIt = newTitleIt.trim();
+    const titleEn = newTitleEn.trim() || titleIt;
+    const obsIt = newObsIt.trim();
+    const obsEn = newObsEn.trim() || obsIt;
+    if (!titleIt || !obsIt) {
+      setFeedback(
+        it
+          ? 'Inserisci almeno il titolo e il testo osservato per aggiungere lo scenario.'
+          : 'Provide at least a title and observed scenario text to add a case.'
+      );
+      return;
+    }
+    const base = parsedSet ? [...parsedSet] : [];
+    const nextId = 'custom-' + String(base.length + 1).padStart(2, '0') + '-' + Date.now().toString(36).slice(-4);
+    const entry: Scenario = {
+      id: nextId,
+      level: newLevel,
+      title: { it: titleIt, en: titleEn },
+      observed: { it: obsIt, en: obsEn },
+      whyItMatters: {
+        it: newWhyIt.trim() || 'Il contesto operativo e le intestazioni vanno valutati insieme prima di agire.',
+        en: newWhyEn.trim() || 'Operational context and headers must be evaluated together before acting.'
+      },
+      whatYouCannotConclude: {
+        it: 'Un singolo indizio isolato non sostituisce una verifica indipendente.',
+        en: 'A single isolated clue cannot replace independent verification.'
+      },
+      safeAction: {
+        it: newActIt.trim() || 'Verifica tramite un canale aziendale già noto prima di procedere.',
+        en: newActEn.trim() || 'Verify through an already-known corporate channel before proceeding.'
+      },
+      answer: newAnswer,
+      ...(newGuideSlug ? { guideSlug: newGuideSlug } : {}),
+      ...(newFrom.trim() || newAuth.trim() || newLink.trim()
+        ? {
+            clues: {
+              from: newFrom.trim() || 'mittente@esempio.example',
+              auth: newAuth.trim() || 'spf=pass · dkim=none · dmarc=none',
+              ...(newLink.trim() ? { link: newLink.trim() } : {}),
+              context: {
+                it: 'Scenario personalizzato dal formatore.',
+                en: 'Custom workshop scenario prepared by the trainer.'
+              }
+            }
+          }
+        : {})
+    };
+    const updated = [...base, entry];
+    setDraft(JSON.stringify(updated, null, 2));
+    onSave(updated);
+    setNewTitleIt('');
+    setNewTitleEn('');
+    setNewObsIt('');
+    setNewObsEn('');
+    setNewWhyIt('');
+    setNewWhyEn('');
+    setNewActIt('');
+    setNewActEn('');
+    setNewFrom('');
+    setNewAuth('');
+    setNewLink('');
+    setFeedback(
+      it
+        ? `Scenario “${entry.title.it}” aggiunto e attivato (${updated.length} casi totali).`
+        : `Scenario “${entry.title.en}” added and activated (${updated.length} total cases).`
+    );
+  }
+
+  async function importFile(file: File | undefined) {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed: unknown = JSON.parse(text);
+      const scenarios = Array.isArray(parsed)
+        ? parsed
+        : parsed && typeof parsed === 'object' && Array.isArray((parsed as { scenarios?: unknown }).scenarios)
+          ? (parsed as { scenarios: unknown }).scenarios
+          : null;
+      if (!validSet(scenarios)) throw Error();
+      setDraft(JSON.stringify(scenarios, null, 2));
+      onSave(scenarios);
+      setFeedback(
+        it
+          ? `Importati ${scenarios.length} scenari da ${file.name}. Pronti in Spot the Phish.`
+          : `Imported ${scenarios.length} scenarios from ${file.name}. Ready in Spot the Phish.`
+      );
+    } catch {
+      setFeedback(
+        it
+          ? 'File JSON non valido: usa un array di scenari BiteRadar o una raccolta con campo "scenarios".'
+          : 'Invalid JSON file: provide a BiteRadar scenario array or a collection with a "scenarios" field.'
+      );
+    }
+  }
+
+  const answerBadge = (a: GameAnswer) =>
+    a === 'legitimate'
+      ? it
+        ? 'Legittima'
+        : 'Legitimate'
+      : a === 'phishing'
+        ? 'Phishing'
+        : it
+          ? 'Verifica altrove'
+          : 'Verify elsewhere';
+
   return (
     <>
       <header className="intro">
         <h1>{it ? 'Laboratorio formatori' : 'Trainer workshop'}</h1>
-        <p>
+        <p className="lead">
           {it
-            ? 'Prepara casi fittizi bilingui e provali nella modalità Set del formatore.'
-            : 'Prepare bilingual fictitious cases and play them in Trainer set mode.'}
+            ? 'Progetta simulazioni aziendali o didattiche personalizzate e testale subito in Spot the Phish, senza backend.'
+            : 'Design custom corporate or classroom phishing drills and run them directly in Spot the Phish, with zero backend.'}
         </p>
       </header>
-      <section className="card">
-        <h2>{it ? 'Raccolte di scenari' : 'Scenario library'}</h2>
-        {collections.map((set) => (
-          <button
-            key={set.title.en}
-            onClick={() => {
-              onSave(set.scenarios);
-              setDraft(JSON.stringify(set.scenarios, null, 2));
-              setFeedback(it ? 'Raccolta pronta nel gioco.' : 'Collection ready in the game.');
-            }}
-          >
-            {set.title[lang]} · {set.scenarios.length}
-          </button>
-        ))}
+
+      <section className="card" aria-labelledby="trainer-how">
+        <h2 id="trainer-how">{it ? 'Come si usa in 3 passi' : 'How to use it in 3 steps'}</h2>
+        <ol className="steps">
+          <li>
+            <span className="step-index" aria-hidden="true">
+              1
+            </span>
+            <div>
+              <strong>{it ? 'Scegli o costruisci un set' : 'Pick or build a set'}</strong>
+              <p>
+                {it
+                  ? 'Carica una delle raccolte pronte qui sotto, importa un file JSON o aggiungi un caso su misura con il modulo guidato.'
+                  : 'Load one of the ready-made packs below, import a JSON file or add a tailored case with the guided builder.'}
+              </p>
+            </div>
+          </li>
+          <li>
+            <span className="step-index" aria-hidden="true">
+              2
+            </span>
+            <div>
+              <strong>{it ? 'Applica e controlla l’anteprima' : 'Apply and verify preview'}</strong>
+              <p>
+                {it
+                  ? 'Premi “Applica set” per validare i campi bilingui e caricare i casi nella sessione locale del browser.'
+                  : 'Click “Apply set” to validate bilingual fields and load the cases into your local browser session.'}
+              </p>
+            </div>
+          </li>
+          <li>
+            <span className="step-index" aria-hidden="true">
+              3
+            </span>
+            <div>
+              <strong>{it ? 'Avvia in aula o esporta' : 'Run in class or export'}</strong>
+              <p>
+                {it
+                  ? 'Apri Spot the Phish e seleziona “Set del formatore”, oppure esporta il JSON e scarica il Kit workshop.'
+                  : 'Open Spot the Phish and pick “Trainer set”, or export the JSON and download the workshop kit.'}
+              </p>
+            </div>
+          </li>
+        </ol>
       </section>
+
       <section className="card">
-        <h2>{it ? 'Editor di scenari' : 'Scenario editor'}</h2>
+        <h2>{it ? 'Raccolte pronte per settore' : 'Ready-made scenario library'}</h2>
+        <p>
+          {it
+            ? 'Seleziona una raccolta tematica per caricarla subito nell’editor e attivarla nel gioco:'
+            : 'Select a themed collection to load it into the editor and activate it in the game:'}
+        </p>
+        <div className="trainer-packs">
+          {collections.map((set) => (
+            <button
+              key={set.title.en}
+              onClick={() => {
+                onSave(set.scenarios);
+                setDraft(JSON.stringify(set.scenarios, null, 2));
+                setFeedback(
+                  it
+                    ? `Raccolta “${set.title.it}” (${set.scenarios.length} casi) pronta in Spot the Phish → Set del formatore.`
+                    : `Collection “${set.title.en}” (${set.scenarios.length} cases) ready in Spot the Phish → Trainer set.`
+                );
+              }}
+            >
+              {set.title[lang]} · {set.scenarios.length}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <h2>{it ? 'Editor di scenari e anteprima' : 'Scenario editor & live preview'}</h2>
+        {parsedSet ? (
+          <div className="trainer-preview" aria-label={it ? 'Anteprima set valido' : 'Valid set preview'}>
+            <p className="trainer-valid">
+              {it
+                ? `✔ Set valido: ${parsedSet.length} scenari pronti`
+                : `✔ Valid set: ${parsedSet.length} scenarios ready`}
+            </p>
+            <ul className="trainer-list">
+              {parsedSet.map((item, idx) => (
+                <li key={item.id}>
+                  <span className="trainer-id">{item.id}</span>
+                  <strong>{item.title[lang]}</strong>
+                  <span className="trainer-meta">
+                    L{item.level} · {answerBadge(item.answer)}
+                  </span>
+                  {parsedSet.length > 1 && (
+                    <button
+                      type="button"
+                      className="trainer-remove"
+                      aria-label={(it ? 'Rimuovi ' : 'Remove ') + item.title[lang]}
+                      onClick={() => {
+                        const updated = parsedSet.filter((_, i) => i !== idx);
+                        setDraft(JSON.stringify(updated, null, 2));
+                        onSave(updated);
+                        setFeedback(
+                          it
+                            ? `Scenario “${item.title.it}” rimosso (${updated.length} rimasti).`
+                            : `Scenario “${item.title.en}” removed (${updated.length} left).`
+                        );
+                      }}
+                    >
+                      ✕
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p role="alert">
+            {it
+              ? 'Il JSON attuale non rispetta ancora lo schema richiesto.'
+              : 'Current JSON does not yet match the required schema.'}
+          </p>
+        )}
+
+        <details>
+          <summary>{it ? 'Aggiungi uno scenario con modulo guidato' : 'Add a scenario using guided form'}</summary>
+          <form className="trainer-builder" onSubmit={addGuidedScenario}>
+            <div className="trainer-grid">
+              <label>
+                {it ? 'Titolo (IT)' : 'Title (IT)'}
+                <input
+                  value={newTitleIt}
+                  onChange={(e) => setNewTitleIt(e.target.value)}
+                  placeholder={it ? 'Es. Richiesta badge aziendale' : 'E.g. Corporate badge request'}
+                />
+              </label>
+              <label>
+                {it ? 'Titolo (EN, facoltativo)' : 'Title (EN, optional)'}
+                <input
+                  value={newTitleEn}
+                  onChange={(e) => setNewTitleEn(e.target.value)}
+                  placeholder="Corporate badge request"
+                />
+              </label>
+              <label>
+                {it ? 'Livello' : 'Level'}
+                <select value={newLevel} onChange={(e) => setNewLevel(Number(e.target.value) as Level)}>
+                  <option value={1}>1 · {it ? 'Base' : 'Beginner'}</option>
+                  <option value={2}>2 · {it ? 'Intermedio' : 'Intermediate'}</option>
+                  <option value={3}>3 · {it ? 'Avanzato' : 'Advanced'}</option>
+                </select>
+              </label>
+              <label>
+                {it ? 'Esito atteso' : 'Expected answer'}
+                <select value={newAnswer} onChange={(e) => setNewAnswer(e.target.value as GameAnswer)}>
+                  <option value="legitimate">{it ? 'Legittima' : 'Legitimate'}</option>
+                  <option value="phishing">Phishing</option>
+                  <option value="verify-elsewhere">
+                    {it ? 'Verifico tramite un altro canale' : 'Verify through another channel'}
+                  </option>
+                </select>
+              </label>
+            </div>
+            <label>
+              {it ? 'Situazione osservata (IT)' : 'Observed scenario (IT)'}
+              <textarea
+                rows={3}
+                value={newObsIt}
+                onChange={(e) => setNewObsIt(e.target.value)}
+                placeholder={
+                  it
+                    ? 'Descrivi mittente, header/link osservati e richiesta ricevuta…'
+                    : 'Describe sender, observed headers/links and the request…'
+                }
+              />
+            </label>
+            <label>
+              {it ? 'Situazione osservata (EN, facoltativo)' : 'Observed scenario (EN, optional)'}
+              <textarea rows={2} value={newObsEn} onChange={(e) => setNewObsEn(e.target.value)} />
+            </label>
+            <div className="trainer-grid">
+              <label>
+                {it ? 'Spiegazione tecnica (IT)' : 'Why it matters (IT)'}
+                <input value={newWhyIt} onChange={(e) => setNewWhyIt(e.target.value)} />
+              </label>
+              <label>
+                {it ? 'Spiegazione tecnica (EN, facoltativo)' : 'Why it matters (EN, optional)'}
+                <input value={newWhyEn} onChange={(e) => setNewWhyEn(e.target.value)} />
+              </label>
+              <label>
+                {it ? 'Azione sicura (IT)' : 'Safe action (IT)'}
+                <input value={newActIt} onChange={(e) => setNewActIt(e.target.value)} />
+              </label>
+              <label>
+                {it ? 'Azione sicura (EN, facoltativo)' : 'Safe action (EN, optional)'}
+                <input value={newActEn} onChange={(e) => setNewActEn(e.target.value)} />
+              </label>
+              <label>
+                {it ? 'Mittente simulato From (facoltativo)' : 'Simulated From (optional)'}
+                <input
+                  value={newFrom}
+                  onChange={(e) => setNewFrom(e.target.value)}
+                  placeholder='"Supporto" <mail@esempio.example>'
+                />
+              </label>
+              <label>
+                {it ? 'Esito Auth simulato (facoltativo)' : 'Simulated Auth summary (optional)'}
+                <input
+                  value={newAuth}
+                  onChange={(e) => setNewAuth(e.target.value)}
+                  placeholder="spf=fail · dkim=none · dmarc=fail"
+                />
+              </label>
+              <label>
+                {it ? 'URL osservato (facoltativo)' : 'Observed URL (optional)'}
+                <input
+                  value={newLink}
+                  onChange={(e) => setNewLink(e.target.value)}
+                  placeholder="hxxps://portale-esterno[.]example/login"
+                />
+              </label>
+              <label>
+                {it ? 'Guida collegata' : 'Linked technical guide'}
+                <select value={newGuideSlug} onChange={(e) => setNewGuideSlug(e.target.value)}>
+                  {guides.map((g) => (
+                    <option key={g.slug} value={g.slug}>
+                      {g.title[lang]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className="actions">
+              <button type="submit">{it ? 'Aggiungi al set JSON' : 'Add to JSON set'}</button>
+            </div>
+          </form>
+        </details>
+
         <label>
           JSON
           <textarea
@@ -72,8 +432,31 @@ export function Trainer({
           <button className="primary" onClick={apply}>
             {it ? 'Applica set' : 'Apply set'}
           </button>
+          <button onClick={() => filePicker.current?.click()}>{it ? 'Importa JSON' : 'Import JSON'}</button>
+          <input
+            hidden
+            ref={filePicker}
+            type="file"
+            accept=".json,application/json"
+            aria-label={it ? 'Importa file scenari JSON' : 'Import scenario JSON file'}
+            onChange={(e) => {
+              void importFile(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
           <button onClick={() => download(new Blob([draft], { type: 'application/json' }), 'biteradar-scenarios.json')}>
             {it ? 'Esporta JSON' : 'Export JSON'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const fallback = [SCENARIOS[0]];
+              setDraft(JSON.stringify(fallback, null, 2));
+              onSave(fallback);
+              setFeedback(it ? 'Editor ripristinato allo scenario iniziale.' : 'Editor reset to the default scenario.');
+            }}
+          >
+            {it ? 'Ripristina base' : 'Reset'}
           </button>
           <a href="/awareness-kit.md" download>
             {it ? 'Scarica kit awareness' : 'Download workshop kit'}

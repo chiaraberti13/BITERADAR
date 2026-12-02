@@ -27,7 +27,17 @@
         "it": "Consulta gli orari dal tuo account già verificato.",
         "en": "Use your verified account to check the schedule."
       },
-      "answer": "legitimate"
+      "answer": "legitimate",
+      "guideSlug": "headers",
+      "clues": {
+        "from": "\"Segreteria Corsi\" <iscrizioni@formazione.example>",
+        "auth": "spf=pass · dkim=pass · dmarc=pass (header.from=formazione.example)",
+        "link": "https://area-studenti.formazione.example/corsi/lab-2026",
+        "context": {
+          "it": "Iscrizione richiesta da te e confermata dentro la tua area riservata.",
+          "en": "Registration initiated by you and confirmed inside your logged-in portal."
+        }
+      }
     },
     {
       "id": "community-office-02",
@@ -52,7 +62,17 @@
         "it": "Verifica con il referente in anagrafica prima di modificare il destinatario.",
         "en": "Confirm with the supplier contact on file before changing the recipient."
       },
-      "answer": "verify-elsewhere"
+      "answer": "verify-elsewhere",
+      "guideSlug": "payments",
+      "clues": {
+        "from": "\"Amministrazione Fornitore\" <amministrazione@fornitore-nord.example>",
+        "replyTo": "fatture-nuovo@fornitore-nord-mail.example",
+        "auth": "spf=pass · dkim=pass · dmarc=pass (fornitore-nord.example)",
+        "context": {
+          "it": "Cambio indirizzo di fatturazione senza alcuna conferma telefonica o contrattuale.",
+          "en": "Billing-address change requested without phone or contract confirmation."
+        }
+      }
     },
     {
       "id": "community-office-03",
@@ -77,7 +97,17 @@
         "it": "Segnala l’avviso alla tesoreria senza rispondere al mittente.",
         "en": "Report the notice to the treasury without replying to the sender."
       },
-      "answer": "phishing"
+      "answer": "phishing",
+      "guideSlug": "payments",
+      "clues": {
+        "from": "\"Registro Professionale\" <rinnovi@registro-impresa-pay.example>",
+        "auth": "spf=pass (registro-impresa-pay.example) · dkim=none · dmarc=none",
+        "link": "hxxps://registro-impresa-pay[.]example/quota-annuale",
+        "context": {
+          "it": "L’ente ufficiale ha confermato per telefono che la richiesta è fraudolenta.",
+          "en": "The official registry confirmed by phone that the invoice is fraudulent."
+        }
+      }
     }
   ]
 }
