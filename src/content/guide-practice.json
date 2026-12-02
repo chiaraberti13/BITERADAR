@@ -7,22 +7,49 @@
     "solution": {
       "it": "Confronta la tua risposta",
       "en": "Compare your answer"
+    },
+    "evidence": {
+      "it": "Dati da confrontare",
+      "en": "Evidence to compare"
     }
   },
   "cases": {
     "headers": {
       "scenario": {
-        "it": "Un collega inoltra il testo di una richiesta e chiede chi l’abbia inviata. Vedi nome, oggetto e corpo copiati.",
-        "en": "A colleague forwards the text of a request and asks who sent it. You see a copied display name, subject and body."
+        "it": "Un collega inoltra il testo di una richiesta di rimborso. Nel messaggio originale compaiono queste due righe.",
+        "en": "A colleague forwards the text of a refund request. The original message contains two fields."
       },
       "question": {
-        "it": "Che cosa ti serve per confrontare mittente dichiarato e percorso di consegna?",
-        "en": "What do you need to compare the claimed sender with the delivery path?"
+        "it": "Dove arriverebbe la risposta? Che cosa chiederesti per verificare il percorso di consegna?",
+        "en": "Where would your reply go? What would you ask for to check the delivery path?"
       },
       "solution": {
-        "it": "Chiedi il file originale o le intestazioni complete. Il testo copiato consente una prima lettura del contenuto, mentre origine e autenticazione restano da verificare.",
-        "en": "Ask for the original file or full headers. The copied text supports an initial content review. Origin and authentication still need checking."
-      }
+        "it": "Chiedi il file originale o le intestazioni complete e controlla le righe Received. La risposta andrebbe a verifica@assistenza.example, il recapito nel campo Reply-To. Verifica la richiesta tramite un contatto già noto.",
+        "en": "Ask for the original file or full headers and review the Received entries. Your reply would go to verifica@assistenza.example, the Reply-To address. Verify the request through a known contact."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "From",
+            "en": "From"
+          },
+          "value": {
+            "it": "rimborsi@officina.example",
+            "en": "rimborsi@officina.example"
+          }
+        },
+        {
+          "label": {
+            "it": "Reply-To",
+            "en": "Reply-To"
+          },
+          "value": {
+            "it": "verifica@assistenza.example",
+            "en": "verifica@assistenza.example"
+          }
+        }
+      ],
+      "relatedGuide": "authentication"
     },
     "social-engineering": {
       "scenario": {
@@ -92,7 +119,39 @@
       "solution": {
         "it": "Sospendi il cambio e contatta il fornitore al recapito già registrato. Applica la procedura di verifica interna e annota chi ha confermato le coordinate.",
         "en": "Pause the change and contact the supplier using the details already on file. Follow the internal approval process and record who confirmed the change."
-      }
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Fattura 014",
+            "en": "Invoice 014"
+          },
+          "value": {
+            "it": "IBAN diverso da quello registrato",
+            "en": "Different account from the one on file"
+          }
+        },
+        {
+          "label": {
+            "it": "Ricevente",
+            "en": "Receiver"
+          },
+          "value": {
+            "it": "DMARC pass per il dominio del fornitore",
+            "en": "DMARC pass for the supplier domain"
+          }
+        },
+        {
+          "label": {
+            "it": "Anagrafica",
+            "en": "Supplier records"
+          },
+          "value": {
+            "it": "Numero di telefono già verificato",
+            "en": "Previously verified phone number"
+          }
+        }
+      ]
     },
     "pec-and-legal-notices": {
       "scenario": {
@@ -124,8 +183,8 @@
     },
     "authentication": {
       "scenario": {
-        "it": "Il ricevente fidato riporta SPF pass per invio.example e DKIM pass per spedizioni.example. Il dominio From è ricevute.example. I tre domini sono distinti.",
-        "en": "The trusted recipient reports SPF pass for invio.example and DKIM pass for spedizioni.example. The From domain is ricevute.example. All three are distinct."
+        "it": "Il ricevente fidato ha riportato due verifiche superate. I tre domini sono distinti.",
+        "en": "The trusted receiver reported two passing checks. The three domains are distinct."
       },
       "question": {
         "it": "Questo basta per concludere che DMARC passa per ricevute.example?",
@@ -134,21 +193,87 @@
       "solution": {
         "it": "No. Per DMARC serve almeno un metodo superato e allineato al dominio From. Qui i domini autenticati sono distinti. Riporta l’evidenza del ricevente e mantieni separata la valutazione sull’identità.",
         "en": "No. DMARC requires at least one passing method aligned with the From domain. Here the authenticated domains are distinct. Record the recipient’s evidence separately from any identity assessment."
-      }
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "From",
+            "en": "From"
+          },
+          "value": {
+            "it": "ricevute.example",
+            "en": "ricevute.example"
+          }
+        },
+        {
+          "label": {
+            "it": "SPF pass",
+            "en": "SPF pass"
+          },
+          "value": {
+            "it": "SMTP MAIL FROM: invio.example",
+            "en": "SMTP MAIL FROM: invio.example"
+          }
+        },
+        {
+          "label": {
+            "it": "DKIM pass",
+            "en": "DKIM pass"
+          },
+          "value": {
+            "it": "Dominio di firma: spedizioni.example",
+            "en": "Signing domain: spedizioni.example"
+          }
+        }
+      ],
+      "relatedGuide": "forensic-triage"
     },
     "forensic-triage": {
       "scenario": {
-        "it": "La segnalazione riguarda un messaggio di lunedì. Oggi il DNS pubblica una policy DMARC di rifiuto. Un ticket richiede il contesto dell’incidente.",
-        "en": "The report concerns a message delivered on Monday. Today DNS publishes a reject DMARC policy. The incident ticket needs context."
+        "it": "Un ticket chiede di ricostruire l’autenticazione di un messaggio consegnato lunedì. Hai due osservazioni, raccolte in momenti diversi.",
+        "en": "An incident ticket asks you to reconstruct authentication for a message delivered on Monday. You have two observations from different times."
       },
       "question": {
-        "it": "Come descrivi la verifica DNS senza attribuirle un valore storico?",
-        "en": "How do you record the lookup without treating it as historical evidence?"
+        "it": "Quale frase inseriresti nel report? Motiva la scelta: indica quale dato risale alla consegna e che cosa resta da verificare.",
+        "en": "Which statement would you include in the report? Explain your choice by identifying the evidence from delivery and what still needs checking."
       },
       "solution": {
-        "it": "Registra record, orario e fonte come osservazione attuale. Per il momento della consegna usa le evidenze del ricevente disponibili, indica ciò che manca e condividi soltanto indicatori e contesto necessari.",
-        "en": "Record the DNS result, time and source as a current observation. Use available recipient evidence for the time of delivery, state what is missing and share only necessary indicators and context."
-      }
+        "it": "Scegli la seconda frase. Lunedì il ricevente ha riportato dmarc=fail per il dominio From. Oggi il DNS mostra p=reject sullo stesso dominio. La prima frase attribuisce a lunedì un dato osservato oggi. Riporta fonte e orario di ciascuna rilevazione e cerca log o dati dell’epoca per verificare la configurazione DNS di lunedì e come il ricevente ha gestito il messaggio.",
+        "en": "Choose the second statement. On Monday the receiver reported dmarc=fail for the From domain. Today’s DNS shows p=reject for the same domain. The first statement attributes today’s observation to Monday. Record the source and time of each observation and look for contemporaneous logs or records to verify Monday’s DNS configuration and how the receiver handled the message."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Lunedì 18 maggio, 09:14 UTC",
+            "en": "Monday 18 May, 09:14 UTC"
+          },
+          "value": {
+            "it": "Intestazione conservata dal ricevente fidato: dmarc=fail header.from=spedizioni.example.",
+            "en": "Header preserved by the trusted receiver: dmarc=fail header.from=spedizioni.example."
+          }
+        },
+        {
+          "label": {
+            "it": "Oggi, 20 maggio, 11:05 UTC",
+            "en": "Today, 20 May, 11:05 UTC"
+          },
+          "value": {
+            "it": "Risposta DNS sintetica per _dmarc.spedizioni.example: v=DMARC1; p=reject",
+            "en": "Synthetic DNS result for _dmarc.spedizioni.example: v=DMARC1; p=reject"
+          }
+        }
+      ],
+      "relatedGuide": "authentication",
+      "options": [
+        {
+          "it": "Lunedì il dominio aveva p=reject, come dimostra la consultazione DNS di oggi.",
+          "en": "The domain had p=reject on Monday, as today’s DNS lookup proves."
+        },
+        {
+          "it": "Lunedì il ricevente riportava dmarc=fail. Oggi il DNS mostra p=reject. La policy di lunedì non è documentata.",
+          "en": "The receiver reported dmarc=fail on Monday. Today’s DNS shows p=reject. Monday’s policy remains undocumented."
+        }
+      ]
     },
     "attachment-and-container-analysis": {
       "scenario": {

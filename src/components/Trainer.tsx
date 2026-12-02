@@ -1,10 +1,19 @@
 import { useMemo, useRef, useState } from 'react';
 import { SCENARIOS, type GameAnswer, type Level, type Scenario } from '../content/dailyChallenge';
 import type { Language } from '../types';
+import { uiMessages } from '../i18n';
 import { download } from '../report/download';
 import { collections, validSet } from '../content/collections';
 import { FacilitationSheet } from './FacilitationSheet';
 import guides from '../content/guides.json';
+
+const actionChoices = ['proceed', 'report', 'verify'] as const;
+type ActionChoice = (typeof actionChoices)[number];
+const actionByJudgment: Record<GameAnswer, ActionChoice> = {
+  legitimate: 'proceed',
+  phishing: 'report',
+  'verify-elsewhere': 'verify'
+};
 
 export function Trainer({
   lang,
@@ -16,6 +25,7 @@ export function Trainer({
   onSave: (s: Scenario[]) => void;
 }) {
   const it = lang === 'it';
+  const game = uiMessages(lang).game;
   const [draft, setDraft] = useState(() => JSON.stringify(custom.length ? custom : [SCENARIOS[0]], null, 2));
   const [feedback, setFeedback] = useState('');
   const filePicker = useRef<HTMLInputElement>(null);
@@ -25,6 +35,7 @@ export function Trainer({
   const [newTitleEn, setNewTitleEn] = useState('');
   const [newLevel, setNewLevel] = useState<Level>(2);
   const [newAnswer, setNewAnswer] = useState<GameAnswer>('verify-elsewhere');
+  const [newActionChoice, setNewActionChoice] = useState<ActionChoice | ''>('');
   const [newObsIt, setNewObsIt] = useState('');
   const [newObsEn, setNewObsEn] = useState('');
   const [newWhyIt, setNewWhyIt] = useState('');
@@ -58,8 +69,8 @@ export function Trainer({
     } catch {
       setFeedback(
         it
-          ? 'Controlla i campi bilingui (it/en), i livelli (1–3) e gli identificativi univoci.'
-          : 'Check bilingual fields (it/en), levels (1–3) and unique IDs.'
+          ? 'Controlla i campi bilingui (it/en), i livelli (1–3), gli identificativi univoci e l’eventuale azione attesa.'
+          : 'Check bilingual fields (it/en), levels (1–3), unique IDs and any expected action.'
       );
     }
   }
@@ -88,6 +99,7 @@ export function Trainer({
     }
     const base = parsedSet;
     const nextId = 'custom-' + String(base.length + 1).padStart(2, '0') + '-' + Date.now().toString(36).slice(-4);
+    const action = newActionChoice || actionByJudgment[newAnswer];
     const entry: Scenario = {
       id: nextId,
       level: newLevel,
@@ -102,10 +114,11 @@ export function Trainer({
         en: 'A single isolated clue cannot replace independent verification.'
       },
       safeAction: {
-        it: newActIt.trim() || 'Verifica tramite un canale aziendale già noto prima di procedere.',
-        en: newActEn.trim() || 'Verify through an already-known corporate channel before proceeding.'
+        it: newActIt.trim() || uiMessages('it').game[action],
+        en: newActEn.trim() || uiMessages('en').game[action]
       },
       answer: newAnswer,
+      ...(newActionChoice ? { safeActionChoice: newActionChoice } : {}),
       ...(newGuideSlug ? { guideSlug: newGuideSlug } : {}),
       ...(newFrom.trim() || newAuth.trim() || newLink.trim()
         ? {
@@ -138,6 +151,7 @@ export function Trainer({
     setNewObsEn('');
     setNewWhyIt('');
     setNewWhyEn('');
+    setNewActionChoice('');
     setNewActIt('');
     setNewActEn('');
     setNewFrom('');
@@ -178,15 +192,7 @@ export function Trainer({
   }
 
   const answerBadge = (a: GameAnswer) =>
-    a === 'legitimate'
-      ? it
-        ? 'Legittima'
-        : 'Legitimate'
-      : a === 'phishing'
-        ? 'Phishing'
-        : it
-          ? 'Verifica altrove'
-          : 'Verify elsewhere';
+    a === 'legitimate' ? (it ? 'Legittima' : 'Legitimate') : a === 'phishing' ? 'Phishing' : game.insufficient;
 
   return (
     <>
@@ -350,13 +356,25 @@ export function Trainer({
                 </select>
               </label>
               <label>
-                {it ? 'Esito atteso' : 'Expected answer'}
+                {it ? 'Giudizio atteso' : 'Expected judgment'}
                 <select value={newAnswer} onChange={(e) => setNewAnswer(e.target.value as GameAnswer)}>
                   <option value="legitimate">{it ? 'Legittima' : 'Legitimate'}</option>
                   <option value="phishing">Phishing</option>
-                  <option value="verify-elsewhere">
-                    {it ? 'Verifico tramite un altro canale' : 'Verify through another channel'}
-                  </option>
+                  <option value="verify-elsewhere">{game.insufficient}</option>
+                </select>
+              </label>
+              <label>
+                {it ? 'Azione attesa (facoltativa)' : 'Expected action (optional)'}
+                <select
+                  value={newActionChoice}
+                  onChange={(e) => setNewActionChoice(e.target.value as ActionChoice | '')}
+                >
+                  <option value="">{it ? 'Deriva dal giudizio' : 'Derive from judgment'}</option>
+                  {actionChoices.map((action) => (
+                    <option key={action} value={action}>
+                      {game[action]}
+                    </option>
+                  ))}
                 </select>
               </label>
             </div>

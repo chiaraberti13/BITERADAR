@@ -1,6 +1,17 @@
 import { expect, test } from '@playwright/test';
 import { SCENARIOS } from '../../src/content/dailyChallenge';
 
+const actionLabels = {
+  proceed: 'Prosegui dal canale ufficiale già verificato',
+  report: 'Interrompi e segnala tramite il canale previsto',
+  verify: 'Sospendi e verifica fuori banda'
+};
+const fallback = { legitimate: 'proceed', phishing: 'report', 'verify-elsewhere': 'verify' } as const;
+
+function actionFor(scenario: (typeof SCENARIOS)[number] & { safeActionChoice?: keyof typeof actionLabels }) {
+  return scenario.safeActionChoice ?? fallback[scenario.answer];
+}
+
 test('campaign uses nine distinct cases and scores the pre-test and post-test separately', async ({ page }) => {
   await page.goto('/#game');
   await page.getByRole('button', { name: 'Campagna awareness' }).click();
@@ -9,7 +20,7 @@ test('campaign uses nine distinct cases and scores the pre-test and post-test se
   const labels = {
     legitimate: 'Legittima',
     phishing: 'Phishing',
-    'verify-elsewhere': 'Verifico tramite un altro canale'
+    'verify-elsewhere': 'Dati insufficienti'
   };
 
   for (let i = 0; i < 9; i++) {
@@ -22,12 +33,18 @@ test('campaign uses nine distinct cases and scores the pre-test and post-test se
     const correct = labels[scenario.answer];
     const wrong = correct === 'Phishing' ? 'Legittima' : 'Phishing';
     await card.getByRole('button', { name: i === 0 || i >= 6 ? correct : wrong, exact: true }).click();
+    await expect(card.getByRole('button', { name: /Prossimo caso|Vedi risultato/ })).toHaveCount(0);
+    const action = actionFor(scenario);
+    const wrongAction = action === 'verify' ? 'report' : 'verify';
+    await card.getByRole('button', { name: actionLabels[i < 3 || i === 6 ? action : wrongAction] }).click();
     await expect(card.getByRole('heading', { name: /Risposta motivata/ })).toHaveCount(i >= 3 && i < 6 ? 1 : 0);
     await card.getByRole('button', { name: i === 8 ? /Vedi risultato/ : /Prossimo caso/ }).click();
   }
 
-  await expect(card).toContainText('Pre: 1/3 · Post: 3/3');
-  await expect(card.locator('.score')).toHaveText('4 / 9');
+  await expect(card).toContainText('Pre-test: Giudizio 1/3 · Azione 3/3');
+  await expect(card).toContainText('Allenamento: Giudizio 0/3 · Azione 0/3');
+  await expect(card).toContainText('Post-test: Giudizio 3/3 · Azione 1/3');
+  await expect(card.locator('.score')).toHaveText('Giudizio 4/9 · Azione 4/9');
   await card.getByText('Rivedi i casi della sessione', { exact: true }).click();
   await expect(card.getByText(SCENARIOS[20].whatYouCannotConclude.it).first()).toBeVisible();
   await card.getByRole('button', { name: 'Ricomincia' }).click();
@@ -46,9 +63,12 @@ test('practice offers level-specific guidance and replays only the missed cases'
     const labels = {
       legitimate: 'Legittima',
       phishing: 'Phishing',
-      'verify-elsewhere': 'Verifico tramite un altro canale'
+      'verify-elsewhere': 'Dati insufficienti'
     };
-    await card.getByRole('button', { name: i === 0 ? 'Phishing' : labels[scenario.answer], exact: true }).click();
+    await card.getByRole('button', { name: labels[scenario.answer], exact: true }).click();
+    const action = actionFor(scenario);
+    const wrongAction = action === 'verify' ? 'report' : 'verify';
+    await card.getByRole('button', { name: actionLabels[i === 0 ? wrongAction : action] }).click();
     await card.getByRole('button', { name: /Prossimo caso|Vedi risultato/ }).click();
   }
 

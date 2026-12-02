@@ -33,19 +33,73 @@ for (const guide of guides)
           (p.pro ? '<p class="guide-pro">' + escape(p.pro[lang]) + '</p>' : '')
       )
       .join('');
+    const terms = guide.keyTerms.length
+      ? '<section><h2>' +
+        (lang === 'it' ? 'Concetti chiave' : 'Key concepts') +
+        '</h2><dl class="guide-terms">' +
+        guide.keyTerms
+          .map(
+            ({ term, def }) =>
+              '<div class="guide-term-card"><dt>' + escape(term) + '</dt><dd>' + escape(def[lang]) + '</dd></div>'
+          )
+          .join('') +
+        '</dl></section>'
+      : '';
+    const myths = guide.myths.length
+      ? '<section><h2>' +
+        (lang === 'it' ? 'Errori comuni e falsi miti' : 'Common myths vs reality') +
+        '</h2><div class="guide-myths">' +
+        guide.myths
+          .map(
+            ({ myth, reality }) =>
+              '<div class="guide-myth-item"><p class="myth-claim">' +
+              escape(myth[lang]) +
+              '</p><p class="myth-reality">' +
+              escape(reality[lang]) +
+              '</p></div>'
+          )
+          .join('') +
+        '</div></section>'
+      : '';
     const practice = practiceCases[guide.slug];
+    const evidence = practice.evidence
+      ? '<h3>' +
+        escape(practiceLabels.evidence[lang]) +
+        '</h3><dl>' +
+        practice.evidence
+          .map(
+            ({ label, value }) => '<div><dt>' + escape(label[lang]) + '</dt><dd>' + escape(value[lang]) + '</dd></div>'
+          )
+          .join('') +
+        '</dl>'
+      : '';
+    const options = practice.options
+      ? '<ol class="guide-checklist list-decimal">' +
+        practice.options.map((option) => '<li>' + escape(option[lang]) + '</li>').join('') +
+        '</ol>'
+      : '';
+    const related = guides.find((topic) => topic.slug === practice.relatedGuide);
+    const relatedLink = related
+      ? '<a href="/learn/' + lang + '/' + escape(related.slug) + '/">' + escape(related.title[lang]) + '</a>'
+      : '';
     const exercise =
       '<section><h2>' +
       escape(practiceLabels.title[lang]) +
       '</h2><p>' +
       escape(practice.scenario[lang]) +
-      '</p><p><strong>' +
+      '</p>' +
+      evidence +
+      '<p><strong>' +
       escape(practice.question[lang]) +
-      '</strong></p><details><summary>' +
+      '</strong></p>' +
+      options +
+      '<details><summary>' +
       escape(practiceLabels.solution[lang]) +
       '</summary><p>' +
       escape(practice.solution[lang]) +
-      '</p></details></section>';
+      '</p>' +
+      relatedLink +
+      '</details></section>';
     const checklist =
       guide.checklist && guide.checklist[lang]?.length
         ? '<ul class="guide-checklist">' +
@@ -69,8 +123,10 @@ for (const guide of guides)
         badge +
         audience +
         goal +
+        terms +
         contents +
         exercise +
+        myths +
         checklist +
         '<a href="' +
         escape(guide.source) +

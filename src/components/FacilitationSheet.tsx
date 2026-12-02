@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import type { Language } from '../types';
-import type { Scenario } from '../content/dailyChallenge';
+import { SCENARIOS, type Scenario } from '../content/dailyChallenge';
 import { download } from '../report/download';
 
 const prompts = {
   it: {
     heading: 'Prepara la discussione in aula',
     caseLabel: 'Caso da discutere',
+    source: 'Casi per la discussione',
+    sources: ['Bozza del formatore', '24 casi di Spot the Phish'],
+    partial: 'Risposta con credito parziale · 1/3',
+    full: 'Risposta argomentata · 3/3',
+    partialReason:
+      'Un punto per l’azione. Per gli altri due chiedi quale indizio la giustifica e che cosa resta da verificare.',
+    fullReason:
+      'Un punto per ogni elemento esplicito: indizio interpretato, limite riconosciuto, azione concreta. Accetta anche formulazioni equivalenti.',
     audience: 'Obiettivo della sessione',
     levels: ['Prendere una decisione sicura', 'Motivare una valutazione tecnica'],
     questions: [
@@ -32,6 +40,14 @@ const prompts = {
   en: {
     heading: 'Prepare a classroom discussion',
     caseLabel: 'Case to discuss',
+    source: 'Discussion case source',
+    sources: ['Trainer draft', '24 Spot the Phish cases'],
+    partial: 'Partial-credit answer · 1/3',
+    full: 'Reasoned answer · 3/3',
+    partialReason:
+      'One point for the action. For the other two, ask which observation supports it and what remains uncertain.',
+    fullReason:
+      'One point for each explicit element: an interpreted clue, an acknowledged limit and a concrete action. Accept equivalent wording.',
     audience: 'Session objective',
     levels: ['Make a safe decision', 'Defend a technical assessment'],
     questions: [
@@ -58,9 +74,11 @@ const prompts = {
 
 export function FacilitationSheet({ scenarios, lang }: { scenarios: Scenario[]; lang: Language }) {
   const [id, setId] = useState('');
+  const [useLibrary, setUseLibrary] = useState(false);
   const [advanced, setAdvanced] = useState(false);
   const c = prompts[lang];
-  const item = scenarios.find((s) => s.id === id) ?? scenarios[0];
+  const available = useLibrary ? SCENARIOS : scenarios;
+  const item = available.find((s) => s.id === id) ?? available[0];
   const questions = c.questions[Number(advanced)];
   const notes = [item.whyItMatters[lang], item.whatYouCannotConclude[lang], item.safeAction[lang]];
   const clues = item.clues;
@@ -85,8 +103,13 @@ export function FacilitationSheet({ scenarios, lang }: { scenarios: Scenario[]; 
       c.ask,
       questions.map((q, i) => i + 1 + '. ' + q).join('\n'),
       c.notes,
+      c.rubric,
+      c.partial,
+      item.safeAction[lang],
+      c.partialReason,
+      c.full,
       notes.map((v, i) => c.keys[i] + ': ' + v).join('\n'),
-      c.rubric
+      c.fullReason
     ];
     download(
       new Blob([sections.join('\n\n')], { type: 'text/plain;charset=utf-8' }),
@@ -98,9 +121,25 @@ export function FacilitationSheet({ scenarios, lang }: { scenarios: Scenario[]; 
       <h3>{c.heading}</h3>
       <div className="trainer-grid">
         <label>
+          {c.source}
+          <select
+            value={Number(useLibrary)}
+            onChange={(e) => {
+              setUseLibrary(e.target.value === '1');
+              setId('');
+            }}
+          >
+            {c.sources.map((v, i) => (
+              <option key={i} value={i}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
           {c.caseLabel}
           <select value={item.id} onChange={(e) => setId(e.target.value)}>
-            {scenarios.map((s) => (
+            {available.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.title[lang]}
               </option>
@@ -137,6 +176,11 @@ export function FacilitationSheet({ scenarios, lang }: { scenarios: Scenario[]; 
       </ol>
       <details key={item.id}>
         <summary>{c.notes}</summary>
+        <p>{c.rubric}</p>
+        <h4>{c.partial}</h4>
+        <blockquote>{item.safeAction[lang]}</blockquote>
+        <p>{c.partialReason}</p>
+        <h4>{c.full}</h4>
         <dl>
           {notes.map((v, i) => (
             <div key={i}>
@@ -145,7 +189,7 @@ export function FacilitationSheet({ scenarios, lang }: { scenarios: Scenario[]; 
             </div>
           ))}
         </dl>
-        <p>{c.rubric}</p>
+        <p>{c.fullReason}</p>
       </details>
       <button type="button" onClick={exportSheet}>
         {c.save}

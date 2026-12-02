@@ -34,7 +34,12 @@ export function validScenario(s: unknown): s is Scenario {
     [1, 2, 3].includes(Number(row.level)) &&
     typeof row.level === 'number' &&
     ['legitimate', 'phishing', 'verify-elsewhere'].includes(String(row.answer)) &&
+    (row.safeActionChoice === undefined ||
+      row.safeActionChoice === 'proceed' ||
+      row.safeActionChoice === 'report' ||
+      row.safeActionChoice === 'verify') &&
     (row.guideSlug === undefined || (typeof row.guideSlug === 'string' && row.guideSlug.length <= 128)) &&
+    (row.reassess === undefined || validLocalized(row.reassess)) &&
     validClues(row.clues) &&
     ['title', 'observed', 'whyItMatters', 'safeAction', 'whatYouCannotConclude'].every((k) => validLocalized(row[k]))
   );

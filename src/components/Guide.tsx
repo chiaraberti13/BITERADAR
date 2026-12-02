@@ -4,6 +4,17 @@ import guides from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
 import { ArrowLeftIcon, ExternalIcon, SearchIcon } from './icons';
 
+type Localized = Record<Language, string>;
+type Practice = {
+  scenario: Localized;
+  question: Localized;
+  solution: Localized;
+  evidence?: { label: Localized; value: Localized }[];
+  relatedGuide?: string;
+  options?: Localized[];
+};
+const practiceCases: Partial<Record<string, Practice>> = guidePractice.cases;
+
 const order = { base: 0, intermediate: 1, advanced: 2 } as const;
 type Level = keyof typeof order;
 const levelLabel: Record<Level, { it: string; en: string }> = {
@@ -48,7 +59,8 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
 
   if (selected) {
     const level = selected.level as Level;
-    const practice = guidePractice.cases[selected.slug as keyof typeof guidePractice.cases];
+    const practice = practiceCases[selected.slug];
+    const related = guides.find((guide) => guide.slug === practice?.relatedGuide);
     const pos = curriculum.findIndex((g) => g.slug === selected.slug);
     const prevGuide = pos > 0 ? curriculum[pos - 1] : null;
     const nextGuide = pos >= 0 && pos < curriculum.length - 1 ? curriculum[pos + 1] : null;
@@ -106,12 +118,33 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           <section className="card" aria-labelledby="guide-practice-heading">
             <h2 id="guide-practice-heading">{guidePractice.labels.title[lang]}</h2>
             <p>{practice.scenario[lang]}</p>
+            {practice.evidence && (
+              <>
+                <h3>{guidePractice.labels.evidence[lang]}</h3>
+                <dl>
+                  {practice.evidence.map(({ label, value }) => (
+                    <div key={label.en}>
+                      <dt>{label[lang]}</dt>
+                      <dd>{value[lang]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
             <p>
               <strong>{practice.question[lang]}</strong>
             </p>
+            {practice.options && (
+              <ol className="guide-checklist list-decimal">
+                {practice.options.map((option) => (
+                  <li key={option.en}>{option[lang]}</li>
+                ))}
+              </ol>
+            )}
             <details>
               <summary>{guidePractice.labels.solution[lang]}</summary>
               <p>{practice.solution[lang]}</p>
+              {related && <a href={'#guide/' + related.slug}>{related.title[lang]}</a>}
             </details>
           </section>
         )}

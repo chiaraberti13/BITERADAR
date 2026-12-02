@@ -24,8 +24,8 @@
         "en": "A pass reported upstream of the trust boundary proves no authenticity."
       },
       "safeAction": {
-        "it": "Considera valido il solo verdetto del tuo MX, blocca il mittente e segnala il tentativo di header spoofing al SOC.",
-        "en": "Trust only your MX’s boundary verdict, block the sender and escalate the header-spoofing attempt to the SOC."
+        "it": "Sospendi la richiesta, conserva le intestazioni originali e segnala al SOC il dominio del collegamento e il verdetto registrato dal tuo MX.",
+        "en": "Pause the request, preserve the original headers and report the link domain and the result recorded by your MX to the SOC."
       },
       "answer": "phishing",
       "guideSlug": "authentication",
@@ -78,8 +78,8 @@
       "id": "community-soc-03",
       "level": 3,
       "title": {
-        "it": "Inoltro legittimo con ARC e DMARC fail",
-        "en": "Legitimate forwarding with ARC and DMARC fail"
+        "it": "Avviso inoltrato dall’alias di reparto",
+        "en": "Notice forwarded by a department alias"
       },
       "observed": {
         "it": "Un messaggio destinato a un alias dipartimentale viene inoltrato automaticamente verso la tua casella: SPF fallisce per cambio IP di inoltro, il corpo riceve un disclaimer che invalida DKIM, ma l’header ARC del gateway interno riporta cv=pass e l’autore conferma l’invio su chat aziendale.",

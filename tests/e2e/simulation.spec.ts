@@ -26,6 +26,7 @@ for (const [sample, outcome] of cases) {
     expect(await result.ariaSnapshot()).toContain('textbox "Anteprima modificabile"');
     await page.getByRole('link', { name: 'Spot the Phish', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'Legittima', exact: true }).press('Enter');
+    await page.getByRole('button', { name: /Prosegui dal canale ufficiale/ }).press('Enter');
     const feedback = page.getByRole('heading', { name: /Risposta motivata/ });
     await expect(feedback).toBeVisible();
     expect(await feedback.ariaSnapshot()).toContain('Risposta motivata');

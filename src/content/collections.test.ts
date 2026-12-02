@@ -29,3 +29,14 @@ it('rejects incomplete, malformed clues or duplicated imported records', () => {
   expect(validSet([{ ...s, clues: { from: 'a@b.example', auth: 'spf=pass' } }])).toBe(false);
   expect(validSet(null)).toBe(false);
 });
+
+it('accepts legacy scenarios and validates optional safe action choices independently of judgment', () => {
+  const scenario = collections[0].scenarios[0];
+  expect(validSet([{ ...scenario, safeActionChoice: undefined }])).toBe(true);
+  for (const safeActionChoice of ['proceed', 'report', 'verify']) {
+    expect(validSet([{ ...scenario, answer: 'legitimate', safeActionChoice }])).toBe(true);
+  }
+  for (const safeActionChoice of ['', 'hold', null, ['verify']]) {
+    expect(validSet([{ ...scenario, safeActionChoice }])).toBe(false);
+  }
+});

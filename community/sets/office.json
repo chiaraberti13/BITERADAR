@@ -51,16 +51,16 @@
         "en": "A signed message asks the office to forward all invoices to a new mailbox. No known contact has confirmed the change."
       },
       "whyItMatters": {
-        "it": "L’autenticazione da sola non dimostra che la persona possa autorizzare questa modifica.",
-        "en": "Authentication alone does not establish authority to approve this change."
+        "it": "Il Reply-To usa un dominio diverso dal From. La firma riguarda il dominio mittente.",
+        "en": "Reply-To uses a different domain from From. The signature concerns the sending domain."
       },
       "whatYouCannotConclude": {
-        "it": "La casella potrebbe appartenere al fornitore oppure a un terzo.",
-        "en": "The mailbox might belong to the supplier or to a third party."
+        "it": "La firma non dimostra che la nuova casella sia autorizzata a ricevere le fatture.",
+        "en": "The signature does not establish that the new mailbox is authorized to receive invoices."
       },
       "safeAction": {
-        "it": "Verifica con il referente in anagrafica prima di modificare il destinatario.",
-        "en": "Confirm with the supplier contact on file before changing the recipient."
+        "it": "Chiamo il referente al numero già presente nell’anagrafica prima di cambiare il destinatario.",
+        "en": "I call the contact at the number already on file before changing the recipient."
       },
       "answer": "verify-elsewhere",
       "guideSlug": "payments",
@@ -82,12 +82,12 @@
         "en": "Registry renewal"
       },
       "observed": {
-        "it": "Un avviso chiede un pagamento per rinnovare l’iscrizione a un registro professionale. L’ente, chiamato al recapito già noto, conferma che non esiste alcun rinnovo in corso e che la richiesta è fraudolenta.",
-        "en": "A notice requests payment to renew a professional registry membership. The body, reached at its saved number, confirms there is no renewal under way and the request is fraudulent."
+        "it": "Un avviso chiede di versare oggi la quota di rinnovo del registro. Nel portale, aperto dal tuo segnalibro, l’iscrizione risulta valida per altri due anni. La segreteria, chiamata al numero in anagrafica, non trova alcun importo dovuto per quella pratica.",
+        "en": "A notice asks you to pay a registry renewal fee today. The portal, opened from your bookmark, shows that your membership is valid for two more years. The office, reached at its number on file, finds no fee due for that registration."
       },
       "whyItMatters": {
-        "it": "La verifica indipendente si riferisce proprio al pagamento richiesto.",
-        "en": "Independent verification addresses this specific payment request."
+        "it": "La scadenza nel portale e il saldo comunicato dalla segreteria contraddicono la richiesta di pagamento per la stessa pratica.",
+        "en": "The portal expiry date and the balance checked by the office both contradict the payment request for that registration."
       },
       "whatYouCannotConclude": {
         "it": "Dal solo nome visualizzato non puoi attribuire il messaggio a una persona.",
@@ -104,8 +104,8 @@
         "auth": "spf=pass (registro-impresa-pay.example) · dkim=none · dmarc=none",
         "link": "hxxps://registro-impresa-pay[.]example/quota-annuale",
         "context": {
-          "it": "L’ente ufficiale ha confermato per telefono che la richiesta è fraudolenta.",
-          "en": "The official registry confirmed by phone that the invoice is fraudulent."
+          "it": "Il numero di iscrizione sul portale coincide con quello della richiesta.",
+          "en": "The registration number in the portal matches the one in the request."
         }
       }
     }

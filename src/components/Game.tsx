@@ -5,6 +5,13 @@ import { download } from '../report/download';
 import type { Language } from '../types';
 
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
+const actions = ['proceed', 'report', 'verify'] as const;
+type Action = (typeof actions)[number];
+type Pick = { answer: GameAnswer; action?: Action };
+
+function expectedAction(scenario: Scenario & { safeActionChoice?: Action }): Action {
+  return scenario.safeActionChoice ?? actions[answers.indexOf(scenario.answer)];
+}
 
 function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
   if (slug === 'payments' || slug === 'pec-and-legal-notices') return 'bec';
@@ -23,13 +30,14 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
   const [mode, setMode] = useState('practice'),
     [level, setLevel] = useState(1),
     [index, setIndex] = useState(0),
-    [picks, setPicks] = useState<GameAnswer[]>([]),
+    [picks, setPicks] = useState<Pick[]>([]),
     [day, setDay] = useState(() => new Date()),
     [notice, setNotice] = useState(''),
     [rawHeaderCaseId, setRawHeaderCaseId] = useState<string | null>(null),
     [retryCases, setRetryCases] = useState<Scenario[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const advancing = useRef(false);
+  const actionHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (!advancing.current) return;
@@ -53,8 +61,23 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
     complete = index >= pool.length;
   const showRawHeaders = !!s && rawHeaderCaseId === s.id;
   const showFeedback = mode !== 'campaign' || (index >= 3 && index < 6);
-  const score = picks.filter((p, i) => p === pool[i]?.answer).length;
-  const missed = complete ? pool.filter((item, i) => item.answer !== picks[i]) : [];
+  const graded = picks.map((pick, i) => ({
+    judgment: pick.answer === pool[i]?.answer,
+    action: !!pool[i] && pick.action === expectedAction(pool[i])
+  }));
+  function counts(start = 0, end = pool.length) {
+    const subset = graded.slice(start, end);
+    return {
+      judgment: subset.filter((item) => item.judgment).length,
+      action: subset.filter((item) => item.action).length
+    };
+  }
+  const score = counts();
+  const missed = complete ? pool.filter((_, i) => !graded[i]?.judgment || !graded[i]?.action) : [];
+
+  useEffect(() => {
+    if (picked && !picked.action) actionHeading.current?.focus();
+  }, [picked]);
 
   useEffect(() => {
     if (complete || picked) return;
@@ -65,18 +88,14 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
       const idx = ['1', '2', '3'].indexOf(e.key);
       if (idx >= 0) {
         e.preventDefault();
-        setPicks((prev) => (prev[index] ? prev : [...prev, answers[idx]]));
+        setPicks((prev) => (prev[index] ? prev : [...prev, { answer: answers[idx] }]));
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [complete, picked, index]);
 
-  const labels = [
-    t('Legittima', 'Legitimate'),
-    t('Phishing', 'Phishing'),
-    t('Verifico tramite un altro canale', 'Verify through another channel')
-  ];
+  const labels = [t('Legittima', 'Legitimate'), t('Phishing', 'Phishing'), game.insufficient];
 
   const modeNotes: Record<string, string> = {
     practice: t(
@@ -113,13 +132,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
     )
   };
 
-  const share =
-    'BiteRadar · ' +
-    (mode === 'daily' ? 'Daily ' + day.toISOString().slice(0, 10) : mode + ' ' + level) +
-    ' · ' +
-    score +
-    '/' +
-    pool.length;
+  const actionLabels = [game.proceed, game.report, game.verify];
+  const formatScore = (result: typeof score, total: number) =>
+    game.judgment + ' ' + result.judgment + '/' + total + ' · ' + game.action + ' ' + result.action + '/' + total;
+  const shareMode =
+    mode === 'daily' ? 'Daily ' + day.toISOString().slice(0, 10) : mode === 'practice' ? mode + ' ' + level : mode;
+  const share = 'BiteRadar · ' + shareMode + ' · ' + formatScore(score, pool.length);
 
   function restart(m: string, l = level) {
     setMode(m);
@@ -167,7 +185,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
     ? (['auth', 'bec', 'links'] as const)
         .map((cat) => {
           const items = pool
-            .map((sc, i) => ({ sc, ok: picks[i] === sc.answer }))
+            .map((sc, i) => ({ sc, ok: graded[i]?.judgment }))
             .filter((x) => categoryKey(x.sc.guideSlug) === cat);
           return {
             cat,
@@ -191,7 +209,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
       `From: ${s.clues.from}`,
       s.clues.replyTo ? `Reply-To: ${s.clues.replyTo}` : '',
       s.clues.returnPath ? `Return-Path: ${s.clues.returnPath}` : '',
-      `Authentication-Results: mx.receiver.example; ${s.clues.auth}`
+      game.authSummary + ' · ' + s.clues.auth
     ]
       .filter(Boolean)
       .join('\n');
@@ -245,19 +263,21 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
               <h2 ref={heading} tabIndex={-1}>
                 {t('Sessione completata', 'Session complete')}
               </h2>
-              <p className="score">
-                {score} / {pool.length}
-              </p>
+              <p className="score">{formatScore(score, pool.length)}</p>
               {mode === 'campaign' && (
                 <p>
                   {t('Badge · Campagna completata', 'Badge · Campaign complete')}
                   <br />
-                  Pre: {picks.slice(0, 3).filter((p, i) => p === pool[i].answer).length}/3 · Post:{' '}
-                  {picks.slice(6).filter((p, i) => p === pool[i + 6].answer).length}/3
+                  {game.pre}: {formatScore(counts(0, 3), 3)}
+                  <br />
+                  {game.practice}: {formatScore(counts(3, 6), 3)}
+                  <br />
+                  {game.post}: {formatScore(counts(6, 9), 3)}
                 </p>
               )}
+              <p>{game.scoreMeaning}</p>
               {breakdown.length > 1 && (
-                <ul className="game-breakdown" aria-label={t('Riepilogo per competenza', 'Skill breakdown')}>
+                <ul className="game-breakdown" aria-label={game.judgmentBreakdown}>
                   {breakdown.map((b) => (
                     <li key={b.cat}>
                       <span>{b.label}</span>
@@ -273,7 +293,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                 <summary>{t('Rivedi i casi della sessione', 'Review session cases')}</summary>
                 <ul>
                   {pool.map((item, idx) => {
-                    const ok = picks[idx] === item.answer;
+                    const ok = graded[idx]?.judgment && graded[idx]?.action;
                     return (
                       <li key={item.id}>
                         <span className="review-mark" aria-hidden="true">
@@ -282,8 +302,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                         <div className="review-body">
                           <strong>{item.title[lang]}</strong>
                           <span>
-                            {t('Tua risposta', 'Your pick')}: {labels[answers.indexOf(picks[idx])]} ·{' '}
+                            {t('Tua risposta', 'Your pick')}: {labels[answers.indexOf(picks[idx].answer)]} ·{' '}
                             {t('Criterio', 'Criterion')}: {labels[answers.indexOf(item.answer)]}
+                          </span>
+                          <span>
+                            {game.yourAction}: {actionLabels[actions.indexOf(picks[idx].action!)]} ·{' '}
+                            {game.expectedAction}: {actionLabels[actions.indexOf(expectedAction(item))]}
                           </span>
                           <p>
                             <strong>{t('Perché conta: ', 'Why it matters: ')}</strong>
@@ -297,6 +321,17 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                             <strong>{t('Azione sicura: ', 'Safe action: ')}</strong>
                             {item.safeAction[lang]}
                           </p>
+                          {item.reassess && (
+                            <p>
+                              <strong>
+                                {t(
+                                  'Quale riscontro cambierebbe il prossimo passo? ',
+                                  'What finding would change the next step? '
+                                )}
+                              </strong>
+                              {item.reassess[lang]}
+                            </p>
+                          )}
                         </div>
                         {!ok && item.guideSlug && <a href={'#guide/' + item.guideSlug}>{t('Guida →', 'Guide →')}</a>}
                       </li>
@@ -409,20 +444,19 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                     aria-expanded={showRawHeaders}
                     onClick={() => setRawHeaderCaseId((id) => (id === s.id ? null : s.id))}
                   >
-                    {showRawHeaders
-                      ? t('Nascondi header grezzi', 'Hide raw headers')
-                      : t('Mostra header grezzi simulati', 'Show simulated raw headers')}
+                    {showRawHeaders ? game.hideFields : game.showFields}
                   </button>
                   {showRawHeaders && simulatedRawHeader && <pre className="game-raw-headers">{simulatedRawHeader}</pre>}
                 </>
               )}
+              <h3>{game.judgmentQuestion}</h3>
               {answers.map((a, i) => (
                 <button
                   className="choice"
                   key={a}
                   disabled={!!picked}
-                  aria-pressed={picked === a}
-                  onClick={() => setPicks([...picks, a])}
+                  aria-pressed={picked?.answer === a}
+                  onClick={() => setPicks([...picks, { answer: a }])}
                 >
                   {labels[i]}
                 </button>
@@ -430,16 +464,34 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
               {!picked && (
                 <p className="shortcut-hint">
                   {t(
-                    'Tasti rapidi: 1 Legittima · 2 Phishing · 3 Verifico altrove',
-                    'Shortcuts: 1 Legitimate · 2 Phishing · 3 Verify elsewhere'
+                    'Tasti rapidi: 1 Legittima · 2 Phishing · 3 Dati insufficienti',
+                    'Shortcuts: 1 Legitimate · 2 Phishing · 3 Insufficient evidence'
                   )}
                 </p>
               )}
+              {picked && (
+                <>
+                  <h3 ref={actionHeading} tabIndex={-1}>
+                    {game.actionQuestion}
+                  </h3>
+                  {actions.map((action, i) => (
+                    <button
+                      className="choice"
+                      key={action}
+                      disabled={!!picked.action}
+                      aria-pressed={picked.action === action}
+                      onClick={() => setPicks([...picks.slice(0, index), { ...picked, action }])}
+                    >
+                      {actionLabels[i]}
+                    </button>
+                  ))}
+                </>
+              )}
               <div role="status">
-                {picked &&
+                {picked?.action &&
                   (showFeedback ? (
                     <h3>
-                      {picked === s.answer
+                      {picked.answer === s.answer
                         ? t('✓ Risposta motivata', '✓ Reasoned answer')
                         : t('◇ Risposta motivata', '◇ Reasoned answer')}{' '}
                       · {labels[answers.indexOf(s.answer)]}
@@ -448,19 +500,27 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                     <span className="sr-only">{game.answerRecorded}</span>
                   ))}
               </div>
-              {picked && (
+              {picked?.action && (
                 <>
                   {showFeedback && (
                     <div className="game-feedback">
                       <p className="feedback-verdict">
-                        {picked === s.answer
+                        {picked.answer === s.answer
                           ? t('Valutazione allineata al criterio forense.', 'Decision aligned with forensic criteria.')
                           : t(
                               'La tua scelta differiva (' +
-                                labels[answers.indexOf(picked)] +
+                                labels[answers.indexOf(picked.answer)] +
                                 '): confronta le evidenze qui sotto.',
-                              'Your pick differed (' + labels[answers.indexOf(picked)] + '): review the evidence below.'
+                              'Your pick differed (' +
+                                labels[answers.indexOf(picked.answer)] +
+                                '): review the evidence below.'
                             )}
+                      </p>
+                      <p>
+                        <strong>{game.expectedAction}: </strong>
+                        {actionLabels[actions.indexOf(expectedAction(s))]}
+                        {' · '}
+                        {picked.action === expectedAction(s) ? game.actionAligned : game.actionDiffers}
                       </p>
                       <p>
                         <strong>{t('Perché conta: ', 'Why it matters: ')}</strong>
@@ -474,6 +534,17 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                         <strong>{t('Azione sicura: ', 'Safe action: ')}</strong>
                         {s.safeAction[lang]}
                       </p>
+                      {s.reassess && (
+                        <p>
+                          <strong>
+                            {t(
+                              'Quale riscontro cambierebbe il prossimo passo? ',
+                              'What finding would change the next step? '
+                            )}
+                          </strong>
+                          {s.reassess[lang]}
+                        </p>
+                      )}
                     </div>
                   )}
                   <button

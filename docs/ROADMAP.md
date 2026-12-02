@@ -214,3 +214,11 @@ Il checkout pulito di main falliva in `npm ci`: tre font già importati mancavan
 **FEATURE_DONE · P1 · dipendenze BR-25, BR-26 e BR-31.** Allenamento con domande guida per livello, ripetizione dei casi errati e feedback differito nelle due prove di campagna. Dodici esercizi bilingui nelle guide, disponibili anche nelle 24 pagine statiche. Scheda docente sul caso selezionato con domande differenziate, dati simulati disponibili, indicazioni per la discussione ed esportazione locale. La rubrica valuta osservazione, limite e azione (0–3), indipendentemente dal punteggio del gioco.
 
 Criteri di accettazione: poter riprovare solo gli errori, aprire la soluzione da tastiera, cambiare lingua e scaricare la scheda del caso scelto senza modificare il set. Copertura browser in `campaign.spec.ts`, `guide.spec.ts` e `facilitator.spec.ts`. La comprensione da parte degli utenti rimane oggetto di BR-06.
+
+## BR-35 · Revisione editoriale dei laboratori
+
+**FEATURE_DONE · P1 · dipende da BR-34.** I 24 casi integrati hanno motivazione, limite, azione e riscontro per riesaminare la decisione in IT/EN. Il gioco valuta separatamente giudizio e azione; il caso BR-09 richiede segnalazione per procedura HR anche con identità incerta. In campagna i due punteggi per fase sono descrittivi. Il builder consente al docente di indicare l’azione indipendentemente dal giudizio e accetta ancora i set precedenti.
+
+La guida propone due formulazioni di report da confrontare con il risultato registrato lunedì e il DNS consultato oggi. Glossario, equivoci frequenti ed esercizi sono disponibili anche nelle pagine statiche. Le schede docente presentano esempi valutati da 1/3 e 3/3 ed esportano le motivazioni. Il kit bilingue registra separatamente i risultati del gioco e la capacità di motivare le risposte.
+
+Criteri verificabili: unicità dei riscontri per caso e lingua, correzione di un errore nella sola azione, compatibilità dei set, consultazione delle guide statiche, esportazione delle schede con credito parziale. Prove in `dailyChallenge.test.ts`, `collections.test.ts` e nei test browser di campagna, guide e formatori. BR-05 e BR-06 mantengono i rispettivi criteri sul campo.

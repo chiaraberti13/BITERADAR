@@ -2,7 +2,10 @@
   {
     "slug": "headers",
     "level": "base",
-    "readingTime": { "it": "5 min", "en": "5 min" },
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
     "audience": {
       "it": "Fondamenta · Analisi strutturale dei messaggi (RFC 5322 & RFC 8601)",
       "en": "Foundations · Structural message analysis (RFC 5322 & RFC 8601)"
@@ -46,8 +49,8 @@
           "it": "1. Esportare il sorgente completo (mai uno screenshot)",
           "en": "1. Export the full message source (never a screenshot)"
         },
-        "it": "Ciò che vedi nel client di posta è solo la copertina: il nome visualizzato può essere scritto liberamente da chiunque. Per analizzare davvero un’email servono i file .eml/.msg oppure il blocco completo delle intestazioni originali: su Outlook usa “Visualizza dettagli messaggio” o “Intestazioni Internet”, su Thunderbird “Visualizza sorgente”.",
-        "en": "What you see in a mail client is only the cover page: anyone can type any display name. Real triage requires an .eml/.msg file or the complete raw header block: use “View message details” / “Internet headers” in Outlook, or “View source” in Thunderbird.",
+        "it": "Il programma di posta mostra il nome scelto dal mittente. Per confrontarlo con altre evidenze apri il file .eml/.msg o copia le intestazioni complete. In Outlook cerca “Visualizza dettagli messaggio” o “Intestazioni Internet”. In Thunderbird usa “Visualizza sorgente”.",
+        "en": "Your mail app displays the sender’s chosen name. To compare it with other evidence, open the original .eml/.msg file or copy the full headers. In Outlook, look for “View message details” or “Internet headers”. In Thunderbird, choose “View source”.",
         "pro": {
           "it": "Nota tecnica (DFIR): conserva l’ordine esatto delle righe dall’alto verso il basso e il formato grezzo UTF-8/CRLF. I parser MIME e la ricostruzione del confine di fiducia (trust boundary) dipendono dalla posizione relativa degli header Received e Authentication-Results.",
           "en": "Technical note (DFIR): preserve exact top-to-bottom line order and raw CRLF structure. MIME parsers and trust-boundary reconstruction depend on the relative ordering of Received and Authentication-Results headers."
@@ -61,8 +64,8 @@
         "it": "Il campo From è ciò che il mittente dichiara sulla busta interna; Reply-To decide dove finirà la tua eventuale risposta; Return-Path (o Envelope-From) è l’indirizzo tecnico usato dai server per gestire gli errori di consegna. Se Reply-To punta a un dominio diverso, una risposta potrebbe uscire dall’azienda; se invece cambia solo il Return-Path in una newsletter, spesso è il fornitore di invio autorizzato.",
         "en": "From is what the sender claims inside the letter; Reply-To dictates where your reply goes; Return-Path (Envelope-From) is the transport address servers use for bounce notices. An external Reply-To can hijack replies, whereas a third-party Return-Path on a newsletter often reflects a legitimate mail distributor.",
         "pro": {
-          "it": "Nota tecnica (RFC 5321 vs 5322): SPF valida esclusivamente il dominio dell’SMTP MAIL FROM (Return-Path) e l’IP di connessione, mai l’header From RFC 5322 mostrato all’utente. Ecco perché un SPF=pass da solo non esclude lo spoofing del mittente visibile.",
-          "en": "Technical note (RFC 5321 vs 5322): SPF only validates the SMTP MAIL FROM (Return-Path) domain and connecting IP, never the RFC 5322 From header displayed to the user. That is why SPF=pass alone never rules out visible-sender spoofing."
+          "it": "SPF (Sender Policy Framework, RFC 7208) verifica se l’IP che consegna l’email è autorizzato per il dominio dell’identità SMTP MAIL FROM o HELO/EHLO. Per collegare il risultato al dominio From visibile serve l’allineamento DMARC.",
+          "en": "SPF (Sender Policy Framework, RFC 7208) checks whether the delivering IP is authorized for the SMTP MAIL FROM or HELO/EHLO identity. Connecting the result to the visible From domain requires DMARC alignment."
         }
       },
       {
@@ -70,8 +73,8 @@
           "it": "3. Leggere i salti Received dal basso verso l’alto e trovare il confine",
           "en": "3. Read Received hops bottom-to-top and locate the boundary"
         },
-        "it": "Ogni server che tocca il messaggio aggiunge una riga Received in cima all’email. Leggendole dall’ultima (più in basso) alla prima (più in alto) ricostruisci il viaggio reale. Fai però attenzione: tutte le righe aggiunte prima che il messaggio entrasse nel tuo provider di posta possono essere state scritte ad arte da chi ha spedito.",
-        "en": "Every mail server along the path prepends a Received header at the top. Reading from bottom to top reconstructs the journey. Crucially, any lines placed before the message entered your own receiving provider could have been fabricated by the sender.",
+        "it": "Leggi le righe Received dal basso verso l’alto per ricostruire il percorso dichiarato. Le righe aggiunte prima dell’ingresso nel servizio di posta fidato richiedono un riscontro indipendente.",
+        "en": "Read Received lines from bottom to top to reconstruct the reported path. Entries added before the message reached the mail service you trust need independent corroboration.",
         "pro": {
           "it": "Nota tecnica (Trust Boundary): BiteRadar identifica l’authserv-id del ricevente attendibile (o l’hostname esplicito configurato dall’amministratore) e classifica i risultati di autenticazione solo quando appartengono al confine verificato, degradando gli header esterni a semplici dichiarazioni non verificate.",
           "en": "Technical note (Trust Boundary): BiteRadar identifies the receiving provider’s authserv-id (or an explicit administrator-supplied hostname) and treats auth results as receiver-verified only at that boundary, downgrading upstream headers to unverified assertions."
@@ -128,7 +131,10 @@
   {
     "slug": "social-engineering",
     "level": "base",
-    "readingTime": { "it": "5 min", "en": "5 min" },
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
     "audience": {
       "it": "Fattore umano · Leve psicologiche, MFA fatigue e Quishing (ENISA Threat Landscape)",
       "en": "Human factor · Psychological triggers, MFA fatigue and Quishing (ENISA Threat Landscape)"
@@ -181,14 +187,14 @@
       },
       {
         "heading": {
-          "it": "2. Codici OTP, notifiche push e telefonate combinate (Vishing)",
-          "en": "2. OTP codes, push prompts and combined voice calls (Vishing)"
+          "it": "2. Codici monouso, notifiche e telefonate",
+          "en": "2. One-time codes, notifications and phone calls"
         },
         "it": "Molti attaccanti oggi abbinano un’email o un finto login a una telefonata del presunto “supporto IT” che chiede di leggere il codice appena ricevuto via SMS o di approvare una notifica push. Nessun amministratore legittimo ha bisogno del tuo codice personale per fare manutenzione.",
         "en": "Modern attackers pair an email or lookalike login page with a phone call from “IT support” asking for your SMS code or push approval. No legitimate administrator ever needs your personal one-time code to perform maintenance.",
         "pro": {
-          "it": "Nota tecnica (IAM / PAM): i token OTP/SMS e push semplici sono vulnerabili ad attacchi Adversary-in-the-Middle (AiTM) e session hijacking; l’adozione di FIDO2/WebAuthn (passkey legate al dominio crittografico) blocca il phishing anche quando l’utente viene ingannato.",
-          "en": "Technical note (IAM / PAM): SMS OTPs and basic push prompts remain vulnerable to Adversary-in-the-Middle (AiTM) proxies; domain-bound FIDO2/WebAuthn passkeys block credential replay even when the user is deceived."
+          "it": "Un codice monouso (OTP) o una conferma tramite notifica può essere chiesto con l’inganno. Le passkey WebAuthn sono legate al servizio per cui sono state registrate e resistono all’inserimento su un sito imitato.",
+          "en": "A one-time code (OTP) or approval prompt can be solicited through deception. WebAuthn passkeys are tied to the service where they were registered and resist use on an imitation site."
         }
       },
       {
@@ -242,7 +248,10 @@
   {
     "slug": "passwords-and-mfa",
     "level": "base",
-    "readingTime": { "it": "5 min", "en": "5 min" },
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
     "audience": {
       "it": "Difesa account · Pagine di login clonate, proxy AiTM e passkey (OWASP & FIDO)",
       "en": "Account defense · Cloned login portals, AiTM proxies and passkeys (OWASP & FIDO)"
@@ -288,11 +297,11 @@
       },
       {
         "heading": {
-          "it": "2. Perché i proxy AiTM bypassano SMS ed app authenticator tradizionali",
-          "en": "2. Why AiTM proxies bypass traditional SMS and TOTP codes"
+          "it": "2. Proteggi anche la sessione dopo l’accesso",
+          "en": "2. Protect the session after signing in"
         },
-        "it": "Se digiti password e codice a 6 cifre su un sito clone gestito da un proxy AiTM, il server dell’attaccante li gira nello stesso millisecondo al portale vero, ottiene il pass di sessione (“session cookie”) e resta dentro il tuo account anche dopo la scadenza del codice.",
-        "en": "When you submit your password and 6-digit code into an AiTM clone site, the attacker’s proxy relays them within milliseconds to the real service, captures the resulting session cookie and retains access even after the TOTP code expires.",
+        "it": "Un sito imitato può raccogliere un codice monouso o indurti ad approvare una notifica di accesso. Se è stata ottenuta una sessione già autenticata, la scadenza del codice da sola non interrompe quell’accesso.",
+        "en": "An imitation site can obtain a one-time code or trick you into approving a sign-in prompt. If an authenticated session was obtained, the code expiring does not itself end that access.",
         "pro": {
           "it": "Nota tecnica (IAM / Incident Response): in caso di compromissione AiTM, cambiare solo la password è insufficiente se i refresh token e le sessioni attive non vengono revocate esplicitamente dall’amministratore IAM.",
           "en": "Technical note (IAM / Incident Response): after an AiTM compromise, resetting the password alone is insufficient unless active sessions and OAuth refresh tokens are explicitly revoked by IAM."
@@ -306,8 +315,8 @@
         "it": "Per accedere a webmail, VPN, portali HR o home banking usa sempre un segnalibro salvato o digita l’indirizzo noto nel browser, evitando di passare dai link contenuti nelle email. Quando disponibile, attiva passkey o chiavi hardware FIDO2.",
         "en": "Always reach webmail, VPN, HR and banking portals via your own saved bookmarks or direct navigation rather than emailed links. Enable passkeys or FIDO2 hardware keys wherever supported.",
         "pro": {
-          "it": "Nota tecnica (WebAuthn): durante l’autenticazione FIDO2, il browser firma la challenge includendo clientDataJSON.origin verificato dal sistema operativo; il server legittimo rigetta automaticamente firme generate su un dominio proxy.",
-          "en": "Technical note (WebAuthn): during FIDO2 authentication, the browser signs the challenge over the OS-verified clientDataJSON.origin; the legitimate relying party automatically rejects signatures generated on any proxy domain."
+          "it": "In WebAuthn il browser associa la richiesta all’origine della pagina. Il servizio verifica origine, identificativo del servizio e risposta crittografica. Queste verifiche rendono le passkey resistenti alle pagine di accesso imitate.",
+          "en": "In WebAuthn, the browser associates the request with the page origin. The service verifies the origin, service identifier and cryptographic response. These checks make passkeys resistant to imitation sign-in pages."
         }
       }
     ],
@@ -339,7 +348,10 @@
   {
     "slug": "incident-reporting",
     "level": "base",
-    "readingTime": { "it": "4 min", "en": "4 min" },
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
     "audience": {
       "it": "Primo intervento · Playbook per utenti, helpdesk e team aziendali",
       "en": "First response · Playbook for staff, helpdesk and corporate teams"
@@ -400,11 +412,11 @@
           "it": "3. Come consegnare il messaggio al SOC senza rovinarlo",
           "en": "3. How to hand the message over to security without breaking headers"
         },
-        "it": "Evita di premere il normale pulsante “Inoltra” nel client di posta, perché cancella le intestazioni del mittente originario e le sostituisce con le tue. Esporta invece il file .eml / .msg originale oppure usa l’opzione “Inoltra come allegato”.",
-        "en": "Avoid clicking standard “Forward”, which strips original delivery headers and replaces them with your own. Export the original .eml / .msg file or use “Forward as attachment” instead.",
+        "it": "L’inoltro normale crea un nuovo messaggio: il testo citato può perdere le intestazioni originali. Usa la funzione di segnalazione prevista, oppure invia il file .eml/.msg originale come allegato tramite il canale autorizzato.",
+        "en": "Ordinary forwarding creates a new message. The quoted text can lose the original headers. Use the approved reporting feature, or attach the original .eml/.msg file through the authorized channel.",
         "pro": {
-          "it": "Nota tecnica (Chain of Evidence): esportando l’.eml originale l’analista può caricarlo in BiteRadar in locale, estrarre IP di origine, Authentication-Results al confine di ricezione e generare un report sanitizzato pronto per il ticket.",
-          "en": "Technical note (Chain of Evidence): preserving the original .eml lets analysts load it locally in BiteRadar, inspect ingress Authentication-Results and produce a redacted incident report without altering header order."
+          "it": "L’originale conserva le righe Received e i risultati di autenticazione utili all’analisi. Se aggiungi il report di BiteRadar al ticket, controlla l’anteprima e oscura i dati personali non necessari.",
+          "en": "The original preserves Received entries and authentication results useful for analysis. If you add the BiteRadar report to the ticket, review the preview and redact personal details that are not needed."
         }
       }
     ],
@@ -436,7 +448,10 @@
   {
     "slug": "links-and-spoofing",
     "level": "intermediate",
-    "readingTime": { "it": "6 min", "en": "6 min" },
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
     "audience": {
       "it": "Analisi tecnica · Ingegneria degli URL, IDN homograph e triage statico allegati",
       "en": "Technical analysis · URL deception, IDN homographs and static attachment triage"
@@ -477,8 +492,8 @@
     "sections": [
       {
         "heading": {
-          "it": "1. Link visibile diverso dalla destinazione reale (Href Mismatch)",
-          "en": "1. Anchor text vs real destination (Href Mismatch)"
+          "it": "1. Confronta il testo del link con la destinazione",
+          "en": "1. Compare link text with its destination"
         },
         "it": "In un’email HTML il testo cliccabile può mostrare un indirizzo rassicurante mentre il collegamento nascosto porta altrove, oppure direttamente a un indirizzo IP numerico. Prima di aprire qualsiasi link, confronta il dominio effettivo di destinazione con quello atteso — o usa strumenti che li estraggano senza visitarli.",
         "en": "In HTML mail, clickable text can display a familiar URL while the underlying link points elsewhere—or straight to a raw IP address. Before opening any link, verify the actual destination host rather than the label, or extract links statically without visiting them.",
@@ -550,7 +565,10 @@
   {
     "slug": "payments",
     "level": "intermediate",
-    "readingTime": { "it": "5 min", "en": "5 min" },
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
     "audience": {
       "it": "Aziende & Finance · Prevenzione BEC e verifica out-of-band (FBI IC3)",
       "en": "Business & Finance · BEC prevention and out-of-band verification (FBI IC3)"
@@ -647,7 +665,10 @@
   {
     "slug": "pec-and-legal-notices",
     "level": "intermediate",
-    "readingTime": { "it": "6 min", "en": "6 min" },
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
     "audience": {
       "it": "Contesto italiano & PA · PEC certificata, finte fatture e notifiche istituzionali",
       "en": "Compliance & Public Sector · Certified email, tax scams and fake legal notices"
@@ -744,7 +765,10 @@
   {
     "slug": "oauth-and-cloud-phishing",
     "level": "intermediate",
-    "readingTime": { "it": "6 min", "en": "6 min" },
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
     "audience": {
       "it": "Cloud & Collaboration · Consent phishing OAuth e abuso di servizi legittimi",
       "en": "Cloud & Collaboration · OAuth consent phishing and abuse of legitimate cloud infrastructure"
@@ -841,13 +865,16 @@
   {
     "slug": "authentication",
     "level": "advanced",
-    "readingTime": { "it": "7 min", "en": "7 min" },
-    "audience": {
-      "it": "Professionisti · Protocolli crittografici, allineamento e ARC (RFC 7489 & RFC 8617)",
-      "en": "Practitioners · Cryptographic protocols, alignment and ARC (RFC 7489 & RFC 8617)"
+    "readingTime": {
+      "it": "7 min",
+      "en": "7 min"
     },
-    "sourceLabel": "RFC 7489 · DMARC Specification",
-    "source": "https://www.rfc-editor.org/rfc/rfc7489",
+    "audience": {
+      "it": "Analisi tecnica · SPF, DKIM, DMARC e ARC (RFC 9989 e RFC 8617)",
+      "en": "Technical analysis · SPF, DKIM, DMARC and ARC (RFC 9989 and RFC 8617)"
+    },
+    "sourceLabel": "RFC 9989 · DMARC",
+    "source": "https://www.rfc-editor.org/rfc/rfc9989",
     "title": {
       "it": "SPF, DKIM, DMARC, allineamento e ruolo di ARC",
       "en": "SPF, DKIM, DMARC, alignment and the role of ARC"
@@ -860,8 +887,8 @@
       {
         "term": "Organizational Alignment",
         "def": {
-          "it": "Coincidenza del dominio organizzativo (via Public Suffix List) tra From e almeno un esito SPF o DKIM valido.",
-          "en": "Organizational domain match (via Public Suffix List) between From and at least one passing SPF or DKIM identity."
+          "it": "In modalità relaxed, il dominio From e l’identità SPF o DKIM che ha superato la verifica condividono il dominio organizzativo. In modalità strict devono coincidere esattamente.",
+          "en": "In relaxed mode, From and the passing SPF or DKIM identity share an organizational domain. In strict mode, the domains must match exactly."
         }
       },
       {
@@ -878,11 +905,11 @@
           "it": "1. Cosa verificano SPF e DKIM (e i rispettivi limiti)",
           "en": "1. What SPF and DKIM verify — and their limits"
         },
-        "it": "SPF controlla se l’IP del server che consegna l’email compare nella lista autorizzata dal dominio tecnico di invio (record TXT DNS). DKIM aggiunge invece un sigillo crittografico ad alcune intestazioni e al corpo del messaggio: se anche una sola virgola viene modificata lungo il percorso, la firma DKIM salta.",
-        "en": "SPF checks whether the connecting server’s IP is authorized in the transport domain’s DNS TXT record. DKIM attaches a cryptographic signature across selected headers and the message body: if transit modifies a single character, the DKIM signature breaks.",
+        "it": "SPF controlla se il dominio dell’identità SMTP autorizza l’IP del server che consegna l’email. DKIM firma intestazioni selezionate e dati del corpo. La canonicalizzazione stabilisce quali variazioni di formato la verifica tollera, come alcuni cambi di spazi e a capo in modalità relaxed.",
+        "en": "SPF checks whether the domain of the SMTP identity authorizes the delivering server’s IP. DKIM signs selected headers and body data. Canonicalization determines which formatting changes the check tolerates, such as some changes to whitespace and line wrapping in relaxed mode.",
         "pro": {
-          "it": "Nota tecnica: in un’analisi statica lato browser, i client non possono verificare retroattivamente le chiavi DKIM storiche se i selettori DNS sono stati ruotati dopo la consegna; per questo BiteRadar espone il giudizio emesso dal ricevente al momento dell’ingresso e separa nettamente la consultazione DNS attuale.",
-          "en": "Technical note: in client-side forensics, historical DKIM keys cannot be reliably re-verified if DNS selectors rotated after delivery; BiteRadar therefore preserves the receiver’s ingress verdict and isolates live DNS lookups."
+          "it": "Vedi RFC 7208 per le identità SPF e RFC 6376 §3.4 per la canonicalizzazione DKIM. BiteRadar mostra ciò che il ricevente ha riportato alla consegna. L’eventuale consultazione DNS successiva mostra i record attuali.",
+          "en": "See RFC 7208 for SPF identities and RFC 6376 §3.4 for DKIM canonicalization. BiteRadar displays what the receiver reported at delivery. An optional later DNS lookup shows current records."
         }
       },
       {
@@ -893,8 +920,8 @@
         "it": "Senza allineamento, un aggressore potrebbe superare SPF e DKIM usando un proprio dominio legittimo e allo stesso tempo mostrare il nome della tua banca nel campo From. DMARC risolve il problema imponendo che il dominio visibile nel From coincida (o condivida il dominio organizzativo) con almeno uno dei due domini che hanno superato SPF o DKIM.",
         "en": "Without alignment, an attacker could pass SPF and DKIM using their own domain while displaying your bank’s domain in From. DMARC closes this gap by requiring the visible From domain to match (strict) or share the organizational domain (relaxed) with at least one passing SPF or DKIM identity.",
         "pro": {
-          "it": "Nota tecnica (Public Suffix List): in modalità relaxed (default RFC 7489: aspf=r, adkim=r), mail.azienda.example allinea con azienda.example. BiteRadar usa la Public Suffix List per calcolare il dominio organizzativo reale ed evitare falsi allineamenti su suffissi multi-livello come .co.uk o .gov.it.",
-          "en": "Technical note (Public Suffix List): under default relaxed alignment (aspf=r, adkim=r), mail.corp.example aligns with corp.example. BiteRadar uses the Public Suffix List to extract true organizational boundaries and prevent false alignment on multi-label suffixes."
+          "it": "RFC 9989 stabilisce il dominio organizzativo risalendo i record DMARC nel DNS. BiteRadar stima localmente il confine del dominio con la Public Suffix List, come nel modello precedente. Usa questa stima insieme al risultato riportato dal ricevente.",
+          "en": "RFC 9989 determines the organizational domain by checking DMARC records up the DNS hierarchy. BiteRadar estimates domain boundaries locally using the Public Suffix List, as the earlier model did. Interpret that estimate alongside the receiver’s reported result."
         }
       },
       {
@@ -902,8 +929,8 @@
           "it": "3. Inoltri, mailing list e contesto ARC",
           "en": "3. Forwarding, mailing lists and ARC context"
         },
-        "it": "Le mailing list spesso aggiungono un footer al testo o modificano l’oggetto: questo rompe la firma DKIM originale e può far apparire DMARC fallito anche su email autentiche. Gli header ARC (Authenticated Received Chain) servono a documentare che il server intermedio aveva ricevuto un messaggio originariamente valido prima di modificarlo.",
-        "en": "Mailing lists often append footers or alter subject tags, invalidating the original DKIM signature and causing DMARC to fail on genuine mail. ARC (Authenticated Received Chain) headers record that an intermediate handler received an originally valid message before modifying it.",
+        "it": "Una mailing list può aggiungere un piè di pagina o cambiare un oggetto firmato, invalidando DKIM. Con un inoltro può cambiare anche l’IP visto dal ricevente. ARC (Authenticated Received Chain) consente ai sistemi intermedi di conservare e firmare i risultati di autenticazione riportati durante il transito.",
+        "en": "A mailing list may add a footer or change a signed subject, invalidating DKIM. Forwarding can also change the IP seen by the receiver. ARC (Authenticated Received Chain) lets intermediaries preserve and sign authentication results reported along the route.",
         "pro": {
           "it": "Nota tecnica (RFC 8617): un ARC-Seal con cv=pass è contesto utile per l’analista, ma non sostituisce la policy DMARC senza valutare la reputazione dell’intermediario. Inoltre ricorda: un DMARC=pass perfetto su un dominio compromesso o lookalike non rende mai “sicura” un’email.",
           "en": "Technical note (RFC 8617): an ARC-Seal with cv=pass supplies helpful chain context, but cannot override DMARC policy without trusting the intermediary. Above all, a clean DMARC=pass on a compromised tenant or lookalike domain never proves safety."
@@ -938,13 +965,16 @@
   {
     "slug": "forensic-triage",
     "level": "advanced",
-    "readingTime": { "it": "6 min", "en": "6 min" },
-    "audience": {
-      "it": "SOC & Incident Response · IOC defanging, DNS temporale e reportistica pulita (NIST SP 800-61)",
-      "en": "SOC & Incident Response · IOC defanging, temporal DNS limits and clean reporting (NIST SP 800-61)"
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
     },
-    "sourceLabel": "NIST SP 800-61 · Incident Handling Guide",
-    "source": "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final",
+    "audience": {
+      "it": "Risposta agli incidenti · Indicatori, cronologia DNS e report (NIST SP 800-61 Rev. 3)",
+      "en": "Incident response · Indicators, DNS timing and reporting (NIST SP 800-61 Rev. 3)"
+    },
+    "sourceLabel": "NIST SP 800-61 Rev. 3 · Incident Response",
+    "source": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
     "title": {
       "it": "Triage forense, gestione sicura degli IOC e limiti del DNS",
       "en": "Forensic triage, safe IOC handling and live DNS limits"
@@ -972,11 +1002,11 @@
     "sections": [
       {
         "heading": {
-          "it": "1. Defanging degli indicatori prima della condivisione",
-          "en": "1. Defanging indicators before sharing"
+          "it": "1. Rendi i link non cliccabili prima di condividerli",
+          "en": "1. Make links non-clickable before sharing"
         },
-        "it": "Copiare un link sospetto in una chat o in un ticket rischia di renderlo cliccabile per errore a un collega. Il “defanging” trasforma schemi e punti (ad esempio hxxps://esempio[.]example) così l’indicatore resta leggibile dall’uomo ma non può essere aperto involontariamente.",
-        "en": "Pasting a suspicious URL into chat or a ticketing system can turn it into an accidental clickable link for a colleague. Defanging rewrites schemes and dots (e.g. hxxps://sample[.]example) so indicators remain human-readable without being accidentally triggered.",
+        "it": "Un ticket può trasformare un indirizzo in un link cliccabile. Il defanging rende l’indicatore leggibile in una forma come esempio[.]example. Controlla che la piattaforma di destinazione lo mostri come testo.",
+        "en": "A ticket can turn an address into a clickable link. Defanging writes the indicator in a readable form such as sample[.]example. Check that the destination platform displays it as text.",
         "pro": {
           "it": "Nota tecnica (SOC Operations): nella scheda IOC / DNS, BiteRadar deduplica automaticamente dominio From, host dei link, IP pubblici estratti dai Received e hash SHA-256 degli allegati applicando defanging coerente prima della copia negli appunti.",
           "en": "Technical note (SOC Operations): in the IOC / DNS tab, BiteRadar deduplicates the From domain, link hosts, public IPs from Received hops and attachment SHA-256 digests with consistent defanging prior to clipboard export."
@@ -1035,7 +1065,10 @@
   {
     "slug": "attachment-and-container-analysis",
     "level": "advanced",
-    "readingTime": { "it": "7 min", "en": "7 min" },
+    "readingTime": {
+      "it": "7 min",
+      "en": "7 min"
+    },
     "audience": {
       "it": "Malware Triage & DFIR · Magic bytes, PDF attivi, OOXML e HTML smuggling",
       "en": "Malware Triage & DFIR · Magic bytes, active PDFs, OOXML macros and HTML smuggling"
@@ -1132,7 +1165,10 @@
   {
     "slug": "infrastructure-and-detection",
     "level": "advanced",
-    "readingTime": { "it": "7 min", "en": "7 min" },
+    "readingTime": {
+      "it": "7 min",
+      "en": "7 min"
+    },
     "audience": {
       "it": "Detection Engineering & Architect · BIMI, MTA-STS, telemetria DMARC e regole SOC",
       "en": "Detection Engineering & Architect · BIMI, MTA-STS, DMARC telemetry and SOC detection rules"
@@ -1172,8 +1208,8 @@
         "it": "Pubblicare un record DMARC con p=none serve solo a monitorare: non blocca ancora nessuno spoofing. Prima di passare a p=quarantine e p=reject occorre censire tutti i fornitori che spediscono per conto dell’azienda (CRM, fatturazione, ticket) e configurarli con selettori DKIM dedicati.",
         "en": "Publishing DMARC with p=none is monitoring-only: it blocks zero spoofing. Before enforcing p=quarantine or p=reject, inventory every legitimate sender (CRM, billing, ticketing) and configure dedicated aligned DKIM selectors.",
         "pro": {
-          "it": "Nota tecnica (Architecture): usa i report aggregati rua (RFC 7489 §7) per scoprire sorgenti shadow IT non allineate e assicurati che eventuali terze parti usino sottodomini dedicati (es. mail.partner.example) per isolare la reputazione del dominio principale.",
-          "en": "Technical note (Architecture): ingest aggregate rua XML reports (RFC 7489 §7) to uncover shadow-IT senders and isolate third-party bulk mail on dedicated subdomains so main-domain reputation stays protected."
+          "it": "I report aggregati (rua, RFC 9990) aiutano a individuare fonti di invio non censite o non allineate. Verifica le terze parti e i relativi sottodomini con i responsabili del servizio.",
+          "en": "Aggregate reports (rua, RFC 9990) help identify untracked or unaligned senders. Verify third-party senders and their subdomains with the service owners."
         }
       },
       {

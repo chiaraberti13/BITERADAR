@@ -21,16 +21,22 @@ export interface Scenario {
   whyItMatters: Localized;
   whatYouCannotConclude: Localized;
   safeAction: Localized;
+  reassess?: Localized;
   answer: GameAnswer;
+  safeActionChoice?: 'proceed' | 'report' | 'verify';
   guideSlug?: string;
   clues?: ScenarioClues;
 }
 
 type Row = {
+  safeActionChoice?: Scenario['safeActionChoice'];
   title: Localized;
   observed: Localized;
   answer: GameAnswer;
   why: Localized;
+  limit: Localized;
+  reassess: Localized;
+  action: Localized;
   guideSlug: string;
   clues: ScenarioClues;
 };
@@ -46,6 +52,18 @@ const rows: Row[] = [
     why: bi(
       'Il riscontro indipendente sul portale ufficiale, unito ad autenticazione allineata e link coerente, collega il messaggio a un’operazione reale.',
       'Independent confirmation inside the official portal, paired with aligned authentication and a matching link, ties the email to a genuine transaction.'
+    ),
+    reassess: bi(
+      'Se la scadenza nel catalogo fosse diversa, chiederesti alla biblioteca quale rinnovo è stato registrato.',
+      'If the catalogue showed a different date, you would ask the library which renewal was recorded.'
+    ),
+    limit: bi(
+      'La data verificata riguarda questo prestito; un’altra richiesta richiederebbe un nuovo confronto.',
+      'The verified date applies to this loan; another request would need a fresh check.'
+    ),
+    action: bi(
+      'Consulta la scadenza dalla scheda del prestito già aperta nel catalogo.',
+      'Read the due date from the loan record already open in the catalogue.'
     ),
     guideSlug: 'headers',
     clues: {
@@ -68,6 +86,18 @@ const rows: Row[] = [
     why: bi(
       'DMARC fallito, assenza di richiesta da parte tua e dominio visivamente ingannevole verso una pagina di credenziali compongono un tentativo chiaro di credential harvesting.',
       'Failed DMARC, an unsolicited trigger and a lookalike credential URL together identify a clear credential-harvesting attempt.'
+    ),
+    reassess: bi(
+      'Un reset presente nell’account ufficiale confermerebbe l’evento, ma il dominio del pulsante richiederebbe comunque verifica.',
+      'A reset recorded in the official account would confirm the event; the button’s domain would still need checking.'
+    ),
+    limit: bi(
+      'Il dominio imitativo indica dove porta il pulsante; non dice se qualcuno possiede già la tua password.',
+      'The lookalike domain shows where the button leads; it does not establish that anyone has your password.'
+    ),
+    action: bi(
+      'Segnala il falso reset. Per controllare gli accessi apri l’account dal tuo segnalibro.',
+      'Report the false reset. To check sign-ins, open your account from your bookmark.'
     ),
     guideSlug: 'passwords-and-mfa',
     clues: {
@@ -92,6 +122,18 @@ const rows: Row[] = [
       'Un account reale del fornitore potrebbe essere stato compromesso: l’autenticazione tecnica prova il dominio di invio, ma non autorizza variazioni bancarie senza conferma fuori banda.',
       'A real supplier inbox may be compromised: technical auth proves the sending domain, not authority to alter payment coordinates without out-of-band confirmation.'
     ),
+    reassess: bi(
+      'La conferma del referente già in anagrafica, secondo la procedura acquisti, permetterebbe di aggiornare le coordinate.',
+      'Confirmation from the contact on file under the purchasing procedure would support updating the account details.'
+    ),
+    limit: bi(
+      'Una firma del dominio non identifica chi può cambiare il conto del fornitore.',
+      'A domain signature does not establish who may change the supplier’s bank account.'
+    ),
+    action: bi(
+      'Sospendi la modifica e chiama il referente al numero già registrato prima di aggiornare l’IBAN.',
+      'Hold the change and call the contact on file before updating the bank details.'
+    ),
     guideSlug: 'payments',
     clues: {
       from: '"Amministrazione Alfa" <fatture@fornitore-alfa.example>',
@@ -113,6 +155,18 @@ const rows: Row[] = [
       'La corrispondenza con un impegno già registrato in autonomia e la coerenza tecnica degli header confermano la legittimità dell’avviso.',
       'Alignment with an independently booked appointment and consistent header telemetry confirm the reminder is legitimate.'
     ),
+    reassess: bi(
+      'Un codice prenotazione diverso ti porterebbe a verificare con lo sportello prima dell’appuntamento.',
+      'A different booking reference would prompt a check with the office before the appointment.'
+    ),
+    limit: bi(
+      'Il codice in agenda conferma l’appuntamento; non autorizza eventuali nuove richieste di pagamento.',
+      'The calendar reference confirms the appointment; it does not authorize a new payment request.'
+    ),
+    action: bi(
+      'Usa l’orario della prenotazione che hai già in agenda.',
+      'Use the time in your existing calendar booking.'
+    ),
     guideSlug: 'headers',
     clues: {
       from: '"Sportello Prenotazioni" <noreply@servizi.example>',
@@ -133,6 +187,18 @@ const rows: Row[] = [
     why: bi(
       'Nessun team IT legittimo chiede codici OTP/MFA personali né ospita portali di accesso su indirizzi IP numerici con autenticazione assente.',
       'No legitimate IT team asks for personal OTP/MFA codes or hosts login forms on bare IP literals without authentication.'
+    ),
+    reassess: bi(
+      'Un avviso di accesso non riconosciuto nell’app ufficiale richiederebbe anche di mettere in sicurezza l’account.',
+      'An unfamiliar sign-in in the official app would also call for securing the account.'
+    ),
+    limit: bi(
+      'Conoscere il tuo numero non dimostra che chi telefona gestisca il tuo account.',
+      'Knowing your phone number does not establish that the caller manages your account.'
+    ),
+    action: bi(
+      'Interrompi la chiamata senza leggere il codice e segnala la richiesta al supporto ufficiale.',
+      'End the call without reading out the code and report the request to official support.'
     ),
     guideSlug: 'social-engineering',
     clues: {
@@ -156,6 +222,18 @@ const rows: Row[] = [
       'Un errore contabile o una compromissione della casella del fornitore producono lo stesso sintomo: prima di aprire o pagare, occorre verificare con il referente noto.',
       'An accounting mix-up and a compromised vendor mailbox look identical at first glance: verify with your known contact before opening or paying.'
     ),
+    reassess: bi(
+      'L’ordine autorizzato nel gestionale e il riscontro del fornitore permetterebbero di avviare la riconciliazione.',
+      'An approved order in the purchasing system and supplier confirmation would allow reconciliation to begin.'
+    ),
+    limit: bi(
+      'L’assenza dell’ordine 7741 può dipendere anche da un errore amministrativo.',
+      'Order 7741 might be missing because of a bookkeeping error.'
+    ),
+    action: bi(
+      'Tieni la fattura in sospeso e chiedi all’ufficio acquisti di riconciliare il numero d’ordine.',
+      'Put the invoice on hold and ask purchasing to reconcile the order number.'
+    ),
     guideSlug: 'payments',
     clues: {
       from: '"Contabilità Beta" <billing@beta-forniture.example>',
@@ -177,6 +255,18 @@ const rows: Row[] = [
     why: bi(
       'I servizi di invio massivo (ESP) usano il proprio Return-Path per gestire i rimbalzi, mantenendo l’allineamento DMARC grazie alla firma DKIM sul dominio dell’editore.',
       'Email service providers (ESPs) use their own Return-Path for bounce handling while keeping DMARC aligned via the publisher’s DKIM signature.'
+    ),
+    reassess: bi(
+      'Un numero assente dall’archivio o smentito dalla redazione richiederebbe una nuova valutazione.',
+      'An issue missing from the archive or disowned by the publisher would warrant reassessment.'
+    ),
+    limit: bi(
+      'Il servizio di distribuzione spiega il Return-Path; la verifica riguarda questo numero della newsletter.',
+      'The distributor explains the Return-Path; the check covers this issue of the newsletter.'
+    ),
+    action: bi(
+      'Leggi il numero nell’archivio dell’editore che hai già verificato.',
+      'Read this issue in the publisher’s archive you already checked.'
     ),
     guideSlug: 'authentication',
     clues: {
@@ -200,6 +290,18 @@ const rows: Row[] = [
       'Mascheramento del nome visualizzato (Display Name Spoofing) combinato con href mismatch su dominio estraneo è una tecnica classica per rubare credenziali SSO.',
       'Display-name spoofing paired with an href mismatch to an unfamiliar domain is a textbook SSO credential-theft lure.'
     ),
+    reassess: bi(
+      'Una condivisione visibile nell’app confermerebbe il file atteso; la destinazione esterna della notifica resterebbe da spiegare.',
+      'A share visible in the company app would confirm the expected file; the notification’s external destination would still need explaining.'
+    ),
+    limit: bi(
+      'Il collegamento estraneo non dimostra che il collega abbia perso il controllo del suo account.',
+      'The unrelated link does not establish that your colleague’s account was compromised.'
+    ),
+    action: bi(
+      'Segnala la notifica sospetta e consulta le condivisioni dall’app aziendale.',
+      'Report the suspicious notification and check shared files in the company app.'
+    ),
     guideSlug: 'oauth-and-cloud-phishing',
     clues: {
       from: '"collega@azienda.example" <notifiche@share-docs-cloud.example>',
@@ -214,13 +316,26 @@ const rows: Row[] = [
   {
     title: bi('Nuova responsabile', 'New manager'),
     observed: bi(
-      'Un messaggio da una casella di webmail personale porta il nome visualizzato della “Nuova Direttrice Operativa” e chiede con urgenza l’elenco aggiornato di fornitori e stipendi perché “non ha ancora accesso alla VPN”.',
-      'A message from a personal webmail account carries the display name “New Operations Director” and urgently asks for the updated supplier and payroll list because she “does not have VPN access yet”.'
+      'Un messaggio da una casella di webmail personale porta il nome visualizzato della “Nuova Direttrice Operativa” e chiede con urgenza l’elenco aggiornato di fornitori e stipendi perché “non ha ancora accesso alla VPN”. La procedura HR richiede di segnalare ogni richiesta di stipendi da caselle personali.',
+      'A message from a personal webmail account carries the display name “New Operations Director” and urgently asks for the updated supplier and payroll list because she “does not have VPN access yet”. HR policy requires reporting payroll requests from personal mailboxes.'
     ),
     answer: 'verify-elsewhere',
+    safeActionChoice: 'report',
     why: bi(
       'Chiunque può impostare qualsiasi ruolo aziendale nel Display Name di una webmail gratuita; urgenza e aggiramento dei canali interni impongono verifica su directory aziendale.',
       'Anyone can set an executive title in a free webmail display name; urgency and bypassing internal tools demand verification via your internal directory.'
+    ),
+    reassess: bi(
+      'Una conferma interna dell’identità non autorizzerebbe da sola a spedire stipendi a una casella personale.',
+      'Internal confirmation of identity alone would still not authorize sending payroll data to a personal mailbox.'
+    ),
+    limit: bi(
+      'Il nome della direttrice è riproducibile; dal messaggio non puoi stabilire chi controlli la casella personale.',
+      'The director’s name can be copied; the message does not establish who controls the personal mailbox.'
+    ),
+    action: bi(
+      'Trattieni l’elenco stipendi e segnala la richiesta al referente interno per i dati del personale.',
+      'Withhold the payroll list and report the request to your internal HR data contact.'
     ),
     guideSlug: 'payments',
     clues: {
@@ -242,6 +357,18 @@ const rows: Row[] = [
     why: bi(
       'La compromissione di un account legittimo produce email con DMARC valido; Reply-To su dominio clone e conferma di compromissione qualificano l’attacco.',
       'A compromised legitimate mailbox emits DMARC-passing mail; a clone Reply-To domain and compromise telemetry confirm the attack.'
+    ),
+    reassess: bi(
+      'Se la tesoreria confermasse separatamente la fattura, andrebbero comunque verificate le coordinate prima del bonifico.',
+      'Independent confirmation of the invoice by treasury would still leave the bank details to verify.'
+    ),
+    limit: bi(
+      'L’avviso sulla casella compromessa riguarda il mittente ma non rivela chi ha scritto questa richiesta.',
+      'The mailbox compromise alert concerns the sender but does not identify who wrote this request.'
+    ),
+    action: bi(
+      'Blocca il bonifico e segnala alla tesoreria la deviazione del Reply-To e l’avviso sulla casella.',
+      'Stop the transfer and report the Reply-To change and mailbox alert to treasury.'
     ),
     guideSlug: 'payments',
     clues: {
@@ -265,6 +392,18 @@ const rows: Row[] = [
       'I sistemi di helpdesk SaaS usano spesso un proprio dominio nel Reply-To per instradare le risposte nel ticket; il riscontro sul portale noto lo conferma.',
       'SaaS helpdesks routinely use their own Reply-To domain to thread replies; checking the known portal directly confirms it.'
     ),
+    reassess: bi(
+      'Se il ticket mostrasse un testo diverso, chiedi all’assistenza quale risposta ha inviato.',
+      'If the ticket contained different wording, ask support which reply it sent.'
+    ),
+    limit: bi(
+      'La replica nel ticket conferma questa risposta, non tutte le email future della piattaforma.',
+      'The copy in the ticket confirms this reply, not every future email from the platform.'
+    ),
+    action: bi(
+      'Continua la conversazione nel ticket già aperto nel portale.',
+      'Continue the conversation inside the ticket you already opened.'
+    ),
     guideSlug: 'headers',
     clues: {
       from: '"Supporto Fornitore" <support@fornitore.example>',
@@ -283,6 +422,18 @@ const rows: Row[] = [
     why: bi(
       'La coincidenza tematica non basta quando organizzatore e orario non corrispondono: un invito calendario può veicolare link malevoli.',
       'Topic plausibility is not enough when organizer and time mismatch: calendar invites are often used to slip phishing links into calendars.'
+    ),
+    reassess: bi(
+      'La conferma di organizzatore e orario nel calendario interno permetterebbe di accettare da lì.',
+      'Confirmation of both organizer and time in the internal calendar would support accepting there.'
+    ),
+    limit: bi(
+      'Il tema previsto rende plausibile l’invito; orario e organizzatore restano da confermare.',
+      'The expected topic makes the invitation plausible; its time and organizer still need confirmation.'
+    ),
+    action: bi(
+      'Chiedi al referente della riunione sull’agenda interna prima di accettare il file calendario.',
+      'Check with the meeting owner in the internal directory before accepting the calendar file.'
     ),
     guideSlug: 'headers',
     clues: {
@@ -303,8 +454,20 @@ const rows: Row[] = [
     ),
     answer: 'legitimate',
     why: bi(
-      'Le mailing list che alterano corpo o oggetto rompono la firma DKIM originaria; ARC documenta la validità iniziale e la fonte ufficiale conferma il contenuto.',
-      'Mailing lists that alter bodies or subjects break the original DKIM signature; ARC records prior validity and the official portal confirms the content.'
+      'Le mailing list che alterano corpo o oggetto rompono la firma DKIM originaria; ARC riporta informazioni sulla catena di inoltro e la fonte ufficiale conferma il contenuto.',
+      'Mailing lists that alter bodies or subjects break the original DKIM signature; ARC reports information about the forwarding chain and the official portal confirms the content.'
+    ),
+    reassess: bi(
+      'Se il portale pubblicasse una data diversa, l’avviso della lista andrebbe verificato con la segreteria.',
+      'A different date on the portal would call for checking the list notice with the department office.'
+    ),
+    limit: bi(
+      'Il sigillo ARC riguarda la catena di inoltro. Il riscontro sul portale riguarda il contenuto dell’avviso.',
+      'The ARC seal concerns the forwarding chain. The portal corroborates the notice itself.'
+    ),
+    action: bi(
+      'Usa l’avviso pubblicato sul portale del dipartimento per consultare le indicazioni.',
+      'Use the notice published on the department portal to read the instructions.'
     ),
     guideSlug: 'authentication',
     clues: {
@@ -327,6 +490,18 @@ const rows: Row[] = [
       'Anche con autenticazione interna valida, un’anomalia di processo (cifra fuori budget, assenza di workflow formale) richiede conferma su un secondo canale.',
       'Even with valid internal authentication, process anomalies (off-budget amount, missing workflow) require secondary verification.'
     ),
+    reassess: bi(
+      'La doppia approvazione registrata in tesoreria permetterebbe di seguire il normale iter di pagamento.',
+      'Two approvals recorded in treasury would allow the normal payment workflow to proceed.'
+    ),
+    limit: bi(
+      'Un messaggio autenticato non documenta la seconda approvazione di spesa.',
+      'An authenticated message does not document the second spending approval.'
+    ),
+    action: bi(
+      'Sospendi il pagamento finché le due approvazioni richieste risultano nel portale tesoreria.',
+      'Hold payment until both required approvals appear in the treasury portal.'
+    ),
     guideSlug: 'payments',
     clues: {
       from: 'direzione@azienda.example',
@@ -348,6 +523,18 @@ const rows: Row[] = [
       'Il nome di un file è scelto liberamente da chi invia e l’assenza di contesto su un archivio compresso richiede una verifica vocale o via chat interna prima dell’apertura.',
       'Filenames are arbitrary and an unexplained compressed archive demands a quick check over internal chat or phone before opening.'
     ),
+    reassess: bi(
+      'Se il collega smentisse l’invio, passa dalla verifica alla segnalazione del messaggio.',
+      'If the colleague denied sending the archive, move from verification to reporting the message.'
+    ),
+    limit: bi(
+      'Il nome del progetto è noto a più persone; l’assenza di DKIM non stabilisce il contenuto dello ZIP.',
+      'Several people know the project name; absent DKIM does not establish what is inside the ZIP.'
+    ),
+    action: bi(
+      'Chiedi al collega sulla chat aziendale quale archivio intendeva inviare, lasciandolo chiuso.',
+      'Leave the archive closed and ask your colleague in company chat which file they intended to send.'
+    ),
     guideSlug: 'attachment-and-container-analysis',
     clues: {
       from: 'collega@azienda.example',
@@ -362,13 +549,25 @@ const rows: Row[] = [
   {
     title: bi('Modulo con errori di lingua', 'Form with language errors'),
     observed: bi(
-      'Una comunicazione amministrativa di un ente pubblico contiene evidenti refusi di traduzione. Tuttavia SPF, DKIM e DMARC passano sul dominio istituzionale ufficiale e il contatto telefonico in rubrica conferma la campagna in corso.',
+      'Una comunicazione amministrativa di un ente pubblico contiene evidenti refusi di traduzione. Tuttavia SPF, DKIM e DMARC passano sul dominio istituzionale ufficiale e il contatto telefonico in rubrica conferma il riferimento e la scadenza di questo specifico avviso.',
       'An administrative notice from a public agency contains awkward translation typos. Still, SPF, DKIM and DMARC pass on the official institutional domain and the agency’s saved phone line confirms the notice.'
     ),
     answer: 'legitimate',
     why: bi(
       'Gli errori grammaticali possono comparire anche in messaggi reali: non sostituiscono l’analisi tecnica degli header né la verifica indipendente.',
       'Grammar mistakes also happen in genuine notices: never rely on spelling alone over header telemetry and independent verification.'
+    ),
+    reassess: bi(
+      'Una conferma generica della campagna lascerebbe ancora da verificare questo riferimento e questa scadenza.',
+      'General confirmation of the campaign would still leave this reference and deadline unverified.'
+    ),
+    limit: bi(
+      'Un refuso non annulla la conferma ottenuta sullo specifico avviso; la conferma non si estende ad altri moduli.',
+      'A typo does not invalidate confirmation of this notice; that confirmation does not extend to other forms.'
+    ),
+    action: bi(
+      'Recupera il modulo corrispondente al riferimento confermato sul portale dell’ente.',
+      'Retrieve the form with the confirmed reference from the agency portal.'
     ),
     guideSlug: 'headers',
     clues: {
@@ -384,13 +583,25 @@ const rows: Row[] = [
   {
     title: bi('Portale con dominio simile', 'Lookalike portal'),
     observed: bi(
-      'Un link invita ad accedere al portale HR. L’URL sembra corretto a colpo d’occhio, ma l’ispezione rivela caratteri cirillici mescolati a lettere latine (`xn--...` in Punycode) e una pagina di login estranea all’azienda.',
-      'A link invites you to sign in to the HR portal. The URL looks right at a glance, yet inspection reveals Cyrillic homoglyphs mixed with Latin letters (`xn--...` Punycode) leading to an external login page.'
+      'Un link invita ad accedere al portale HR. L’URL sembra corretto a colpo d’occhio, ma l’ispezione rivela la lettera latina accentata Ó in aziendÓ.example, mentre l’intranet rimanda ad azienda.example. La pagina esterna chiede la password aziendale.',
+      'A link invites you to sign in to the HR portal. The URL looks right at a glance, yet inspection reveals an accented Latin Ó in aziendÓ.example, while the intranet lists azienda.example. The external page asks for your company password.'
     ),
     answer: 'phishing',
     why: bi(
       'Gli attacchi omografi IDN sfruttano caratteri Unicode visivamente indistinguibili per ingannare l’occhio umano mentre indirizzano a un dominio controllato dall’attaccante.',
       'IDN homograph attacks exploit visually identical Unicode characters to deceive human readers while routing traffic to an attacker-controlled domain.'
+    ),
+    reassess: bi(
+      'Solo una conferma del servizio HR attraverso l’intranet potrebbe spiegare l’uso di un secondo dominio.',
+      'Confirmation from HR through the intranet could explain use of a second domain.'
+    ),
+    limit: bi(
+      'Una lettera accentata è ammessa nei domini. Conta la differenza dal dominio HR registrato insieme alla richiesta di accesso.',
+      'Accented letters are allowed in domains. The mismatch with the registered HR domain matters alongside the sign-in request.'
+    ),
+    action: bi(
+      'Segnala il dominio diverso e apri il servizio paghe dall’intranet.',
+      'Report the domain mismatch and open payroll from the intranet.'
     ),
     guideSlug: 'links-and-spoofing',
     clues: {
@@ -398,8 +609,8 @@ const rows: Row[] = [
       auth: 'spf=pass (xn--aziend-1qa.example) · dkim=pass · dmarc=pass',
       link: 'hxxps://xn--aziend-1qa[.]example/hr-login',
       context: bi(
-        'Scheletro Unicode confusable rilevato sul dominio del mittente e del link.',
-        'Confusable Unicode skeleton flagged on both sender and link domains.'
+        'Confronto con l’intranet: aziendÓ.example e azienda.example sono domini distinti.',
+        'Intranet comparison: aziendÓ.example and azienda.example are different domains.'
       )
     }
   },
@@ -414,10 +625,22 @@ const rows: Row[] = [
       'ARC fornisce contesto sui passaggi intermedi ma non garantisce da solo la bontà del mittente originario se il relay non è noto o verificato.',
       'ARC provides context on intermediate hops, not proof of the original sender when the relay is unverified.'
     ),
+    reassess: bi(
+      'Una copia coincidente nell’archivio ufficiale della lista darebbe un riscontro sul contenuto anche senza il sorgente originale.',
+      'A matching copy in the official list archive would corroborate the content even without the original source.'
+    ),
+    limit: bi(
+      'Il primo sigillo ARC da solo non ricostruisce l’autenticazione all’ingresso della lista.',
+      'The first ARC seal alone does not reconstruct authentication at the list’s entry point.'
+    ),
+    action: bi(
+      'Chiedi al moderatore tramite l’elenco ufficiale l’avviso originale prima di distribuirlo.',
+      'Ask the moderator through the official directory for the original notice before distributing it.'
+    ),
     guideSlug: 'authentication',
     clues: {
       from: 'coordinamento@associazione.example',
-      auth: 'dmarc=fail · ARC-Seal: i=1; cv=pass (relay-esterno.example)',
+      auth: 'dmarc=fail · ARC-Seal: i=1; cv=none (relay-esterno.example)',
       context: bi(
         'Catena di inoltro parziale; impossibile verificare se il messaggio iniziale fosse autentico.',
         'Partial forwarding trace; impossible to confirm original ingress state without moderator check.'
@@ -427,13 +650,25 @@ const rows: Row[] = [
   {
     title: bi('Ricevuta senza firma', 'Unsigned receipt'),
     observed: bi(
-      'Un piccolo esercente invia una ricevuta d’acquisto priva di firma DKIM perché il suo server SMTP datato non la supporta. Tuttavia SPF passa per il dominio dell’esercente e l’ordine coincide con l’acquisto effettuato pochi minuti fa.',
-      'A small merchant sends a purchase receipt without a DKIM signature because their legacy SMTP server lacks it. Still, SPF passes for the merchant’s domain and the receipt matches an order placed minutes ago.'
+      'Un piccolo esercente invia una ricevuta d’acquisto priva di firma DKIM perché il suo server SMTP datato non la supporta. Tuttavia SPF passa per il dominio dell’esercente e l’ordine coincide con l’acquisto effettuato pochi minuti fa. Accedendo separatamente all’area ordini ritrovi numero e importo della ricevuta.',
+      'A small merchant sends a purchase receipt without a DKIM signature because their legacy SMTP server lacks it. Still, SPF passes for the merchant’s domain and the receipt matches an order placed minutes ago. Opening your order history independently shows the same receipt number and amount.'
     ),
     answer: 'legitimate',
     why: bi(
       'L’assenza di DKIM riduce la copertura crittografica ma non è sinonimo automatico di frode quando SPF è allineato e la transazione è verificata.',
       'Missing DKIM reduces cryptographic proof, not legitimacy, when SPF aligns and the transaction is independently confirmed.'
+    ),
+    reassess: bi(
+      'Se il negozio non trovasse il numero di ricevuta, l’orario coincidente non basterebbe più.',
+      'If the merchant could not find the receipt number, a matching timestamp alone would be insufficient.'
+    ),
+    limit: bi(
+      'La copia nell’area ordini conferma l’acquisto; l’assenza di DKIM lascia senza riscontro la firma del messaggio.',
+      'The copy in the order history confirms the purchase; the missing DKIM signature leaves the message unsigned.'
+    ),
+    action: bi(
+      'Archivia la ricevuta dall’area ordini dove hai confrontato numero e importo.',
+      'Save the receipt from the order history where you matched its reference and amount.'
     ),
     guideSlug: 'authentication',
     clues: {
@@ -453,8 +688,20 @@ const rows: Row[] = [
     ),
     answer: 'phishing',
     why: bi(
-      'Etichetta HTML ingannevole combinata con deviazione delle risposte verso una casella estranea rivela una campagna mirata alle credenziali HR.',
-      'Deceptive link text combined with an external Reply-To trap reveals a targeted HR credential-harvesting campaign.'
+      'Etichetta HTML ingannevole combinata con deviazione delle risposte verso una casella estranea sostiene il sospetto di phishing a tema paghe.',
+      'Deceptive link text combined with an external Reply-To trap supports a phishing assessment for this payroll message.'
+    ),
+    reassess: bi(
+      'Se paghe confermasse il cedolino nell’intranet, potresti recuperarlo da lì senza usare il link esterno.',
+      'If payroll confirmed the payslip in the intranet, you could retrieve it there without using the external link.'
+    ),
+    limit: bi(
+      'La destinazione diversa è visibile; il messaggio non prova che siano già state sottratte credenziali.',
+      'The destination mismatch is visible; the message does not show that credentials have already been taken.'
+    ),
+    action: bi(
+      'Segnala a chi gestisce le paghe il testo del link e la destinazione effettiva senza visitarla.',
+      'Report the link text and actual destination to payroll without visiting it.'
     ),
     guideSlug: 'links-and-spoofing',
     clues: {
@@ -479,6 +726,18 @@ const rows: Row[] = [
       'Gli attaccanti usano archivi protetti da password per aggirare le scansioni antivirus automatiche: ogni scostamento dalla procedura concordata va verificato a voce.',
       'Attackers use password-protected archives to evade gateway scanners: any deviation from the agreed protocol must be verified by voice.'
     ),
+    reassess: bi(
+      'Se il consulente smentisse il cambio di password, conserva chiuso l’archivio per la segnalazione.',
+      'If the consultant denied changing the password, retain the unopened archive for reporting.'
+    ),
+    limit: bi(
+      'La cifratura spiega perché il contenuto non è visibile; non spiega il cambio di password.',
+      'Encryption explains why the contents are hidden; it does not explain the password change.'
+    ),
+    action: bi(
+      'Verifica col consulente al numero concordato il nome del file e il cambio di procedura.',
+      'Call the consultant at the agreed number to verify the filename and the change in procedure.'
+    ),
     guideSlug: 'attachment-and-container-analysis',
     clues: {
       from: 'consulente@studio-esterno.example',
@@ -501,6 +760,18 @@ const rows: Row[] = [
       'I redirect di tracciamento su sottodomini o fornitori dell’editore sono comuni nell’editoria digitale e qui sono supportati da autenticazione e riscontro diretto.',
       'Click-tracking redirects via publisher subdomains or ESPs are routine in publishing and here align with auth and direct site verification.'
     ),
+    reassess: bi(
+      'Un avviso dell’editore che disconosce il dominio di tracciamento cambierebbe la valutazione del link.',
+      'A publisher notice disowning the tracking domain would change the assessment of the link.'
+    ),
+    limit: bi(
+      'L’articolo sul sito conferma il contenuto; non hai verificato ogni destinazione del servizio di tracciamento.',
+      'The article on the site corroborates the content; you have not checked every tracking destination.'
+    ),
+    action: bi(
+      'Leggi l’articolo dalla home dell’editore, evitando il reindirizzamento.',
+      'Read the article from the publisher’s homepage to skip the redirect.'
+    ),
     guideSlug: 'oauth-and-cloud-phishing',
     clues: {
       from: '"Redazione Quotidiano" <news@editore.example>',
@@ -520,8 +791,20 @@ const rows: Row[] = [
     ),
     answer: 'phishing',
     why: bi(
-      'Micro-pagamenti urgenti per sbloccare spedizioni inesistenti uniti a DMARC fallito e domini estranei sono un classico schema di phishing per clonare carte di pagamento.',
-      'Urgent micro-fee lures paired with failed DMARC and unrelated domains are a standard payment-card harvesting scheme.'
+      'Micro-pagamenti urgenti per sbloccare spedizioni inesistenti uniti a DMARC fallito e domini estranei sono un classico schema di phishing a tema pagamenti.',
+      'Urgent micro-fee lures paired with failed DMARC and unrelated domains are a standard payment phishing pattern.'
+    ),
+    reassess: bi(
+      'Un dazio visibile nell’app confermerebbe un costo reale, ma il pagamento andrebbe gestito nell’app stessa.',
+      'A duty shown in the carrier’s app would confirm a real charge; payment would still belong in that app.'
+    ),
+    limit: bi(
+      'La richiesta su un dominio estraneo è osservabile; l’identità dell’autore e l’eventuale uso dei dati della carta restano ignoti.',
+      'The unrelated payment domain is observable; the author’s identity and any use of card details remain unknown.'
+    ),
+    action: bi(
+      'Segnala il falso avviso; controlla la spedizione nell’app del corriere senza inserire la carta.',
+      'Report the false notice and check the shipment in the carrier’s app without entering card details.'
     ),
     guideSlug: 'links-and-spoofing',
     clues: {
@@ -545,6 +828,18 @@ const rows: Row[] = [
       'Uno screenshot non mostra quale dominio sia stato autenticato, quale ricevente abbia firmato l’esito né eventuali incongruenze tra From, Reply-To e link.',
       'A screenshot hides which domain was authenticated, which boundary host issued the verdict, and any From/Reply-To/link mismatches.'
     ),
+    reassess: bi(
+      'L’originale consentirebbe di esaminare le intestazioni; prima dell’invio occorrerebbe comunque verificare chi può ricevere i dati.',
+      'The original would allow header inspection; authorization to receive the data would still need checking before sending.'
+    ),
+    limit: bi(
+      'Il ritaglio omette il dominio controllato e il sistema che ha registrato SPF; manca anche l’autorizzazione a ricevere i dati.',
+      'The crop omits the checked domain and the system reporting SPF; authorization to receive the data is also missing.'
+    ),
+    action: bi(
+      'Trattieni i dati riservati e chiedi il messaggio originale e la conferma del destinatario autorizzato.',
+      'Withhold confidential data and request the original message and confirmation of the authorized recipient.'
+    ),
     guideSlug: 'forensic-triage',
     clues: {
       from: 'Sconosciuto (immagine ritagliata)',
@@ -557,36 +852,6 @@ const rows: Row[] = [
   }
 ];
 
-const limits = {
-  legitimate: bi(
-    'La verifica vale per questa singola operazione; messaggi successivi vanno comunque valutati nel proprio contesto.',
-    'Verification covers this single transaction; future messages still require their own context check.'
-  ),
-  phishing: bi(
-    'Ogni singolo indizio isolato potrebbe comparire anche in casi leciti: è la convergenza degli indicatori a qualificare il rischio.',
-    'Individual clues in isolation can appear in legitimate mail; risk comes from their convergence.'
-  ),
-  'verify-elsewhere': bi(
-    'Senza riscontro indipendente né dati completi non è possibile attribuire con certezza l’identità reale del mittente.',
-    'Without independent confirmation or complete telemetry, the sender’s true identity cannot be established.'
-  )
-};
-
-const actions = {
-  legitimate: bi(
-    'Prosegui accedendo sempre dal portale o segnalibro ufficiale già verificato.',
-    'Proceed by opening the verified official portal or bookmark directly.'
-  ),
-  phishing: bi(
-    'Non cliccare né rispondere: interrompi l’operazione, esporta gli IOC e segnala al team sicurezza/IT.',
-    'Do not click or reply: abort the request, collect IOCs and report through your security/IT channel.'
-  ),
-  'verify-elsewhere': bi(
-    'Contatta il referente usando un recapito telefonico o portale noto prima di prendere qualsiasi decisione.',
-    'Reach the contact through an already-known phone number or portal before acting.'
-  )
-};
-
 export const SCENARIOS: Scenario[] = rows.map((row, i) => ({
   id: 'BR-' + String(i + 1).padStart(2, '0'),
   level: (1 + Math.floor(i / 8)) as Level,
@@ -594,8 +859,10 @@ export const SCENARIOS: Scenario[] = rows.map((row, i) => ({
   observed: row.observed,
   whyItMatters: row.why,
   answer: row.answer,
-  whatYouCannotConclude: limits[row.answer],
-  safeAction: actions[row.answer],
+  whatYouCannotConclude: row.limit,
+  safeAction: row.action,
+  reassess: row.reassess,
+  ...(row.safeActionChoice ? { safeActionChoice: row.safeActionChoice } : {}),
   guideSlug: row.guideSlug,
   clues: row.clues
 }));

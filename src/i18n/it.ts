@@ -15,6 +15,27 @@ export const it = {
     theme: 'Tema'
   },
   game: {
+    authSummary: 'Riepilogo autenticazione',
+    insufficient: 'Dati insufficienti',
+    proceed: 'Prosegui dal canale ufficiale già verificato',
+    report: 'Interrompi e segnala tramite il canale previsto',
+    verify: 'Sospendi e verifica fuori banda',
+    judgment: 'Giudizio',
+    action: 'Azione',
+    pre: 'Pre-test',
+    practice: 'Allenamento',
+    post: 'Post-test',
+    scoreMeaning:
+      'Il punteggio conta le risposte che coincidono con i criteri dei casi. I punteggi delle fasi descrivono questa sessione.',
+    judgmentBreakdown: 'Giudizi per argomento',
+    yourAction: 'La tua azione',
+    expectedAction: 'Azione attesa',
+    hideFields: 'Nascondi riepilogo dei campi',
+    showFields: 'Mostra riepilogo dei campi simulati',
+    judgmentQuestion: 'Quale giudizio è meglio sostenuto dai dati?',
+    actionQuestion: 'Qual è il prossimo passo più sicuro?',
+    actionAligned: 'Azione coerente con il caso.',
+    actionDiffers: 'Hai scelto un’azione diversa.',
     retryMissed: 'Riprova i casi sbagliati',
     retryDescription:
       'Ripeti i casi che hai sbagliato nell’ultima sessione e confronta di nuovo le evidenze prima di rispondere.',
