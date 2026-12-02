@@ -15,6 +15,21 @@ export const it = {
     theme: 'Tema'
   },
   game: {
+    retryMissed: 'Riprova i casi sbagliati',
+    retryDescription:
+      'Ripeti i casi che hai sbagliato nell’ultima sessione e confronta di nuovo le evidenze prima di rispondere.',
+    beginnerGuide: 'Come orientarti',
+    analystGuide: 'Traccia di analisi',
+    beginnerChecks: [
+      'Quale azione ti chiede il messaggio?',
+      'Riconosci l’operazione dal tuo account o da un contatto che conosci già?',
+      'Quale dettaglio puoi verificare prima di agire?'
+    ],
+    analystChecks: [
+      'Distingui i campi dichiarati dal mittente dai risultati attribuiti al ricevente.',
+      'Controlla se dominio, destinazione e richiesta sono coerenti con il contesto.',
+      'Esplicita il limite dell’evidenza e scegli un controllo indipendente.'
+    ],
     answerRecorded: 'Risposta registrata.'
   },
   analysisErrors: {

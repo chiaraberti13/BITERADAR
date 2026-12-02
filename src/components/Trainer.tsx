@@ -3,6 +3,7 @@ import { SCENARIOS, type GameAnswer, type Level, type Scenario } from '../conten
 import type { Language } from '../types';
 import { download } from '../report/download';
 import { collections, validSet } from '../content/collections';
+import { FacilitationSheet } from './FacilitationSheet';
 import guides from '../content/guides.json';
 
 export function Trainer({
@@ -77,7 +78,15 @@ export function Trainer({
       );
       return;
     }
-    const base = parsedSet ? [...parsedSet] : [];
+    if (!parsedSet || parsedSet.length >= 80) {
+      setFeedback(
+        it
+          ? 'Correggi la bozza o libera un posto nel set (massimo 80 casi).'
+          : 'Correct the draft or make room in the set (80 cases maximum).'
+      );
+      return;
+    }
+    const base = parsedSet;
     const nextId = 'custom-' + String(base.length + 1).padStart(2, '0') + '-' + Date.now().toString(36).slice(-4);
     const entry: Scenario = {
       id: nextId,
@@ -101,8 +110,8 @@ export function Trainer({
       ...(newFrom.trim() || newAuth.trim() || newLink.trim()
         ? {
             clues: {
-              from: newFrom.trim() || 'mittente@esempio.example',
-              auth: newAuth.trim() || 'spf=pass · dkim=none · dmarc=none',
+              from: newFrom.trim() || '—',
+              auth: newAuth.trim() || '—',
               ...(newLink.trim() ? { link: newLink.trim() } : {}),
               context: {
                 it: 'Scenario personalizzato dal formatore.',
@@ -113,6 +122,14 @@ export function Trainer({
         : {})
     };
     const updated = [...base, entry];
+    if (!validSet(updated)) {
+      setFeedback(
+        it
+          ? 'Controlla la lunghezza dei campi prima di aggiungere il caso.'
+          : 'Check field lengths before adding the case.'
+      );
+      return;
+    }
     setDraft(JSON.stringify(updated, null, 2));
     onSave(updated);
     setNewTitleIt('');
@@ -301,6 +318,8 @@ export function Trainer({
               : 'Current JSON does not yet match the required schema.'}
           </p>
         )}
+
+        {parsedSet && <FacilitationSheet scenarios={parsedSet} lang={lang} />}
 
         <details>
           <summary>{it ? 'Aggiungi uno scenario con modulo guidato' : 'Add a scenario using guided form'}</summary>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Language } from '../types';
 import guides from '../content/guides.json';
+import guidePractice from '../content/guide-practice.json';
 import { ArrowLeftIcon, ExternalIcon, SearchIcon } from './icons';
 
 const order = { base: 0, intermediate: 1, advanced: 2 } as const;
@@ -47,12 +48,13 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
 
   if (selected) {
     const level = selected.level as Level;
+    const practice = guidePractice.cases[selected.slug as keyof typeof guidePractice.cases];
     const pos = curriculum.findIndex((g) => g.slug === selected.slug);
     const prevGuide = pos > 0 ? curriculum[pos - 1] : null;
     const nextGuide = pos >= 0 && pos < curriculum.length - 1 ? curriculum[pos + 1] : null;
 
     return (
-      <article className="guide-article">
+      <article className="guide-article" key={selected.slug}>
         <p>
           <a className="guide-back" href="#guide">
             <ArrowLeftIcon className="icon" />
@@ -99,6 +101,20 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             ))}
           </ol>
         </section>
+
+        {practice && (
+          <section className="card" aria-labelledby="guide-practice-heading">
+            <h2 id="guide-practice-heading">{guidePractice.labels.title[lang]}</h2>
+            <p>{practice.scenario[lang]}</p>
+            <p>
+              <strong>{practice.question[lang]}</strong>
+            </p>
+            <details>
+              <summary>{guidePractice.labels.solution[lang]}</summary>
+              <p>{practice.solution[lang]}</p>
+            </details>
+          </section>
+        )}
 
         {selected.myths && selected.myths.length > 0 && (
           <section className="card" aria-labelledby="myths-heading">
@@ -189,8 +205,8 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
         <h1>{it ? 'Guida all’analisi' : 'Analysis guide'}</h1>
         <p className="lead">
           {it
-            ? 'Dodici percorsi progressivi (4 per livello: Base, Intermedio e Avanzato) pensati per chi parte da zero e arricchiti con note tecniche, falsi miti e checklist operative per analisti SOC, DFIR e sviluppatori.'
-            : 'Twelve progressive paths (4 per level: Beginner, Intermediate and Advanced) designed for newcomers and packed with technical notes, debunked myths and checklists for SOC, DFIR and engineering practitioners.'}
+            ? 'Parti dalle basi oppure scegli un tema di triage avanzato. Ogni guida propone un caso sintetico con una domanda e una soluzione da confrontare con il tuo ragionamento.'
+            : 'Start with the basics or explore an advanced triage topic. Each guide includes a synthetic case, a question and a worked answer to compare with your reasoning.'}
         </p>
         <div className="guide-filters" role="group" aria-label={it ? 'Filtra per livello' : 'Filter by level'}>
           {(

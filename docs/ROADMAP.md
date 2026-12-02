@@ -208,3 +208,9 @@ Il checkout pulito di main falliva in `npm ci`: tre font già importati mancavan
 **Confronto.** [MxToolbox](https://knowledgebase.mxtoolbox.com/home/email-delivery-tools) tratta autenticazione e latenza dei relay. [ColdMailCheck](https://coldmailcheck.com/header-analyzer/) offre analisi locale delle intestazioni. Il percorso distintivo di BiteRadar collega prove e limiti a esercizi e report oscurabili. Scartata la duplicazione del riepilogo d'azione già presente in `src/components/Results.tsx:77`. Una riscrittura o l'upload delle email non offrono un beneficio misurato e aumenterebbero il trattamento di dati.
 
 **Ripresa.** BR-15 richiede CI sul candidato e corrispondenza del deployment prima del tag. BR-05 richiede annunci osservati in IT/EN, BR-06 cinque partecipanti consenzienti. I laboratori automatici restano ripetibili senza un desktop Vercel a pagamento.
+
+## BR-34 · Percorsi didattici differenziati
+
+**FEATURE_DONE · P1 · dipendenze BR-25, BR-26 e BR-31.** Allenamento con domande guida per livello, ripetizione dei casi errati e feedback differito nelle due prove di campagna. Dodici esercizi bilingui nelle guide, disponibili anche nelle 24 pagine statiche. Scheda docente sul caso selezionato con domande differenziate, dati simulati disponibili, indicazioni per la discussione ed esportazione locale. La rubrica valuta osservazione, limite e azione (0–3), indipendentemente dal punteggio del gioco.
+
+Criteri di accettazione: poter riprovare solo gli errori, aprire la soluzione da tastiera, cambiare lingua e scaricare la scheda del caso scelto senza modificare il set. Copertura browser in `campaign.spec.ts`, `guide.spec.ts` e `facilitator.spec.ts`. La comprensione da parte degli utenti rimane oggetto di BR-06.

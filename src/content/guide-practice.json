@@ -1,0 +1,182 @@
+{
+  "labels": {
+    "title": {
+      "it": "Caso pratico",
+      "en": "Practice case"
+    },
+    "solution": {
+      "it": "Confronta la tua risposta",
+      "en": "Compare your answer"
+    }
+  },
+  "cases": {
+    "headers": {
+      "scenario": {
+        "it": "Un collega inoltra il testo di una richiesta e chiede chi l’abbia inviata. Vedi nome, oggetto e corpo copiati.",
+        "en": "A colleague forwards the text of a request and asks who sent it. You see a copied display name, subject and body."
+      },
+      "question": {
+        "it": "Che cosa ti serve per confrontare mittente dichiarato e percorso di consegna?",
+        "en": "What do you need to compare the claimed sender with the delivery path?"
+      },
+      "solution": {
+        "it": "Chiedi il file originale o le intestazioni complete. Il testo copiato consente una prima lettura del contenuto, mentre origine e autenticazione restano da verificare.",
+        "en": "Ask for the original file or full headers. The copied text supports an initial content review. Origin and authentication still need checking."
+      }
+    },
+    "social-engineering": {
+      "scenario": {
+        "it": "Un promemoria inatteso ti dà dieci minuti per scansionare un QR e chiede di avere il codice monouso pronto.",
+        "en": "An unexpected reminder gives you ten minutes to scan a QR code and asks you to have a one-time code ready."
+      },
+      "question": {
+        "it": "Quale azione interrompe la pressione e permette comunque di verificare la richiesta?",
+        "en": "What step breaks the pressure while still letting you verify the request?"
+      },
+      "solution": {
+        "it": "Apri il servizio dal tuo segnalibro o contatta l’assistenza tramite un recapito noto. Tieni il codice monouso fuori dal flusso della richiesta e segnala il messaggio se non è confermato.",
+        "en": "Open the service from your bookmark or contact support through a known channel. Keep the one-time code out of the request and report the message if it cannot be confirmed."
+      }
+    },
+    "passwords-and-mfa": {
+      "scenario": {
+        "it": "Ricevi una richiesta di approvazione MFA mentre stai leggendo la posta e non hai effettuato accessi.",
+        "en": "You receive an MFA approval prompt while reading email. You have not started a sign-in."
+      },
+      "question": {
+        "it": "Da dove controlli l’attività recente? Che cosa fai con la richiesta MFA?",
+        "en": "Where do you check recent activity? What do you do with the MFA prompt?"
+      },
+      "solution": {
+        "it": "Rifiuta la richiesta e controlla le sessioni aprendo direttamente il servizio. Segnala l’evento all’assistenza, soprattutto se le notifiche si ripetono.",
+        "en": "Decline the request and open the service directly to review sessions. Report the event to support, especially if the prompts continue."
+      }
+    },
+    "incident-reporting": {
+      "scenario": {
+        "it": "Hai aperto un link in un’email e digitato le credenziali aziendali. Hai ancora il messaggio originale.",
+        "en": "You opened a link in an email and entered your work credentials. You still have the original message."
+      },
+      "question": {
+        "it": "Quali informazioni passi subito a chi gestisce l’incidente?",
+        "en": "What do you tell the incident team right away?"
+      },
+      "solution": {
+        "it": "Usa il canale di segnalazione aziendale. Indica orario, account coinvolto e azioni effettive, senza condividere la password. Conserva l’originale e segui le indicazioni su reset e revoca delle sessioni.",
+        "en": "Use the official reporting channel. Give the time, the affected account and the actions you took. Keep your password private, preserve the original message and follow guidance on resets and session revocation."
+      }
+    },
+    "links-and-spoofing": {
+      "scenario": {
+        "it": "L’etichetta del link nomina negozio.example, mentre l’analizzatore indica come destinazione assistenza.example. Entrambi i domini sono fittizi.",
+        "en": "A link label names negozio.example, while the analyzer shows assistenza.example as its destination. Both domains are fictitious."
+      },
+      "question": {
+        "it": "Quale dato è osservato e quale conclusione richiede una verifica separata?",
+        "en": "Which fact is observed, and which conclusion needs a separate check?"
+      },
+      "solution": {
+        "it": "La differenza tra etichetta e dominio di destinazione è osservabile. L’intento resta da verificare. Apri il servizio dal sito noto e mantieni il link disattivato nel report.",
+        "en": "The mismatch between label and destination is observable. Intent still needs verification. Open the service through its known website and keep the link defanged in your report."
+      }
+    },
+    "payments": {
+      "scenario": {
+        "it": "Il fornitore abituale invia una fattura con un nuovo IBAN. La richiesta arriva nella conversazione originale e l’autenticazione risulta allineata.",
+        "en": "A regular supplier sends an invoice with new bank details. It arrives in the existing thread and authentication is aligned."
+      },
+      "question": {
+        "it": "Quale riscontro ti permette di aggiornare le coordinate di pagamento?",
+        "en": "What confirmation would justify changing the payment details?"
+      },
+      "solution": {
+        "it": "Sospendi il cambio e contatta il fornitore al recapito già registrato. Applica la procedura di verifica interna e annota chi ha confermato le coordinate.",
+        "en": "Pause the change and contact the supplier using the details already on file. Follow the internal approval process and record who confirmed the change."
+      }
+    },
+    "pec-and-legal-notices": {
+      "scenario": {
+        "it": "Un avviso di pagamento arriva sulla casella ordinaria e ha per oggetto «POSTA CERTIFICATA». La pratica dovrebbe comparire anche nel portale ufficiale.",
+        "en": "A payment notice arrives in a regular inbox with «CERTIFIED MAIL» in the subject. The case should also appear in the official portal."
+      },
+      "question": {
+        "it": "Qual è la prima verifica indipendente?",
+        "en": "What is your first independent check?"
+      },
+      "solution": {
+        "it": "Accedi al portale usando l’indirizzo già noto. Per un messaggio PEC verifica la busta e la firma del gestore nella casella PEC. L’oggetto della mail ordinaria è un dato dichiarato dal mittente.",
+        "en": "Open the portal at the address you already know. For Italian certified mail (PEC), check the envelope and provider signature in the PEC inbox. The subject in regular email is a sender-supplied claim."
+      }
+    },
+    "oauth-and-cloud-phishing": {
+      "scenario": {
+        "it": "Una condivisione inattesa apre il portale del tuo provider e chiede il consenso a leggere e inviare posta con il tuo account.",
+        "en": "An unexpected share opens your provider’s portal and asks for permission to read and send mail using your account."
+      },
+      "question": {
+        "it": "Quali due elementi controlli prima di concedere i permessi?",
+        "en": "What two things do you check before granting permission?"
+      },
+      "solution": {
+        "it": "Verifica con il mittente la condivisione tramite un canale noto. Controlla se l’app e i permessi elencati sono autorizzati e coerenti con il compito. Se restano dubbi, interrompi il flusso e segnala la richiesta.",
+        "en": "Verify the share with the sender through a known channel. Check whether the app and listed permissions are approved and appropriate for the task. If you are unsure, stop and report the request."
+      }
+    },
+    "authentication": {
+      "scenario": {
+        "it": "Il ricevente fidato riporta SPF pass per invio.example e DKIM pass per spedizioni.example. Il dominio From è ricevute.example. I tre domini sono distinti.",
+        "en": "The trusted recipient reports SPF pass for invio.example and DKIM pass for spedizioni.example. The From domain is ricevute.example. All three are distinct."
+      },
+      "question": {
+        "it": "Questo basta per concludere che DMARC passa per ricevute.example?",
+        "en": "Is that enough to conclude that DMARC passes for ricevute.example?"
+      },
+      "solution": {
+        "it": "No. Per DMARC serve almeno un metodo superato e allineato al dominio From. Qui i domini autenticati sono distinti. Riporta l’evidenza del ricevente e mantieni separata la valutazione sull’identità.",
+        "en": "No. DMARC requires at least one passing method aligned with the From domain. Here the authenticated domains are distinct. Record the recipient’s evidence separately from any identity assessment."
+      }
+    },
+    "forensic-triage": {
+      "scenario": {
+        "it": "La segnalazione riguarda un messaggio di lunedì. Oggi il DNS pubblica una policy DMARC di rifiuto. Un ticket richiede il contesto dell’incidente.",
+        "en": "The report concerns a message delivered on Monday. Today DNS publishes a reject DMARC policy. The incident ticket needs context."
+      },
+      "question": {
+        "it": "Come descrivi la verifica DNS senza attribuirle un valore storico?",
+        "en": "How do you record the lookup without treating it as historical evidence?"
+      },
+      "solution": {
+        "it": "Registra record, orario e fonte come osservazione attuale. Per il momento della consegna usa le evidenze del ricevente disponibili, indica ciò che manca e condividi soltanto indicatori e contesto necessari.",
+        "en": "Record the DNS result, time and source as a current observation. Use available recipient evidence for the time of delivery, state what is missing and share only necessary indicators and context."
+      }
+    },
+    "attachment-and-container-analysis": {
+      "scenario": {
+        "it": "Un allegato dichiarato PDF ha una firma di file da archivio. Il sistema può mostrare hash e dimensione senza aprirlo.",
+        "en": "An attachment labelled PDF has an archive file signature. The system can show its hash and size without opening it."
+      },
+      "question": {
+        "it": "Quali elementi annoti e come gestisci ciò che non puoi spiegare?",
+        "en": "What do you record, and how do you handle the uncertainty?"
+      },
+      "solution": {
+        "it": "Registra nome dichiarato, tipo osservato, hash e dimensione. Lascia l’allegato isolato e invia il caso alla procedura di analisi autorizzata. La discrepanza giustifica un controllo, che resta distinto dalla classificazione finale.",
+        "en": "Record stated filename, observed type, hash and size. Keep the attachment isolated and refer it to the authorized analysis process. The mismatch warrants checking and remains separate from the final classification."
+      }
+    },
+    "infrastructure-and-detection": {
+      "scenario": {
+        "it": "Due segnalazioni su messaggi distinti condividono un dominio di destinazione. Entrambe mostrano un logo riconoscibile e una richiesta anomala.",
+        "en": "Two reports about different messages share a destination domain. Both show a familiar logo and an unusual request."
+      },
+      "question": {
+        "it": "Che cosa correli e che cosa ti serve prima di bloccare?",
+        "en": "What do you correlate, and what do you need before blocking?"
+      },
+      "solution": {
+        "it": "Correla il dominio disattivato, i tempi e le evidenze del ricevente. Verifica relazioni con servizi legittimi e impatto del blocco. Documenta criterio, eccezioni e conferma umana prima di cambiare i controlli.",
+        "en": "Correlate the defanged domain, timing and recipient evidence. Check for links to legitimate services and assess blocking impact. Document the criterion, exceptions and human review before changing controls."
+      }
+    }
+  }
+}

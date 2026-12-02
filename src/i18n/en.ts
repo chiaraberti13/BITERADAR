@@ -15,6 +15,20 @@ export const en: UiMessages = {
     theme: 'Theme'
   },
   game: {
+    retryMissed: 'Retry missed cases',
+    retryDescription: 'Replay the cases you missed in the last round and compare the evidence again before answering.',
+    beginnerGuide: 'How to get started',
+    analystGuide: 'Analysis checklist',
+    beginnerChecks: [
+      'What action does the message ask you to take?',
+      'Can you recognize the transaction from your account or through a contact you already know?',
+      'Which detail can you verify before acting?'
+    ],
+    analystChecks: [
+      'Distinguish sender-supplied fields from results attributed to the receiving service.',
+      'Check whether the domain, destination and requested action fit the context.',
+      'State what the evidence leaves uncertain and choose an independent check.'
+    ],
     answerRecorded: 'Answer recorded.'
   },
   analysisErrors: {

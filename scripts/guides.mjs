@@ -1,5 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 const guides = JSON.parse(await readFile('src/content/guides.json', 'utf8'));
+const { cases: practiceCases, labels: practiceLabels } = JSON.parse(
+  await readFile('src/content/guide-practice.json', 'utf8')
+);
+if (Object.keys(practiceCases).length !== guides.length || guides.some(({ slug }) => !practiceCases[slug])) {
+  throw Error('Every guide must have exactly one practice case');
+}
 const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const style = (await readFile('dist/index.html', 'utf8')).match(/<link[^>]+href="(\/assets\/[^"]+\.css)"/)?.[1];
 if (!style) throw Error('Missing built stylesheet');
@@ -27,6 +33,19 @@ for (const guide of guides)
           (p.pro ? '<p class="guide-pro">' + escape(p.pro[lang]) + '</p>' : '')
       )
       .join('');
+    const practice = practiceCases[guide.slug];
+    const exercise =
+      '<section><h2>' +
+      escape(practiceLabels.title[lang]) +
+      '</h2><p>' +
+      escape(practice.scenario[lang]) +
+      '</p><p><strong>' +
+      escape(practice.question[lang]) +
+      '</strong></p><details><summary>' +
+      escape(practiceLabels.solution[lang]) +
+      '</summary><p>' +
+      escape(practice.solution[lang]) +
+      '</p></details></section>';
     const checklist =
       guide.checklist && guide.checklist[lang]?.length
         ? '<ul class="guide-checklist">' +
@@ -51,6 +70,7 @@ for (const guide of guides)
         audience +
         goal +
         contents +
+        exercise +
         checklist +
         '<a href="' +
         escape(guide.source) +

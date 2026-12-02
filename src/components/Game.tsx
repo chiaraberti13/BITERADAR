@@ -19,13 +19,15 @@ function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
 
 export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[] }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
+  const game = uiMessages(lang).game;
   const [mode, setMode] = useState('practice'),
     [level, setLevel] = useState(1),
     [index, setIndex] = useState(0),
     [picks, setPicks] = useState<GameAnswer[]>([]),
     [day, setDay] = useState(() => new Date()),
     [notice, setNotice] = useState(''),
-    [rawHeaderCaseId, setRawHeaderCaseId] = useState<string | null>(null);
+    [rawHeaderCaseId, setRawHeaderCaseId] = useState<string | null>(null),
+    [retryCases, setRetryCases] = useState<Scenario[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const advancing = useRef(false);
 
@@ -42,14 +44,17 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
         ? [...SCENARIOS.slice(0, 3), ...SCENARIOS.slice(8, 11), ...SCENARIOS.slice(18, 21)]
         : mode === 'custom'
           ? custom
-          : SCENARIOS.filter((s) => s.level === level);
+          : mode === 'retry'
+            ? retryCases
+            : SCENARIOS.filter((s) => s.level === level);
 
   const s = pool[index],
     picked = picks[index],
     complete = index >= pool.length;
   const showRawHeaders = !!s && rawHeaderCaseId === s.id;
-  const showFeedback = mode !== 'campaign' || index >= 3;
+  const showFeedback = mode !== 'campaign' || (index >= 3 && index < 6);
   const score = picks.filter((p, i) => p === pool[i]?.answer).length;
+  const missed = complete ? pool.filter((item, i) => item.answer !== picks[i]) : [];
 
   useEffect(() => {
     if (complete || picked) return;
@@ -83,9 +88,10 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
       'One shared daily case synced in UTC — ideal for a quick daily team check-in.'
     ),
     campaign: t(
-      'Protocollo a 9 casi: Pre-test (1–3 senza feedback), Allenamento guidato (4–6) e Post-test (7–9) per misurare i progressi.',
-      '9-case awareness protocol: blind Pre-test (1–3), guided Practice (4–6) and Post-test (7–9) to measure learning delta.'
+      'Protocollo a 9 casi: Pre-test (1–3 senza feedback), Allenamento guidato (4–6) e Post-test (7–9 senza feedback) per confrontare i punteggi.',
+      '9-case awareness protocol: blind Pre-test (1–3), guided Practice (4–6) and blind Post-test (7–9) to compare scores.'
     ),
+    retry: game.retryDescription,
     custom: t(
       'Esegue i casi preparati o importati nella sezione Formatori.',
       'Runs the custom scenario set prepared or imported in the Trainers workshop.'
@@ -210,7 +216,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
             ['campaign', t('Campagna awareness', 'Awareness campaign')],
             ...(custom.length ? [['custom', t('Set del formatore', 'Trainer set')]] : [])
           ].map(([k, v]) => (
-            <button className="choice" key={k} aria-pressed={mode === k} onClick={() => restart(k)}>
+            <button
+              className="choice"
+              key={k}
+              aria-pressed={mode === k || (k === 'practice' && mode === 'retry')}
+              onClick={() => restart(k)}
+            >
               {v}
             </button>
           ))}
@@ -274,6 +285,18 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                             {t('Tua risposta', 'Your pick')}: {labels[answers.indexOf(picks[idx])]} ·{' '}
                             {t('Criterio', 'Criterion')}: {labels[answers.indexOf(item.answer)]}
                           </span>
+                          <p>
+                            <strong>{t('Perché conta: ', 'Why it matters: ')}</strong>
+                            {item.whyItMatters[lang]}
+                          </p>
+                          <p>
+                            <strong>{t('Limite dell’evidenza: ', 'Evidence limit: ')}</strong>
+                            {item.whatYouCannotConclude[lang]}
+                          </p>
+                          <p>
+                            <strong>{t('Azione sicura: ', 'Safe action: ')}</strong>
+                            {item.safeAction[lang]}
+                          </p>
                         </div>
                         {!ok && item.guideSlug && <a href={'#guide/' + item.guideSlug}>{t('Guida →', 'Guide →')}</a>}
                       </li>
@@ -282,6 +305,17 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                 </ul>
               </details>
               <div className="actions">
+                {(mode === 'practice' || mode === 'retry') && missed.length > 0 && (
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      setRetryCases(missed);
+                      restart('retry');
+                    }}
+                  >
+                    {game.retryMissed} ({missed.length})
+                  </button>
+                )}
                 <button onClick={() => restart(mode)}>{t('Ricomincia', 'Restart')}</button>
                 {mode === 'practice' && level < 3 && (
                   <button className="primary" onClick={() => restart('practice', level + 1)}>
@@ -303,6 +337,17 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
               <h2 ref={heading} tabIndex={-1}>
                 {s.title[lang]}
               </h2>
+              <blockquote>{s.observed[lang]}</blockquote>
+              {(mode === 'practice' || mode === 'retry') && (
+                <details key={s.id}>
+                  <summary>{level === 1 ? game.beginnerGuide : game.analystGuide}</summary>
+                  <ol>
+                    {(level === 1 ? game.beginnerChecks : game.analystChecks).map((check) => (
+                      <li key={check}>{check}</li>
+                    ))}
+                  </ol>
+                </details>
+              )}
               {s.clues && (
                 <>
                   <dl
@@ -371,7 +416,6 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                   {showRawHeaders && simulatedRawHeader && <pre className="game-raw-headers">{simulatedRawHeader}</pre>}
                 </>
               )}
-              <blockquote>{s.observed[lang]}</blockquote>
               {answers.map((a, i) => (
                 <button
                   className="choice"
@@ -401,7 +445,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                       · {labels[answers.indexOf(s.answer)]}
                     </h3>
                   ) : (
-                    <span className="sr-only">{uiMessages(lang).game.answerRecorded}</span>
+                    <span className="sr-only">{game.answerRecorded}</span>
                   ))}
               </div>
               {picked && (
