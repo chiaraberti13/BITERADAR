@@ -36,6 +36,7 @@ export function Game({ lang }: { lang: Language }) {
   const [helpOpen, setHelpOpen] = useState(false);
   const [mode, setMode] = useState('practice'),
     [level, setLevel] = useState(1),
+    [channel, setChannel] = useState<'all' | 'email' | 'sms' | 'whatsapp'>('all'),
     [index, setIndex] = useState(0),
     [picks, setPicks] = useState<Pick[]>([]),
     [day, setDay] = useState(() => new Date()),
@@ -59,7 +60,9 @@ export function Game({ lang }: { lang: Language }) {
         ? [...SCENARIOS.slice(0, 3), ...SCENARIOS.slice(8, 11), ...SCENARIOS.slice(18, 21)]
         : mode === 'retry'
           ? retryCases
-          : SCENARIOS.filter((s) => s.level === level);
+          : SCENARIOS.filter(
+              (s) => s.level === level && (channel === 'all' || (s.chat?.channel ?? 'email') === channel)
+            );
 
   const s = pool[index],
     picked = picks[index],
@@ -253,6 +256,23 @@ export function Game({ lang }: { lang: Language }) {
             </button>
           ))}
           <p className="mode-note">{modeNotes[mode]}</p>
+          {mode === 'practice' && (
+            <label>
+              {t('Tipo di messaggio', 'Message type')}
+              <select
+                value={channel}
+                onChange={(e) => {
+                  setChannel(e.target.value as typeof channel);
+                  restart('practice');
+                }}
+              >
+                <option value="all">{t('Tutti (email, SMS, WhatsApp)', 'All (email, SMS, WhatsApp)')}</option>
+                <option value="email">{t('Solo email (webmail)', 'Email only (webmail)')}</option>
+                <option value="sms">{t('Solo SMS (telefono)', 'SMS only (phone)')}</option>
+                <option value="whatsapp">{t('Solo WhatsApp (telefono)', 'WhatsApp only (phone)')}</option>
+              </select>
+            </label>
+          )}
           {mode === 'practice' && (
             <label>
               {t('Difficoltà', 'Difficulty')}

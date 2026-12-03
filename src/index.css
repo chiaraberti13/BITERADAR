@@ -2842,3 +2842,17 @@ input[type='checkbox'] {
   max-width: 34rem;
   margin-inline: auto;
 }
+
+/* BR-62b: breathing room between the instructions and the simulated window */
+.mailmock .mm-detail {
+  margin-bottom: 1.5rem;
+}
+
+.mailmock .mm-hints {
+  margin-bottom: 0.8rem;
+}
+
+.mailmock .mm-window,
+.mailmock .phone {
+  margin-top: 0.4rem;
+}

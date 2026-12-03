@@ -220,3 +220,13 @@ for (const width of [390, 1280])
     expect(results.violations).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   });
+
+test('practice mode lets you choose SMS or WhatsApp and shows the phone', async ({ page }) => {
+  await page.goto('/#game');
+  await page.getByLabel('Tipo di messaggio').selectOption('whatsapp');
+  await expect(page.locator('.phone-whatsapp')).toBeVisible();
+  await page.getByLabel('Tipo di messaggio').selectOption('sms');
+  await expect(page.locator('.phone-sms')).toBeVisible();
+  await page.getByLabel('Tipo di messaggio').selectOption('email');
+  await expect(page.locator('.mm-window')).toBeVisible();
+});
