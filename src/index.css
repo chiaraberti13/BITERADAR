@@ -2856,3 +2856,418 @@ input[type='checkbox'] {
 .mailmock .phone {
   margin-top: 0.4rem;
 }
+
+/* ---- BR-64: Gmail-style webmail ---- */
+.mm-window.gm {
+  --gm-bg: #f6f8fc;
+  --gm-ink: #1f1f1f;
+  --gm-mute: #5f6368;
+  --gm-line: #e0e3e8;
+  --gm-sel: #d3e3fd;
+  background: #fff;
+  color: var(--gm-ink);
+  font-family: 'Google Sans', Roboto, 'Segoe UI', system-ui, sans-serif;
+}
+.gm .mm-bar {
+  background: #dfe3ea;
+}
+.gm-top {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--gm-bg);
+}
+.gm-burger {
+  font-size: 1.2rem;
+  color: var(--gm-mute);
+}
+.gm-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.15rem;
+  color: var(--gm-mute);
+  white-space: nowrap;
+}
+.gm-logo-mark {
+  color: #d93025;
+  font-weight: 700;
+}
+.gm-top .gm-search {
+  display: flex;
+  flex: 1 1 auto;
+  max-width: 40rem;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: #eaf1fb;
+  color: var(--gm-mute);
+  font-size: 0.9rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.gm-me {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: #fff;
+  font-weight: 600;
+}
+.gm-app.mm-app {
+  grid-template-columns: 11.5rem 19rem minmax(0, 1fr);
+  background: var(--gm-bg);
+  padding: 0 0.5rem 0.5rem 0;
+  gap: 0;
+}
+.gm-side.mm-folders {
+  background: transparent;
+  border: 0;
+  padding: 0.3rem 0.4rem;
+  gap: 0;
+  font-size: 0.875rem;
+}
+.gm-compose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: 0.2rem 0 0.8rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 16px;
+  background: #c2e7ff;
+  color: #001d35;
+  font-weight: 500;
+}
+.gm-side .mm-folder {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 0 999px 999px 0;
+  color: var(--gm-ink);
+}
+.gm-side .mm-folder.is-on {
+  background: var(--gm-sel);
+  font-weight: 700;
+}
+.gm-side .mm-folder b {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+.gm-ico {
+  width: 1.1rem;
+  text-align: center;
+  color: var(--gm-mute);
+}
+.gm-main.mm-list {
+  background: #fff;
+  border: 0;
+  border-radius: 16px 0 0 16px;
+  overflow: hidden;
+}
+.gm-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--gm-line);
+  font-size: 0.8rem;
+  color: var(--gm-mute);
+}
+.gm-tabs span {
+  flex: 1 1 0;
+  padding: 0.65rem 0.4rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gm-tabs .is-on {
+  color: #0b57d0;
+  font-weight: 600;
+  border-bottom: 3px solid #0b57d0;
+}
+.gm-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gm-main .gm-rows li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: 'c s who t' '. . snip snip';
+  align-items: center;
+  column-gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--gm-line);
+  border-left: 0;
+  background: #fff;
+  color: var(--gm-mute);
+  font-size: 0.8125rem;
+}
+.gm-main .gm-rows li.is-on {
+  background: #e8f0fe;
+}
+.gm-rows li.is-unread b,
+.gm-rows li.is-unread strong,
+.gm-rows li.is-unread time {
+  font-weight: 700;
+  color: var(--gm-ink);
+}
+.gm-chk,
+.gm-star {
+  color: #9aa0a6;
+  grid-row: 1;
+}
+.gm-rows li b {
+  grid-area: who;
+  font-weight: 500;
+  color: var(--gm-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gm-rows li time {
+  grid-area: t;
+  font-size: 0.75rem;
+}
+.gm-main .gm-rows li .gm-snip {
+  grid-area: snip;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gm-snip strong {
+  font-weight: 500;
+  color: var(--gm-ink);
+}
+.gm-pane.mm-pane {
+  background: #fff;
+  border-radius: 0 16px 16px 0;
+  border-left: 1px solid var(--gm-line);
+  padding-bottom: 0.8rem;
+}
+.gm-tools.mm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0.6rem;
+  background: #fff;
+  border-bottom: 0;
+}
+.gm-tool-ico {
+  padding: 0 0.6rem 0 0.2rem;
+  color: var(--gm-mute);
+}
+.gm-sep {
+  width: 1px;
+  height: 1.2rem;
+  margin: 0 0.4rem;
+  background: var(--gm-line);
+}
+.gm-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--gm-mute);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.gm-icon:hover,
+.gm-icon:focus-visible,
+.gm-icon.is-hint {
+  background: #eaebef;
+}
+.gm .mm-subject {
+  padding: 0.2rem 1rem 0.4rem 3.2rem;
+}
+.gm .mm-subject strong {
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+.gm .mm-label-chip {
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: #ddd;
+  color: #444746;
+  font-size: 0.75rem;
+}
+.gm .mm-sender {
+  padding: 0.3rem 1rem;
+  align-items: flex-start;
+}
+.gm .mm-avatar {
+  background: #1a73e8;
+  color: #fff;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.gm .mm-name {
+  color: var(--gm-ink);
+  font-size: 0.9375rem;
+}
+.gm .mm-tome {
+  display: block;
+  margin: 0;
+  color: var(--gm-mute);
+}
+.gm-details-btn {
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--gm-mute);
+  font: inherit;
+  cursor: pointer;
+}
+.gm .mm-date {
+  color: var(--gm-mute);
+  white-space: nowrap;
+}
+.gm-details {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.15rem 0.8rem;
+  margin: 0.2rem 1rem 0.5rem 4.2rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--gm-line);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  font-size: 0.8125rem;
+  color: var(--gm-mute);
+}
+.gm-details dd {
+  margin: 0;
+  color: var(--gm-ink);
+  overflow-wrap: anywhere;
+}
+.gm .mm-body {
+  padding-left: 4.2rem;
+}
+.gm-replybar {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.8rem 1rem 0 4.2rem;
+}
+.gm-pill {
+  min-height: 2.5rem;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid #747775;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--gm-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.gm-pill:hover,
+.gm-pill.is-hint {
+  background: #f0f4f9;
+}
+.gm .mm-file {
+  border-radius: 8px;
+  background: #f6f8fc;
+}
+.gm .mm-cta {
+  border-radius: 4px;
+}
+@container (max-width: 860px) {
+  .gm-app.mm-app {
+    grid-template-columns: 3.4rem 17rem minmax(0, 1fr);
+  }
+  .gm-side.mm-folders {
+    display: flex;
+    align-items: center;
+    padding-inline: 0.2rem;
+  }
+  .gm-fname,
+  .gm-side .mm-folder b {
+    display: none;
+  }
+  .gm-compose-btn {
+    font-size: 0;
+    padding: 0.8rem;
+    border-radius: 14px;
+  }
+  .gm-compose-btn::before {
+    content: '✎';
+    font-size: 1rem;
+  }
+  .gm-side .mm-folder {
+    padding: 0.5rem;
+    border-radius: 50%;
+  }
+}
+@container (max-width: 600px) {
+  .gm-side.mm-folders {
+    display: none;
+  }
+  .gm-app.mm-app {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+  .gm-main.mm-list,
+  .gm-top .gm-search {
+    display: none;
+  }
+  .gm .mm-body,
+  .gm .mm-subject,
+  .gm-details,
+  .gm-replybar {
+    margin-left: 1rem;
+    padding-left: 1rem;
+  }
+  .gm-details,
+  .gm-replybar {
+    padding-left: 0;
+  }
+  .gm-pane.mm-pane {
+    border-radius: 0;
+    border-left: 0;
+  }
+}
+
+/* ---- BR-64: Messenger and Telegram phones ---- */
+.phone-messenger .ph-head,
+.phone-telegram .ph-head {
+  background: #fff;
+  color: #111;
+  border-bottom: 1px solid #e4e6eb;
+}
+.phone-messenger .ph-body {
+  background: #fff;
+}
+.phone-messenger .ph-msg {
+  background: #e4e6eb;
+  border-radius: 18px;
+}
+.phone-messenger .ph-msg.ph-me {
+  background: #0866ff;
+  color: #fff;
+}
+.phone-messenger .ph-msg.ph-me small {
+  color: #dbeafe;
+}
+.phone-telegram .ph-head {
+  background: #517da2;
+  color: #fff;
+  border-bottom-color: #517da2;
+}
+.phone-telegram .ph-body {
+  background: #c9dfc4;
+}
+.phone-telegram .ph-msg {
+  background: #fff;
+  border-radius: 12px;
+}
+.phone-telegram .ph-msg.ph-me {
+  background: #eeffde;
+}

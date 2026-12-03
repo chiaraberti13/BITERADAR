@@ -36,7 +36,7 @@ export function Game({ lang }: { lang: Language }) {
   const [helpOpen, setHelpOpen] = useState(false);
   const [mode, setMode] = useState('practice'),
     [level, setLevel] = useState(1),
-    [channel, setChannel] = useState<'all' | 'email' | 'sms' | 'whatsapp'>('all'),
+    [channel, setChannel] = useState<'all' | 'email' | 'sms' | 'whatsapp' | 'messenger' | 'telegram'>('all'),
     [index, setIndex] = useState(0),
     [picks, setPicks] = useState<Pick[]>([]),
     [day, setDay] = useState(() => new Date()),
@@ -266,10 +266,12 @@ export function Game({ lang }: { lang: Language }) {
                   restart('practice');
                 }}
               >
-                <option value="all">{t('Tutti (email, SMS, WhatsApp)', 'All (email, SMS, WhatsApp)')}</option>
+                <option value="all">{t('Tutti (email, SMS, chat)', 'All (email, SMS, chat)')}</option>
                 <option value="email">{t('Solo email (webmail)', 'Email only (webmail)')}</option>
                 <option value="sms">{t('Solo SMS (telefono)', 'SMS only (phone)')}</option>
                 <option value="whatsapp">{t('Solo WhatsApp (telefono)', 'WhatsApp only (phone)')}</option>
+                <option value="messenger">{t('Solo Messenger (telefono)', 'Messenger only (phone)')}</option>
+                <option value="telegram">{t('Solo Telegram (telefono)', 'Telegram only (phone)')}</option>
               </select>
             </label>
           )}

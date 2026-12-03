@@ -2493,6 +2493,547 @@ const rows: Row[] = [
         'You entered no contest; the “support” wrote to you first.'
       )
     }
+  },
+  {
+    level: 1,
+    title: bi('Messenger: «Sei tu in questo video?»', 'Messenger: “Is this you in this video?”'),
+    observed: bi(
+      'Un amico che non ti scrive da mesi manda, senza altro testo, «Sei tu in questo video? 😱» con un link. Il suo stile abituale è molto diverso: di solito usa il tuo soprannome e non manda link.',
+      'A friend who has not written for months sends, with no other text, “Is this you in this video? 😱” and a link. His usual style is very different: he normally uses your nickname and never sends links.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'È il classico account violato: i truffatori scrivono ai contatti dell’account rubato con un’esca di curiosità e paura. Il link porta a una finta pagina di accesso che raccoglie le tue credenziali.',
+      'This is the classic hijacked account: scammers write to the stolen account’s contacts with a curiosity-and-fear lure. The link leads to a fake login page that collects your credentials.'
+    ),
+    limit: bi(
+      'Il nome è proprio quello del tuo amico: sappiamo che lo stile non coincide, non che l’account sia certamente violato.',
+      'The name really is your friend’s: we know the style does not match, not that the account is certainly hijacked.'
+    ),
+    reassess: bi(
+      'Se il tuo amico confermasse per telefono di aver inviato proprio quel video, il messaggio sarebbe attendibile.',
+      'If your friend confirmed by phone that he really sent that video, the message would be reliable.'
+    ),
+    action: bi(
+      'Non aprire il link. Avvisa l’amico con un altro canale (telefono o SMS), segnala la chat e, se hai già inserito la password, cambiala subito e attiva la verifica in due passaggi.',
+      'Do not open the link. Warn your friend through another channel (phone or SMS), report the chat and, if you already typed your password, change it now and turn on two-step verification.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'messenger',
+      sender: {
+        name: bi('Davide Conti', 'Davide Conti'),
+        number: 'Profilo Messenger di Davide Conti',
+        saved: true,
+        facts: [
+          bi(
+            'Contatto già tra i tuoi amici, ma lo stile del messaggio non è il suo.',
+            'Already among your friends, but the message style is not his.'
+          ),
+          bi(
+            'Nessuna conversazione recente: l’ultimo scambio risale a mesi fa.',
+            'No recent conversation: the last exchange was months ago.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi('Sei tu in questo video? 😱', 'Is this you in this video? 😱'),
+          time: '18:22',
+          link: { href: 'https://video-condiviso.example/watch/Zk82' }
+        },
+        {
+          from: 'them',
+          text: bi('Guarda subito, lo stanno vedendo tutti!', 'Watch it now, everyone is seeing it!'),
+          time: '18:22'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere non serve: se l’account è violato, a leggere è chi lo controlla ora.',
+        'Replying does not help: if the account is hijacked, whoever reads it is whoever controls it now.'
+      ),
+      context: bi(
+        'Non ricordi nessun video che ti riguardi; Davide non usa mai link nei messaggi.',
+        'You recall no video involving you; Davide never uses links in messages.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('Messenger: acquirente che «paga» da un link', 'Messenger: buyer who “pays” via a link'),
+    observed: bi(
+      'Hai messo in vendita una bicicletta su un marketplace. Un acquirente ti scrive su Messenger: «La prendo, pago con il servizio sicuro, clicca qui per ricevere i soldi». Il link chiede il numero della carta «per accreditare l’importo».',
+      'You listed a bicycle on a marketplace. A buyer writes on Messenger: “I’ll take it, I pay through the secure service, click here to receive the money”. The link asks for your card number “to credit the amount”.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Per ricevere un pagamento non serve mai inserire il numero della tua carta o il codice di conferma: chi lo chiede sta cercando di addebitare, non di accreditare.',
+      'To receive a payment you never need to enter your card number or confirmation code: whoever asks is trying to charge, not to credit.'
+    ),
+    limit: bi(
+      'Non si può sapere se l’acquirente voglia davvero la bici: sappiamo che il metodo di pagamento proposto non è quello di un acquirente onesto.',
+      'One cannot know whether the buyer really wants the bike: we know the payment method proposed is not an honest buyer’s.'
+    ),
+    reassess: bi(
+      'Se il pagamento comparisse nell’app del marketplace o come bonifico sul tuo conto, lo considereresti reale; mai da un link in chat.',
+      'If the payment appeared in the marketplace’s app or as a transfer to your account, you would consider it real; never from a link in a chat.'
+    ),
+    action: bi(
+      'Non inserire dati della carta. Concludi la vendita solo con i metodi del marketplace o di persona, e segnala l’utente.',
+      'Do not enter card data. Complete the sale only with the marketplace’s methods or in person, and report the user.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'messenger',
+      sender: {
+        name: bi('Luca R.', 'Luca R.'),
+        number: 'Profilo creato da pochi giorni',
+        saved: false,
+        facts: [
+          bi(
+            'Profilo creato da pochi giorni, senza amici in comune.',
+            'Profile created a few days ago, no mutual friends.'
+          ),
+          bi('Non fa parte dei tuoi contatti.', 'Not among your contacts.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Ciao, la bici è ancora disponibile? La prendo subito, non serve trattare.',
+            'Hi, is the bike still available? I’ll take it right away, no need to haggle.'
+          ),
+          time: '10:05'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Pago con il servizio sicuro: clicca qui per ricevere i soldi.',
+            'I pay with the secure service: click here to receive the money.'
+          ),
+          time: '10:07',
+          link: { href: 'https://ricevi-pagamento.example/ordine/5521' }
+        }
+      ],
+      replyNote: bi(
+        'Rispondere con il tuo numero o l’indirizzo dà al truffatore altri elementi per insistere: chiudi la conversazione dal marketplace.',
+        'Replying with your number or address gives the scammer more to work with: close the conversation from the marketplace.'
+      ),
+      context: bi(
+        'Nessuna offerta registrata nell’app del marketplace; l’utente ti ha portato fuori dalla piattaforma.',
+        'No offer recorded in the marketplace app; the user took you off the platform.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('Messenger: un amico organizza il weekend', 'Messenger: a friend plans the weekend'),
+    observed: bi(
+      'Giulia, che senti spesso, ti scrive su Messenger per sapere se sabato puoi venire alla cena: ti chiede l’orario preferito e cita la serata di giovedì di cui avevate parlato. Nessun link, nessuna richiesta di soldi o codici.',
+      'Giulia, whom you hear from often, writes on Messenger asking whether you can come to dinner on Saturday: she asks your preferred time and mentions Thursday’s evening you talked about. No link, no request for money or codes.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il tono è il suo, fa riferimento a un fatto che solo voi due conoscete e chiede soltanto una risposta semplice, senza fretta né azioni rischiose.',
+      'The tone is hers, it refers to something only the two of you know and asks only for a simple answer, with no hurry and no risky action.'
+    ),
+    limit: bi(
+      'Un account violato potrebbe imitare un tono familiare: qui però manca ogni richiesta pericolosa, quindi non c’è nulla da controllare per rispondere.',
+      'A hijacked account might imitate a familiar tone: here, though, any dangerous request is missing, so there is nothing to check before replying.'
+    ),
+    reassess: bi(
+      'Se a un certo punto chiedesse denaro, un codice o un link «urgente», cambieresti idea e la chiameresti.',
+      'If at some point she asked for money, a code or an “urgent” link, you would change your mind and call her.'
+    ),
+    action: bi(
+      'Puoi rispondere normalmente. Conserva l’abitudine di non cliccare link inattesi, anche da contatti noti.',
+      'You can reply normally. Keep the habit of not clicking unexpected links, even from known contacts.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'messenger',
+      sender: {
+        name: bi('Giulia Marchi', 'Giulia Marchi'),
+        number: 'Profilo Messenger di Giulia Marchi',
+        saved: true,
+        facts: [
+          bi(
+            'Conversazione attiva da anni con messaggi simili.',
+            'Conversation active for years with similar messages.'
+          ),
+          bi('Foto profilo e amici in comune coerenti.', 'Profile photo and mutual friends consistent.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Ciao! Sabato sera cena da noi, riesci a venire? Dopo la serata di giovedì mi avete fatto venire voglia di rivederci 😄',
+            'Hi! Saturday dinner at ours, can you make it? After Thursday’s evening you made me want to see you again 😄'
+          ),
+          time: '17:40'
+        },
+        { from: 'them', text: bi('Per te meglio alle 20 o alle 20:30?', 'Better for you at 8 or 8:30?'), time: '17:41' }
+      ],
+      replyNote: bi(
+        'Rispondere è normale: stai parlando con un’amica che conosci.',
+        'Replying is normal: you are talking with a friend you know.'
+      ),
+      context: bi(
+        'Giovedì sera siete stati davvero insieme e ne avete parlato anche di persona.',
+        'You really were together on Thursday evening and talked about it in person too.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi(
+      'Messenger: un vecchio compagno di scuola chiede il tuo numero',
+      'Messenger: an old schoolmate asks for your number'
+    ),
+    observed: bi(
+      'Una persona con il nome di un ex compagno di scuola ti scrive: «Ciao! Da quanto tempo, ti ricordi di me? Ho delle foto di classe, mi dai il tuo numero così te le mando?». Il profilo ha foto del liceo e due amici in comune, ma nessun post recente.',
+      'A person with the name of a former schoolmate writes: “Hi! Long time, do you remember me? I have class photos, can you give me your number so I can send them?”. The profile has high-school photos and two mutual friends, but no recent posts.'
+    ),
+    answer: 'verify-elsewhere',
+    why: bi(
+      'Il messaggio non contiene link né soldi: non basta per dire se è un vecchio amico o un profilo creato per raccogliere numeri e preparare un inganno. Il profilo senza attività recente lascia il dubbio.',
+      'The message has no link or money: it is not enough to say whether this is an old friend or a profile made to collect numbers and prepare a deception. The profile with no recent activity leaves doubt.'
+    ),
+    limit: bi(
+      'Due amici in comune e foto del liceo sono compatibili con una persona vera, ma anche con un profilo copiato.',
+      'Two mutual friends and high-school photos fit a real person, but also a copied profile.'
+    ),
+    reassess: bi(
+      'Se uno dei due amici in comune confermasse che la persona è proprio lui e che ha un nuovo profilo, potresti risponderle.',
+      'If one of the two mutual friends confirmed that this is really him and that he has a new profile, you could answer.'
+    ),
+    action: bi(
+      'Non dare il tuo numero per ora. Chiedi a uno degli amici in comune e, se confermano, scambiatevi le foto direttamente nella chat.',
+      'Do not give your number for now. Ask one of the mutual friends and, if they confirm, swap the photos right in the chat.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'messenger',
+      sender: {
+        name: bi('Matteo Villa', 'Matteo Villa'),
+        number: 'Profilo Messenger di Matteo Villa',
+        saved: false,
+        facts: [
+          bi(
+            'Non è tra i tuoi contatti, ma ha due amici in comune.',
+            'Not among your contacts, but has two mutual friends.'
+          ),
+          bi('Nessun post negli ultimi due anni.', 'No posts in the last two years.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Ciao! Da quanto tempo, ti ricordi di me? Eravamo in classe insieme al liceo 😊',
+            'Hi! Long time, do you remember me? We were in the same class in high school 😊'
+          ),
+          time: '15:12'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Ho ritrovato delle foto di classe: mi dai il tuo numero così te le mando?',
+            'I found some class photos: can you give me your number so I can send them?'
+          ),
+          time: '15:13'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere con il numero ti espone a nuovi contatti: meglio scegliere un canale già verificato.',
+        'Replying with your number exposes you to new contacts: better to pick a channel already verified.'
+      ),
+      context: bi(
+        'Ricordi il nome, ma non hai sue notizie da anni; due amici in comune potrebbero confermarlo.',
+        'You remember the name, but have had no news of him for years; two mutual friends could confirm.'
+      )
+    }
+  },
+  {
+    level: 1,
+    title: bi('Telegram: «segnali» di trading garantiti', 'Telegram: “guaranteed” trading signals'),
+    observed: bi(
+      'Un utente che non conosci ti scrive in privato: «Sono l’admin del gruppo Segnali VIP. Con 250 € oggi ne ricavi 1.000 entro sera, garantito». Ti manda l’indirizzo di un portafoglio per il deposito.',
+      'A user you do not know writes in private: “I’m the admin of the VIP Signals group. With €250 today you make €1,000 by evening, guaranteed”. He sends you a wallet address for the deposit.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Un messaggio privato non richiesto che garantisce un guadagno e chiede un deposito è la formula tipica della truffa degli investimenti: i rendimenti garantiti non esistono.',
+      'An unsolicited private message that guarantees a gain and asks for a deposit is the typical investment-scam formula: guaranteed returns do not exist.'
+    ),
+    limit: bi(
+      'Non si può dimostrare che il gruppo non esista: sappiamo che nessun intermediario autorizzato opera così.',
+      'One cannot prove the group does not exist: we know no authorised intermediary works like this.'
+    ),
+    reassess: bi(
+      'Se l’intermediario comparisse nell’elenco pubblico degli operatori autorizzati e il contratto fosse sul suo sito, potresti valutare l’offerta con calma.',
+      'If the intermediary appeared in the public list of authorised operators and the contract were on its site, you could evaluate the offer calmly.'
+    ),
+    action: bi(
+      'Non inviare nulla. Segnala l’utente a Telegram, esci dal gruppo e verifica sempre l’intermediario nell’elenco pubblico dell’autorità finanziaria.',
+      'Send nothing. Report the user to Telegram, leave the group and always check the intermediary in the financial authority’s public list.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'telegram',
+      sender: {
+        name: bi('Admin Segnali VIP', 'VIP Signals Admin'),
+        number: '@segnali_vip_admin',
+        saved: false,
+        facts: [
+          bi('Nome utente appena creato, nessun contatto in comune.', 'Username just created, no contacts in common.'),
+          bi(
+            'Ti ha scritto per primo dopo che sei entrato in un gruppo pubblico.',
+            'Wrote to you first after you joined a public group.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Ciao, sono l’admin del gruppo Segnali VIP. Con 250 € oggi ne ricavi 1.000 entro sera, garantito 🚀',
+            'Hi, I’m the admin of the VIP Signals group. With €250 today you make €1,000 by evening, guaranteed 🚀'
+          ),
+          time: '12:30'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Deposita qui entro le 15: wallet 0xF00D…BEEF (indirizzo di esempio). Ti confermo io il guadagno.',
+            'Deposit here by 3 pm: wallet 0xF00D…BEEF (example address). I will confirm your gain myself.'
+          ),
+          time: '12:31'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere dà all’interlocutore il tempo di costruire fiducia: le prime «vincite» false servono a convincerti a depositare di più.',
+        'Replying gives the other person time to build trust: the first fake “wins” are meant to convince you to deposit more.'
+      ),
+      context: bi(
+        'Non hai chiesto nessun consiglio di investimento; il rendimento promesso è quattro volte il capitale.',
+        'You asked for no investment advice; the promised return is four times the capital.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('Telegram: «inoltrami il codice di accesso»', 'Telegram: “forward me the login code”'),
+    observed: bi(
+      'Un contatto con foto del tuo collega ti scrive: «Ho sbagliato numero e ho inserito il tuo per l’accesso, mi hai ricevuto un codice? Inoltramelo, per favore». Pochi secondi dopo ricevi davvero un messaggio di Telegram con un codice.',
+      'A contact with your colleague’s photo writes: “I typed your number by mistake for my login, did you get a code? Please forward it”. A few seconds later you really do receive a Telegram message with a code.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Il codice che hai ricevuto serve ad accedere al TUO account: chi te lo chiede sta tentando di entrare nel tuo profilo proprio in quel momento. Il codice non va mai comunicato.',
+      'The code you received is for logging in to YOUR account: whoever asks is trying to get into your profile right then. A code must never be shared.'
+    ),
+    limit: bi(
+      'Non sappiamo se l’account sia quello del collega violato o un profilo imitato: in ogni caso la richiesta è la stessa.',
+      'We do not know whether the account is the hijacked colleague or an imitation: either way the request is the same.'
+    ),
+    reassess: bi(
+      'Se il collega ti chiamasse al telefono e ti spiegasse un guasto reale, il codice resterebbe comunque da non condividere.',
+      'If your colleague called you and explained a real fault, the code would still not be for sharing.'
+    ),
+    action: bi(
+      'Non inoltrare il codice. Controlla in Impostazioni → Dispositivi che non ci siano sessioni sconosciute, attiva la verifica in due passaggi e avvisa il collega con un altro canale.',
+      'Do not forward the code. Check in Settings → Devices that there are no unknown sessions, turn on two-step verification and warn your colleague through another channel.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'telegram',
+      sender: {
+        name: bi('Andrea Neri (ufficio)', 'Andrea Neri (office)'),
+        number: '@andrea_neri_2',
+        saved: false,
+        facts: [
+          bi(
+            'Nome utente diverso da quello che il collega usa di solito.',
+            'Username differs from the one your colleague usually uses.'
+          ),
+          bi(
+            'Ti scrive a poche ore dalla creazione dell’account.',
+            'Writes to you within hours of the account being created.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Ciao, scusa il disturbo: ho sbagliato numero e ho inserito il tuo per l’accesso. Ti è arrivato un codice?',
+            'Hi, sorry to bother you: I typed your number by mistake for my login. Did you get a code?'
+          ),
+          time: '09:12'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Inoltramelo subito per favore, ho una riunione!',
+            'Forward it to me right now please, I have a meeting!'
+          ),
+          time: '09:13'
+        }
+      ],
+      replyNote: bi(
+        'Non rispondere: ogni risposta insistente è un tentativo di farti passare il codice prima di accorgerti.',
+        'Do not reply: every insistent answer is an attempt to get the code from you before you notice.'
+      ),
+      context: bi(
+        'Hai ricevuto un messaggio di Telegram con un codice mentre NON stavi accedendo.',
+        'You received a Telegram message with a code while you were NOT logging in.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('Telegram: codice appena richiesto', 'Telegram: code you just requested'),
+    observed: bi(
+      'Stai installando Telegram su un nuovo computer: inserisci il tuo numero e, subito dopo, ricevi nell’app sul telefono un messaggio dal servizio «Telegram» con un codice. Il testo avverte di non condividerlo con nessuno.',
+      'You are installing Telegram on a new computer: you type your number and, right after, you receive in the phone app a message from the “Telegram” service with a code. The text warns not to share it with anyone.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il codice arriva subito dopo un’azione tua, dal canale di servizio dell’app, e va digitato solo nella finestra di accesso che hai aperto tu. Non chiede di inoltrarlo a nessuno.',
+      'The code arrives right after your own action, from the app’s service channel, and is typed only into the login window you opened yourself. It does not ask you to forward it to anyone.'
+    ),
+    limit: bi(
+      'Se non fossi stato tu ad avviare l’accesso, lo stesso messaggio sarebbe un segnale di tentativo di accesso da parte di altri.',
+      'If you had not started the login, the same message would signal someone else trying to log in.'
+    ),
+    reassess: bi(
+      'Se il codice arrivasse mentre non stai accedendo, non lo useresti e controlleresti le sessioni attive.',
+      'If the code arrived while you were not logging in, you would not use it and would check active sessions.'
+    ),
+    action: bi(
+      'Digita il codice solo nel computer che stai configurando e non condividerlo. Alla fine verifica che l’elenco dei dispositivi mostri solo i tuoi.',
+      'Type the code only on the computer you are setting up and do not share it. At the end check that the device list shows only yours.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'telegram',
+      sender: {
+        name: bi('Telegram', 'Telegram'),
+        number: 'Canale di servizio ufficiale (con spunta)',
+        saved: true,
+        facts: [
+          bi(
+            'Canale di servizio ufficiale, già presente nella tua app.',
+            'Official service channel, already present in your app.'
+          ),
+          bi(
+            'Il messaggio arriva solo dopo che chiedi l’accesso.',
+            'The message arrives only after you request a login.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Codice di accesso: 53118. Non dare questo codice a nessuno, nemmeno se dicono di essere di Telegram: potrebbero usarlo per entrare nel tuo account.',
+            'Login code: 53118. Do not give this code to anyone, even if they say they are from Telegram: they could use it to log in to your account.'
+          ),
+          time: '16:04'
+        }
+      ],
+      replyNote: bi(
+        'Non c’è nulla a cui rispondere: il codice si digita nella finestra di accesso.',
+        'There is nothing to reply to: the code is typed into the login window.'
+      ),
+      context: bi(
+        'Stai configurando proprio ora un nuovo computer e il codice è arrivato subito dopo il tuo numero.',
+        'You are setting up a new computer right now and the code arrived right after you entered your number.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi(
+      'Telegram: gruppo «lavoro da casa» con compiti pagati',
+      'Telegram: “work from home” group with paid tasks'
+    ),
+    observed: bi(
+      'Sei stato aggiunto a un gruppo dove un «responsabile» offre 30 € per mettere «mi piace» a dei video. Molti membri postano screenshot di pagamenti. Dopo i primi compiti pagati 5 €, chiede un «deposito di sblocco» per accedere alle attività più remunerative.',
+      'You were added to a group where a “manager” offers €30 for liking videos. Many members post screenshots of payments. After the first tasks paid €5, he asks for an “unlock deposit” to access better-paid tasks.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'I piccoli pagamenti iniziali costruiscono fiducia, poi arriva la richiesta di versare denaro: nessun lavoro vero chiede di pagare per lavorare. I membri con screenshot spesso sono complici.',
+      'The small initial payments build trust, then comes the request to pay money: no real job asks you to pay to work. Members posting screenshots are often accomplices.'
+    ),
+    limit: bi(
+      'Non sappiamo se i pagamenti da 5 € siano veri: sappiamo che il passo successivo è la richiesta di deposito.',
+      'We do not know whether the €5 payments are real: we know the next step is the deposit request.'
+    ),
+    reassess: bi(
+      'Se un datore di lavoro verificabile, con contratto e dati fiscali, ti pagasse senza mai chiedere un deposito, lo considereresti un’offerta reale.',
+      'If a verifiable employer, with a contract and tax details, paid you without ever asking for a deposit, you would consider it a real offer.'
+    ),
+    action: bi(
+      'Non versare nulla. Esci dal gruppo, segnala il responsabile a Telegram e conserva gli screenshot nel caso dovessi denunciare alla Polizia Postale.',
+      'Pay nothing. Leave the group, report the manager to Telegram and keep the screenshots in case you must file a report with the Postal Police.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'telegram',
+      sender: {
+        name: bi('Responsabile Lavoro Facile', 'Easy Work Manager'),
+        number: '@lavoro_facile_hr',
+        saved: false,
+        facts: [
+          bi('Nome utente creato da poche settimane.', 'Username created a few weeks ago.'),
+          bi(
+            'Nel gruppo ci sono molti membri recenti con profili simili.',
+            'The group has many recent members with similar profiles.'
+          )
+        ]
+      },
+      group: { name: bi('Lavoro da casa 💶', 'Lavoro da casa 💶'), members: 812 },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Congratulazioni, hai completato 3 compiti: 15 € accreditati ✅',
+            'Congratulations, you completed 3 tasks: €15 credited ✅'
+          ),
+          time: '14:02'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Per sbloccare i compiti da 30 € versa 100 € di deposito (rimborsabile). Scrivimi in privato per i dati.',
+            'To unlock the €30 tasks pay a €100 deposit (refundable). Message me privately for the details.'
+          ),
+          time: '14:04'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere in privato sposta la conversazione fuori dal gruppo, dove nessuno vede la richiesta.',
+        'Replying in private moves the conversation out of the group, where nobody sees the request.'
+      ),
+      context: bi(
+        'Non hai fatto nessun colloquio; per «lavorare» ti viene chiesto di pagare.',
+        'You had no interview; to “work” you are asked to pay.'
+      )
+    }
   }
 ];
 

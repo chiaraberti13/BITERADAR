@@ -28,6 +28,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
   const [showSource, setShowSource] = useState(false);
   const [showReply, setShowReply] = useState(false);
   const [showCard, setShowCard] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
   const [hoverLink, setHoverLink] = useState(false);
   const [hints, setHints] = useState(true);
   const [toast, setToast] = useState('');
@@ -37,6 +38,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
   const hasLink = !!content.cta || !!content.qr;
   const href = content.cta?.href ?? '';
   const attachment = content.attachment;
+  const snippet = (content.body[0]?.[lang] ?? '').slice(0, 70);
   const date = (content.date ?? DEFAULT_DATE).replace(/ \+\d{4}$/, '');
   const parts: MailPart[] = [
     'from',
@@ -168,7 +170,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
         </ul>
         <p className="mm-progress">{mailMock.progress(seen.size, parts.length)[lang]}</p>
       </div>
-      <div className="mm-window" role="group" aria-label={t('Webmail simulata', 'Simulated webmail')}>
+      <div className="mm-window gm" role="group" aria-label={t('Webmail simulata', 'Simulated webmail')}>
         <div className="mm-bar">
           <span className="mm-dots" aria-hidden="true">
             <i />
@@ -178,57 +180,158 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
           <span className="mm-url" aria-hidden="true">
             🔒 webmail.example/inbox
           </span>
-          <span className="mm-brand">{t('Webmail · dati simulati', 'Webmail · simulated data')}</span>
-          <span className="mm-search" aria-hidden="true">
-            {t('Cerca nella posta', 'Search mail')}
-          </span>
         </div>
-        <div className="mm-app">
-          <nav className="mm-folders" aria-hidden="true">
+        <div className="gm-top" aria-hidden="true">
+          <span className="gm-burger">☰</span>
+          <span className="gm-logo">
+            <span className="gm-logo-mark">✉</span> {t('Webmail', 'Webmail')}
+          </span>
+          <span className="gm-search">
+            <span>🔍</span> {t('Cerca nella posta', 'Search mail')}
+          </span>
+          <span className="gm-me">M</span>
+        </div>
+        <div className="mm-app gm-app">
+          <nav className="mm-folders gm-side" aria-hidden="true">
+            <span className="gm-compose-btn">✎ {t('Scrivi', 'Compose')}</span>
             {FOLDERS.map((f, i) => (
               <span key={i} className={'mm-folder' + (i === 0 ? ' is-on' : '')}>
-                {f.name[lang]}
+                <span className="gm-ico">{f.icon}</span>
+                <span className="gm-fname">{f.name[lang]}</span>
                 {f.count ? <b>{f.count}</b> : null}
               </span>
             ))}
           </nav>
-          <ul className="mm-list" aria-hidden="true">
-            <li className="is-on">
-              <b>{displayName(senderLine)}</b>
-              <span>{content.subject[lang]}</span>
-              <time>{t('adesso', 'now')}</time>
-            </li>
-            {INBOX_FILLER.map((r, i) => (
-              <li key={i}>
-                <b>{r.from[lang]}</b>
-                <span>{r.subject[lang]}</span>
-                <time>{r.time}</time>
+          <div className="mm-list gm-main" aria-hidden="true">
+            <div className="gm-tabs">
+              <span className="is-on">✉ {t('Principale', 'Primary')}</span>
+              <span>🏷 {t('Promozioni', 'Promotions')}</span>
+              <span>👥 {t('Social', 'Social')}</span>
+            </div>
+            <ul className="gm-rows">
+              <li className="is-on is-unread">
+                <span className="gm-chk">☐</span>
+                <span className="gm-star">☆</span>
+                <b>{displayName(senderLine)}</b>
+                <span className="gm-snip">
+                  <strong>{content.subject[lang]}</strong> – {snippet}
+                </span>
+                <time>{t('adesso', 'now')}</time>
               </li>
-            ))}
-          </ul>
-          <article className="mm-pane">
-            <div className="mm-row mm-toolbar">
-              <button type="button" className={'mm-btn' + hint('reply')} onClick={() => pick('reply')}>
-                ↩ {t('Rispondi', 'Reply')}
+              {INBOX_FILLER.map((r, i) => (
+                <li key={i}>
+                  <span className="gm-chk">☐</span>
+                  <span className="gm-star">☆</span>
+                  <b>{r.from[lang]}</b>
+                  <span className="gm-snip">
+                    <strong>{r.subject[lang]}</strong> – {r.snippet[lang]}
+                  </span>
+                  <time>{r.time}</time>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <article className="mm-pane gm-pane">
+            <div className="gm-tools mm-toolbar">
+              <span className="gm-tool-ico" aria-hidden="true">
+                ←
+              </span>
+              <button
+                type="button"
+                className="gm-icon"
+                aria-label={t('Archivia', 'Archive')}
+                title={t('Archivia', 'Archive')}
+                onClick={decor('Archivia', 'Archive')}
+              >
+                🗄
               </button>
-              <button type="button" className="mm-btn" onClick={decor('Inoltra', 'Forward')}>
-                ↪ {t('Inoltra', 'Forward')}
+              <button
+                type="button"
+                className="gm-icon"
+                aria-label={t('Segnala phishing', 'Report phishing')}
+                title={t('Segnala phishing', 'Report phishing')}
+                onClick={decor('Segnala phishing', 'Report phishing')}
+              >
+                ⚑
               </button>
-              <button type="button" className="mm-btn" onClick={decor('Elimina', 'Delete')}>
-                🗑 {t('Elimina', 'Delete')}
+              <button
+                type="button"
+                className="gm-icon"
+                aria-label={t('Elimina', 'Delete')}
+                title={t('Elimina', 'Delete')}
+                onClick={decor('Elimina', 'Delete')}
+              >
+                🗑
               </button>
-              <button type="button" className="mm-btn" onClick={decor('Segnala phishing', 'Report phishing')}>
-                ⚑ {t('Segnala phishing', 'Report phishing')}
+              <span className="gm-sep" aria-hidden="true" />
+              <button
+                type="button"
+                className="gm-icon"
+                aria-label={t('Segna come non letto', 'Mark as unread')}
+                title={t('Segna come non letto', 'Mark as unread')}
+                onClick={decor('Segna come non letto', 'Mark as unread')}
+              >
+                ✉
               </button>
+              <button
+                type="button"
+                className="gm-icon"
+                aria-label={t('Posticipa', 'Snooze')}
+                title={t('Posticipa', 'Snooze')}
+                onClick={decor('Posticipa', 'Snooze')}
+              >
+                🕒
+              </button>
+            </div>
+            {toast && (
+              <p className="mm-toast" role="status">
+                {toast}
+              </p>
+            )}
+            <div className="mm-row mm-subject">
+              <strong>{content.subject[lang]}</strong>
+              <span className="mm-label-chip" aria-hidden="true">
+                {t('Posta in arrivo', 'Inbox')} ×
+              </span>
+            </div>
+            <div className="mm-row mm-sender">
+              <span className="mm-avatar" aria-hidden="true">
+                {displayName(senderLine).charAt(0).toUpperCase()}
+              </span>
+              <span className="mm-who">
+                <button
+                  type="button"
+                  className={'mm-name' + hint('from')}
+                  aria-expanded={showCard}
+                  onClick={() => pick('from')}
+                >
+                  {displayName(senderLine)}
+                </button>
+                <span className="mm-tome">
+                  {t('a me', 'to me')}
+                  <button
+                    type="button"
+                    className="gm-details-btn"
+                    aria-expanded={showDetails}
+                    aria-label={t('Mostra dettagli', 'Show details')}
+                    onClick={() => setShowDetails(!showDetails)}
+                  >
+                    ▾
+                  </button>
+                </span>
+              </span>
+              <span className="mm-date">{date}</span>
               <span className="mm-menuwrap">
                 <button
                   type="button"
-                  className={'mm-btn' + hint('source')}
+                  className={'gm-icon' + hint('source')}
                   aria-expanded={menuOpen}
                   aria-haspopup="true"
+                  aria-label={t('Altro', 'More')}
+                  title={t('Altro', 'More')}
                   onClick={() => setMenuOpen(!menuOpen)}
                 >
-                  ⋮ {t('Altro', 'More')}
+                  ⋮
                 </button>
                 {menuOpen && (
                   <span className="mm-menu">
@@ -248,35 +351,30 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                 )}
               </span>
             </div>
-            {toast && (
-              <p className="mm-toast" role="status">
-                {toast}
-              </p>
+            {showDetails && (
+              <dl className="gm-details">
+                <dt>{t('da:', 'from:')}</dt>
+                <dd>{senderLine}</dd>
+                {clues.replyTo && (
+                  <>
+                    <dt>{t('rispondi a:', 'reply-to:')}</dt>
+                    <dd>{clues.replyTo}</dd>
+                  </>
+                )}
+                <dt>{t('a:', 'to:')}</dt>
+                <dd>{t('me', 'me')}</dd>
+                <dt>{t('data:', 'date:')}</dt>
+                <dd>{date}</dd>
+                <dt>{t('inviato da:', 'mailed-by:')}</dt>
+                <dd>{domainOf(clues.returnPath ?? '') || domainOf(bareAddress(senderLine)) || '—'}</dd>
+                <dt>{t('firmato da:', 'signed-by:')}</dt>
+                <dd>
+                  {/dkim=pass/i.test(clues.auth)
+                    ? domainOf(bareAddress(senderLine))
+                    : t('— (nessuna firma valida)', '— (no valid signature)')}
+                </dd>
+              </dl>
             )}
-            {note('reply')}
-            <div className="mm-row mm-subject">
-              <strong>{content.subject[lang]}</strong>
-              <span className="mm-label-chip" aria-hidden="true">
-                {t('Posta in arrivo', 'Inbox')}
-              </span>
-            </div>
-            <div className="mm-row mm-sender">
-              <span className="mm-avatar" aria-hidden="true">
-                {displayName(senderLine).charAt(0).toUpperCase()}
-              </span>
-              <span className="mm-who">
-                <button
-                  type="button"
-                  className={'mm-name' + hint('from')}
-                  aria-expanded={showCard}
-                  onClick={() => pick('from')}
-                >
-                  {displayName(senderLine)}
-                </button>
-                <span className="mm-tome">{t('a me', 'to me')}</span>
-              </span>
-              <span className="mm-date">{date}</span>
-            </div>
             {showCard && (
               <div className="mm-card" role="group" aria-label={t('Scheda del contatto', 'Contact card')}>
                 <span className="mm-avatar" aria-hidden="true">
@@ -353,6 +451,15 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
               {note('attach')}
               {content.footer && <p className="mm-foot">{content.footer[lang]}</p>}
             </div>
+            <div className="gm-replybar">
+              <button type="button" className={'gm-pill' + hint('reply')} onClick={() => pick('reply')}>
+                ↩ {t('Rispondi', 'Reply')}
+              </button>
+              <button type="button" className="gm-pill" onClick={decor('Inoltra', 'Forward')}>
+                ↪ {t('Inoltra', 'Forward')}
+              </button>
+            </div>
+            {note('reply')}
             {showReply && (
               <div className="mm-compose" role="group" aria-label={t('Risposta', 'Reply')}>
                 <p>

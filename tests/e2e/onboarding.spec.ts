@@ -121,7 +121,7 @@ for (const [idx, id, expected] of [
 ] as const) {
   test(`${id}: the mock renders a realistic message and its own source`, async ({ page }) => {
     let day = 20000;
-    while (day % 60 !== idx) day++;
+    while (day % 68 !== idx) day++;
     await page.clock.install({ time: day * 86400000 + 3600000 });
     await page.goto('/#game');
     await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -150,7 +150,7 @@ test('the mock is a webmail with a toolbar whose decorative buttons say they do 
 
 test('Reply explains in plain words when the answer would go to a different domain', async ({ page }) => {
   let day = 20000;
-  while (day % 60 !== 9) day++;
+  while (day % 68 !== 9) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -172,7 +172,7 @@ test('guide article has an in-page contents nav that moves to the section', asyn
 
 async function openDaily(page: import('@playwright/test').Page, idx: number) {
   let day = 20000;
-  while (day % 60 !== idx) day++;
+  while (day % 68 !== idx) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -230,3 +230,28 @@ test('practice mode lets you choose SMS or WhatsApp and shows the phone', async 
   await page.getByLabel('Tipo di messaggio').selectOption('email');
   await expect(page.locator('.mm-window')).toBeVisible();
 });
+
+test('practice mode also offers Messenger and Telegram phones', async ({ page }) => {
+  await page.goto('/#game');
+  await page.getByLabel('Tipo di messaggio').selectOption('messenger');
+  await expect(page.locator('.phone-messenger')).toBeVisible();
+  await page.getByLabel('Tipo di messaggio').selectOption('telegram');
+  await expect(page.locator('.phone-telegram')).toBeVisible();
+});
+
+for (const [idx, label] of [
+  [60, 'Messenger'],
+  [67, 'Telegram group']
+] as const)
+  for (const width of [390, 1280])
+    test(`${label} simulation is accessible and fits at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openDaily(page, idx);
+      await page.locator('.phone .ph-who').click();
+      const results = await new AxeBuilder({ page })
+        .include('.chatmock')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+        .analyze();
+      expect(results.violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    });

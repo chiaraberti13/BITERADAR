@@ -838,30 +838,55 @@ export const MAIL_CONTENT: Record<string, MailContent> = {
 export const DEFAULT_DATE = 'Wed, 4 Mar 2026 09:00:00 +0100';
 
 /** Decorative inbox rows shown around the case in the webmail mock (benign, synthetic, never selectable). */
-export const INBOX_FILLER: { from: Localized; subject: Localized; time: string }[] = [
+export const INBOX_FILLER: {
+  from: Localized;
+  subject: Localized;
+  snippet: Localized;
+  time: string;
+  unread?: boolean;
+}[] = [
   {
     from: bi('Segreteria', 'Front office'),
     subject: bi('Verbale della riunione di lunedì', 'Minutes of Monday’s meeting'),
+    snippet: bi('In allegato il verbale con le decisioni prese', 'The minutes with the decisions taken are attached'),
     time: '08:41'
   },
-  { from: bi('Marco Ferri', 'Marco Ferri'), subject: bi('Pranzo di giovedì?', 'Lunch on Thursday?'), time: '08:12' },
+  {
+    from: bi('Marco Ferri', 'Marco Ferri'),
+    subject: bi('Pranzo di giovedì?', 'Lunch on Thursday?'),
+    snippet: bi('Ci vediamo alle 13 al solito posto, ok?', 'Shall we meet at 1 pm at the usual place?'),
+    time: '08:12'
+  },
   {
     from: bi('Ufficio Acquisti', 'Purchasing'),
     subject: bi('Ordine cancelleria confermato', 'Stationery order confirmed'),
+    snippet: bi('Abbiamo registrato il tuo ordine di cancelleria', 'We have registered your stationery order'),
     time: 'ieri'
   },
   {
     from: bi('Calendario', 'Calendar'),
     subject: bi('Promemoria: allenamento alle 18:00', 'Reminder: training at 18:00'),
+    snippet: bi('Domani, palestra comunale, porta l’occorrente', 'Tomorrow, municipal gym, bring your kit'),
     time: 'ieri'
+  },
+  {
+    from: bi('Nonna Lucia', 'Grandma Lucia'),
+    subject: bi('Foto della domenica', 'Sunday photos'),
+    snippet: bi(
+      'Ti mando le foto del pranzo, siete venuti benissimo',
+      'Sending you the lunch photos, you all look great'
+    ),
+    time: '2 mar'
   }
 ];
-export const FOLDERS: { name: Localized; count?: number }[] = [
-  { name: bi('Posta in arrivo', 'Inbox'), count: 5 },
-  { name: bi('Inviata', 'Sent') },
-  { name: bi('Bozze', 'Drafts') },
-  { name: bi('Spam', 'Spam') },
-  { name: bi('Cestino', 'Trash') }
+export const FOLDERS: { name: Localized; icon: string; count?: number }[] = [
+  { name: bi('Posta in arrivo', 'Inbox'), icon: '📥', count: 5 },
+  { name: bi('Speciali', 'Starred'), icon: '☆' },
+  { name: bi('Posticipati', 'Snoozed'), icon: '🕒' },
+  { name: bi('Inviata', 'Sent'), icon: '➤' },
+  { name: bi('Bozze', 'Drafts'), icon: '📝' },
+  { name: bi('Spam', 'Spam'), icon: '⚠' },
+  { name: bi('Cestino', 'Trash'), icon: '🗑' }
 ];
 
 /**

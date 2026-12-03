@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { SCENARIOS } from './dailyChallenge';
 
 it('gives each built-in case its own evidence limit, next step and reassessment in both languages', () => {
-  expect(SCENARIOS).toHaveLength(60);
+  expect(SCENARIOS).toHaveLength(68);
   for (const lang of ['it', 'en'] as const) {
     for (const field of ['whatYouCannotConclude', 'safeAction', 'reassess'] as const) {
       const texts = SCENARIOS.map((s) => s[field]?.[lang].trim());

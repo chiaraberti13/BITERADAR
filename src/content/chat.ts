@@ -1,6 +1,6 @@
 import type { Localized } from '../types';
 
-export type ChatChannel = 'sms' | 'whatsapp';
+export type ChatChannel = 'sms' | 'whatsapp' | 'messenger' | 'telegram';
 
 export interface ChatMessage {
   from: 'them' | 'me';

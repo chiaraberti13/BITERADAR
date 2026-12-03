@@ -134,7 +134,15 @@ export function ChatMock({ scenario, lang }: Props) {
       >
         <div className="ph-status" aria-hidden="true">
           <span>9:41</span>
-          <span>{chat.channel === 'sms' ? 'SMS' : t('Chat · simulata', 'Chat · simulated')}</span>
+          <span>
+            {chat.channel === 'sms'
+              ? 'SMS'
+              : chat.channel === 'messenger'
+                ? 'Messenger · ' + t('simulato', 'simulated')
+                : chat.channel === 'telegram'
+                  ? 'Telegram · ' + t('simulato', 'simulated')
+                  : t('Chat · simulata', 'Chat · simulated')}
+          </span>
         </div>
         <div className="ph-head">
           <span className="ph-back" aria-hidden="true">
