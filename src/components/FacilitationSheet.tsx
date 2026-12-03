@@ -8,7 +8,7 @@ const prompts = {
     heading: 'Prepara la discussione in aula',
     caseLabel: 'Caso da discutere',
     source: 'Casi per la discussione',
-    sources: ['Bozza del formatore', '24 casi di Spot the Phish'],
+    sources: ['Bozza del formatore', '26 casi di Spot the Phish'],
     partial: 'Risposta con credito parziale · 1/3',
     full: 'Risposta argomentata · 3/3',
     partialReason:
@@ -41,7 +41,7 @@ const prompts = {
     heading: 'Prepare a classroom discussion',
     caseLabel: 'Case to discuss',
     source: 'Discussion case source',
-    sources: ['Trainer draft', '24 Spot the Phish cases'],
+    sources: ['Trainer draft', '26 Spot the Phish cases'],
     partial: 'Partial-credit answer · 1/3',
     full: 'Reasoned answer · 3/3',
     partialReason:

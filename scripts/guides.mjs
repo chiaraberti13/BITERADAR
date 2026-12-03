@@ -30,6 +30,15 @@ for (const guide of guides)
           '<p>' +
           escape(p[lang]) +
           '</p>' +
+          (p.example
+            ? '<figure class="guide-example"><figcaption>' +
+              escape(p.example.title[lang]) +
+              '</figcaption><pre tabindex="0"><code>' +
+              escape(p.example.code) +
+              '</code></pre><p>' +
+              escape(p.example.note[lang]) +
+              '</p></figure>'
+            : '') +
           (p.pro ? '<p class="guide-pro">' + escape(p.pro[lang]) + '</p>' : '')
       )
       .join('');
@@ -117,6 +126,15 @@ for (const guide of guides)
           guide.checklist[lang].map((item) => '<li>' + escape(item) + '</li>').join('') +
           '</ul>'
         : '';
+    const references = guide.references?.length
+      ? '<section><h2>' +
+        (lang === 'it' ? 'Riferimenti tecnici' : 'Technical references') +
+        '</h2><ul class="guide-checklist guide-refs">' +
+        guide.references
+          .map((r) => '<li><a href="' + escape(r.url) + '" rel="noreferrer">' + escape(r.label) + '</a></li>')
+          .join('') +
+        '</ul></section>'
+      : '';
     const sourceText = guide.sourceLabel ? escape(guide.sourceLabel) : lang === 'it' ? 'Fonte' : 'Source';
     await writeFile(
       dir + '/index.html',
@@ -139,6 +157,7 @@ for (const guide of guides)
         exercise +
         myths +
         checklist +
+        references +
         '<a href="' +
         escape(guide.source) +
         '" rel="noreferrer">' +

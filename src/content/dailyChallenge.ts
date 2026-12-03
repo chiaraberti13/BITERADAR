@@ -849,12 +849,80 @@ const rows: Row[] = [
         'Insufficient data: request the original (.eml/.msg) message or verify out-of-band.'
       )
     }
+  },
+  {
+    title: bi('Codice QR per l’autenticazione a più fattori', 'QR code for multi-factor enrolment'),
+    observed: bi(
+      'Un messaggio che sembra dell’ufficio IT chiede di “riattivare la protezione dell’account” inquadrando entro due ore un codice QR incorporato come immagine. Nel corpo non c’è alcun link testuale. L’autenticazione del mittente risulta allineata, ma il dominio è registrato da pochi giorni.',
+      'A message styled as the IT desk asks you to “re-enable account protection” by scanning, within two hours, a QR code embedded as an image. The body contains no text link. Sender authentication is aligned, but the domain was registered a few days ago.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Il QR sposta l’apertura sul telefono, fuori dai controlli sui link del gateway, e nasconde la destinazione. Una richiesta di “riattivare” l’MFA che non hai avviato è l’inverso di un’iscrizione reale, dove sei tu a partire dal portale. L’allineamento SPF/DKIM prova solo che il dominio imitativo è configurato bene.',
+      'The QR moves the open to a phone, outside gateway link checks, and hides the destination. A request to “re-enable” MFA that you did not start is the reverse of a genuine enrolment, where you begin from the portal. SPF/DKIM alignment only proves the lookalike domain is well configured.'
+    ),
+    reassess: bi(
+      'Se il portale IT, aperto dal tuo segnalibro, mostrasse una scadenza di iscrizione MFA con la stessa procedura, la richiesta sarebbe reale ma dovresti comunque iniziare dal portale.',
+      'If the IT portal, opened from your bookmark, showed an MFA enrolment deadline with the same procedure, the request would be genuine, but you would still start from the portal.'
+    ),
+    limit: bi(
+      'L’immagine non è stata decodificata: la destinazione del codice resta sconosciuta e non si può dire se raccolga credenziali o codici monouso.',
+      'The image was not decoded: the code’s destination is unknown, and it cannot be said whether it harvests credentials or one-time codes.'
+    ),
+    action: bi(
+      'Non inquadrare il codice. Segnala il messaggio al team IT tramite il canale ufficiale e, se vuoi, decodifica il QR solo su un dispositivo isolato.',
+      'Do not scan the code. Report the message to the IT team through the official channel and, if needed, decode the QR only on an isolated device.'
+    ),
+    guideSlug: 'links-and-spoofing',
+    clues: {
+      from: '"IT Service Desk" <noreply@accessi-sicuri.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=accessi-sicuri.example)',
+      attachment: 'Immagine incorporata 480×480 (nessun link testuale)',
+      context: bi(
+        'Dominio registrato da pochi giorni; richiesta non avviata da te, con scadenza di due ore.',
+        'Domain registered a few days ago; request not started by you, with a two-hour deadline.'
+      )
+    }
+  },
+  {
+    title: bi('Anteprima nascosta in una newsletter', 'Hidden preview line in a newsletter'),
+    observed: bi(
+      'Hai chiesto tu l’iscrizione a una newsletter tecnica. Il messaggio ha List-Id e DKIM allineato. L’analisi segnala testo nascosto con `display:none`: una riga di anteprima di circa 90 caratteri seguita da spazi invisibili. Il corpo visibile contiene articoli con link allo stesso dominio.',
+      'You subscribed yourself to a technical newsletter. The message carries List-Id and aligned DKIM. The analysis flags text hidden with `display:none`: a preview line of about 90 characters followed by invisible padding. The visible body holds articles with links to the same domain.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il testo nascosto è la tecnica del “preheader”, comune nelle newsletter: da solo è un segnale debole e non cambia l’esito. Ciò che regge la valutazione è indipendente da esso: iscrizione avviata da te, List-Id, DKIM allineato e link coerenti.',
+      'Hidden text is the “preheader” technique, common in newsletters: alone it is a weak signal and does not change the outcome. What supports the assessment is independent of it: a subscription you started, List-Id, aligned DKIM and consistent links.'
+    ),
+    reassess: bi(
+      'Se il testo nascosto fosse lungo centinaia di caratteri, estraneo alla newsletter e privo di spazi di riempimento, sospetteresti un tentativo di diluire i filtri antispam.',
+      'If the hidden text ran to hundreds of characters, unrelated to the newsletter and without padding, you would suspect an attempt to dilute spam filters.'
+    ),
+    limit: bi(
+      'L’analisi legge solo lo stile in linea: un testo nascosto con una classe CSS non sarebbe stato rilevato. L’iscrizione conferma l’origine, non la sicurezza di ogni link futuro.',
+      'The analysis reads inline styles only: text hidden through a CSS class would not have been detected. The subscription confirms the origin, not the safety of every future link.'
+    ),
+    action: bi(
+      'Prosegui dalla newsletter, aprendo gli articoli dal sito noto e non da eventuali richieste di credenziali nel messaggio.',
+      'Proceed with the newsletter, opening articles from the known site and not from any credential request inside the message.'
+    ),
+    guideSlug: 'infrastructure-and-detection',
+    clues: {
+      from: '"Redazione Tecnica" <news@rivista-tecnica.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=rivista-tecnica.example)',
+      link: 'https://rivista-tecnica.example/articoli/2026/03',
+      context: bi(
+        'Iscrizione avviata da te; List-Id presente; testo nascosto di circa 90 caratteri.',
+        'Subscription started by you; List-Id present; about 90 characters of hidden text.'
+      )
+    }
   }
 ];
 
 export const SCENARIOS: Scenario[] = rows.map((row, i) => ({
   id: 'BR-' + String(i + 1).padStart(2, '0'),
-  level: (1 + Math.floor(i / 8)) as Level,
+  level: Math.min(3, 1 + Math.floor(i / 8)) as Level,
   title: row.title,
   observed: row.observed,
   whyItMatters: row.why,

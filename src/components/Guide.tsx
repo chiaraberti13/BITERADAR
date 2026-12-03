@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Language } from '../types';
-import guides from '../content/guides.json';
+import guideData from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
 import { ArrowLeftIcon, ExternalIcon, SearchIcon } from './icons';
 
@@ -14,6 +14,20 @@ type Practice = {
   options?: Localized[];
   analyzerExample?: { id: string; prompt: Localized };
 };
+type GuideSection = {
+  heading: Localized;
+  it: string;
+  en: string;
+  pro?: Localized;
+  example?: { title: Localized; code: string; note: Localized };
+};
+type GuideRef = { label: string; url: string };
+type GuideShape = Omit<(typeof guideData)[number], 'sections' | 'level'> & {
+  level: string;
+  sections: GuideSection[];
+  references?: GuideRef[];
+};
+const guides = guideData as unknown as GuideShape[];
 const practiceCases: Partial<Record<string, Practice>> = guidePractice.cases;
 
 const order = { base: 0, intermediate: 1, advanced: 2 } as const;
@@ -108,6 +122,15 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                 <div className="guide-step-body">
                   <h3 className="guide-step-title">{section.heading[lang]}</h3>
                   <p>{section[lang]}</p>
+                  {section.example && (
+                    <figure className="guide-example">
+                      <figcaption>{section.example.title[lang]}</figcaption>
+                      <pre tabIndex={0}>
+                        <code>{section.example.code}</code>
+                      </pre>
+                      <p>{section.example.note[lang]}</p>
+                    </figure>
+                  )}
                   {section.pro && <p className="guide-pro">{section.pro[lang]}</p>}
                 </div>
               </li>
@@ -187,6 +210,20 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
               <ul className="guide-checklist">
                 {selected.checklist[lang].map((item, idx) => (
                   <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {selected.references && selected.references.length > 0 && (
+            <>
+              <h2 id="references-heading">{it ? 'Riferimenti tecnici' : 'Technical references'}</h2>
+              <ul className="guide-checklist guide-refs" aria-labelledby="references-heading">
+                {selected.references.map((ref) => (
+                  <li key={ref.url}>
+                    <a href={ref.url} rel="noreferrer">
+                      {ref.label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </>

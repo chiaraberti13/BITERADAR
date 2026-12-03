@@ -262,12 +262,12 @@ export const rules = {
     'low',
     bi('Testo nascosto nel corpo HTML', 'Hidden text in the HTML body'),
     bi(
-      'Il corpo HTML contiene testo reso invisibile con stili (display:none, font-size:0, opacity:0, altezza zero con overflow nascosto, testo spostato fuori schermo). Si usa per ingannare i filtri antispam con parole innocue o per nascondere contenuto al lettore.',
-      'The HTML body contains text made invisible through styling (display:none, font-size:0, opacity:0, zero height with hidden overflow, text pushed off-screen). It is used to poison spam filters with harmless words or to hide content from the reader.'
+      'Il corpo HTML contiene testo reso invisibile con stili (display:none, font-size:0, opacity:0, altezza zero con overflow nascosto, testo fuori schermo, colore del testo uguale allo sfondo con contrasto inferiore a 1,2:1). Si usa per ingannare i filtri antispam con parole innocue o per nascondere contenuto al lettore.',
+      'The HTML body contains text made invisible through styling (display:none, font-size:0, opacity:0, zero height with hidden overflow, off-screen text, text colour matching its background at a contrast ratio below 1.2:1). It is used to poison spam filters with harmless words or to hide content from the reader.'
     ),
     bi(
-      'BiteRadar legge soltanto lo stile in linea degli elementi, non i fogli di stile esterni né il colore del testo rispetto allo sfondo: il testo nascosto con una classe CSS non viene riconosciuto.',
-      'BiteRadar reads inline styles only, not external stylesheets or text colour against background: text hidden through a CSS class is not recognised.'
+      'BiteRadar legge soltanto lo stile in linea degli elementi (colore e sfondo dichiarati sullo stesso elemento o su un antenato): fogli di stile, classi CSS e immagini di sfondo non sono valutati.',
+      'BiteRadar reads inline styles only (colour and background declared on the same element or an ancestor): stylesheets, CSS classes and background images are not evaluated.'
     ),
     bi(
       'I preheader di newsletter e notifiche transazionali nascondono volutamente una breve anteprima, spesso riempita con spazi invisibili.',

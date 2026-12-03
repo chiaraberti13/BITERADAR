@@ -24,7 +24,7 @@ test('facilitator prepares a case-specific bilingual discussion without changing
   expect(exported).toContain('Partial-credit answer · 1/3');
   expect(exported).toContain('Reasoned answer · 3/3');
   await page.getByLabel('Discussion case source').selectOption('1');
-  await expect(page.getByLabel('Case to discuss').locator('option')).toHaveCount(24);
+  await expect(page.getByLabel('Case to discuss').locator('option')).toHaveCount(26);
   await expect(draft).toHaveValue(original);
 });
 

@@ -120,6 +120,31 @@ describe('labelled synthetic corpus', () => {
       'body.hidden'
     ],
     [
+      'white-on-white text is hidden by contrast',
+      message(
+        pass,
+        trace,
+        from,
+        'Content-Type: text/html',
+        '',
+        '<div style="background-color:#ffffff"><span style="color:#fefefe">Verifica completata, nessuna azione richiesta sul conto aziendale</span></div>'
+      ),
+      'no-signal',
+      'body.hidden'
+    ],
+    [
+      'dark text on a light background is not hidden',
+      message(
+        pass,
+        trace,
+        from,
+        'Content-Type: text/html',
+        '',
+        '<div style="background:#ffffff"><span style="color:#222222">Verifica completata, nessuna azione richiesta sul conto aziendale</span></div>'
+      ),
+      'no-signal'
+    ],
+    [
       'short hidden padding is ignored',
       message(
         pass,
@@ -247,7 +272,7 @@ it('limits input and rejects a truncated MSG', async () => {
 });
 it('daily UTC and factual indicators', () => {
   expect(dailyScenario(new Date('2026-11-26T00:00:00Z'))).toEqual(dailyScenario(new Date('2026-11-26T23:59:59Z')));
-  expect(SCENARIOS).toHaveLength(24);
+  expect(SCENARIOS).toHaveLength(26);
   expect(ips('192.0.2.1 [IPv6:2001:db8::1] 999.2.3.4')).toEqual(['192.0.2.1', '2001:db8::1']);
   expect(lookalike('ordinary.example')).toBe('');
   expect(lookalike('xn--80ak6aa92e.example')).toBeTruthy();

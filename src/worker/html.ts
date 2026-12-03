@@ -28,6 +28,41 @@ const allowed = new Set([
 const REDIRECT_PARAMS = ['url', 'u', 'next', 'redirect', 'redirect_uri', 'target', 'dest', 'redir', 'goto', 'continue'];
 const HIDING_STYLE =
   /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?:px|pt|em|rem|%)?\s*(?:;|$|!)|opacity\s*:\s*0(?:\.0+)?\s*(?:;|$|!)|(?:max-height|height|width)\s*:\s*0(?:px|pt)?\s*(?:;|$|!)[^"]*overflow\s*:\s*hidden|text-indent\s*:\s*-\d{3,}/i;
+const NAMED: Record<string, string> = {
+  white: 'ffffff',
+  black: '000000',
+  silver: 'c0c0c0',
+  gray: '808080',
+  grey: '808080'
+};
+function rgbOf(raw: string): [number, number, number] | null {
+  const v = raw.trim().toLowerCase();
+  const name = NAMED[v];
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/.exec(name ? '#' + name : v)?.[1];
+  if (hex) {
+    const f = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
+    return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16)) as [number, number, number];
+  }
+  const m = /^rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})/.exec(v);
+  return m ? ([+m[1], +m[2], +m[3]].map((n) => Math.min(255, n)) as [number, number, number]) : null;
+}
+const luminance = ([r, g, b]: [number, number, number]) =>
+  [r, g, b]
+    .map((c) => c / 255)
+    .reduce(
+      (sum, c, i) => sum + (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][i],
+      0
+    );
+/** WCAG 2.x contrast ratio between two CSS colours, or null when either cannot be parsed. */
+export function contrastRatio(a: string, b: string): number | null {
+  const x = rgbOf(a),
+    y = rgbOf(b);
+  if (!x || !y) return null;
+  const [hi, lo] = [luminance(x), luminance(y)].sort((m, n) => n - m);
+  return (hi + 0.05) / (lo + 0.05);
+}
+const styleValue = (style: string, prop: string) =>
+  new RegExp('(?:^|;)\\s*' + prop + '\\s*:\\s*([^;!]+)', 'i').exec(style)?.[1].trim();
 const isPadding = (c: string) => {
   const n = c.charCodeAt(0);
   return /\s/.test(c) || n === 0x34f || n === 0xad || (n >= 0x200b && n <= 0x200f) || n === 0x2060 || n === 0x2064;
@@ -57,7 +92,8 @@ export function readContent(html: string, plain: string) {
   const links: Link[] = [],
     seen = new Set<string>(),
     dangerous = new Set<string>(),
-    concealStack: boolean[] = [];
+    concealStack: boolean[] = [],
+    backgrounds: (string | null)[] = [];
   let safeHtml = '',
     body = '',
     hidden = 0,
@@ -99,7 +135,14 @@ export function readContent(html: string, plain: string) {
       {
         onopentag(tag, attrs) {
           if (++depth > 128) throw Error('html');
-          const conceals = !hidden && (attrs.hidden !== undefined || HIDING_STYLE.test(attrs.style ?? ''));
+          const style = attrs.style ?? '';
+          const ownBg =
+            styleValue(style, 'background-color') ?? styleValue(style, 'background')?.split(/\s+/)[0] ?? null;
+          backgrounds.push(ownBg);
+          const bg = ownBg ?? [...backgrounds].reverse().find(Boolean) ?? null;
+          const fg = styleValue(style, 'color');
+          const lowContrast = !!(fg && bg && (contrastRatio(fg, bg) ?? 21) < 1.2);
+          const conceals = !hidden && (attrs.hidden !== undefined || HIDING_STYLE.test(style) || lowContrast);
           concealStack.push(conceals);
           if (conceals) concealed++;
           if (tag === 'img' && !hidden) images++;
@@ -127,6 +170,7 @@ export function readContent(html: string, plain: string) {
         onclosetag(tag) {
           depth--;
           if (concealStack.pop()) concealed--;
+          backgrounds.pop();
           if (hidden) {
             hidden--;
             return;

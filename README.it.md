@@ -99,7 +99,7 @@ npm run typecheck # controllo dei tipi TypeScript
 npm run lint      # ESLint
 ```
 
-**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 12 guide e del laboratorio formatori). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 24 scenari, sfida UTC, modalità offline e laboratorio formatori. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
+**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 12 guide e del laboratorio formatori). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 26 scenari, sfida UTC, modalità offline e laboratorio formatori. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
 
 ## Etica e uso consapevole
 

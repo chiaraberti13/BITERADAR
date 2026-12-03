@@ -109,3 +109,25 @@ test('a static guide deep-links to the right sample and permits English analysis
     /This week’s programme/
   );
 });
+
+test('guides carry worked examples and technical references that stay readable and accessible', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/#guide/authentication');
+    await page.getByRole('button', { name: /Switch to English|Cambia in italiano/ }).first();
+    if (await page.getByRole('button', { name: 'Switch to English' }).count())
+      await page.getByRole('button', { name: 'Switch to English' }).click();
+    const example = page.locator('.guide-example').first();
+    await expect(example.getByText('Authentication-Results: mx.provider.example;')).toBeVisible();
+    await example.locator('pre').focus();
+    await expect(example.locator('pre')).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Technical references' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /RFC 7489/ })).toHaveAttribute('href', /rfc7489/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(scan.violations).toEqual([]);
+  }
+  await page.goto('/learn/it/authentication/');
+  await expect(page.locator('.guide-example pre').first()).toContainText('Authentication-Results');
+  await expect(page.getByRole('link', { name: /RFC 6376/ })).toBeVisible();
+});

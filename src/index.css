@@ -1182,6 +1182,55 @@ footer {
   color: var(--ink);
 }
 
+.guide-example {
+  margin: 0.9rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--field);
+}
+
+.guide-example figcaption {
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.guide-example pre code {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.guide-example pre {
+  margin: 0;
+  padding: 0.85rem 0.9rem;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+.guide-example p {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink) !important;
+}
+
+.guide-refs a {
+  overflow-wrap: anywhere;
+}
+
 .guide-pro {
   margin-top: 0.65rem !important;
   padding: 0.7rem 0.9rem;
@@ -1656,4 +1705,13 @@ details.card.onboarding-panel > section {
   .guide-card:focus-visible {
     transform: none;
   }
+}
+
+.guide-step-body,
+.steps-stack > li {
+  min-width: 0;
+}
+
+.guide-example {
+  max-width: 100%;
 }

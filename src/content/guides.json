@@ -3,8 +3,8 @@
     "slug": "headers",
     "level": "base",
     "readingTime": {
-      "it": "5 min",
-      "en": "5 min"
+      "it": "8 min",
+      "en": "8 min"
     },
     "audience": {
       "it": "Fondamenta · Analisi strutturale dei messaggi (RFC 5322 & RFC 8601)",
@@ -40,6 +40,27 @@
         "def": {
           "it": "Il primo server affidabile del tuo provider: gli header inseriti prima possono essere inventati.",
           "en": "Your receiving provider’s ingress server: headers stamped upstream can be forged."
+        }
+      },
+      {
+        "term": "Received chain",
+        "def": {
+          "it": "La catena di righe Received, una per ogni server che ha preso in carico il messaggio. Ogni server aggiunge la propria riga in cima: la più in basso è la più vecchia, la più in alto è quella del tuo provider.",
+          "en": "The chain of Received lines, one per server that took custody of the message. Each server prepends its own line: the bottom one is the oldest, the top one is your provider’s."
+        }
+      },
+      {
+        "term": "ESMTPSA",
+        "def": {
+          "it": "Parola chiave del protocollo nella riga Received: ESMTP + TLS (S) + autenticazione dell’utente (A). Indica un invio autenticato dal client al primo server, non un server che “inoltra”.",
+          "en": "Protocol keyword in a Received line: ESMTP + TLS (S) + user authentication (A). It marks an authenticated submission from a client to the first server, not a relaying server."
+        }
+      },
+      {
+        "term": "Message-ID",
+        "def": {
+          "it": "Identificativo scelto dal sistema che crea il messaggio (RFC 5322 §3.6.4). Non è autenticato, ma un dominio incoerente con From e Return-Path è un indizio di coerenza interna.",
+          "en": "Identifier chosen by the system that creates the message (RFC 5322 §3.6.4). It is unauthenticated, but a domain inconsistent with From and Return-Path is an internal-consistency hint."
         }
       }
     ],
@@ -91,6 +112,29 @@
           "it": "Nota tecnica (Header Injection): se trovi più righe Authentication-Results con esiti opposti (pass in basso e fail in alto), considera valida solo quella apposta dal tuo server MX di ingresso: l’header inferiore potrebbe essere stato pre-iniettato dal mittente.",
           "en": "Technical note (Header Injection): if two Authentication-Results lines conflict (pass below, fail at the top), trust only the entry stamped by your ingress MX — the lower line may have been pre-injected by the sender."
         }
+      },
+      {
+        "heading": {
+          "it": "5. Anatomia annotata di un blocco di intestazioni reale",
+          "en": "5. Annotated anatomy of a real header block"
+        },
+        "it": "Qui sotto un blocco di intestazioni sintetico, ma strutturato come quelli reali. Leggi la catena dal basso: il primo salto mostra un invio autenticato (ESMTPSA) da un client con IP 198.51.100.44 verso il server del mittente; il secondo salto è il passaggio dal server del mittente al tuo provider. Soltanto la riga Authentication-Results il cui authserv-id coincide con il server del tuo provider (mx1.provider.example) è stata scritta da chi ti ha consegnato il messaggio: quella è la sola da usare come prova. Poi confronta i tre indirizzi: From (ciò che vedi), Return-Path (dove tornano i rimbalzi, verificato da SPF) e Reply-To (dove va la tua risposta). Qui coincidono per organizzazione, quindi nessuna discordanza.",
+        "en": "Below is a synthetic header block, structured like real ones. Read the chain from the bottom: the first hop shows an authenticated submission (ESMTPSA) from a client at 198.51.100.44 to the sender’s server; the second hop is the handoff from the sender’s server to your provider. Only the Authentication-Results line whose authserv-id matches your provider’s server (mx1.provider.example) was written by whoever delivered the message to you: that is the only one to use as evidence. Then compare the three addresses: From (what you see), Return-Path (where bounces go, checked by SPF) and Reply-To (where your reply goes). Here they match by organisation, so there is no mismatch.",
+        "example": {
+          "title": {
+            "it": "Intestazioni sintetiche annotate",
+            "en": "Annotated synthetic headers"
+          },
+          "code": "Received: from mail-out.vendor.example (mail-out.vendor.example [203.0.113.25])\n        by mx1.provider.example with ESMTPS id 4f2a91c; Tue, 3 Mar 2026 09:14:02 +0000\nReceived: from [10.0.0.7] (unknown [198.51.100.44])\n        by mail-out.vendor.example (Postfix) with ESMTPSA id A1B2C3; Tue, 3 Mar 2026 09:14:00 +0000\nAuthentication-Results: mx1.provider.example;\n        spf=pass smtp.mailfrom=bounce.vendor.example;\n        dkim=pass header.d=vendor.example header.s=s1;\n        dmarc=pass header.from=vendor.example\nFrom: \"Vendor Billing\" <billing@vendor.example>\nReply-To: billing@vendor.example\nReturn-Path: <bounce@bounce.vendor.example>\nMessage-ID: <20260303091400.A1B2C3@mail-out.vendor.example>",
+          "note": {
+            "it": "Scarto tra i due salti: 2 secondi, coerente. Un salto con data precedente di oltre 10 minuti rispetto a quello sotto segnalerebbe un orologio non sincronizzato o un header iniettato.",
+            "en": "Gap between the two hops: 2 seconds, consistent. A hop dated more than 10 minutes before the one below it would point to an unsynchronised clock or an injected header."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (DFIR): le righe sotto il confine di fiducia sono dichiarazioni del mittente e possono essere pre-iniettate. Correla sempre almeno due fonti indipendenti: la catena Received e il Message-ID, oppure l’IP del client di invio e l’esito SPF.",
+          "en": "Technical note (DFIR): lines below the trust boundary are the sender’s claims and may be pre-injected. Always correlate at least two independent sources: the Received chain and the Message-ID, or the submitting client IP and the SPF result."
+        }
       }
     ],
     "myths": [
@@ -113,27 +157,55 @@
           "it": "Uno screenshot nasconde Reply-To, Return-Path, Authentication-Results e le destinazioni reali dei link.",
           "en": "A screenshot hides Reply-To, Return-Path, Authentication-Results and real link destinations."
         }
+      },
+      {
+        "myth": {
+          "it": "“La prima riga Received è il punto da cui è partito il messaggio.”",
+          "en": "“The first Received line is where the message started.”"
+        },
+        "reality": {
+          "it": "Ogni server aggiunge la sua riga in cima, quindi la riga più in alto è la più recente (il tuo provider) e la più in basso è la più vicina all’origine. L’ordine va letto dal basso verso l’alto, e solo le righe aggiunte dal tuo provider sono attendibili.",
+          "en": "Each server prepends its own line, so the top line is the most recent (your provider) and the bottom one is closest to the origin. Read the chain bottom to top, and trust only the lines your own provider added."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Scarica il file .eml / .msg o copia l’intero blocco di intestazioni nell’ordine originale.",
         "Confronta il dominio effettivo di From con Reply-To e Return-Path.",
-        "Individua il primo salto Received del tuo server di posta prima di leggere Authentication-Results."
+        "Individua il primo salto Received del tuo server di posta prima di leggere Authentication-Results.",
+        "Leggi la catena Received dal basso e annota IP del client, protocollo (ESMTPSA indica invio autenticato) e intervalli di tempo.",
+        "Verifica che l’authserv-id di Authentication-Results corrisponda al server del tuo provider."
       ],
       "en": [
         "Export the .eml / .msg file or copy the complete header block in original order.",
         "Compare the real From domain against Reply-To and Return-Path.",
-        "Locate your own mail provider’s ingress Received hop before trusting Authentication-Results."
+        "Locate your own mail provider’s ingress Received hop before trusting Authentication-Results.",
+        "Read the Received chain bottom to top and note the client IP, the protocol (ESMTPSA means authenticated submission) and the time gaps.",
+        "Check that the Authentication-Results authserv-id matches your own provider’s server."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "RFC 5322 · Internet Message Format",
+        "url": "https://www.rfc-editor.org/rfc/rfc5322"
+      },
+      {
+        "label": "RFC 5321 · SMTP",
+        "url": "https://www.rfc-editor.org/rfc/rfc5321"
+      },
+      {
+        "label": "RFC 8601 · Authentication-Results",
+        "url": "https://www.rfc-editor.org/rfc/rfc8601"
+      }
+    ]
   },
   {
     "slug": "social-engineering",
     "level": "base",
     "readingTime": {
-      "it": "5 min",
-      "en": "5 min"
+      "it": "8 min",
+      "en": "8 min"
     },
     "audience": {
       "it": "Fattore umano · Leve psicologiche, MFA fatigue e Quishing (ENISA Threat Landscape)",
@@ -169,6 +241,20 @@
         "def": {
           "it": "Phishing veicolato tramite codice QR per spostare l’utente dal PC aziendale allo smartphone non protetto.",
           "en": "QR-code phishing designed to move targets from a filtered workstation to an unfiltered phone."
+        }
+      },
+      {
+        "term": "Thread hijacking",
+        "def": {
+          "it": "Risposta dell’attaccante dentro una conversazione reale già esistente, di solito da una casella compromessa. Eredita fiducia, oggetto e contesto: per questo “è nel thread” non prova nulla.",
+          "en": "An attacker’s reply inside a real, existing conversation, usually from a compromised mailbox. It inherits trust, subject and context: that is why “it is in the thread” proves nothing."
+        }
+      },
+      {
+        "term": "Callback phishing (TOAD)",
+        "def": {
+          "it": "Email senza link né allegati che spinge la vittima a telefonare a un numero (una “fattura” o un “rinnovo”). Il contatto telefonico aggira i filtri email e permette di guidare la vittima a installare software di accesso remoto.",
+          "en": "An email with no link or attachment pushing the victim to phone a number (an “invoice” or “renewal”). The phone call bypasses email filters and lets the attacker walk the victim into installing remote-access software."
         }
       }
     ],
@@ -208,6 +294,29 @@
           "it": "Nota operativa: qualsiasi procedura interna (nuovi regolamenti HR, reset MFA, firma documenti) deve essere raggiunta navigando autonomamente verso l’intranet o il portale SSO salvato nei segnalibri, mai tramite QR ricevuti via email.",
           "en": "Operational note: internal workflows (HR policies, MFA resets, document signing) should always be reached by opening your bookmarked intranet or SSO portal directly, never via emailed QR codes."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Dal singolo messaggio alla catena d’attacco (MITRE ATT&CK)",
+          "en": "4. From a single message to the attack chain (MITRE ATT&CK)"
+        },
+        "it": "Il phishing è la tecnica T1566 (accesso iniziale) di MITRE ATT&CK, con tre varianti operative: T1566.001 allegato, T1566.002 link, T1566.003 tramite servizio terzo (per esempio un messaggio da una piattaforma di collaborazione). A fianco c’è T1598, il phishing per raccogliere informazioni (nomi, ruoli, abitudini) che servirà a costruire un pretesto più credibile. Capire in quale fase si trova un messaggio cambia la risposta: una richiesta apparentemente innocua di “conferma il tuo ruolo” può essere ricognizione, non ancora furto di credenziali. Il pretesto efficace combina quasi sempre tre elementi: un’autorità plausibile, una scadenza breve e un invito a cambiare canale.",
+        "en": "Phishing is MITRE ATT&CK technique T1566 (initial access), with three operational variants: T1566.001 attachment, T1566.002 link, and T1566.003 via a third-party service (for example a message from a collaboration platform). Alongside sits T1598, phishing for information (names, roles, habits) used to build a more convincing pretext later. Knowing which stage a message belongs to changes the response: an apparently harmless “confirm your role” request may be reconnaissance, not yet credential theft. An effective pretext almost always combines three elements: a plausible authority, a short deadline and an invitation to change channel.",
+        "example": {
+          "title": {
+            "it": "Anatomia di un pretesto di frode del CEO (sintetico)",
+            "en": "Anatomy of a CEO-fraud pretext (synthetic)"
+          },
+          "code": "Autorità     : \"Sono il Direttore Generale, sono in riunione riservata.\"\nScadenza     : \"Mi serve entro 20 minuti.\"\nSegretezza   : \"Non chiamarmi, non ne parlare con nessuno.\"\nCambio canale: \"Scrivimi qui: gruppo.dir@mail-gratuita.example\"\nRichiesta    : \"Acquista 5 buoni regalo da 100 EUR e inviami i codici.\"",
+          "note": {
+            "it": "Ogni riga ha una contromisura: autorità → verifica con un contatto noto; scadenza → fermati; segretezza → è un segnale di allarme, non una prova di riservatezza; cambio canale → ignora; richiesta atipica → procedura di approvazione.",
+            "en": "Every line has a countermeasure: authority → verify through a known contact; deadline → pause; secrecy → a red flag, not proof of confidentiality; channel change → ignore; unusual request → approval procedure."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (Threat Intelligence): classificare gli incidenti per tecnica ATT&CK (T1566.x, T1598, T1534 per il phishing interno) permette di misurare tendenze e verificare quali controlli coprono quali varianti.",
+          "en": "Technical note (Threat Intelligence): classifying incidents by ATT&CK technique (T1566.x, T1598, and T1534 for internal phishing) lets you measure trends and check which controls cover which variants."
+        }
       }
     ],
     "myths": [
@@ -230,27 +339,55 @@
           "it": "I proxy AiTM intercettano in tempo reale password, codice OTP e cookie di sessione già autenticata.",
           "en": "AiTM proxies capture password, OTP and the resulting authenticated session cookie in real time."
         }
+      },
+      {
+        "myth": {
+          "it": "“Solo le persone distratte cadono nel phishing.”",
+          "en": "“Only careless people fall for phishing.”"
+        },
+        "reality": {
+          "it": "Gli attacchi sfruttano contesto e tempismo, non la distrazione: un messaggio che arriva mentre aspetti davvero un pacco o una fattura è credibile per chiunque. Per questo contano le procedure (verifica fuori banda, doppia approvazione) e una cultura della segnalazione senza colpe.",
+          "en": "Attacks exploit context and timing, not carelessness: a message that arrives while you are genuinely expecting a parcel or an invoice is believable to anyone. That is why procedures (out-of-band verification, dual approval) and a blame-free reporting culture matter."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Diffida di qualsiasi richiesta che impone segretezza o scadenze immediate fuori procedura.",
         "Non comunicare mai codici OTP/SMS né approvare notifiche MFA non avviate da te.",
-        "Non inquadrare codici QR ricevuti via email per accedere a portali di lavoro o pagamenti."
+        "Non inquadrare codici QR ricevuti via email per accedere a portali di lavoro o pagamenti.",
+        "Chiediti in quale fase siede il messaggio: ricognizione, consegna di un link o di un allegato, oppure richiesta diretta di denaro o dati.",
+        "Un messaggio che chiede di non parlarne con nessuno va segnalato anche se il resto sembra credibile."
       ],
       "en": [
         "Treat any demand for secrecy or immediate out-of-process deadlines as a red flag.",
         "Never read out OTP/SMS codes or approve MFA prompts you did not initiate.",
-        "Never scan emailed QR codes to access work portals or payment pages."
+        "Never scan emailed QR codes to access work portals or payment pages.",
+        "Ask which stage the message sits in: reconnaissance, delivery of a link or attachment, or a direct request for money or data.",
+        "A message that tells you to tell nobody should be reported even if the rest looks credible."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1566 Phishing",
+        "url": "https://attack.mitre.org/techniques/T1566/"
+      },
+      {
+        "label": "MITRE ATT&CK · T1598 Phishing for Information",
+        "url": "https://attack.mitre.org/techniques/T1598/"
+      },
+      {
+        "label": "MITRE ATT&CK · T1534 Internal Spearphishing",
+        "url": "https://attack.mitre.org/techniques/T1534/"
+      }
+    ]
   },
   {
     "slug": "passwords-and-mfa",
     "level": "base",
     "readingTime": {
-      "it": "5 min",
-      "en": "5 min"
+      "it": "8 min",
+      "en": "8 min"
     },
     "audience": {
       "it": "Difesa account · Pagine di login clonate, proxy AiTM e passkey (OWASP & FIDO)",
@@ -279,6 +416,20 @@
         "def": {
           "it": "Credenziale crittografica legata all’origine esatta del dominio: rifiuta di firmare se il sito è un clone.",
           "en": "Cryptographic credential bound to the exact domain origin: refuses to sign if the site is a lookalike."
+        }
+      },
+      {
+        "term": "WebAuthn RP ID",
+        "def": {
+          "it": "Il dominio a cui una credenziale FIDO2 è vincolata alla registrazione. Il browser firma una sfida includendo l’origine reale: una pagina clonata su un altro dominio non riceve una risposta valida.",
+          "en": "The domain a FIDO2 credential is bound to at registration. The browser signs a challenge that includes the real origin: a cloned page on another domain cannot receive a valid response."
+        }
+      },
+      {
+        "term": "Replay del token di sessione",
+        "def": {
+          "it": "Riutilizzo da parte dell’attaccante del cookie o token emesso dopo l’accesso. Se rubato da un proxy AiTM, aggira anche l’MFA, perché l’MFA è già stato superato dalla vittima.",
+          "en": "Reuse by the attacker of the cookie or token issued after sign-in. If stolen by an AiTM proxy, it also bypasses MFA, because the victim has already passed MFA."
         }
       }
     ],
@@ -318,6 +469,29 @@
           "it": "In WebAuthn il browser associa la richiesta all’origine della pagina. Il servizio verifica origine, identificativo del servizio e risposta crittografica. Queste verifiche rendono le passkey resistenti alle pagine di accesso imitate.",
           "en": "In WebAuthn, the browser associates the request with the page origin. The service verifies the origin, service identifier and cryptographic response. These checks make passkeys resistant to imitation sign-in pages."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Come funziona un proxy AiTM e perché FIDO2 lo ferma",
+          "en": "4. How an AiTM proxy works and why FIDO2 stops it"
+        },
+        "it": "In un attacco Adversary-in-the-Middle il sito di phishing non imita la pagina: la inoltra. La vittima parla con il proxy, il proxy parla con il servizio vero e passa nome utente, password e codice MFA in tempo reale. Quando il servizio emette il cookie di sessione, il proxy lo trattiene: l’attaccante lo riusa da un altro dispositivo senza dover più superare l’MFA. FIDO2/WebAuthn interrompe il flusso perché la risposta crittografica dipende dall’origine che il browser vede: sul dominio del proxy la credenziale non esiste o produce un valore non valido. Le difese complementari sono la revoca dei token (non solo il reset password), i criteri di accesso condizionale e il collegamento del token al dispositivo.",
+        "en": "In an Adversary-in-the-Middle attack the phishing site does not imitate the page: it forwards it. The victim talks to the proxy, the proxy talks to the real service and passes username, password and MFA code in real time. When the service issues the session cookie, the proxy keeps it: the attacker replays it from another device without having to pass MFA again. FIDO2/WebAuthn breaks the flow because the cryptographic response depends on the origin the browser sees: on the proxy’s domain the credential does not exist or yields an invalid value. Complementary defences are token revocation (not just a password reset), conditional-access policies and device-bound tokens.",
+        "example": {
+          "title": {
+            "it": "Flusso AiTM e controllo di origine (schema)",
+            "en": "AiTM flow and origin check (schema)"
+          },
+          "code": "Vittima ──► https://login-m1crosoft.example/        (reverse proxy dell'attaccante)\nProxy   ──► https://login.servizio-reale.example/    (inoltra utente, password, codice MFA)\nServizio──► Proxy: Set-Cookie: session=eyJ...        (cookie post-MFA, rubato)\nAttaccante ──► servizio-reale.example con il cookie  (accesso senza MFA)\n\nCon FIDO2: clientDataJSON.origin = \"https://login-m1crosoft.example\"\n           ≠ RP ID registrato \"servizio-reale.example\" → asserzione rifiutata",
+          "note": {
+            "it": "La difesa non dipende dal giudizio dell’utente: il vincolo all’origine è verificato dal browser e dal server. Per questo gli autenticatori resistenti al phishing sono il controllo più efficace contro AiTM.",
+            "en": "The defence does not depend on user judgement: origin binding is checked by the browser and the server. That is why phishing-resistant authenticators are the most effective control against AiTM."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (IAM): dopo un sospetto AiTM revoca i refresh token e le sessioni attive, controlla le regole di inoltro della casella e registra i nuovi metodi MFA aggiunti: sono i segnali di persistenza tipici.",
+          "en": "Technical note (IAM): after a suspected AiTM, revoke refresh tokens and active sessions, check mailbox forwarding rules and review newly registered MFA methods: these are the typical persistence signals."
+        }
       }
     ],
     "myths": [
@@ -330,27 +504,55 @@
           "it": "I kit AiTM caricano dinamicamente in diretta i loghi aziendali dal tenant ufficiale proprio per mostrare la schermata identica all’originale.",
           "en": "Modern AiTM phishing kits dynamically fetch your company logo live from the real tenant to render an identical login screen."
         }
+      },
+      {
+        "myth": {
+          "it": "“L’approvazione push con corrispondenza di numero è a prova di phishing.”",
+          "en": "“Push approval with number matching is phishing-proof.”"
+        },
+        "reality": {
+          "it": "Il numero riduce la fatica da notifiche, ma un proxy AiTM inoltra il numero reale alla vittima e ruba la sessione dopo l’approvazione. Solo gli autenticatori legati all’origine (FIDO2/passkey) bloccano il relay.",
+          "en": "Number matching reduces prompt fatigue, but an AiTM proxy relays the genuine number to the victim and steals the session after approval. Only origin-bound authenticators (FIDO2/passkeys) stop the relay."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Accedi a servizi critici sempre dai segnalibri salvati, mai da link in email inattese.",
         "Se il password manager non compila automaticamente il modulo, fermati e controlla l’host nell’URL.",
-        "Preferisci passkey / FIDO2 rispetto a codici SMS o notifiche push semplici."
+        "Preferisci passkey / FIDO2 rispetto a codici SMS o notifiche push semplici.",
+        "Dopo un sospetto AiTM chiedi la revoca delle sessioni e dei token, non solo il cambio password.",
+        "Controlla regole di inoltro e nuovi metodi MFA registrati sull’account."
       ],
       "en": [
         "Open critical portals from saved bookmarks rather than links in unexpected emails.",
         "If your password manager refuses to autofill a login page, pause and inspect the host URL.",
-        "Prefer passkeys / FIDO2 hardware keys over SMS OTP or plain push notifications."
+        "Prefer passkeys / FIDO2 hardware keys over SMS OTP or plain push notifications.",
+        "After a suspected AiTM, ask for session and token revocation, not just a password change.",
+        "Check forwarding rules and newly registered MFA methods on the account."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "W3C · Web Authentication (WebAuthn) Level 2",
+        "url": "https://www.w3.org/TR/webauthn-2/"
+      },
+      {
+        "label": "NIST SP 800-63B · Authentication and Lifecycle Management",
+        "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+      },
+      {
+        "label": "MITRE ATT&CK · T1557 Adversary-in-the-Middle",
+        "url": "https://attack.mitre.org/techniques/T1557/"
+      }
+    ]
   },
   {
     "slug": "incident-reporting",
     "level": "base",
     "readingTime": {
-      "it": "4 min",
-      "en": "4 min"
+      "it": "7 min",
+      "en": "7 min"
     },
     "audience": {
       "it": "Primo intervento · Playbook per utenti, helpdesk e team aziendali",
@@ -379,6 +581,20 @@
         "def": {
           "it": "Chiusura delle sessioni attive e rotazione immediata delle credenziali dopo un’interazione a rischio.",
           "en": "Revoking active sessions and rotating credentials immediately after risky interaction."
+        }
+      },
+      {
+        "term": "Regola di inoltro nascosta",
+        "def": {
+          "it": "Regola di posta creata da un attaccante dopo l’accesso per inoltrare, spostare o cancellare messaggi. È il meccanismo di persistenza più comune dopo la compromissione di una casella.",
+          "en": "A mail rule created by an attacker after access to forward, move or delete messages. It is the most common persistence mechanism after a mailbox compromise."
+        }
+      },
+      {
+        "term": "Purge e hunting",
+        "def": {
+          "it": "Cercare nell’intera organizzazione i messaggi con lo stesso mittente, URL o hash e rimuoverli dalle altre caselle. Limita il numero di persone esposte, mentre la segnalazione di una sola persona ne protegge una.",
+          "en": "Searching the whole organisation for messages with the same sender, URL or hash and removing them from other mailboxes. It limits how many people are exposed, whereas one person’s report protects only one."
         }
       }
     ],
@@ -418,6 +634,29 @@
           "it": "L’originale conserva le righe Received e i risultati di autenticazione utili all’analisi. Se aggiungi il report di BiteRadar al ticket, controlla l’anteprima e oscura i dati personali non necessari.",
           "en": "The original preserves Received entries and authentication results useful for analysis. If you add the BiteRadar report to the ticket, review the preview and redact personal details that are not needed."
         }
+      },
+      {
+        "heading": {
+          "it": "4. La prima ora e gli obblighi di notifica",
+          "en": "4. The first hour and notification duties"
+        },
+        "it": "Un incidente da phishing ha una sequenza di contenimento prevedibile. I tempi di notifica legali decorrono dal momento in cui l’organizzazione ne ha conoscenza, quindi la segnalazione rapida della persona coinvolta non è solo buona pratica ma incide sulle scadenze. Il GDPR (art. 33) richiede di notificare all’autorità di controllo una violazione di dati personali che presenti un rischio entro 72 ore dalla conoscenza. La direttiva NIS2, recepita in Italia dal D.Lgs. 138/2024, prevede per i soggetti rientranti un preallarme entro 24 ore, una notifica entro 72 ore e una relazione finale entro un mese. Tocca al responsabile della sicurezza o al DPO decidere se un evento rientra: il tuo compito è consegnare evidenze integre e orari esatti.",
+        "en": "A phishing incident has a predictable containment sequence. Legal notification clocks start when the organisation becomes aware, so quick reporting by the person involved is not just good practice: it affects the deadlines. The GDPR (Art. 33) requires notifying the supervisory authority of a personal-data breach that poses a risk within 72 hours of becoming aware. The NIS2 directive, transposed in Italy by Legislative Decree 138/2024, sets for in-scope entities an early warning within 24 hours, a notification within 72 hours and a final report within one month. The security officer or DPO decides whether an event qualifies: your job is to hand over intact evidence and exact times.",
+        "example": {
+          "title": {
+            "it": "Runbook della prima ora (indicativo)",
+            "en": "First-hour runbook (indicative)"
+          },
+          "code": "T+0     Segnala al SOC con il messaggio originale (.eml). Annota l'ora UTC.\nT+15m   Revoca sessioni e token; reset password da un dispositivo pulito.\nT+30m   Controlla regole di inoltro, nuovi metodi MFA, app OAuth autorizzate.\nT+1h    Hunting: stesso mittente / URL / hash in altre caselle; purge dei messaggi.\nT+1h    Blocca gli IOC (dominio, URL, hash) su gateway e proxy.\nT+24h   Valutazione dell'obbligo di preallarme (NIS2) se il soggetto rientra.\nT+72h   Valutazione della notifica GDPR se sono coinvolti dati personali.",
+          "note": {
+            "it": "Sequenza indicativa, non un obbligo universale: le scadenze effettive dipendono dal soggetto, dal tipo di dati e dall’esito della valutazione del rischio.",
+            "en": "Indicative sequence, not a universal duty: actual deadlines depend on the entity, the data involved and the outcome of the risk assessment."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (DFIR): conserva il file originale con il suo hash SHA-256 e registra chi l’ha maneggiato e quando (catena di custodia). Senza l’originale si perdono Received e Authentication-Results.",
+          "en": "Technical note (DFIR): keep the original file with its SHA-256 hash and record who handled it and when (chain of custody). Without the original, Received and Authentication-Results are lost."
+        }
       }
     ],
     "myths": [
@@ -430,27 +669,55 @@
           "it": "Cancellare il messaggio elimina le prove utili per capire chi ha attaccato e impedisce di avvisare altri colleghi che hanno ricevuto la stessa campagna.",
           "en": "Deleting the message destroys forensic evidence and prevents security from warning or protecting colleagues targeted by the same wave."
         }
+      },
+      {
+        "myth": {
+          "it": "“Se avevo l’MFA attivo, una password rubata non conta.”",
+          "en": "“If MFA was on, a stolen password does not matter.”"
+        },
+        "reality": {
+          "it": "L’MFA riduce il rischio ma non lo azzera: AiTM, fatica da notifiche e codici girati al telefono lo aggirano. Se hai inserito credenziali, tratta l’account come compromesso finché IT non ha verificato sessioni, regole e metodi MFA.",
+          "en": "MFA reduces risk but does not remove it: AiTM, prompt fatigue and codes read out over the phone bypass it. If you entered credentials, treat the account as compromised until IT has checked sessions, rules and MFA methods."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Non nascondere mai un clic involontario: segnala entro pochi minuti al team IT/SOC.",
         "Inoltra sempre l’email come allegato (.eml / .msg), non come semplice testo nel corpo.",
-        "Se hai digitato credenziali, richiedi subito il reset di tutte le sessioni e dei token attivi."
+        "Se hai digitato credenziali, richiedi subito il reset di tutte le sessioni e dei token attivi.",
+        "Annota l’orario UTC in cui hai notato il messaggio e quello della tua azione: servono per le scadenze di notifica.",
+        "Se hai inserito credenziali, indica a IT quale servizio e da quale dispositivo, così può cercare regole di inoltro e app autorizzate."
       ],
       "en": [
         "Report accidental clicks immediately to IT/SOC rather than hiding them.",
         "Always submit the suspicious email as an .eml / .msg attachment, never inline.",
-        "If credentials were entered, ask IT to revoke all active sessions and tokens right away."
+        "If credentials were entered, ask IT to revoke all active sessions and tokens right away.",
+        "Note the UTC time you noticed the message and the time of your action: they feed notification deadlines.",
+        "If you entered credentials, tell IT which service and from which device so they can look for forwarding rules and authorised apps."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "NIST SP 800-61 Rev. 3 · Incident Response",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      },
+      {
+        "label": "CSIRT Italia · Segnalazione incidenti",
+        "url": "https://www.csirt.gov.it/"
+      },
+      {
+        "label": "Regolamento (UE) 2016/679 (GDPR) · art. 33",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      }
+    ]
   },
   {
     "slug": "links-and-spoofing",
     "level": "intermediate",
     "readingTime": {
-      "it": "6 min",
-      "en": "6 min"
+      "it": "9 min",
+      "en": "9 min"
     },
     "audience": {
       "it": "Analisi tecnica · Ingegneria degli URL, IDN homograph e triage statico allegati",
@@ -486,6 +753,20 @@
         "def": {
           "it": "Firma binaria iniziale del file (es. %PDF-, PK ZIP) e impronta crittografica univoca per il triage.",
           "en": "Initial file-format signature bytes (e.g. %PDF-, PK ZIP) and cryptographic digest for safe triage."
+        }
+      },
+      {
+        "term": "Dominio registrabile (eTLD+1)",
+        "def": {
+          "it": "La parte del nome host che si registra presso un registro: example.co.uk, non co.uk. Si determina con la Public Suffix List e non con “l’ultimo punto”. È il dominio che conta per capire chi possiede un link.",
+          "en": "The part of a hostname registered with a registry: example.co.uk, not co.uk. It is determined with the Public Suffix List, not by “the last dot”. It is the domain that tells you who owns a link."
+        }
+      },
+      {
+        "term": "Userinfo (user@host)",
+        "def": {
+          "it": "Parte opzionale dell’URL prima di @. In https://banca.example@203.0.113.7/ la destinazione reale è l’IP: tutto ciò che precede @ è solo un’etichetta che inganna la lettura.",
+          "en": "Optional URL part before @. In https://bank.example@203.0.113.7/ the real destination is the IP: everything before @ is just a label that misleads the reader."
         }
       }
     ],
@@ -537,6 +818,29 @@
           "it": "Nota tecnica (Detection Engineering): BiteRadar non decodifica le immagini. La regola body.qr scatta solo se l’invito a inquadrare un QR compare insieme a immagini o allegati immagine/PDF e a zero link estraibili: è un indizio testuale, da confermare decodificando il codice in un ambiente isolato. Il QR può essere incorporato in un PDF o composto da caratteri ASCII per eludere i filtri sulle immagini.",
           "en": "Technical note (Detection Engineering): BiteRadar does not decode images. The body.qr rule fires only when a scan-the-QR invitation appears together with images or image/PDF attachments and zero extractable links: it is a textual hint to confirm by decoding the code in an isolated environment. The QR may be embedded in a PDF or drawn with ASCII characters to evade image filters."
         }
+      },
+      {
+        "heading": {
+          "it": "5. Anatomia di un URL: dove sta davvero il dominio",
+          "en": "5. Anatomy of a URL: where the domain really is"
+        },
+        "it": "Per sapere chi controlla un link devi isolare il dominio registrabile. In un host il significato va letto da destra verso sinistra: dopo il suffisso pubblico viene la parte registrata, poi eventuali sottodomini scelti liberamente da chi possiede quel dominio. Un attaccante che registra session-verify.example può creare qualsiasi sottodominio, compreso accounts.google.com.session-verify.example: il proprietario resta session-verify.example. Altri trucchi comuni sono userinfo prima di @, un punto finale nel nome host, la codifica percentuale e i parametri di redirect annidati. BiteRadar usa la Public Suffix List (libreria tldts) per estrarre il dominio, perché dividere sull’ultimo punto sbaglia con suffissi come co.uk.",
+        "en": "To know who controls a link you must isolate the registrable domain. A hostname is read right to left: after the public suffix comes the registered part, then any subdomains freely chosen by whoever owns that domain. An attacker who registers session-verify.example can create any subdomain, including accounts.google.com.session-verify.example: the owner is still session-verify.example. Other common tricks are userinfo before @, a trailing dot in the hostname, percent-encoding and nested redirect parameters. BiteRadar uses the Public Suffix List (tldts library) to extract the domain, because splitting on the last dot fails for suffixes like co.uk.",
+        "example": {
+          "title": {
+            "it": "Dove leggere il dominio in tre URL",
+            "en": "Where to read the domain in three URLs"
+          },
+          "code": "https://accounts.google.com.session-verify.example/login\n        └──── sottodomini scelti dall'attaccante ────┘└─ dominio registrabile ─┘\n                                                      session-verify.example\n\nhttps://banca.example@203.0.113.7/accesso\n        └─ userinfo (etichetta) ─┘└ host reale: IP letterale ┘\n\nhttps://portale.example.org/auth?next=https%3A%2F%2Fraccolta.example%2Flogin\n        host visibile: portale.example.org  → redirect annidato verso raccolta.example",
+          "note": {
+            "it": "Dei tre link, solo il terzo ha un host legittimo; il pericolo è nel parametro next. Per questo BiteRadar segnala separatamente dominio, IP letterale e redirect annidato.",
+            "en": "Of the three links, only the third has a legitimate host; the danger is in the next parameter. That is why BiteRadar flags domain, IP literal and nested redirect separately."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (AppSec): normalizza prima di confrontare: minuscole, rimozione del punto finale, decodifica Punycode (RFC 3492 / IDNA, RFC 5890) e applica lo scheletro Unicode UTR #39 per i caratteri confondibili.",
+          "en": "Technical note (AppSec): normalise before comparing: lowercase, strip the trailing dot, decode Punycode (RFC 3492 / IDNA, RFC 5890) and apply the Unicode UTR #39 skeleton for confusable characters."
+        }
       }
     ],
     "myths": [
@@ -559,27 +863,55 @@
           "it": "Allegati HTML e SVG aprono codice JavaScript e moduli di phishing direttamente nel browser locale aggirando molti filtri URL.",
           "en": "HTML and SVG attachments run local browser pages and credential forms offline, bypassing email URL reputation filters."
         }
+      },
+      {
+        "myth": {
+          "it": "“Se il dominio ha una sola lettera diversa me ne accorgo.”",
+          "en": "“If a domain differs by one letter I will notice.”"
+        },
+        "reality": {
+          "it": "Sostituzioni come rn/m, l/I/1, 0/O e i caratteri di altri alfabeti sono costruite per essere invisibili a occhio. Il controllo va fatto sul dominio registrabile estratto, non sulla lettura visiva.",
+          "en": "Substitutions like rn/m, l/I/1, 0/O and characters from other scripts are built to be invisible to the eye. The check must run on the extracted registrable domain, not visual reading."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Confronta il dominio reale di ogni collegamento (non solo l’etichetta visibile) nella scheda IOC / DNS.",
         "Verifica eventuali prefissi xn--, sottodomini ingannevoli o indirizzi IP numerici.",
-        "Controlla firma binaria, flag strutturali e SHA-256 degli allegati prima di aprirli."
+        "Controlla firma binaria, flag strutturali e SHA-256 degli allegati prima di aprirli.",
+        "Isola il dominio registrabile di ogni link: ciò che sta a sinistra è scelto da chi lo possiede.",
+        "Diffida di @ nell’URL, di punti finali e di parametri come next=, url=, redirect=."
       ],
       "en": [
         "Compare the actual destination host of every link (not just visible text) in the IOC / DNS tab.",
         "Watch for xn-- Punycode labels, deceptive subdomains or bare IP literals.",
-        "Inspect attachment magic bytes, structural flags and SHA-256 digests before opening."
+        "Inspect attachment magic bytes, structural flags and SHA-256 digests before opening.",
+        "Isolate the registrable domain of every link: whatever sits to its left is chosen by whoever owns it.",
+        "Distrust @ in the URL, trailing dots and parameters such as next=, url=, redirect=."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "RFC 3986 · Uniform Resource Identifier",
+        "url": "https://www.rfc-editor.org/rfc/rfc3986"
+      },
+      {
+        "label": "Unicode UTR #39 · Security Mechanisms",
+        "url": "https://www.unicode.org/reports/tr39/"
+      },
+      {
+        "label": "Public Suffix List",
+        "url": "https://publicsuffix.org/"
+      }
+    ]
   },
   {
     "slug": "payments",
     "level": "intermediate",
     "readingTime": {
-      "it": "5 min",
-      "en": "5 min"
+      "it": "8 min",
+      "en": "8 min"
     },
     "audience": {
       "it": "Aziende & Finance · Prevenzione BEC e verifica out-of-band (FBI IC3)",
@@ -608,6 +940,20 @@
         "def": {
           "it": "Conferma su un canale diverso dall’email (es. telefono dall’anagrafica ERP o contratto originale).",
           "en": "Confirmation via an independent channel (e.g. phone number from your ERP vendor master record)."
+        }
+      },
+      {
+        "term": "Vendor Email Compromise",
+        "def": {
+          "it": "Variante di BEC in cui è compromessa la casella del fornitore: il messaggio arriva dal dominio reale, con autenticazione valida, e cambia solo l’IBAN. L’autenticazione tecnica non può rilevarlo.",
+          "en": "A BEC variant in which the supplier’s own mailbox is compromised: the message arrives from the real domain with valid authentication and only the IBAN changes. Technical authentication cannot detect it."
+        }
+      },
+      {
+        "term": "Verification of Payee",
+        "def": {
+          "it": "Controllo, previsto per i bonifici SEPA dal Regolamento (UE) 2024/886, che confronta l’IBAN con il nome del beneficiario prima del pagamento. Riduce le frodi per cambio di IBAN, ma non sostituisce la verifica fuori banda.",
+          "en": "A check, provided for SEPA transfers by Regulation (EU) 2024/886, that compares the IBAN with the payee’s name before payment. It reduces IBAN-change fraud but does not replace out-of-band verification."
         }
       }
     ],
@@ -647,6 +993,29 @@
           "it": "Nota tecnica (Privacy Engineering): l’editor di Report di BiteRadar oscura di default destinatari, IP privati RFC 1918 e parametri query nei link prima dell’esportazione Markdown, HTML o PDF, applicando la minimizzazione dei dati fin dalla fase di triage.",
           "en": "Technical note (Privacy Engineering): BiteRadar’s Report builder automatically redacts recipients, RFC 1918 private IPs and URL query parameters prior to Markdown, HTML or PDF export, enforcing data minimization during triage."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Anatomia di una frode da cambio IBAN e controlli efficaci",
+          "en": "4. Anatomy of an IBAN-change fraud and effective controls"
+        },
+        "it": "La frode da cambio di coordinate bancarie ha due forme tecniche. Nella prima l’attaccante registra un dominio quasi identico a quello del fornitore e scrive dal nuovo indirizzo; l’analisi mostra DMARC pass sul dominio imitativo, perché è configurato correttamente, e un dominio registrato da pochi giorni. Nella seconda compromette la casella reale: il messaggio è autentico a livello tecnico e a tradirlo sono il contesto e la richiesta (una regola di inoltro nascosta, un tono diverso, il cambio di IBAN poco prima di un pagamento). I controlli che funzionano sono procedurali: richiamare un numero già registrato, approvazione a due persone per le modifiche anagrafiche, un periodo di attesa prima dell’uso del nuovo IBAN e il controllo del nome del beneficiario. Se il pagamento è già partito, contatta subito la banca per richiedere il richiamo e segnala alle forze dell’ordine.",
+        "en": "IBAN-change fraud has two technical forms. In the first, the attacker registers a near-identical domain and writes from the new address; analysis shows DMARC pass on the lookalike domain, because it is correctly configured, and a domain registered days ago. In the second, they compromise the real mailbox: the message is technically authentic and only context and the request give it away (a hidden forwarding rule, a different tone, an IBAN change shortly before a payment). Controls that work are procedural: call back a number already on file, two-person approval for master-data changes, a cooling-off period before using the new IBAN and a payee-name check. If the payment has already left, contact the bank at once to request a recall and report to law enforcement.",
+        "example": {
+          "title": {
+            "it": "Richiesta di cambio IBAN (sintetica) e cosa dimostra",
+            "en": "IBAN-change request (synthetic) and what it proves"
+          },
+          "code": "From:     \"Marta Riva - Amministrazione\" <m.riva@fornitore-spa.example>   (reale: fornitore.example)\nReply-To: m.riva@fornitore-spa.example\nAuth:     spf=pass · dkim=pass · dmarc=pass (header.from=fornitore-spa.example)\nOggetto:  Aggiornamento coordinate bancarie - fatture dal 1 marzo\nCorpo:    \"Dal prossimo bonifico utilizzare il nuovo IBAN IT00 0000 0000 0000 0000 0000 000.\n           La nostra banca ha cambiato filiale. Confermare appena possibile.\"\n\nCosa prova      : il dominio fornitore-spa.example è configurato correttamente.\nCosa non prova  : che sia del fornitore. Il dominio reale è fornitore.example.",
+          "note": {
+            "it": "Il segnale decisivo è il dominio diverso da quello in anagrafica, non l’esito DMARC. In un caso di casella compromessa il dominio sarebbe corretto e l’unica difesa resterebbe la richiamata sul numero registrato.",
+            "en": "The decisive signal is the domain differing from the one on file, not the DMARC result. In a compromised-mailbox case the domain would be correct and the only defence would be the callback to the number on file."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (Fraud/GRC): registra nella pratica data, contatto richiamato e persona che ha approvato. In caso di contestazione quella traccia dimostra la diligenza e accelera il richiamo bancario.",
+          "en": "Technical note (Fraud/GRC): record on the file the date, the contact called and the approver. In a dispute that trail demonstrates diligence and speeds up the bank recall."
+        }
       }
     ],
     "myths": [
@@ -659,27 +1028,55 @@
           "it": "In un attacco BEC su casella compromessa, l’attaccante legge i thread reali del fornitore e vi si inserisce al momento del pagamento.",
           "en": "During vendor-account-takeover BEC, attackers monitor genuine email threads and hijack them right before invoice settlement."
         }
+      },
+      {
+        "myth": {
+          "it": "“Il messaggio arriva dal dominio vero del fornitore, quindi l’IBAN è giusto.”",
+          "en": "“The message comes from the supplier’s real domain, so the IBAN is right.”"
+        },
+        "reality": {
+          "it": "Se la casella del fornitore è stata compromessa, SPF, DKIM e DMARC passano comunque. La conferma deve avvenire su un contatto registrato prima della richiesta, mai su quello nel messaggio.",
+          "en": "If the supplier’s mailbox has been compromised, SPF, DKIM and DMARC still pass. Confirmation must go through a contact recorded before the request, never the one in the message."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Blocca qualsiasi variazione IBAN comunicata solo via email o PEC non confermata a voce.",
         "Chiama il fornitore usando esclusivamente il numero salvato in anagrafica prima della richiesta.",
-        "Registra numero di ticket e doppia approvazione prima di autorizzare il pagamento."
+        "Registra numero di ticket e doppia approvazione prima di autorizzare il pagamento.",
+        "Confronta il dominio del mittente con quello registrato in anagrafica fornitori, non con la firma dell’email.",
+        "Applica un periodo di attesa e l’approvazione di due persone prima di usare un nuovo IBAN."
       ],
       "en": [
         "Hold any bank-detail update received solely via email until verbally confirmed.",
         "Call the supplier using only the telephone number recorded prior to the request.",
-        "Log the verification ticket and apply dual-control approval before releasing funds."
+        "Log the verification ticket and apply dual-control approval before releasing funds.",
+        "Compare the sender’s domain with the one in the supplier master data, not with the email signature.",
+        "Apply a cooling-off period and two-person approval before using a new IBAN."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "FBI IC3 · Business Email Compromise",
+        "url": "https://www.ic3.gov/CrimeInfo/BEC"
+      },
+      {
+        "label": "Regolamento (UE) 2024/886 · bonifici istantanei e verifica del beneficiario",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/886/oj"
+      },
+      {
+        "label": "MITRE ATT&CK · T1566 Phishing",
+        "url": "https://attack.mitre.org/techniques/T1566/"
+      }
+    ]
   },
   {
     "slug": "pec-and-legal-notices",
     "level": "intermediate",
     "readingTime": {
-      "it": "6 min",
-      "en": "6 min"
+      "it": "9 min",
+      "en": "9 min"
     },
     "audience": {
       "it": "Contesto italiano & PA · PEC certificata, finte fatture e notifiche istituzionali",
@@ -708,6 +1105,20 @@
         "def": {
           "it": "Uso di loghi pubblici (entrate, tribunali, forze dell’ordine) e scadenze sanzionatorie per forzare il download o il pagamento.",
           "en": "Misuse of public-agency branding and legal penalties to coerce an immediate click, download or transfer."
+        }
+      },
+      {
+        "term": "Ricevute PEC",
+        "def": {
+          "it": "La PEC genera una ricevuta di accettazione al momento dell’invio e una di avvenuta consegna alla casella del destinatario, firmate dal gestore. Provano l’invio e la consegna del messaggio, non la veridicità del suo contenuto.",
+          "en": "PEC generates an acceptance receipt on sending and a delivery receipt at the recipient’s mailbox, signed by the provider. They prove sending and delivery of the message, not the truthfulness of its content."
+        }
+      },
+      {
+        "term": "IPA e INI-PEC",
+        "def": {
+          "it": "L’Indice delle Pubbliche Amministrazioni (IndicePA) e l’Indice nazionale dei domicili digitali (INI-PEC) sono gli elenchi ufficiali da cui ricavare l’indirizzo PEC di un ente o di un professionista, invece di fidarsi di quello nel messaggio.",
+          "en": "The Index of Public Administrations (IndicePA) and the national index of digital domiciles (INI-PEC) are the official directories from which to obtain the PEC address of a body or professional, instead of trusting the one in the message."
         }
       }
     ],
@@ -747,6 +1158,29 @@
           "it": "Nota operativa (Compliance & Finance): nei flussi amministrativi e PA, collega sempre il protocollo della comunicazione email all’applicativo gestionale interno o al Sistema di Interscambio (SDI) prima di registrare documenti o disporre pagamenti.",
           "en": "Operational note (Compliance & Finance): tie every emailed invoice or statutory notice back to the internal ERP or official e-invoicing exchange before booking liabilities or releasing payments."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Cosa garantisce davvero la PEC e come si legge una busta",
+          "en": "4. What PEC actually guarantees and how to read an envelope"
+        },
+        "it": "Una vera PEC è un messaggio “busta”: il gestore racchiude il messaggio originale in un nuovo messaggio firmato e aggiunge dati di trasporto. Gli elementi tipici sono la parte postacert.eml (il messaggio originale), daticert.xml (dati strutturati di trasporto) e smime.p7s (la firma del gestore). Le intestazioni X-Trasporto e X-Ricevuta indicano il tipo di messaggio. Il valore legale riguarda l’opponibilità a terzi dell’invio e della consegna (DPR 68/2005 e Codice dell’Amministrazione Digitale); a livello europeo il servizio qualificato di recapito certificato è disciplinato dal Regolamento eIDAS (UE) 910/2014. Un’email ordinaria che scrive “posta certificata” nell’oggetto non ha nessuna di queste parti. Quando sospetti una finta PEC, controlla la struttura MIME prima del contenuto.",
+        "en": "A genuine PEC is an “envelope” message: the provider wraps the original message in a new signed message and adds transport data. Typical parts are postacert.eml (the original message), daticert.xml (structured transport data) and smime.p7s (the provider’s signature). The X-Trasporto and X-Ricevuta headers show the message type. The legal value concerns the enforceability against third parties of sending and delivery (Presidential Decree 68/2005 and the Digital Administration Code); at European level the qualified registered delivery service is governed by the eIDAS Regulation (EU) 910/2014. An ordinary email that writes “certified mail” in the subject has none of these parts. When you suspect a fake PEC, check the MIME structure before the content.",
+        "example": {
+          "title": {
+            "it": "Struttura di una busta PEC e di un finto avviso",
+            "en": "Structure of a PEC envelope versus a fake notice"
+          },
+          "code": "From: \"Per conto di: ufficio@pec.ente.example\" <posta-certificata@pec.gestore.example>\nX-Trasporto: posta-certificata\nX-Ricevuta: avvenuta-consegna        (oppure: accettazione)\nContent-Type: multipart/mixed\n ├─ postacert.eml   messaggio originale inviato dal mittente\n ├─ daticert.xml    dati di trasporto (mittente, destinatari, identificativo, data)\n └─ smime.p7s       firma del gestore PEC sulla busta\n\nEmail ordinaria che finge una PEC:\nSubject: \"[POSTA CERTIFICATA] Avviso di accertamento\"   ← solo testo, nessuna busta firmata",
+          "note": {
+            "it": "La presenza della firma del gestore e dei tre allegati distingue la busta reale dal testo copiato. Anche una PEC reale può contenere un messaggio fraudolento: la busta prova il trasporto, non la legittimità del mittente.",
+            "en": "The provider signature and the three parts distinguish a genuine envelope from copied text. Even a genuine PEC can carry a fraudulent message: the envelope proves transport, not the sender’s legitimacy."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (Digital Forensics): il file daticert.xml elenca mittente e identificativo del messaggio; confrontalo con il registro del tuo gestore. Una busta senza firma valida o con identificativo non riscontrabile va trattata come falsa.",
+          "en": "Technical note (Digital Forensics): daticert.xml lists the sender and message identifier; compare it with your provider’s log. An envelope without a valid signature or with an unverifiable identifier should be treated as fake."
+        }
       }
     ],
     "myths": [
@@ -759,27 +1193,55 @@
           "it": "Partita IVA, ragione sociale, indirizzi PEC e codici pubblici sono reperibili facilmente da visure, siti aziendali e precedenti data breach.",
           "en": "Tax IDs, corporate names, registry addresses and public filings are readily scraped from open registries and past data leaks."
         }
+      },
+      {
+        "myth": {
+          "it": "“Se arriva da un indirizzo @pec, è una comunicazione ufficiale.”",
+          "en": "“If it comes from a @pec address, it is an official communication.”"
+        },
+        "reality": {
+          "it": "Chiunque può aprire una casella PEC. La PEC garantisce l’identificazione del gestore e la prova di consegna, non che il mittente sia un ente pubblico né che il contenuto sia vero. L’indirizzo di un ente si verifica su IndicePA.",
+          "en": "Anyone can open a PEC mailbox. PEC guarantees provider identification and proof of delivery, not that the sender is a public body or that the content is true. A body’s address is verified on IndicePA."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Verifica se il messaggio è una vera busta PEC firmata su casella PEC, non una semplice email con oggetto “PEC”.",
         "Controlla il dominio registrato del link prima di fare clic: diffida di domini generici non istituzionali.",
-        "Accedi autonomamente al portale ufficiale dell’ente per confermare eventuali atti o pagamenti."
+        "Accedi autonomamente al portale ufficiale dell’ente per confermare eventuali atti o pagamenti.",
+        "Cerca nel messaggio la busta firmata (postacert.eml, daticert.xml, smime.p7s) prima di considerarlo una PEC.",
+        "Ricava l’indirizzo PEC di un ente da IndicePA o INI-PEC, non dal messaggio ricevuto."
       ],
       "en": [
         "Confirm whether the message is a genuinely signed certified-mail envelope rather than plain email claiming to be certified.",
         "Check the underlying registered domain before clicking; distrust commercial lookalike domains.",
-        "Sign in to the official agency portal independently to verify any alleged notice or fee."
+        "Sign in to the official agency portal independently to verify any alleged notice or fee.",
+        "Look for the signed envelope (postacert.eml, daticert.xml, smime.p7s) before treating a message as PEC.",
+        "Get a body’s PEC address from IndicePA or INI-PEC, not from the message you received."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "AgID · Posta Elettronica Certificata",
+        "url": "https://www.agid.gov.it/it/piattaforme/posta-elettronica-certificata"
+      },
+      {
+        "label": "IndicePA · Indice delle Pubbliche Amministrazioni",
+        "url": "https://indicepa.gov.it/"
+      },
+      {
+        "label": "Regolamento (UE) 910/2014 (eIDAS)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+      }
+    ]
   },
   {
     "slug": "oauth-and-cloud-phishing",
     "level": "intermediate",
     "readingTime": {
-      "it": "6 min",
-      "en": "6 min"
+      "it": "9 min",
+      "en": "9 min"
     },
     "audience": {
       "it": "Cloud & Collaboration · Consent phishing OAuth e abuso di servizi legittimi",
@@ -808,6 +1270,20 @@
         "def": {
           "it": "Ospitare moduli o link malevoli dentro SharePoint, Canva o servizi cloud legittimi per superare i filtri.",
           "en": "Hosting deceptive lures inside genuine SharePoint, Canva or cloud SaaS workspaces to bypass filters."
+        }
+      },
+      {
+        "term": "Ambito (scope) e offline_access",
+        "def": {
+          "it": "Gli scope elencano i permessi concessi a un’app. offline_access ottiene un refresh token: l’app resta autorizzata anche dopo il cambio password, finché il consenso non viene revocato.",
+          "en": "Scopes list the permissions granted to an app. offline_access yields a refresh token: the app stays authorised even after a password change, until the grant is revoked."
+        }
+      },
+      {
+        "term": "Device code phishing (RFC 8628)",
+        "def": {
+          "it": "L’attaccante avvia un accesso su un dispositivo e fa digitare alla vittima un codice sulla pagina vera del provider. Nessun sito falso: il codice autorizza la sessione dell’attaccante.",
+          "en": "The attacker starts a sign-in on a device and has the victim type a code into the provider’s genuine page. No fake site: the code authorises the attacker’s session."
         }
       }
     ],
@@ -847,6 +1323,29 @@
           "it": "Nota tecnica (Link Hygiene): nell’estrazione IOC di BiteRadar gli host di destinazione vengono normalizzati con decodifica punycode e rimozione dei parametri query prima della condivisione, evitando sia la perdita di contesto sia l’esposizione di token personali.",
           "en": "Technical note (Link Hygiene): BiteRadar’s IOC extractor normalizes destination hosts with punycode resolution and strips tracking/session query parameters before sharing."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Consent phishing: scope, token e persistenza",
+          "en": "4. Consent phishing: scopes, tokens and persistence"
+        },
+        "it": "Nel consent phishing l’utente non inserisce nessuna password: autorizza un’app dell’attaccante su una pagina vera del provider. L’app riceve un codice, lo scambia con un token e agisce con i permessi richiesti. Per questo il controllo da fare è sugli scope e sull’editore dell’app, non sul dominio, che è quello del provider. Gli scope che destano preoccupazione sono quelli di lettura e invio della posta, di scrittura sui file e soprattutto offline_access, che permette l’accesso prolungato. Le difese lato organizzazione sono limitare il consenso dell’utente, richiedere l’approvazione dell’amministratore e usare gli editori verificati; per l’utente, leggere la schermata di consenso come un contratto.",
+        "en": "In consent phishing the user enters no password: they authorise an attacker’s app on a genuine provider page. The app receives a code, exchanges it for a token and acts with the requested permissions. That is why the check belongs on the scopes and the app publisher, not the domain, which is the provider’s own. Scopes of concern are mail read/send, file write and above all offline_access, which allows prolonged access. Organisation-side defences are restricting user consent, requiring admin approval and using verified publishers; for the user, read the consent screen like a contract.",
+        "example": {
+          "title": {
+            "it": "URL di consenso con scope sospetti (sintetico)",
+            "en": "Consent URL with suspicious scopes (synthetic)"
+          },
+          "code": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize\n  ?client_id=11111111-2222-3333-4444-555555555555     ← app dell'attaccante\n  &response_type=code\n  &redirect_uri=https://docs-condivisi.example/cb      ← dove arriva il codice\n  &scope=offline_access Mail.Read Mail.Send Files.ReadWrite.All\n  &prompt=consent\n\noffline_access      → refresh token: accesso che sopravvive al cambio password\nMail.Read/Mail.Send → lettura e invio della tua posta\nFiles.ReadWrite.All → lettura e modifica di tutti i tuoi file",
+          "note": {
+            "it": "L’URL è reale e il dominio è del provider. Il segnale è nella combinazione di scope ampi richiesti da un’app sconosciuta, innescata da un’email non richiesta.",
+            "en": "The URL is real and the domain is the provider’s. The signal is the combination of broad scopes requested by an unknown app, triggered by an unsolicited email."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (Cloud Security): per la remediation elenca le applicazioni aziendali con consenso utente recente, revoca le autorizzazioni, rimuovi l’entità servizio e controlla gli accessi alla casella eseguiti dall’app nel periodo.",
+          "en": "Technical note (Cloud Security): for remediation, list enterprise applications with recent user consent, revoke permissions, remove the service principal and review mailbox access performed by the app in the period."
+        }
       }
     ],
     "myths": [
@@ -859,27 +1358,55 @@
           "it": "Accettare un consenso OAuth affida all’app esterna un token permanente per leggere casella, contatti e file cloud senza mai conoscere la tua password.",
           "en": "Granting OAuth consent hands the third-party app persistent API tokens to read mail, contacts and cloud drives without ever needing your password."
         }
+      },
+      {
+        "myth": {
+          "it": "“Cambio la password e il problema è risolto.”",
+          "en": "“I change the password and the problem is solved.”"
+        },
+        "reality": {
+          "it": "Dopo un consenso OAuth illecito l’app mantiene l’accesso con il suo token: il cambio password non lo interrompe. Servono la revoca del consenso nel tenant, la revoca dei token e la verifica dell’attività dell’app.",
+          "en": "After an illicit OAuth grant the app keeps access with its own token: a password change does not stop it. You need to revoke the consent in the tenant, revoke tokens and review the app’s activity."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Non concedere permessi OAuth a lettori documenti o app esterne provenienti da email non richieste.",
         "Verifica con il mittente prima di cliccare su link esterni contenuti dentro file condivisi su Drive/SharePoint.",
-        "Ispeziona eventuali parametri ?url= o redirect concatenati nei collegamenti estratti."
+        "Ispeziona eventuali parametri ?url= o redirect concatenati nei collegamenti estratti.",
+        "Prima di approvare, leggi l’elenco degli scope e il nome dell’editore dell’app; diffida di Mail.Send e offline_access richiesti da app sconosciute.",
+        "Nei casi di codice dispositivo digita un codice solo se hai avviato tu l’accesso su quel dispositivo."
       ],
       "en": [
         "Never grant OAuth mailbox or file permissions to unverified third-party apps triggered from unsolicited emails.",
         "Confirm with the sender before clicking outbound links embedded inside shared cloud files.",
-        "Inspect nested ?url= parameters and redirect wrappers in extracted link targets."
+        "Inspect nested ?url= parameters and redirect wrappers in extracted link targets.",
+        "Before approving, read the scope list and the app publisher; be wary of Mail.Send and offline_access requested by unknown apps.",
+        "For device codes, type a code only if you started the sign-in on that device yourself."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "RFC 6749 · OAuth 2.0 Authorization Framework",
+        "url": "https://www.rfc-editor.org/rfc/rfc6749"
+      },
+      {
+        "label": "RFC 8628 · OAuth 2.0 Device Authorization Grant",
+        "url": "https://www.rfc-editor.org/rfc/rfc8628"
+      },
+      {
+        "label": "MITRE ATT&CK · T1528 Steal Application Access Token",
+        "url": "https://attack.mitre.org/techniques/T1528/"
+      }
+    ]
   },
   {
     "slug": "authentication",
     "level": "advanced",
     "readingTime": {
-      "it": "7 min",
-      "en": "7 min"
+      "it": "10 min",
+      "en": "10 min"
     },
     "audience": {
       "it": "Analisi tecnica · SPF, DKIM, DMARC e ARC (RFC 9989 e RFC 8617)",
@@ -908,6 +1435,27 @@
         "def": {
           "it": "Catena di sigilli crittografici che preserva lo stato di autenticazione prima delle modifiche di liste o inoltri.",
           "en": "Authenticated Received Chain preserving pre-modification auth results across forwarders and mailing lists."
+        }
+      },
+      {
+        "term": "Limite di 10 ricerche DNS in SPF",
+        "def": {
+          "it": "RFC 7208 §4.6.4 limita a 10 le ricerche DNS durante la valutazione. Un record con troppi include produce permerror: SPF non passa e, senza DKIM allineato, DMARC fallisce anche per un mittente legittimo.",
+          "en": "RFC 7208 §4.6.4 caps DNS lookups at 10 during evaluation. A record with too many includes yields permerror: SPF does not pass and, without aligned DKIM, DMARC fails even for a legitimate sender."
+        }
+      },
+      {
+        "term": "Replay DKIM",
+        "def": {
+          "it": "Un messaggio firmato legittimamente viene rinviato in massa: la firma resta valida perché copre il contenuto, non il destinatario. Si mitiga firmando anche le intestazioni To e Date e con limiti di frequenza.",
+          "en": "A legitimately signed message is resent in bulk: the signature stays valid because it covers content, not the recipient. It is mitigated by also signing the To and Date headers and with rate limits."
+        }
+      },
+      {
+        "term": "Allineamento relaxed e strict",
+        "def": {
+          "it": "Con aspf/adkim=r (predefinito) basta lo stesso dominio organizzativo; con s serve coincidenza esatta del nome. Sottodomini come mail.example.org allineano con example.org solo in modalità relaxed.",
+          "en": "With aspf/adkim=r (default) the same organisational domain is enough; with s an exact name match is required. Subdomains such as mail.example.org align with example.org only in relaxed mode."
         }
       }
     ],
@@ -947,6 +1495,29 @@
           "it": "Nota tecnica (RFC 8617): un ARC-Seal con cv=pass è contesto utile per l’analista, ma non sostituisce la policy DMARC senza valutare la reputazione dell’intermediario. Inoltre ricorda: un DMARC=pass perfetto su un dominio compromesso o lookalike non rende mai “sicura” un’email.",
           "en": "Technical note (RFC 8617): an ARC-Seal with cv=pass supplies helpful chain context, but cannot override DMARC policy without trusting the intermediary. Above all, a clean DMARC=pass on a compromised tenant or lookalike domain never proves safety."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Leggere una riga Authentication-Results campo per campo",
+          "en": "4. Reading an Authentication-Results line field by field"
+        },
+        "it": "Una sola riga contiene tutte le prove di autenticazione, ma ogni risultato riguarda un dominio specifico e solo uno per volta conta ai fini DMARC. Nell’esempio il DKIM passa per news.vendor.example e l’SPF per mail.vendor.example: entrambi sono sottodomini di vendor.example, quindi in modalità relaxed allineano con il From vendor.example e DMARC passa. Se il DKIM fosse passato per esp-provider.example e l’SPF per un dominio del fornitore di invio, entrambi sarebbero tecnicamente validi ma non allineati: DMARC fallirebbe. Per questo BiteRadar riporta il dominio di ogni metodo e non solo la parola “pass”. I commenti tra parentesi sono informazioni del ricevente, utili ma non strutturati; i campi stabili sono quelli con prefisso smtp., header. e policy.",
+        "en": "A single line holds all authentication evidence, but each result concerns a specific domain and only one at a time matters for DMARC. In the example DKIM passes for news.vendor.example and SPF for mail.vendor.example: both are subdomains of vendor.example, so under relaxed mode they align with the From vendor.example and DMARC passes. If DKIM had passed for esp-provider.example and SPF for a sending provider’s domain, both would be technically valid but unaligned: DMARC would fail. That is why BiteRadar reports the domain of each method and not just the word “pass”. Parenthesised comments are receiver information, useful but unstructured; the stable fields are those prefixed smtp., header. and policy.",
+        "example": {
+          "title": {
+            "it": "Authentication-Results e allineamento (sintetico)",
+            "en": "Authentication-Results and alignment (synthetic)"
+          },
+          "code": "Authentication-Results: mx.provider.example;\n  dkim=pass header.d=news.vendor.example header.s=s2026 header.b=AbCdEf12;\n  spf=pass (provider.example: domain of bounce@mail.vendor.example designates\n      203.0.113.25 as permitted sender) smtp.mailfrom=bounce@mail.vendor.example;\n  dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=vendor.example\n\nFrom: \"Vendor\" <info@vendor.example>\n\nDKIM d=      news.vendor.example  → stesso dominio organizzativo di vendor.example  ✔ allineato (relaxed)\nSPF  mailfrom mail.vendor.example → stesso dominio organizzativo di vendor.example  ✔ allineato (relaxed)\nDMARC pass richiede almeno UN metodo allineato.",
+          "note": {
+            "it": "Un risultato pass su un dominio non allineato non basta: è esattamente il caso che la regola auth.alignment di BiteRadar segnala, perché un attaccante può autenticare un dominio proprio e scrivere un From diverso.",
+            "en": "A pass on an unaligned domain is not enough: it is exactly the case BiteRadar’s auth.alignment rule flags, because an attacker can authenticate their own domain and write a different From."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (Email Security): oltre alle parole pass/fail considera none, neutral, softfail, temperror e permerror: permerror per SPF indica spesso troppi lookup, non un attacco. DMARC usa il tag pct per applicare la policy solo a una percentuale dei messaggi.",
+          "en": "Technical note (Email Security): beyond pass/fail consider none, neutral, softfail, temperror and permerror: SPF permerror often indicates too many lookups, not an attack. DMARC uses the pct tag to apply the policy to only a percentage of messages."
+        }
       }
     ],
     "myths": [
@@ -959,27 +1530,59 @@
           "it": "DMARC passa anche quando il messaggio parte da una casella legittima compromessa, da un dominio lookalike o da una webmail gratuita.",
           "en": "DMARC also passes on compromised legitimate inboxes, freshly registered lookalike domains and free webmail accounts."
         }
+      },
+      {
+        "myth": {
+          "it": "“SPF controlla l’indirizzo From che vedo.”",
+          "en": "“SPF checks the From address I see.”"
+        },
+        "reality": {
+          "it": "SPF valuta il dominio della busta (MAIL FROM) o l’HELO, non il campo From. È DMARC a collegare l’esito al From visibile tramite l’allineamento.",
+          "en": "SPF evaluates the envelope domain (MAIL FROM) or HELO, not the From field. It is DMARC that ties the result to the visible From through alignment."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Controlla sempre il dominio associato a dkim=pass, spf=pass e dmarc=pass, non solo la parola pass.",
         "In presenza di forwarding o List-Id, verifica la catena ARC prima di classificare il messaggio come spoofing.",
-        "Configura l’hostname del tuo MX ricevente nell’analizzatore quando valuti log di gateway personalizzati."
+        "Configura l’hostname del tuo MX ricevente nell’analizzatore quando valuti log di gateway personalizzati.",
+        "Per ogni risultato annota il dominio (header.d, smtp.mailfrom) e verifica se allinea con il From per dominio organizzativo.",
+        "Distingui permerror e temperror da fail: sono errori di configurazione o di rete, non prove di spoofing."
       ],
       "en": [
         "Inspect the exact domain attached to dkim=pass, spf=pass and dmarc=pass, never just the word pass.",
         "When List-Id or forwarding is present, review ARC context before concluding spoofing.",
-        "Enter your custom MX hostname in the analyzer when inspecting non-standard mail gateways."
+        "Enter your custom MX hostname in the analyzer when inspecting non-standard mail gateways.",
+        "For each result note the domain (header.d, smtp.mailfrom) and check whether it aligns with the From by organisational domain.",
+        "Tell permerror and temperror apart from fail: they are configuration or network errors, not proof of spoofing."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "RFC 7208 · Sender Policy Framework",
+        "url": "https://www.rfc-editor.org/rfc/rfc7208"
+      },
+      {
+        "label": "RFC 6376 · DomainKeys Identified Mail",
+        "url": "https://www.rfc-editor.org/rfc/rfc6376"
+      },
+      {
+        "label": "RFC 7489 · DMARC",
+        "url": "https://www.rfc-editor.org/rfc/rfc7489"
+      },
+      {
+        "label": "RFC 8617 · Authenticated Received Chain",
+        "url": "https://www.rfc-editor.org/rfc/rfc8617"
+      }
+    ]
   },
   {
     "slug": "forensic-triage",
     "level": "advanced",
     "readingTime": {
-      "it": "6 min",
-      "en": "6 min"
+      "it": "9 min",
+      "en": "9 min"
     },
     "audience": {
       "it": "Risposta agli incidenti · Indicatori, cronologia DNS e report (NIST SP 800-61 Rev. 3)",
@@ -1008,6 +1611,27 @@
         "def": {
           "it": "Differenza tra i record DNS interrogabili oggi e quelli effettivamente pubblicati al momento della consegna.",
           "en": "Gap between DNS records visible today and what was actually published at message delivery time."
+        }
+      },
+      {
+        "term": "Catena di custodia",
+        "def": {
+          "it": "Registro di chi ha avuto l’evidenza, quando e con quale impronta (SHA-256). Senza di essa un file può essere contestato; con essa si dimostra che l’analisi riguarda esattamente il messaggio ricevuto. Vedi RFC 3227.",
+          "en": "A record of who held the evidence, when and with what fingerprint (SHA-256). Without it a file can be challenged; with it you show that the analysis concerns exactly the message received. See RFC 3227."
+        }
+      },
+      {
+        "term": "Piramide del dolore",
+        "def": {
+          "it": "Modello di David Bianco: hash e IP sono banali da cambiare per l’attaccante, mentre le tattiche e le tecniche (TTP) sono costose da modificare. Aiuta a decidere quali indicatori conservare e a che peso.",
+          "en": "David Bianco’s model: hashes and IPs are trivial for the attacker to change, whereas tactics and techniques (TTPs) are costly to alter. It helps decide which indicators to keep and at what weight."
+        }
+      },
+      {
+        "term": "Linguaggio di confidenza",
+        "def": {
+          "it": "Distinguere osservato, derivato e ipotesi, con un livello (basso, medio, alto). Evita di presentare come fatto ciò che è inferenza e permette a chi legge di rivalutare le conclusioni.",
+          "en": "Separating observed, derived and hypothesis, with a level (low, medium, high). It avoids presenting inference as fact and lets the reader reassess the conclusions."
         }
       }
     ],
@@ -1047,6 +1671,29 @@
           "it": "Nota tecnica (Reproducibility): ogni esito include la versione deterministica del motore e la mappa di copertura (presenza From+Received, Authentication-Results attendibile, corpo HTML, allegati), consentendo audit ripetibili e confrontabili nel tempo.",
           "en": "Technical note (Reproducibility): every output embeds the deterministic engine version and coverage checklist (From+Received, trusted Authentication-Results, HTML body, attachments), enabling repeatable and auditable triage."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Un flusso di triage difendibile e una nota di caso",
+          "en": "4. A defensible triage workflow and a case note"
+        },
+        "it": "Un triage ripetibile segue un ordine: preservare l’originale e calcolarne l’hash, leggere le intestazioni e individuare il confine di fiducia, estrarre gli indicatori in forma sicura (defang), classificare ogni affermazione come osservata, derivata o ipotesi e solo alla fine decidere l’azione. Questa separazione conta nelle revisioni e negli audit, perché dice a chi legge su che cosa si basa ogni conclusione. Il livello di confidenza va dichiarato e motivato, non lasciato implicito. Un buon report elenca anche i limiti: che cosa non è stato fatto (pagina di destinazione non aperta, nessuna cronologia DNS) è un’informazione, non una lacuna da nascondere.",
+        "en": "A repeatable triage follows an order: preserve the original and hash it, read the headers and locate the trust boundary, extract indicators in a safe form (defanged), classify every statement as observed, derived or hypothesis and only then decide the action. This separation matters in reviews and audits because it tells the reader what each conclusion rests on. The confidence level must be stated and justified, not left implicit. A good report also lists limits: what was not done (landing page not opened, no DNS history) is information, not a gap to hide.",
+        "example": {
+          "title": {
+            "it": "Nota di triage (sintetica)",
+            "en": "Triage case note (synthetic)"
+          },
+          "code": "Caso      : IR-2026-0312        Analista : ruolo L1        UTC: 2026-03-12T09:41Z\nEvidenza  : sha256 3f4c…e91a   (sospetto.eml, 18.442 byte, conservato in sola lettura)\nOSSERVATO : dmarc=fail header.from=riva.example   (authserv-id mx.provider.example, affidabile)\nDERIVATO  : host del link hxxps://riva-login[.]example ≠ testo visibile \"riva.example\"\nIPOTESI   : raccolta di credenziali — confidenza MEDIA; pagina di destinazione NON aperta\nLIMITI    : nessuna cronologia DNS; allegato non esaminato oltre i magic bytes\nAZIONE    : blocco del dominio sul gateway; purge di 14 copie; utente informato",
+          "note": {
+            "it": "Ogni riga risponde a una domanda diversa: che cosa è provato, che cosa ne deduco, che cosa suppongo, che cosa manca, che cosa ho fatto. È lo stesso modello usato dal report di BiteRadar.",
+            "en": "Each line answers a different question: what is proven, what I infer, what I assume, what is missing, what I did. It is the same model used by BiteRadar’s report."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (DFIR): conserva l’originale in sola lettura, lavora su una copia con hash noto e registra gli strumenti e le versioni usati. Segui le linee guida RFC 3227 sull’ordine di volatilità: nel caso email la prima cosa da salvare è il messaggio originale.",
+          "en": "Technical note (DFIR): keep the original read-only, work on a copy with a known hash and record the tools and versions used. Follow RFC 3227 on the order of volatility: for email the first thing to preserve is the original message."
+        }
       }
     ],
     "myths": [
@@ -1059,27 +1706,55 @@
           "it": "Le policy DNS cambiano nel tempo: un dominio può aver irrigidito DMARC proprio dopo un incidente di spoofing.",
           "en": "DNS policies evolve over time: an organization may have tightened DMARC precisely after a spoofing incident."
         }
+      },
+      {
+        "myth": {
+          "it": "“Più indicatori inserisco nel report, migliore è l’analisi.”",
+          "en": "“The more indicators I put in the report, the better the analysis.”"
+        },
+        "reality": {
+          "it": "Un elenco di hash e IP invecchia in giorni. Un buon report seleziona pochi indicatori ad alto valore (dominio, percorso di consegna, tecnica) e dichiara che cosa non è stato verificato.",
+          "en": "A list of hashes and IPs ages in days. A good report selects few high-value indicators (domain, delivery path, technique) and states what was not verified."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Copia gli indicatori dalla scheda IOC / DNS in formato defanged prima di incollarli nei ticket.",
         "Usa la consultazione DNS-over-HTTPS solo come contesto attuale, non come prova retroattiva.",
-        "Verifica l’oscuramento automatico di PII e token nell’anteprima modificabile prima di esportare il report."
+        "Verifica l’oscuramento automatico di PII e token nell’anteprima modificabile prima di esportare il report.",
+        "Etichetta ogni conclusione come osservata, derivata o ipotesi e dichiara la confidenza.",
+        "Scrivi nel report anche che cosa non hai verificato e perché."
       ],
       "en": [
         "Copy indicators from the IOC / DNS tab in defanged format before pasting into tickets.",
         "Treat live DNS-over-HTTPS queries strictly as current state, never as historical delivery proof.",
-        "Review automatic PII and token redaction in the editable report preview before exporting."
+        "Review automatic PII and token redaction in the editable report preview before exporting.",
+        "Label every conclusion as observed, derived or hypothesis and state your confidence.",
+        "Write in the report also what you did not verify and why."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "NIST SP 800-61 Rev. 3",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      },
+      {
+        "label": "RFC 3227 · Guidelines for Evidence Collection and Archiving",
+        "url": "https://www.rfc-editor.org/rfc/rfc3227"
+      },
+      {
+        "label": "MITRE ATT&CK · T1566 Phishing",
+        "url": "https://attack.mitre.org/techniques/T1566/"
+      }
+    ]
   },
   {
     "slug": "attachment-and-container-analysis",
     "level": "advanced",
     "readingTime": {
-      "it": "7 min",
-      "en": "7 min"
+      "it": "10 min",
+      "en": "10 min"
     },
     "audience": {
       "it": "Malware Triage & DFIR · Magic bytes, PDF attivi, OOXML e HTML smuggling",
@@ -1108,6 +1783,27 @@
         "def": {
           "it": "Tecnica che ricostruisce un payload binario localmente nel browser tramite Blob/atob JavaScript dentro un allegato .html/.svg.",
           "en": "Technique assembling binary payloads offline in the browser via Blob/atob JavaScript inside an .html/.svg attachment."
+        }
+      },
+      {
+        "term": "Mark-of-the-Web (MOTW)",
+        "def": {
+          "it": "Marcatore che Windows aggiunge ai file scaricati o ricevuti da Internet. Attiva avvisi e blocchi (per esempio sulle macro). Alcuni contenitori hanno permesso di perderlo: MITRE lo cataloga come T1553.005.",
+          "en": "A marker Windows adds to files downloaded or received from the Internet. It triggers warnings and blocks (for example on macros). Some containers allowed it to be lost: MITRE catalogues this as T1553.005."
+        }
+      },
+      {
+        "term": "OLE2 / Compound File",
+        "def": {
+          "it": "Formato binario dei vecchi documenti Office (.doc, .xls) e dei file .msg. Contiene stream interni (anche macro VBA) e si riconosce dalla firma D0 CF 11 E0.",
+          "en": "Binary format of legacy Office documents (.doc, .xls) and .msg files. It holds internal streams (including VBA macros) and is recognised by the D0 CF 11 E0 signature."
+        }
+      },
+      {
+        "term": "Polyglot",
+        "def": {
+          "it": "File valido in più formati contemporaneamente (per esempio ZIP e PDF). Può superare un filtro che controlla un solo formato e ricevere un trattamento diverso dall’applicazione che lo apre.",
+          "en": "A file valid in several formats at once (for example ZIP and PDF). It can pass a filter that checks only one format and be handled differently by the application that opens it."
         }
       }
     ],
@@ -1147,6 +1843,29 @@
           "it": "Nota tecnica (MITRE T1027.006): ricerca stringhe statiche come URL.createObjectURL, atob(, navigator.msSaveOrOpenBlob o tag <script> all’interno di allegati MIME text/html e image/svg+xml mantenendo sempre l’esecuzione rigorosamente disabilitata.",
           "en": "Technical note (MITRE T1027.006): hunt statically for URL.createObjectURL, atob(, or embedded <script> tags inside text/html and image/svg+xml attachments while keeping script execution strictly disabled."
         }
+      },
+      {
+        "heading": {
+          "it": "4. Leggere i magic bytes e la struttura di un contenitore",
+          "en": "4. Reading magic bytes and container structure"
+        },
+        "it": "L’estensione e il Content-Type sono dichiarazioni del mittente; i primi byte del file sono ciò che il file è davvero. Confrontare i due svela i travestimenti più comuni. Un file chiamato fattura.pdf che inizia con MZ è un eseguibile; un .docx è un archivio ZIP che contiene [Content_Types].xml e, se è abilitato alle macro, word/vbaProject.bin. Un’ISO si riconosce dalla stringa CD001 all’offset 0x8001 e ha storicamente permesso di aggirare il Mark-of-the-Web sui file al suo interno. Da quando Microsoft blocca di default le macro nei file con Mark-of-the-Web, gli attaccanti hanno spostato l’attenzione su contenitori (ISO, LNK, OneNote, HTML smuggling) che consegnano il carico senza macro.",
+        "en": "The extension and Content-Type are the sender’s claims; the first bytes of the file are what it really is. Comparing the two exposes the most common disguises. A file named invoice.pdf that starts with MZ is an executable; a .docx is a ZIP archive holding [Content_Types].xml and, if macro-enabled, word/vbaProject.bin. An ISO is recognised by the string CD001 at offset 0x8001 and has historically allowed Mark-of-the-Web to be bypassed for the files inside. Since Microsoft blocks macros by default in Mark-of-the-Web files, attackers have shifted to containers (ISO, LNK, OneNote, HTML smuggling) that deliver the payload without macros.",
+        "example": {
+          "title": {
+            "it": "Firme di file e che cosa verificare",
+            "en": "File signatures and what to check"
+          },
+          "code": "Byte iniziali            Tipo               Che cosa cercare\n25 50 44 46 2D           PDF (%PDF-)        /OpenAction /Launch /JavaScript /EmbeddedFile\n50 4B 03 04              ZIP / OOXML / JAR  [Content_Types].xml; word/vbaProject.bin = macro\nD0 CF 11 E0 A1 B1 1A E1  OLE2 (.doc .xls .msg)  stream VBA; oggetti incorporati\n4D 5A                    PE (MZ)            eseguibile Windows travestito\n4C 00 00 00 01 14 02 00  LNK (collegamento) comando in cmd/powershell nel target\n\"CD001\" a 0x8001         ISO 9660           contenuto montato come unità; verificare MOTW\n\nfattura.pdf  →  4D 5A ...   = eseguibile con estensione falsa",
+          "note": {
+            "it": "La firma binaria prevale sull’estensione. BiteRadar legge questi byte e i marcatori strutturali in locale e non esegue né apre nulla: la regola attachment.flags li riporta con i limiti dichiarati.",
+            "en": "The binary signature wins over the extension. BiteRadar reads these bytes and structural markers locally and executes or opens nothing: the attachment.flags rule reports them with declared limits."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (Malware Triage): calcola SHA-256 e confrontalo con intelligence pubblica senza caricare il file. Per HTML smuggling cerca Blob, atob e createObjectURL (T1027.006); per i contenitori controlla se il Mark-of-the-Web si propaga ai file estratti (T1553.005).",
+          "en": "Technical note (Malware Triage): compute SHA-256 and compare it with public intelligence without uploading the file. For HTML smuggling look for Blob, atob and createObjectURL (T1027.006); for containers check whether Mark-of-the-Web propagates to extracted files (T1553.005)."
+        }
       }
     ],
     "myths": [
@@ -1159,27 +1878,55 @@
           "it": "Archivi cifrati con password scritta nel testo dell’email, HTML smuggling e nuovi file .lnk/.pdf vengono spesso confezionati apposta per evitare le firme AV al momento della consegna.",
           "en": "Password-protected archives (password printed in the email body), HTML smuggling and freshly built .lnk/.pdf lures regularly evade static AV signatures at delivery."
         }
+      },
+      {
+        "myth": {
+          "it": "“Uno ZIP protetto da password è più sicuro.”",
+          "en": "“A password-protected ZIP is more secure.”"
+        },
+        "reality": {
+          "it": "La password impedisce al gateway di ispezionare il contenuto: è una tecnica di evasione, non di protezione. Una password scritta nello stesso messaggio è un segnale forte, perché serve solo a eludere la scansione.",
+          "en": "The password stops the gateway from inspecting the content: it is an evasion technique, not protection. A password written in the same message is a strong signal, because it exists only to defeat scanning."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Verifica magic bytes, dimensione reale ed eventuali flag PDF/macro prima di estrarre qualunque file.",
         "Tratta con massima cautela allegati .html, .svg, .iso, .lnk, .one o ZIP protetti da password.",
-        "Calcola ed esporta l’hash SHA-256 in modalità locale per verificare la reputazione senza caricare documenti riservati."
+        "Calcola ed esporta l’hash SHA-256 in modalità locale per verificare la reputazione senza caricare documenti riservati.",
+        "Confronta sempre estensione dichiarata, Content-Type e firma binaria: una discordanza è già un indizio.",
+        "Tratta una password nel corpo del messaggio per aprire un archivio come segnale di evasione."
       ],
       "en": [
         "Inspect magic bytes, actual file type and PDF/macro structural flags before extracting any attachment.",
         "Treat .html, .svg, .iso, .lnk, .one and password-protected ZIP attachments as high-risk containers.",
-        "Compute the local SHA-256 digest to check threat intelligence without uploading confidential documents."
+        "Compute the local SHA-256 digest to check threat intelligence without uploading confidential documents.",
+        "Always compare the declared extension, Content-Type and binary signature: a mismatch is already a clue.",
+        "Treat a password in the message body for opening an archive as an evasion signal."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1566.001 Spearphishing Attachment",
+        "url": "https://attack.mitre.org/techniques/T1566/001/"
+      },
+      {
+        "label": "MITRE ATT&CK · T1027.006 HTML Smuggling",
+        "url": "https://attack.mitre.org/techniques/T1027/006/"
+      },
+      {
+        "label": "MITRE ATT&CK · T1553.005 Mark-of-the-Web Bypass",
+        "url": "https://attack.mitre.org/techniques/T1553/005/"
+      }
+    ]
   },
   {
     "slug": "infrastructure-and-detection",
     "level": "advanced",
     "readingTime": {
-      "it": "7 min",
-      "en": "7 min"
+      "it": "10 min",
+      "en": "10 min"
     },
     "audience": {
       "it": "Detection Engineering & Architect · BIMI, MTA-STS, telemetria DMARC e regole SOC",
@@ -1208,6 +1955,20 @@
         "def": {
           "it": "Standard che impone cifratura TLS autenticata tra server SMTP prevenendo attacchi di downgrade lungo il transito.",
           "en": "Standard enforcing authenticated TLS transport between SMTP servers to defeat passive downgrade attacks."
+        }
+      },
+      {
+        "term": "Null MX (RFC 7505)",
+        "def": {
+          "it": "Record MX “0 .” che dichiara che un dominio non accetta posta. Per i domini parcheggiati o che non inviano posta si abbina a SPF “-all” e DMARC p=reject per impedirne l’uso come mittente falso.",
+          "en": "An MX record “0 .” declaring that a domain accepts no mail. For parked or non-sending domains it pairs with SPF “-all” and DMARC p=reject to prevent use as a forged sender."
+        }
+      },
+      {
+        "term": "Subdomain takeover",
+        "def": {
+          "it": "Un record DNS (spesso CNAME) punta a un servizio esterno non più attivo: chi riesce a registrare quel servizio controlla il sottodominio e può inviare o ospitare contenuto con un nome fidato.",
+          "en": "A DNS record (often a CNAME) points to an external service that is no longer active: whoever can claim that service controls the subdomain and can send or host content under a trusted name."
         }
       }
     ],
@@ -1259,6 +2020,29 @@
           "it": "Nota tecnica (Detection Engineering): body.hidden legge solo lo stile in linea (non i fogli di stile né il contrasto colore) e ignora i riempitivi invisibili sotto 40 caratteri; trace.messageid è sempre a bassa severità e si spegne con List-Id o quando il Message-ID coincide con il dominio del Return-Path. Entrambe vanno correlate, mai usate da sole come criterio di blocco.",
           "en": "Technical note (Detection Engineering): body.hidden reads inline styles only (not stylesheets or colour contrast) and ignores invisible padding under 40 characters; trace.messageid is always low severity and is suppressed by List-Id or when the Message-ID matches the Return-Path domain. Correlate both; never use either alone as a blocking criterion."
         }
+      },
+      {
+        "heading": {
+          "it": "5. Runbook DMARC e una regola di detection documentata",
+          "en": "5. A DMARC runbook and a documented detection rule"
+        },
+        "it": "Un rollout DMARC riuscito è un progetto di inventario, non un singolo record DNS. Si parte con p=none e un indirizzo rua per ricevere i report aggregati; si identificano tutti i servizi che inviano a nome del dominio (marketing, CRM, ticketing, applicazioni) e si configurano per allineare SPF o DKIM; poi si sale a quarantine con pct crescente e infine a reject. I domini non usati per la posta vanno bloccati subito, perché sono i preferiti dagli spoofer. Sul lato detection, una regola utile combina più condizioni anziché una parola chiave: l’esempio sotto correla nome visualizzato interno, dominio esterno, assenza di List-Id e un segnale di rete, con un arricchimento che alza la severità.",
+        "en": "A successful DMARC rollout is an inventory project, not a single DNS record. Start with p=none and a rua address to receive aggregate reports; identify every service that sends on the domain’s behalf (marketing, CRM, ticketing, applications) and configure them to align SPF or DKIM; then move to quarantine with a rising pct and finally to reject. Domains not used for mail should be locked down at once, since they are spoofers’ favourites. On the detection side, a useful rule combines several conditions rather than a keyword: the example below correlates an internal display name, an external domain, no List-Id and a network signal, with an enrichment that raises severity.",
+        "example": {
+          "title": {
+            "it": "Record DNS di rollout e regola di detection",
+            "en": "Rollout DNS records and a detection rule"
+          },
+          "code": "; Dominio che invia posta: fase di osservazione, poi rafforzamento\n_dmarc.example.org.   3600 IN TXT \"v=DMARC1; p=none; rua=mailto:dmarc-rua@example.org; pct=100; adkim=r; aspf=r\"\n;  settimane 0-4 : p=none, censire i mittenti dai report\n;  poi           : p=quarantine; pct=10 → 50 → 100\n;  infine        : p=reject\n\n; Dominio parcheggiato: non invia e non riceve posta\nparked.example.     3600 IN MX  0 .                      ; null MX (RFC 7505)\nparked.example.     3600 IN TXT \"v=spf1 -all\"\n_dmarc.parked.example. 3600 IN TXT \"v=DMARC1; p=reject\"\n\n# Regola di detection (pseudocodice)\nSE  display_name CORRISPONDE a dirigente_interno\nE   organizzazione(header.from) NON IN domini_interni\nE   List-Id ASSENTE\nE   (organizzazione(reply-to) ≠ organizzazione(from)  O  dmarc ≠ pass)\n→   gravità MEDIA ; se età_dominio < 30 giorni → ALTA",
+          "note": {
+            "it": "La regola evita il rumore perché richiede più indizi insieme. La soglia dei 30 giorni è una scelta operativa da tarare sui propri dati.",
+            "en": "The rule avoids noise because it requires several clues together. The 30-day threshold is an operational choice to tune against your own data."
+          }
+        },
+        "pro": {
+          "it": "Nota tecnica (Detection Engineering): misura precisione e richiamo della regola su un campione etichettato e registra i falsi positivi (per esempio helpdesk che citano l’indirizzo del richiedente). Una regola senza misure non è pronta per la produzione.",
+          "en": "Technical note (Detection Engineering): measure the rule’s precision and recall on a labelled sample and record false positives (for example helpdesks quoting the requester’s address). A rule without measurements is not production-ready."
+        }
       }
     ],
     "myths": [
@@ -1271,19 +2055,47 @@
           "it": "L’assenza del logo su un’email falsa raramente ferma chi è sotto pressione di urgenza; inoltre alcuni client non mostrano BIMI oppure un attaccante compromette un partner fidato privo di BIMI.",
           "en": "Users under urgency pressure rarely notice the absence of a brand badge, and not all mail clients render BIMI or cover compromised partner domains."
         }
+      },
+      {
+        "myth": {
+          "it": "“Con DMARC p=none sono già protetto.”",
+          "en": "“With DMARC p=none I am already protected.”"
+        },
+        "reality": {
+          "it": "p=none è la modalità di osservazione: raccoglie i report ma non blocca nulla. La protezione contro lo spoofing del tuo dominio arriva con quarantine e reject, dopo aver censito tutti i mittenti legittimi.",
+          "en": "p=none is monitoring mode: it collects reports but blocks nothing. Protection against spoofing of your domain arrives with quarantine and reject, after all legitimate senders have been inventoried."
+        }
       }
     ],
     "checklist": {
       "it": [
         "Verifica che tutti i domini (anche quelli parcheggiati non usati per inviare) abbiano SPF -all e DMARC p=reject.",
         "Pubblica policy MTA-STS e TLS-RPT per garantire cifratura autenticata nel transito SMTP.",
-        "Costruisci regole di correlazione multi-segnale anziché affidarti a singole parole chiave nel testo."
+        "Costruisci regole di correlazione multi-segnale anziché affidarti a singole parole chiave nel testo.",
+        "Fai l’inventario dei mittenti dai report rua prima di passare da p=none a quarantine.",
+        "Misura i falsi positivi di ogni regola di detection su un campione etichettato."
       ],
       "en": [
         "Ensure all owned domains—including parked non-sending domains—publish SPF -all and DMARC p=reject.",
         "Deploy MTA-STS and TLS-RPT policies to enforce authenticated TLS on SMTP transport.",
-        "Build multi-signal SOC correlations rather than alerting on isolated body keywords."
+        "Build multi-signal SOC correlations rather than alerting on isolated body keywords.",
+        "Inventory senders from rua reports before moving from p=none to quarantine.",
+        "Measure false positives of every detection rule on a labelled sample."
       ]
-    }
+    },
+    "references": [
+      {
+        "label": "RFC 7489 · DMARC",
+        "url": "https://www.rfc-editor.org/rfc/rfc7489"
+      },
+      {
+        "label": "RFC 7505 · A “Null MX” No Service Resource Record",
+        "url": "https://www.rfc-editor.org/rfc/rfc7505"
+      },
+      {
+        "label": "RFC 8461 · SMTP MTA Strict Transport Security",
+        "url": "https://www.rfc-editor.org/rfc/rfc8461"
+      }
+    ]
   }
 ]
