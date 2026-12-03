@@ -71,7 +71,10 @@ it('sends only the selected domain to the resolver and filters DNS replies', asy
     })
   });
   vi.stubGlobal('fetch', request);
-  expect(await lookupDomain('riva.example', new AbortController().signal)).toContain('DMARC');
+  expect(await lookupDomain('riva.example', new AbortController().signal)).toMatchObject([
+    { kind: 'SPF', values: ['v=spf1 -all'] },
+    { kind: 'DMARC', values: ['v=DMARC1; p=reject'] }
+  ]);
   expect(request.mock.calls.map((x) => x[0])).toEqual([
     'https://cloudflare-dns.com/dns-query?name=riva.example&type=TXT',
     'https://cloudflare-dns.com/dns-query?name=_dmarc.riva.example&type=TXT'
@@ -97,11 +100,12 @@ it('parses DKIM selectors and queries MX/MTA-STS/BIMI/DKIM posture via DoH', asy
   });
   vi.stubGlobal('fetch', request);
   const res = await lookupSecurityPosture('riva.example', new AbortController().signal, sel);
-  expect(res).toContain('MX · 10 mx.riva.example.');
-  expect(res).toContain('MTA-STS · "v=STSv1; id=2026"');
-  expect(res).toContain('BIMI · "v=BIMI1');
-  expect(res).toContain('DKIM Key · s1._domainkey.riva.example: present');
-
+  expect(res).toMatchObject([
+    { kind: 'MX', values: ['10 mx.riva.example.'] },
+    { kind: 'MTA-STS', values: ['v=STSv1; id=2026'] },
+    { kind: 'BIMI', values: ['v=BIMI1; l=https://riva.example/logo.svg'] },
+    { kind: 'DKIM', name: 's1._domainkey.riva.example', values: ['p=…'] }
+  ]);
   vi.stubGlobal(
     'fetch',
     vi.fn().mockResolvedValue({
@@ -110,5 +114,17 @@ it('parses DKIM selectors and queries MX/MTA-STS/BIMI/DKIM posture via DoH', asy
     })
   );
   const revoked = await lookupSecurityPosture('riva.example', new AbortController().signal, sel);
-  expect(revoked).toContain('REVOKED (empty p=)');
+  expect(revoked.at(-1)).toMatchObject({ kind: 'DKIM', values: ['p='] });
+});
+
+it('keeps independent DNS observations when one query fails and distinguishes a missing name', async () => {
+  const request = vi
+    .fn()
+    .mockRejectedValueOnce(Error('network'))
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ Status: 3 }) })
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ Status: 0 }) });
+  vi.stubGlobal('fetch', request);
+  const rows = await lookupSecurityPosture('riva.example', new AbortController().signal);
+  expect(rows.map((r) => r.status)).toEqual(['unavailable', 'nxdomain', 'empty']);
+  expect(rows.every((r) => Number.isFinite(Date.parse(r.observedAt)))).toBe(true);
 });

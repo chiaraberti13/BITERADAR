@@ -3,7 +3,8 @@ import DOMPurify from 'dompurify';
 import { outcomes, type AnalysisResult, type Language } from '../types';
 import { defang, ips } from '../lib/indicators';
 import { uiMessages } from '../i18n';
-import { extractDkimSelector, lookupDomain, lookupSecurityPosture } from '../lib/dns';
+import { DnsObservations } from './DnsObservations';
+import { type DnsObservation, extractDkimSelector, lookupDomain, lookupSecurityPosture } from '../lib/dns';
 import { domainOf } from '../lib/trustModel';
 import { ruleGuideSlug } from '../rules';
 import { Glossary } from './Glossary';
@@ -22,12 +23,12 @@ export function Results({
   const [tab, setTab] = useState('evidence'),
     [html, setHtml] = useState(false),
     [dns, setDns] = useState<
-      { status: 'idle' | 'loading' | 'error' | 'timeout' } | { status: 'success'; records: string }
+      { status: 'idle' | 'loading' | 'error' | 'timeout' } | { status: 'success'; records: DnsObservation[] }
     >({
       status: 'idle'
     }),
     [posture, setPosture] = useState<
-      { status: 'idle' | 'loading' | 'error' | 'timeout' } | { status: 'success'; records: string }
+      { status: 'idle' | 'loading' | 'error' | 'timeout' } | { status: 'success'; records: DnsObservation[] }
     >({
       status: 'idle'
     }),
@@ -103,7 +104,12 @@ export function Results({
             [c.hasHtmlBody, t('Corpo HTML', 'HTML body')],
             [c.attachmentsAnalyzed, t('Metadati allegati', 'Attachment metadata')],
             [!!c.extractedLinks, 'URL · ' + c.extractedLinks],
-            [dns.status === 'success' || posture.status === 'success', t('Consultazione DNS', 'DNS lookup')]
+            [
+              [dns, posture].some(
+                (check) => check.status === 'success' && check.records.some((row) => row.status !== 'unavailable')
+              ),
+              t('Consultazione DNS', 'DNS lookup')
+            ]
           ].map(([ok, label]) => (
             <li key={String(label)}>
               {ok ? '✔' : '—'} {label}
@@ -378,9 +384,17 @@ export function Results({
               {t('Verifica MX · MTA-STS · BIMI · DKIM', 'Check MX · MTA-STS · BIMI · DKIM')}
             </button>
           </div>
-          <pre role="status">{dns.status === 'success' ? dns.records : dnsMessages[dns.status]}</pre>
+          <div role="status">
+            {dns.status === 'success' ? <DnsObservations rows={dns.records} lang={lang} /> : dnsMessages[dns.status]}
+          </div>
           {posture.status !== 'idle' && (
-            <pre>{posture.status === 'success' ? posture.records : dnsMessages[posture.status]}</pre>
+            <div role="status">
+              {posture.status === 'success' ? (
+                <DnsObservations rows={posture.records} lang={lang} />
+              ) : (
+                dnsMessages[posture.status]
+              )}
+            </div>
           )}
         </section>
       )}

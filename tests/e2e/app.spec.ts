@@ -228,3 +228,22 @@ test('game feedback updates an existing status and advancing focuses the next he
   await expect(status).toHaveText('Risposta registrata.');
   await expect(card.getByRole('heading', { name: /Risposta motivata/ })).toHaveCount(0);
 });
+
+test('DNS evidence distinguishes a missing name from a failed lookup and retains the query time', async ({ page }) => {
+  await page.route('https://cloudflare-dns.com/dns-query?**', (route) => {
+    const name = new URL(route.request().url()).searchParams.get('name') ?? '';
+    return name.startsWith('_dmarc.')
+      ? route.fulfill({ contentType: 'application/dns-json', body: JSON.stringify({ Status: 3 }) })
+      : route.abort();
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
+  await page.getByRole('button', { name: 'IOC / DNS' }).click();
+  await page.getByRole('button', { name: /Consulta DNS per/ }).click();
+  await expect(page.getByText(/Il nome interrogato non esiste/)).toBeVisible();
+  await expect(page.getByText(/Consultazione non riuscita/)).toBeVisible();
+  const stamp = await page.locator('time').last().getAttribute('datetime');
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await expect(page.getByText(/Queried name does not exist/)).toBeVisible();
+  await expect(page.locator('time').last()).toHaveAttribute('datetime', stamp!);
+});

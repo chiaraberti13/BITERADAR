@@ -20,21 +20,49 @@ async function dohQuery(name: string, type: 'TXT' | 'MX', signal: AbortSignal) {
   if (!response.ok) throw Error('dns');
   const data = (await response.json()) as { Status: number; Answer?: { type: number; data: string }[] };
   if (![0, 3].includes(data.Status)) throw Error('dns');
-  return data.Answer ?? [];
+  return data;
+}
+
+type DnsRecordKind = 'SPF' | 'DMARC' | 'MX' | 'MTA-STS' | 'BIMI' | 'DKIM';
+export interface DnsObservation {
+  kind: DnsRecordKind;
+  name: string;
+  status: 'found' | 'empty' | 'nxdomain' | 'unavailable';
+  values: string[];
+  observedAt: string;
+}
+
+async function observe(kind: DnsRecordKind, name: string, signal: AbortSignal): Promise<DnsObservation> {
+  const values: string[] = [];
+  let status: DnsObservation['status'];
+  try {
+    const isMx = kind === 'MX';
+    const response = await dohQuery(name, isMx ? 'MX' : 'TXT', signal);
+    const patterns = {
+      SPF: /^v=spf1(?:\s|$)/i,
+      DMARC: /^v=DMARC1(?:\s*;|$)/,
+      'MTA-STS': /^v=STSv1(?:\s*;|$)/,
+      BIMI: /^v=BIMI1(?:\s*;|$)/
+    };
+    for (const answer of response.Answer ?? []) {
+      if (answer.type !== (isMx ? 15 : 16) || response.Status !== 0) continue;
+      const value = isMx ? answer.data : answer.data.replace(/"\s*"/g, '').replace(/^"|"$/g, '');
+      if (kind === 'DKIM') {
+        const key = /(?:^|;)\s*p\s*=([^;]*)/.exec(value);
+        if (key) values.push(key[1].trim() ? 'p=…' : 'p=');
+      } else if (kind === 'MX' || patterns[kind].test(value)) values.push(value);
+    }
+    status = response.Status === 3 ? 'nxdomain' : values.length ? 'found' : 'empty';
+  } catch (error) {
+    if (signal.aborted) throw error;
+    status = 'unavailable';
+  }
+  return { kind, name, status, values, observedAt: new Date().toISOString() };
 }
 
 export async function lookupDomain(domain: string, signal: AbortSignal) {
   if (domain.length > 253 || !VALID_DOMAIN.test(domain)) throw Error('domain');
-  const records = [];
-  for (const [label, name, filter] of [
-    ['SPF', domain, /^"?v=spf1\b/i],
-    ['DMARC', '_dmarc.' + domain, /^"?v=DMARC1\b/i]
-  ] as const) {
-    const answer = await dohQuery(name, 'TXT', signal);
-    const matches = answer.filter((a) => a.type === 16 && filter.test(a.data));
-    records.push(label + ' · ' + (matches.map((x) => x.data).join('\n') || '—'));
-  }
-  return records.join('\n');
+  return Promise.all([observe('SPF', domain, signal), observe('DMARC', '_dmarc.' + domain, signal)]);
 }
 
 export function extractDkimSelector(
@@ -54,34 +82,19 @@ export async function lookupSecurityPosture(
   dkim?: { selector: string; domain: string } | null
 ) {
   if (domain.length > 253 || !VALID_DOMAIN.test(domain)) throw Error('domain');
-  const dkimHost = dkim ? `${dkim.selector}._domainkey.${dkim.domain}` : '';
-  const [mxAns, stsAns, bimiAns, dkimAns] = await Promise.all([
-    dohQuery(domain, 'MX', signal),
-    dohQuery('_mta-sts.' + domain, 'TXT', signal),
-    dohQuery('default._bimi.' + domain, 'TXT', signal),
-    dkimHost ? dohQuery(dkimHost, 'TXT', signal) : Promise.resolve(null)
-  ]);
-
-  const mx = mxAns.filter((a) => a.type === 15).map((a) => a.data);
-  const sts = stsAns.filter((a) => a.type === 16 && /^"?v=STSv1\b/i.test(a.data)).map((a) => a.data);
-  const bimi = bimiAns.filter((a) => a.type === 16 && /^"?v=BIMI1\b/i.test(a.data)).map((a) => a.data);
-
-  const lines = [
-    'MX · ' + (mx.join(', ') || '—'),
-    'MTA-STS · ' + (sts.join('\n') || '—'),
-    'BIMI · ' + (bimi.join('\n') || '—')
+  const queries = [
+    observe('MX', domain, signal),
+    observe('MTA-STS', '_mta-sts.' + domain, signal),
+    observe('BIMI', 'default._bimi.' + domain, signal)
   ];
-
-  if (dkimAns && dkimHost) {
-    const keyRec = dkimAns
-      .filter((a) => a.type === 16 && /p=/i.test(a.data))
-      .map((a) => {
-        const clean = a.data.replace(/"\s*"/g, '').replace(/^"|"$/g, '');
-        if (/p=\s*(?:;|$)/i.test(clean)) return `${dkimHost}: REVOKED (empty p=)`;
-        return `${dkimHost}: present (${clean.length} chars)`;
-      });
-    lines.push('DKIM Key · ' + (keyRec.join('\n') || `${dkimHost}: —`));
+  if (dkim) {
+    const host = dkim.selector + '._domainkey.' + dkim.domain;
+    if (
+      host.length <= 253 &&
+      VALID_DOMAIN.test(dkim.domain) &&
+      dkim.selector.split('.').every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))
+    )
+      queries.push(observe('DKIM', host, signal));
   }
-
-  return lines.join('\n');
+  return Promise.all(queries);
 }
