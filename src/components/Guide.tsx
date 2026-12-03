@@ -98,8 +98,38 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           <p className="lead">{selected.goal[lang]}</p>
         </header>
 
+        <nav className="guide-toc" aria-label={it ? 'In questa pagina' : 'On this page'}>
+          <span className="guide-toc-title">{it ? 'In questa pagina' : 'On this page'}</span>
+          {[
+            selected.keyTerms && selected.keyTerms.length > 0
+              ? ['g-terms', it ? 'Concetti chiave' : 'Key concepts']
+              : null,
+            ['g-steps', it ? 'Passo per passo' : 'Step by step'],
+            practice ? ['g-practice', it ? 'Mettiti alla prova' : 'Try it'] : null,
+            selected.myths && selected.myths.length > 0 ? ['g-myths', it ? 'Falsi miti' : 'Myths'] : null,
+            ['g-checklist', it ? 'Checklist e fonti' : 'Checklist & sources']
+          ].map((entry) =>
+            entry ? (
+              <button
+                key={entry[0]}
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById(entry[0]);
+                  if (!el) return;
+                  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+                  el.querySelector<HTMLElement>('h2')?.setAttribute('tabindex', '-1');
+                  el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+                }}
+              >
+                {entry[1]}
+              </button>
+            ) : null
+          )}
+        </nav>
+
         {selected.keyTerms && selected.keyTerms.length > 0 && (
-          <section className="card" aria-labelledby="key-terms-heading">
+          <section className="card" id="g-terms" aria-labelledby="key-terms-heading">
             <h2 id="key-terms-heading">{it ? 'Concetti chiave' : 'Key concepts'}</h2>
             <dl className="guide-terms">
               {selected.keyTerms.map((item) => (
@@ -112,7 +142,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           </section>
         )}
 
-        <section className="card">
+        <section className="card" id="g-steps">
           <h2>{it ? 'Passo per passo' : 'Step by step'}</h2>
           <ol className="steps steps-stack">
             {selected.sections.map((section, i) => (
@@ -140,7 +170,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
         </section>
 
         {practice && (
-          <section className="card" aria-labelledby="guide-practice-heading">
+          <section className="card" id="g-practice" aria-labelledby="guide-practice-heading">
             <h2 id="guide-practice-heading">{guidePractice.labels.title[lang]}</h2>
             <p>{practice.scenario[lang]}</p>
             {practice.evidence && (
@@ -191,7 +221,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
         )}
 
         {selected.myths && selected.myths.length > 0 && (
-          <section className="card" aria-labelledby="myths-heading">
+          <section className="card" id="g-myths" aria-labelledby="myths-heading">
             <h2 id="myths-heading">{it ? 'Errori comuni e falsi miti' : 'Common myths vs reality'}</h2>
             <div className="guide-myths">
               {selected.myths.map((m, idx) => (
@@ -204,7 +234,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           </section>
         )}
 
-        <section className="card" aria-labelledby="checklist-heading">
+        <section className="card" id="g-checklist" aria-labelledby="checklist-heading">
           {selected.checklist && selected.checklist[lang].length > 0 && (
             <>
               <h2 id="checklist-heading">{it ? 'Checklist operativa rapida' : 'Quick verification checklist'}</h2>

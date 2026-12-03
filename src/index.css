@@ -2447,3 +2447,147 @@ input[type='checkbox'] {
   align-items: center;
   min-height: 32px;
 }
+
+/* ---- BR-59: in-page navigation, progress, Trainer hierarchy, residual fixes ---- */
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.guide-toc-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.3rem;
+}
+
+.guide-toc button {
+  min-height: 36px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 1100px) {
+  .guide-toc {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 5;
+  }
+}
+
+.guide-article [id^='g-'] {
+  scroll-margin-top: 4.5rem;
+}
+
+.game-progress {
+  height: 6px;
+  margin: 0.4rem 0 0.8rem;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.game-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-progress span {
+    transition: none;
+  }
+}
+
+main {
+  counter-reset: tstep;
+}
+
+.trainer-step > h2 {
+  counter-increment: tstep;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.trainer-step > h2::before {
+  content: counter(tstep);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tap-link {
+  min-height: 44px;
+}
+
+input[type='checkbox'] {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.guide-article pre,
+.guide-article .guide-example {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.guide-article p code,
+.guide-article li code,
+.guide-article dd code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Webmail menu: keep inside the window on narrow screens */
+@container (max-width: 480px) {
+  .mm-menu {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: auto;
+    bottom: 0.75rem;
+    min-width: 0;
+    box-shadow: 0 -8px 28px rgb(0 0 0 / 0.25);
+  }
+
+  .mm-menu button {
+    min-height: 44px;
+  }
+}
+
+/* Minimum readable size for secondary text */
+.step-index,
+.example-summary,
+.shortcut-hint,
+.trainer-id,
+.trainer-meta,
+.guide-toc-title,
+.guide-example figcaption,
+.mm-brand,
+.mm-label-chip,
+.mm-tome,
+.mm-date,
+.game-telemetry dt,
+.game-telemetry code,
+.card > small {
+  font-size: 0.875rem;
+}

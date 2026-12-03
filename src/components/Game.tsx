@@ -384,6 +384,9 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                     : t('Scenario', 'Scenario')}{' '}
                 · {index + 1}/{pool.length}
               </small>
+              <div className="game-progress" aria-hidden="true">
+                <span style={{ width: `${((index + 1) / pool.length) * 100}%` }} />
+              </div>
               <h2 ref={heading} tabIndex={-1}>
                 {s.title[lang]}
               </h2>

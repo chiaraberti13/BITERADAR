@@ -201,3 +201,12 @@ test('Reply explains in plain words when the answer would go to a different doma
   await expect(mock.locator('.mm-coach-reply')).toContainText('ATTENZIONE');
   await expect(mock.locator('.mm-coach-reply')).toContainText('I due domini sono diversi');
 });
+
+test('guide article has an in-page contents nav that moves to the section', async ({ page }) => {
+  await page.goto('/#guide/what-is-phishing');
+  const nav = page.getByRole('navigation', { name: /In questa pagina|On this page/ });
+  await expect(nav).toBeVisible();
+  await nav.getByRole('button', { name: 'Checklist e fonti' }).click();
+  await expect(page.locator('#g-checklist h2').first()).toBeFocused();
+  await expect(page).toHaveURL(/#guide\/what-is-phishing$/);
+});

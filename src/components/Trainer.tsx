@@ -254,7 +254,7 @@ export function Trainer({
         </p>
       </header>
 
-      <section className="card" aria-labelledby="trainer-what">
+      <section className="card trainer-step" aria-labelledby="trainer-what">
         <h2 id="trainer-what">{trainerHelp.purposeTitle[lang]}</h2>
         <p>{trainerHelp.purpose[lang]}</p>
         <h3>{trainerHelp.quickTitle[lang]}</h3>
@@ -287,7 +287,7 @@ export function Trainer({
         </details>
       </section>
 
-      <section className="card">
+      <section className="card trainer-step">
         <h2>{it ? 'Raccolte pronte per settore' : 'Ready-made scenario library'}</h2>
         <p>
           {it
@@ -314,7 +314,7 @@ export function Trainer({
         </div>
       </section>
 
-      <section className="card">
+      <section className="card trainer-step">
         <h2>{it ? 'Editor di scenari e anteprima' : 'Scenario editor & live preview'}</h2>
         {parsedSet ? (
           <div className="trainer-preview" aria-label={it ? 'Anteprima set valido' : 'Valid set preview'}>
