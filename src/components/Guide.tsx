@@ -54,8 +54,8 @@ function PrivacyPage({ it }: { it: boolean }) {
         </p>
         <p>
           {it
-            ? 'Solo il controllo DNS facoltativo comunica il dominio del mittente a Cloudflare DNS, che vede anche il tuo IP. Il controllo esteso può comunicare anche il dominio di firma e il selettore DKIM. Le preferenze di lingua e tema sono locali. La modalità offline conserva solo i file pubblici dell’app. Nessuna telemetria o analytics.'
-            : 'Only the optional DNS check sends the sender domain to Cloudflare DNS, which also sees your IP. The extended check can also send the DKIM signing domain and selector. Language and theme preferences are local. Offline mode caches public app assets only. No telemetry or analytics.'}
+            ? 'Solo il controllo DNS facoltativo comunica il dominio del mittente a Cloudflare DNS, che vede anche il tuo IP. Il controllo esteso può comunicare anche il dominio di firma e il selettore DKIM. La preferenza di lingua è locale. La modalità offline conserva solo i file pubblici dell’app. Nessuna telemetria o analytics.'
+            : 'Only the optional DNS check sends the sender domain to Cloudflare DNS, which also sees your IP. The extended check can also send the DKIM signing domain and selector. The language preference is local. Offline mode caches public app assets only. No telemetry or analytics.'}
         </p>
       </section>
     </>

@@ -9,6 +9,7 @@ test('Spot the Phish explains itself, its clue fields and its answers to a first
   await expect(help).toBeVisible();
   await expect(help.getByText('È un allenamento senza rischi.')).toBeVisible();
   await expect(help.getByText('Campagna awareness')).toBeVisible();
+  await page.locator('summary', { hasText: 'Riepilogo dei dati in tabella' }).click();
   await page.locator('summary', { hasText: 'Che cosa significano questi campi?' }).click();
   await expect(page.getByText(/SPF: il server era autorizzato/)).toBeVisible();
   await page.getByText('Che differenza c’è tra le tre risposte?').click();
@@ -51,6 +52,7 @@ for (const hash of ['#game', '#trainer', '#guide'])
 
 test('the simulated source shows the real header notation, not an invented summary', async ({ page }) => {
   await page.goto('/#game');
+  await page.locator('summary', { hasText: 'Riepilogo dei dati in tabella' }).click();
   await page.getByRole('button', { name: 'Mostra come appare nel sorgente dell’email' }).click();
   const source = page.locator('.game-raw-headers');
   await expect(source).toContainText('Authentication-Results: mx.provider.example;');
@@ -60,6 +62,7 @@ test('the simulated source shows the real header notation, not an invented summa
 
 test('each simulated field says where to see it in a real mail client', async ({ page }) => {
   await page.goto('/#game');
+  await page.locator('summary', { hasText: 'Riepilogo dei dati in tabella' }).click();
   const fields = page.locator('.game-telemetry');
   await expect(fields.getByText(/Passa il mouse sul link/)).toBeVisible();
   await expect(fields.getByText(/Solo nel sorgente: riga «Authentication-Results»/)).toBeVisible();

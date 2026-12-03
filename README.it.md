@@ -78,7 +78,7 @@ src/
 ├─ report/     esportazione con escaping e oscuramento
 ├─ components/ Analyzer, OutcomePanel, CoveragePanel, EvidenceList, SandboxedBody, …
 ├─ i18n/       cataloghi UI tipizzati italiano/inglese
-├─ store.ts    stato in memoria (analisi corrente, punteggio, lingua, tema)
+├─ store.ts    stato in memoria (analisi corrente, punteggio, lingua)
 └─ types.ts    contratti di tipo condivisi
 tests/
 └─ corpus/     corpus sintetico etichettato (mai email reali)

@@ -78,7 +78,7 @@ src/
 ├─ report/     export with escaping and redaction
 ├─ components/ Analyzer, OutcomePanel, CoveragePanel, EvidenceList, SandboxedBody, …
 ├─ i18n/       typed Italian/English UI catalogs
-├─ store.ts    in-memory state (current analysis, score, language, theme)
+├─ store.ts    in-memory state (current analysis, score, language)
 └─ types.ts    shared type contracts
 tests/
 └─ corpus/     labelled synthetic corpus (never real emails)

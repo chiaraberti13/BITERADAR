@@ -46,7 +46,7 @@ const unsafeFrontendSyntax = [
 ];
 
 // Email content must never be persisted. Only src/store.ts may touch localStorage, and
-// only for the versioned, allowlisted UI preferences (language, theme).
+// only for the versioned, allowlisted UI preferences (language).
 const restrictedPersistenceSyntax = [
   {
     selector: "Identifier[name='localStorage']",

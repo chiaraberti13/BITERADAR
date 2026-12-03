@@ -11,8 +11,7 @@ export const it = {
   nav: {
     analyzer: 'Analizzatore',
     game: 'Spot the Phish',
-    language: 'Lingua',
-    theme: 'Tema'
+    language: 'Lingua'
   },
   game: {
     authSummary: 'Riepilogo autenticazione',

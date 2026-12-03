@@ -1,41 +1,11 @@
 @import 'tailwindcss';
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   /* Authoritative obsidian-slate & steel-azure forensics palette.
      Neutrals stay below 5% saturation; semantic risk/warning hues are reserved
      strictly for forensic outcomes and never paired with a reassuring green.
      All foreground/background pairs verified >= 4.5:1 (WCAG AA). */
-  --bg: #0c0f14;
-  --field: #11151d;
-  --panel: #161b25;
-  --deep: #1e2533;
-  --line: #272f3f;
-  --ink: #edf0f5;
-  --muted: #98a2b3;
-  --accent: #60a5fa;
-  --accent-hover: #7bb6fc;
-  --on-accent: #090d14;
-  --gold: #eab308;
-  --risk: #f87171;
-  --warn: #e5a93b;
-  --neutral: #8b95a7;
-
-  --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 400;
-  background: var(--bg);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
   --bg: #f6f7f9;
   --field: #eef1f5;
   --panel: #ffffff;
@@ -50,6 +20,18 @@
   --risk: #b91c1c;
   --warn: #9a4306;
   --neutral: #64748b;
+
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -64,10 +46,6 @@ body {
   margin: 0;
   min-width: 285px;
   overflow-wrap: break-word;
-  letter-spacing: 0.004em;
-}
-
-:root[data-theme='light'] body {
   letter-spacing: 0;
 }
 
@@ -517,8 +495,8 @@ p {
   min-width: 0;
 }
 
-:root[data-theme='light'] .card,
-:root[data-theme='light'] .verdict {
+.card,
+.verdict {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
@@ -1812,6 +1790,7 @@ h4 + ol li {
 /* Interactive mail-client mock (synthetic) */
 .mailmock {
   margin: 0.8rem 0;
+  container-type: inline-size;
 }
 .mm-window {
   border: 1px solid var(--line);
@@ -2080,15 +2059,29 @@ h4 + ol li {
   border-bottom: 1px solid var(--line);
   font-size: 0.82rem;
 }
-@media (max-width: 900px) {
+@container (max-width: 860px) {
+  .mm-app {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+  .mm-folders {
+    display: none;
+  }
+}
+@container (max-width: 600px) {
   .mm-app {
     grid-template-columns: minmax(0, 1fr);
   }
-  .mm-folders,
   .mm-list,
   .mm-search {
     display: none;
   }
+}
+.game-table-wrap {
+  margin: 0.6rem 0;
+}
+.game-table-wrap > summary {
+  cursor: pointer;
+  color: var(--muted);
 }
 
 /* Contextual notes, hints and menus (no numbered markers) */

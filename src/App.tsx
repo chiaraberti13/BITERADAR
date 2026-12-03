@@ -8,7 +8,7 @@ const Trainer = lazy(() => import('./components/Trainer').then((m) => ({ default
 import type { Scenario } from './content/dailyChallenge';
 
 export default function App() {
-  const { language: lang, theme, setTheme, setLanguage } = useStore();
+  const { language: lang, setLanguage } = useStore();
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'analyzer');
   const [analyzerVisited, setAnalyzerVisited] = useState(() => !/^(game|guide|trainer|privacy)(\/|$)/.test(route));
   const [custom, setCustom] = useState<Scenario[]>([]);
@@ -37,8 +37,7 @@ export default function App() {
   }, [menuOpen]);
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dataset.theme = theme;
-  }, [lang, theme]);
+  }, [lang]);
   const it = lang === 'it',
     t = uiMessages(lang);
   const routes = [
@@ -104,12 +103,6 @@ export default function App() {
               aria-label={it ? 'Switch to English' : 'Passa all’italiano'}
             >
               {it ? 'EN' : 'IT'}
-            </button>
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label={theme === 'dark' ? (it ? 'Tema chiaro' : 'Light theme') : it ? 'Tema scuro' : 'Dark theme'}
-            >
-              {theme === 'dark' ? '☼' : '☾'}
             </button>
           </div>
         </div>

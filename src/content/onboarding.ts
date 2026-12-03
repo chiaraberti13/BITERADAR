@@ -22,8 +22,8 @@ export const gameHelp = {
     {
       term: bi('2 · Guarda gli indizi', '2 · Look at the clues'),
       def: bi(
-        'Sotto trovi la tabella con mittente, controlli automatici, link e contesto. Aprila con “Che cosa significano questi campi?” se una sigla non ti è chiara.',
-        'Below is the table with sender, automatic checks, link and context. Open “What do these fields mean?” if an acronym is unclear.'
+        'Sotto trovi una webmail simulata: usala come la tua. Clicca il nome del mittente, passa il mouse sul pulsante, premi «Rispondi», apri «⋮ Altro → Mostra originale». Ogni controllo ti spiega che cosa stai vedendo. Una tabella riassuntiva è nascosta più in basso, per chi la vuole.',
+        'Below is a simulated webmail: use it like your own. Click the sender’s name, hover the button, press “Reply”, open “⋮ More → Show original”. Each control explains what you are looking at. A summary table is tucked away further down, for those who want it.'
       )
     },
     {

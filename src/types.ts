@@ -1,5 +1,4 @@
 export type Language = 'it' | 'en';
-export type Theme = 'dark' | 'light';
 export type Localized = Record<Language, string>;
 export const bi = (it: string, en: string): Localized => ({ it, en });
 export type Outcome = 'strong-risk' | 'suspicious' | 'no-signal' | 'insufficient-data';

@@ -151,6 +151,20 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
         <input type="checkbox" checked={hints} onChange={(e) => setHints(e.target.checked)} />{' '}
         {mailMock.hintsLabel[lang]}
       </label>
+      <div className="mm-detail">
+        <p>
+          <strong>{mailMock.todoTitle[lang]}</strong>
+        </p>
+        <ul className="mm-todo">
+          {parts.map((p) => (
+            <li key={p} className={seen.has(p) ? 'is-done' : ''}>
+              <span aria-hidden="true">{seen.has(p) ? '✓' : '○'}</span> {mailMock.todo[p][lang]}
+              <span className="mm-sr">{seen.has(p) ? t(' (fatto)', ' (done)') : ''}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mm-progress">{mailMock.progress(seen.size, parts.length)[lang]}</p>
+      </div>
       <div className="mm-window" role="group" aria-label={t('Webmail simulata', 'Simulated webmail')}>
         <div className="mm-bar">
           <span className="mm-dots" aria-hidden="true">
@@ -376,20 +390,6 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
           {mailMock.outsideButton[lang]}
         </button>
         {note('context')}
-      </div>
-      <div className="mm-detail">
-        <p>
-          <strong>{mailMock.todoTitle[lang]}</strong>
-        </p>
-        <ul className="mm-todo">
-          {parts.map((p) => (
-            <li key={p} className={seen.has(p) ? 'is-done' : ''}>
-              <span aria-hidden="true">{seen.has(p) ? '✓' : '○'}</span> {mailMock.todo[p][lang]}
-              <span className="mm-sr">{seen.has(p) ? t(' (fatto)', ' (done)') : ''}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mm-progress">{mailMock.progress(seen.size, parts.length)[lang]}</p>
       </div>
     </section>
   );

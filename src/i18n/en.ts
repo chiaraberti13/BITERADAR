@@ -11,8 +11,7 @@ export const en: UiMessages = {
   nav: {
     analyzer: 'Analyzer',
     game: 'Spot the Phish',
-    language: 'Language',
-    theme: 'Theme'
+    language: 'Language'
   },
   game: {
     authSummary: 'Authentication summary',
