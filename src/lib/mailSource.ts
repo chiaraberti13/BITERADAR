@@ -1,5 +1,5 @@
 import type { ScenarioClues } from '../content/dailyChallenge';
-import type { MailContent } from '../content/mailBodies';
+import { DEFAULT_DATE, type MailContent } from '../content/mailBodies';
 
 const domainOf = (value: string) => /@([a-z0-9.-]+)/i.exec(value)?.[1].toLowerCase() ?? '';
 
@@ -38,6 +38,7 @@ export function buildSource(clues: ScenarioClues, content?: MailContent, index =
       .filter(Boolean)
       .join('\n');
   }
+  const date = content.date ?? DEFAULT_DATE;
   const ip = `198.51.100.${10 + index}`;
   const id = (index * 7919 + 104729).toString(16);
   const bounce = clues.returnPath ?? `<${/<([^>]+)>/.exec(clues.from)?.[1] ?? clues.from}>`;
@@ -45,7 +46,7 @@ export function buildSource(clues: ScenarioClues, content?: MailContent, index =
   return [
     'Delivered-To: you@recipient.example',
     `Received: from out.${sendingDomain} (out.${sendingDomain} [${ip}])`,
-    `  by mx.provider.example with ESMTPS id ${id}; ${content.date}`,
+    `  by mx.provider.example with ESMTPS id ${id}; ${date}`,
     `Return-Path: ${bounce}`,
     auth,
     signed &&
@@ -54,7 +55,7 @@ export function buildSource(clues: ScenarioClues, content?: MailContent, index =
     clues.replyTo && `Reply-To: ${clues.replyTo}`,
     'To: you@recipient.example',
     `Subject: ${content.subject[lang]}`,
-    `Date: ${content.date}`,
+    `Date: ${date}`,
     `Message-ID: <${id}@${sendingDomain}>`,
     /newsletter|lista|list/i.test(content.footer?.en ?? '') &&
       `List-Unsubscribe: <mailto:unsubscribe@${sendingDomain}>`,

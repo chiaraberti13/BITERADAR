@@ -367,8 +367,8 @@ export type MailPart = 'from' | 'reply' | 'link' | 'attach' | 'source' | 'contex
 export const mailMock = {
   title: bi('Esplora un’email com’è davvero', 'Explore an email as it really looks'),
   intro: bi(
-    'Questa è la finestra di un programma di posta, con dati simulati. Premi i pulsanti numerati: scopri che cosa si vede subito, che cosa si nasconde dietro un clic e che cosa non si vede affatto.',
-    'This is a mail program window, with simulated data. Press the numbered buttons: find out what you see straight away, what hides behind a click and what is not visible at all.'
+    'Questa è una webmail simulata, con cartelle, elenco dei messaggi e barra degli strumenti come in un servizio vero (i dati sono inventati). Premi i pulsanti numerati: scopri che cosa si vede subito, che cosa si nasconde dietro un clic e che cosa non si vede affatto.',
+    'This is a simulated webmail, with folders, message list and toolbar as in a real service (the data is made up). Press the numbered buttons: find out what you see straight away, what hides behind a click and what is not visible at all.'
   ),
   progress: (n: number, total: number): Localized =>
     bi(`Hai esplorato ${n} ${n === 1 ? 'punto' : 'punti'} su ${total}.`, `You have explored ${n} of ${total} points.`),

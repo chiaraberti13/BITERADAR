@@ -32,3 +32,22 @@ it('builds a full synthetic message source with transport and authentication hea
     expect(src).toContain(h);
   expect(src).toContain('dmarc=pass header.from=biblioteca.example');
 });
+
+import { validScenario } from './collections';
+import { resolveMail } from './mailBodies';
+
+it('accepts a trainer-written message, rejects malformed ones and falls back honestly without text', () => {
+  const base = { ...SCENARIOS[1] };
+  const mail = {
+    subject: { it: 'Oggetto', en: 'Subject' },
+    body: [{ it: 'Testo', en: 'Text' }],
+    cta: { label: { it: 'Apri', en: 'Open' }, href: 'https://x.example/a' }
+  };
+  expect(validScenario({ ...base, mail })).toBe(true);
+  expect(validScenario({ ...base, mail: { ...mail, body: [{ it: 'solo it' }] } })).toBe(false);
+  expect(validScenario({ ...base, mail: { ...mail, cta: { label: mail.cta.label, href: 3 } } })).toBe(false);
+  expect(resolveMail({ ...base, id: 'custom-1', mail }).subject.en).toBe('Subject');
+  const fallback = resolveMail({ id: 'custom-2', title: base.title, clues: { link: 'https://y.example/' } });
+  expect(fallback.body[0].en).toContain('trainer did not write');
+  expect(fallback.cta?.href).toBe('https://y.example/');
+});

@@ -1,4 +1,5 @@
 import { bi, type Localized } from '../types';
+import type { MailContent } from './mailBodies';
 
 export type GameAnswer = 'legitimate' | 'phishing' | 'verify-elsewhere';
 export type Level = 1 | 2 | 3;
@@ -26,6 +27,8 @@ export interface Scenario {
   safeActionChoice?: 'proceed' | 'report' | 'verify';
   guideSlug?: string;
   clues?: ScenarioClues;
+  /** Optional synthetic message text shown in the webmail mock (trainer-written). */
+  mail?: MailContent;
 }
 
 type Row = {

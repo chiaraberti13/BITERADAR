@@ -7,6 +7,9 @@ import { uiMessages } from '../i18n';
 import { download } from '../report/download';
 import { collections, validSet } from '../content/collections';
 import { FacilitationSheet } from './FacilitationSheet';
+import { MailMock } from './MailMock';
+import { buildSource } from '../lib/mailSource';
+import { resolveMail } from '../content/mailBodies';
 import guides from '../content/guides.json';
 
 const actionChoices = ['proceed', 'report', 'verify'] as const;
@@ -48,6 +51,14 @@ export function Trainer({
   const [newAuth, setNewAuth] = useState('');
   const [newLink, setNewLink] = useState('');
   const [newGuideSlug, setNewGuideSlug] = useState('forensic-triage');
+  const [newSubjectIt, setNewSubjectIt] = useState('');
+  const [newSubjectEn, setNewSubjectEn] = useState('');
+  const [newMailIt, setNewMailIt] = useState('');
+  const [newMailEn, setNewMailEn] = useState('');
+  const [newCtaIt, setNewCtaIt] = useState('');
+  const [newCtaEn, setNewCtaEn] = useState('');
+  const [newAttach, setNewAttach] = useState('');
+  const [previewId, setPreviewId] = useState<string | null>(null);
 
   const parsedSet = useMemo(() => {
     try {
@@ -77,33 +88,35 @@ export function Trainer({
     }
   }
 
-  function addGuidedScenario(e: React.FormEvent) {
-    e.preventDefault();
+  function makeEntry(id: string): Scenario {
     const titleIt = newTitleIt.trim();
     const titleEn = newTitleEn.trim() || titleIt;
     const obsIt = newObsIt.trim();
     const obsEn = newObsEn.trim() || obsIt;
-    if (!titleIt || !obsIt) {
-      setFeedback(
-        it
-          ? 'Inserisci almeno il titolo e il testo osservato per aggiungere lo scenario.'
-          : 'Provide at least a title and observed scenario text to add a case.'
-      );
-      return;
-    }
-    if (!parsedSet || parsedSet.length >= 80) {
-      setFeedback(
-        it
-          ? 'Correggi la bozza o libera un posto nel set (massimo 80 casi).'
-          : 'Correct the draft or make room in the set (80 cases maximum).'
-      );
-      return;
-    }
-    const base = parsedSet;
-    const nextId = 'custom-' + String(base.length + 1).padStart(2, '0') + '-' + Date.now().toString(36).slice(-4);
     const action = newActionChoice || actionByJudgment[newAnswer];
-    const entry: Scenario = {
-      id: nextId,
+    const paragraphs = (v: string) =>
+      v
+        .split(/\n{2,}/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+    const bodyIt = paragraphs(newMailIt);
+    const bodyEn = paragraphs(newMailEn);
+    const subjectIt = newSubjectIt.trim() || titleIt;
+    const mail =
+      bodyIt.length || newCtaIt.trim() || newAttach.trim()
+        ? {
+            subject: { it: subjectIt || '—', en: newSubjectEn.trim() || subjectIt || '—' },
+            body: bodyIt.map((p, i) => ({ it: p, en: bodyEn[i] ?? p })),
+            ...(newCtaIt.trim() && newLink.trim()
+              ? {
+                  cta: { label: { it: newCtaIt.trim(), en: newCtaEn.trim() || newCtaIt.trim() }, href: newLink.trim() }
+                }
+              : {}),
+            ...(newAttach.trim() ? { attachment: { name: newAttach.trim(), size: '' } } : {})
+          }
+        : undefined;
+    return {
+      id,
       level: newLevel,
       title: { it: titleIt, en: titleEn },
       observed: { it: obsIt, en: obsEn },
@@ -128,14 +141,41 @@ export function Trainer({
               from: newFrom.trim() || '—',
               auth: newAuth.trim() || '—',
               ...(newLink.trim() ? { link: newLink.trim() } : {}),
+              ...(newAttach.trim() ? { attachment: newAttach.trim() } : {}),
               context: {
                 it: 'Scenario personalizzato dal formatore.',
                 en: 'Custom workshop scenario prepared by the trainer.'
               }
             }
           }
-        : {})
+        : {}),
+      ...(mail ? { mail } : {})
     };
+  }
+
+  function addGuidedScenario(e: React.FormEvent) {
+    e.preventDefault();
+    const titleIt = newTitleIt.trim();
+    const obsIt = newObsIt.trim();
+    if (!titleIt || !obsIt) {
+      setFeedback(
+        it
+          ? 'Inserisci almeno il titolo e il testo osservato per aggiungere lo scenario.'
+          : 'Provide at least a title and observed scenario text to add a case.'
+      );
+      return;
+    }
+    if (!parsedSet || parsedSet.length >= 80) {
+      setFeedback(
+        it
+          ? 'Correggi la bozza o libera un posto nel set (massimo 80 casi).'
+          : 'Correct the draft or make room in the set (80 cases maximum).'
+      );
+      return;
+    }
+    const base = parsedSet;
+    const nextId = 'custom-' + String(base.length + 1).padStart(2, '0') + '-' + Date.now().toString(36).slice(-4);
+    const entry = makeEntry(nextId);
     const updated = [...base, entry];
     if (!validSet(updated)) {
       setFeedback(
@@ -159,6 +199,13 @@ export function Trainer({
     setNewFrom('');
     setNewAuth('');
     setNewLink('');
+    setNewSubjectIt('');
+    setNewSubjectEn('');
+    setNewMailIt('');
+    setNewMailEn('');
+    setNewCtaIt('');
+    setNewCtaEn('');
+    setNewAttach('');
     setFeedback(
       it
         ? `Scenario “${entry.title.it}” aggiunto e attivato (${updated.length} casi totali).`
@@ -284,6 +331,21 @@ export function Trainer({
                   <span className="trainer-meta">
                     L{item.level} · {answerBadge(item.answer)}
                   </span>
+                  {item.clues && (
+                    <button
+                      type="button"
+                      aria-expanded={previewId === item.id}
+                      onClick={() => setPreviewId(previewId === item.id ? null : item.id)}
+                    >
+                      {previewId === item.id
+                        ? it
+                          ? 'Chiudi anteprima'
+                          : 'Close preview'
+                        : it
+                          ? 'Anteprima webmail'
+                          : 'Webmail preview'}
+                    </button>
+                  )}
                   {parsedSet.length > 1 && (
                     <button
                       type="button"
@@ -306,6 +368,17 @@ export function Trainer({
                 </li>
               ))}
             </ul>
+            {(() => {
+              const shown = parsedSet.find((x) => x.id === previewId);
+              return shown?.clues ? (
+                <MailMock
+                  key={shown.id}
+                  scenario={shown}
+                  lang={lang}
+                  rawHeader={buildSource(shown.clues, resolveMail(shown), 0, lang)}
+                />
+              ) : null;
+            })()}
           </div>
         ) : (
           <p role="alert">
@@ -427,6 +500,34 @@ export function Trainer({
                 />
               </label>
               <label>
+                {it ? 'Oggetto del messaggio (IT)' : 'Message subject (IT)'}
+                <input value={newSubjectIt} onChange={(e) => setNewSubjectIt(e.target.value)} />
+              </label>
+              <label>
+                {it ? 'Oggetto del messaggio (EN)' : 'Message subject (EN)'}
+                <input value={newSubjectEn} onChange={(e) => setNewSubjectEn(e.target.value)} />
+              </label>
+              <label>
+                {it ? 'Testo del pulsante o link (IT)' : 'Button or link text (IT)'}
+                <input
+                  value={newCtaIt}
+                  onChange={(e) => setNewCtaIt(e.target.value)}
+                  placeholder={it ? 'Accedi al portale' : 'Sign in to the portal'}
+                />
+              </label>
+              <label>
+                {it ? 'Testo del pulsante o link (EN)' : 'Button or link text (EN)'}
+                <input value={newCtaEn} onChange={(e) => setNewCtaEn(e.target.value)} />
+              </label>
+              <label>
+                {it ? 'Nome dell’allegato (facoltativo)' : 'Attachment name (optional)'}
+                <input
+                  value={newAttach}
+                  onChange={(e) => setNewAttach(e.target.value)}
+                  placeholder="fattura-2026.pdf"
+                />
+              </label>
+              <label>
                 {it ? 'Guida collegata' : 'Linked technical guide'}
                 <select value={newGuideSlug} onChange={(e) => setNewGuideSlug(e.target.value)}>
                   {guides.map((g) => (
@@ -437,6 +538,33 @@ export function Trainer({
                 </select>
               </label>
             </div>
+            <label>
+              {it
+                ? 'Testo del messaggio (IT) — separa i paragrafi con una riga vuota'
+                : 'Message text (IT) — separate paragraphs with a blank line'}
+              <textarea rows={4} value={newMailIt} onChange={(e) => setNewMailIt(e.target.value)} />
+            </label>
+            <label>
+              {it
+                ? 'Testo del messaggio (EN) — stessi paragrafi, nello stesso ordine'
+                : 'Message text (EN) — same paragraphs, same order'}
+              <textarea rows={4} value={newMailEn} onChange={(e) => setNewMailEn(e.target.value)} />
+            </label>
+            {(newFrom.trim() || newMailIt.trim() || newCtaIt.trim()) && (
+              <div className="trainer-live">
+                <h4>{it ? 'Anteprima: come lo vedrà chi partecipa' : 'Preview: what participants will see'}</h4>
+                {(() => {
+                  const draftCase = makeEntry('preview');
+                  return (
+                    <MailMock
+                      scenario={draftCase}
+                      lang={lang}
+                      rawHeader={draftCase.clues ? buildSource(draftCase.clues, resolveMail(draftCase), 0, lang) : ''}
+                    />
+                  );
+                })()}
+              </div>
+            )}
             <div className="actions">
               <button type="submit">{it ? 'Aggiungi al set JSON' : 'Add to JSON set'}</button>
             </div>

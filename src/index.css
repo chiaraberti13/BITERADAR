@@ -2070,3 +2070,93 @@ h4 + ol li {
   border: 4px solid #fff;
   image-rendering: pixelated;
 }
+
+/* Webmail layout */
+.mm-search {
+  margin-left: auto;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 0.78rem;
+}
+.mm-app {
+  display: grid;
+  grid-template-columns: 9rem 14.5rem minmax(0, 1fr);
+  min-width: 0;
+}
+.mm-folders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.4rem;
+  border-right: 1px solid var(--line);
+  background: var(--deep);
+  font-size: 0.85rem;
+}
+.mm-folder {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.mm-folder.is-on {
+  background: var(--field);
+  color: var(--ink);
+  font-weight: 600;
+}
+.mm-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.mm-list li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow: hidden;
+}
+.mm-list li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm-list li.is-on {
+  background: var(--field);
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+.mm-list li b {
+  color: var(--ink);
+}
+.mm-pane {
+  min-width: 0;
+}
+.mm-tome {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.mm-toast {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background: var(--field);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+@media (max-width: 900px) {
+  .mm-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mm-folders,
+  .mm-list,
+  .mm-search {
+    display: none;
+  }
+}

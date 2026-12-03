@@ -9,7 +9,7 @@ export interface MailContent {
   cta?: { label: Localized; href: string };
   /** Paragraphs shown after the call to action. */
   after?: Localized[];
-  signature: Localized;
+  signature?: Localized;
   footer?: Localized;
   attachment?: { name: string; size: string };
   /** Renders a decorative, non-scannable placeholder instead of a real QR code. */
@@ -18,7 +18,7 @@ export interface MailContent {
   noSource?: boolean;
   /** Overrides the sender line used by the mock (the case's `from` is not a plain address). */
   sender?: string;
-  date: string;
+  date?: string;
 }
 
 type P = [string, string];
@@ -537,3 +537,59 @@ export const MAIL_CONTENT: Record<string, MailContent> = {
     ['Servizio Antifrode · Banca Riva', 'Anti-fraud Service · Banca Riva']
   )
 };
+
+export const DEFAULT_DATE = 'Wed, 4 Mar 2026 09:00:00 +0100';
+
+/** Decorative inbox rows shown around the case in the webmail mock (benign, synthetic, never selectable). */
+export const INBOX_FILLER: { from: Localized; subject: Localized; time: string }[] = [
+  {
+    from: bi('Segreteria', 'Front office'),
+    subject: bi('Verbale della riunione di lunedì', 'Minutes of Monday’s meeting'),
+    time: '08:41'
+  },
+  { from: bi('Marco Ferri', 'Marco Ferri'), subject: bi('Pranzo di giovedì?', 'Lunch on Thursday?'), time: '08:12' },
+  {
+    from: bi('Ufficio Acquisti', 'Purchasing'),
+    subject: bi('Ordine cancelleria confermato', 'Stationery order confirmed'),
+    time: 'ieri'
+  },
+  {
+    from: bi('Calendario', 'Calendar'),
+    subject: bi('Promemoria: allenamento alle 18:00', 'Reminder: training at 18:00'),
+    time: 'ieri'
+  }
+];
+export const FOLDERS: { name: Localized; count?: number }[] = [
+  { name: bi('Posta in arrivo', 'Inbox'), count: 5 },
+  { name: bi('Inviata', 'Sent') },
+  { name: bi('Bozze', 'Drafts') },
+  { name: bi('Spam', 'Spam') },
+  { name: bi('Cestino', 'Trash') }
+];
+
+/**
+ * Message shown for a scenario: the trainer-supplied `mail`, the built-in text, or an honest
+ * placeholder derived from the clues when no message text was provided.
+ */
+export function resolveMail(scenario: {
+  id: string;
+  title: Localized;
+  mail?: MailContent;
+  clues?: { link?: string; attachment?: string };
+}): MailContent {
+  const own = scenario.mail ?? MAIL_CONTENT[scenario.id];
+  if (own) return own;
+  return {
+    subject: scenario.title,
+    body: [
+      bi(
+        '[Il testo di questo messaggio non è stato scritto dal formatore: usa i campi della tabella e la descrizione del caso.]',
+        '[The trainer did not write this message’s text: use the table fields and the case description.]'
+      )
+    ],
+    ...(scenario.clues?.link
+      ? { cta: { label: bi('Apri il collegamento', 'Open the link'), href: scenario.clues.link } }
+      : {}),
+    ...(scenario.clues?.attachment ? { attachment: { name: scenario.clues.attachment, size: '' } } : {})
+  };
+}

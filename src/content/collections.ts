@@ -24,6 +24,29 @@ function validClues(c: unknown): boolean {
   );
 }
 
+function validMail(m: unknown): boolean {
+  if (m === undefined) return true;
+  if (!m || typeof m !== 'object') return false;
+  const row = m as Record<string, unknown>;
+  const text = (v: unknown, max: number) => typeof v === 'string' && v.length <= max;
+  const cta = row.cta as Record<string, unknown> | undefined;
+  const attachment = row.attachment as Record<string, unknown> | undefined;
+  return (
+    validLocalized(row.subject, 300) &&
+    Array.isArray(row.body) &&
+    row.body.length <= 12 &&
+    row.body.every((p) => validLocalized(p)) &&
+    (row.after === undefined ||
+      (Array.isArray(row.after) && row.after.length <= 6 && row.after.every((p) => validLocalized(p)))) &&
+    (row.signature === undefined || validLocalized(row.signature, 300)) &&
+    (row.footer === undefined || validLocalized(row.footer, 600)) &&
+    (row.date === undefined || text(row.date, 64)) &&
+    (cta === undefined ||
+      (!!cta && validLocalized(cta.label, 120) && text(cta.href, 512) && (cta.href as string).length > 0)) &&
+    (attachment === undefined || (!!attachment && text(attachment.name, 128) && text(attachment.size, 32)))
+  );
+}
+
 export function validScenario(s: unknown): s is Scenario {
   if (!s || typeof s !== 'object') return false;
   const row = s as Record<string, unknown>;
@@ -41,6 +64,7 @@ export function validScenario(s: unknown): s is Scenario {
     (row.guideSlug === undefined || (typeof row.guideSlug === 'string' && row.guideSlug.length <= 128)) &&
     (row.reassess === undefined || validLocalized(row.reassess)) &&
     validClues(row.clues) &&
+    validMail(row.mail) &&
     ['title', 'observed', 'whyItMatters', 'safeAction', 'whatYouCannotConclude'].every((k) => validLocalized(row[k]))
   );
 }

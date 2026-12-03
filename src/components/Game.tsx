@@ -6,7 +6,7 @@ import { answerHelp, clueLegend, gameHelp } from '../content/onboarding';
 import { HelpList } from './HelpList';
 import { MailMock } from './MailMock';
 import { buildSource } from '../lib/mailSource';
-import { MAIL_CONTENT } from '../content/mailBodies';
+import { resolveMail } from '../content/mailBodies';
 import type { Language } from '../types';
 
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
@@ -209,7 +209,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
         .filter((b) => b.total > 0)
     : [];
 
-  const simulatedRawHeader = s?.clues && buildSource(s.clues, MAIL_CONTENT[s.id], SCENARIOS.indexOf(s), lang);
+  const simulatedRawHeader = s?.clues && buildSource(s.clues, resolveMail(s), Math.max(0, SCENARIOS.indexOf(s)), lang);
 
   return (
     <>

@@ -2,13 +2,16 @@ import { useState } from 'react';
 import type { Language } from '../types';
 import { SCENARIOS, type Scenario } from '../content/dailyChallenge';
 import { download } from '../report/download';
+import { MailMock } from './MailMock';
+import { buildSource } from '../lib/mailSource';
+import { resolveMail } from '../content/mailBodies';
 
 const prompts = {
   it: {
     heading: 'Prepara la discussione in aula',
     caseLabel: 'Caso da discutere',
     source: 'Casi per la discussione',
-    sources: ['Bozza del formatore', '26 casi di Spot the Phish'],
+    sources: ['Bozza del formatore', '32 casi di Spot the Phish'],
     partial: 'Risposta con credito parziale · 1/3',
     full: 'Risposta argomentata · 3/3',
     partialReason:
@@ -41,7 +44,7 @@ const prompts = {
     heading: 'Prepare a classroom discussion',
     caseLabel: 'Case to discuss',
     source: 'Discussion case source',
-    sources: ['Trainer draft', '26 Spot the Phish cases'],
+    sources: ['Trainer draft', '32 Spot the Phish cases'],
     partial: 'Partial-credit answer · 1/3',
     full: 'Reasoned answer · 3/3',
     partialReason:
@@ -166,6 +169,20 @@ export function FacilitationSheet({ scenarios, lang }: { scenarios: Scenario[]; 
               <li key={line}>{line}</li>
             ))}
           </ul>
+        </details>
+      )}
+      {item.clues && (
+        <details key={'mail-' + item.id}>
+          <summary>
+            {lang === 'it'
+              ? 'Mostra il messaggio come webmail (da proiettare)'
+              : 'Show the message as webmail (to project)'}
+          </summary>
+          <MailMock
+            scenario={item}
+            lang={lang}
+            rawHeader={buildSource(item.clues, resolveMail(item), Math.max(0, SCENARIOS.indexOf(item)), lang)}
+          />
         </details>
       )}
       <h4>{c.ask}</h4>

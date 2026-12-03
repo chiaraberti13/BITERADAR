@@ -88,7 +88,7 @@ test('the mail-client mock reveals what is visible, hidden or absent, and counts
   await mock.getByRole('button', { name: /Sorgente/ }).click();
   await expect(mock.locator('.mm-source')).toContainText('Authentication-Results');
   await mock.getByRole('button', { name: /Contesto/ }).click();
-  await expect(mock.locator('#mm-detail')).toContainText('ciò che sai tu');
+  await expect(mock.locator('.mm-detail')).toContainText('ciò che sai tu');
   await expect(mock.getByText('Hai esplorato 5 punti su 5.')).toBeVisible();
 });
 
@@ -134,3 +134,42 @@ for (const [idx, id, expected] of [
     }
   });
 }
+
+test('the mock is a webmail with a toolbar whose decorative buttons say they do nothing', async ({ page }) => {
+  await page.goto('/#game');
+  const mock = page.locator('.mailmock');
+  await expect(mock.locator('.mm-folders')).toContainText('Posta in arrivo');
+  await mock.getByRole('button', { name: /Segnala phishing/ }).click();
+  await expect(mock.locator('.mm-toast')).toContainText('non fa nulla');
+});
+
+test('trainer writes the message text and sees it as webmail, in the preview and in the list', async ({ page }) => {
+  await page.goto('/#trainer');
+  await page.getByText('Aggiungi uno scenario con modulo guidato', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'Titolo (IT)', exact: true }).fill('Rimborso falso');
+  await page.getByRole('textbox', { name: 'Situazione osservata (IT)', exact: true }).fill('Caso di prova.');
+  await page.getByLabel(/Mittente simulato From/).fill('"Rimborsi" <info@rimborsi-veloci.example>');
+  await page
+    .getByLabel(/Esito Auth simulato/)
+    .fill('spf=pass · dkim=pass · dmarc=pass (header.from=rimborsi-veloci.example)');
+  await page.getByLabel(/URL osservato/).fill('https://pagamenti.rimborsi-veloci.example/ritira');
+  await page.getByLabel('Oggetto del messaggio (IT)').fill('Hai diritto a un rimborso');
+  await page.getByLabel('Testo del pulsante o link (IT)').fill('Ritira il rimborso');
+  await page
+    .getByLabel(/Testo del messaggio \(IT\)/)
+    .fill('Gentile cliente, abbiamo calcolato un rimborso di 48,20 €.');
+  const preview = page.locator('.trainer-live .mailmock');
+  await expect(preview.getByText('Gentile cliente, abbiamo calcolato un rimborso di 48,20 €.')).toBeVisible();
+  await expect(preview.locator('.mm-cta')).toHaveText('Ritira il rimborso');
+  await page.getByRole('button', { name: 'Aggiungi al set JSON' }).click();
+  const draft = JSON.parse(await page.getByRole('textbox', { name: 'JSON', exact: true }).inputValue());
+  expect(draft.at(-1).mail.cta.href).toBe('https://pagamenti.rimborsi-veloci.example/ritira');
+  await page.getByRole('button', { name: 'Anteprima webmail' }).last().click();
+  await expect(page.locator('.trainer-preview .mm-subject')).toContainText('Hai diritto a un rimborso');
+});
+
+test('facilitator can project the case as webmail', async ({ page }) => {
+  await page.goto('/#trainer');
+  await page.getByText('Mostra il messaggio come webmail (da proiettare)', { exact: true }).click();
+  await expect(page.locator('details .mailmock .mm-subject')).toBeVisible();
+});
