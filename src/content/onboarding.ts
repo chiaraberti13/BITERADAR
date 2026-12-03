@@ -390,69 +390,69 @@ export const mailMock = {
     bi(`Hai esplorato ${n} ${n === 1 ? 'punto' : 'punti'} su ${total}.`, `You have explored ${n} of ${total} points.`),
   parts: {
     from: {
-      tag: bi('Mittente', 'Sender'),
+      tag: bi('Chi ha scritto', 'Who wrote it'),
       where: bi(
-        'Visibile subito, ma di solito come solo nome. L’indirizzo compare toccando o passando il mouse sul nome.',
-        'Visible straight away, but usually as a name only. The address appears when you tap or hover the name.'
+        'Il «mittente» è la persona o l’azienda che dichiara di averti scritto. Di solito vedi solo un nome, che chiunque può scegliere a piacere (anche «La tua banca»). Quello che conta è l’indirizzo vero, con la parte dopo la @ (il «dominio»): compare cliccando sul nome.',
+        'The “sender” is the person or company claiming to have written to you. You usually see only a name, which anyone can pick freely (even “Your bank”). What counts is the real address, with the part after the @ (the “domain”): it appears when you click the name.'
       ),
       how: bi(
-        'Guarda il dominio dopo la @ e confrontalo con quello che ti aspetti. Il nome può scriverlo chiunque.',
-        'Look at the domain after the @ and compare it with the one you expect. Anyone can write the name.'
+        'Guarda il dominio dopo la @ e chiediti: è quello che mi aspetto da questa azienda o persona? Se è diverso o strano, non fidarti del nome.',
+        'Look at the domain after the @ and ask: is it the one I expect from this company or person? If it is different or odd, do not trust the name.'
       )
     },
     reply: {
-      tag: bi('Risposta', 'Reply'),
+      tag: bi('Dove va la tua risposta', 'Where your reply goes'),
       where: bi(
-        'Nascosto: lo scopri solo premendo «Rispondi». Il destinatario che compare è il Reply-To, se esiste.',
-        'Hidden: you only find out by pressing “Reply”. The recipient that appears is the Reply-To, if there is one.'
+        'Un’email può avere un secondo indirizzo («Reply-To», cioè «rispondi a») diverso dal mittente. Se premi «Rispondi», la tua risposta va lì, e non a chi ti ha scritto. Non lo vedi nel messaggio: compare solo quando rispondi. I truffatori lo usano per ricevere le tue risposte a un indirizzo che controllano loro.',
+        'An email can have a second address (“Reply-To”) different from the sender. If you press “Reply”, your answer goes there, not to whoever wrote to you. You do not see it in the message: it only shows when you reply. Scammers use it to receive your answers at an address they control.'
       ),
       how: bi(
-        'Prima di rispondere controlla a chi va la risposta: se il dominio è diverso dal mittente, fermati.',
-        'Before replying check who the reply goes to: if the domain differs from the sender, stop.'
+        'Prima di scrivere, leggi nel campo «A:» a chi andrebbe. Se il dominio è diverso da quello del mittente, fermati e contatta l’azienda con un canale che conosci.',
+        'Before writing, read in the “To:” field who it would go to. If the domain differs from the sender’s, stop and contact the company through a channel you know.'
       )
     },
     link: {
-      tag: bi('Link', 'Link'),
+      tag: bi('Dove porta il link', 'Where the link goes'),
       where: bi(
-        'Il testo del pulsante lo sceglie chi scrive. L’indirizzo vero compare in basso a sinistra passando il mouse (o tenendo premuto da telefono), senza cliccare.',
-        'The button text is chosen by the sender. The real address appears at the bottom left when you hover (or long-press on a phone), without clicking.'
+        'Il testo di un pulsante o di un link lo sceglie chi scrive: può dire una cosa e portare altrove. L’indirizzo vero compare in basso a sinistra quando ci passi sopra con il mouse, o tenendo premuto sul telefono, senza cliccare.',
+        'The text of a button or link is chosen by whoever writes it: it can say one thing and go elsewhere. The real address appears at the bottom left when you hover over it, or long-press on a phone, without clicking.'
       ),
       how: bi(
-        'Leggi il dominio registrabile (quello prima del primo “/” e subito prima del suffisso) e confrontalo con il sito che conosci.',
-        'Read the registrable domain (before the first “/”, just before the suffix) and compare it with the site you know.'
+        'Leggi il nome del sito prima del primo «/» (per esempio in «https://sito.example/pagina» è «sito.example») e confrontalo con il sito che conosci. Nel dubbio non cliccare: apri il sito dai tuoi segnalibri.',
+        'Read the site name before the first “/” (for example in “https://site.example/page” it is “site.example”) and compare it with the site you know. If in doubt do not click: open the site from your bookmarks.'
       )
     },
     attach: {
       tag: bi('Allegato', 'Attachment'),
       where: bi(
-        'Visibile sotto il testo, con nome e dimensione. L’estensione può ingannare: il tipo reale lo dice il contenuto del file.',
-        'Visible under the text, with name and size. The extension can mislead: the real type is told by the file’s content.'
+        'Un file allegato al messaggio, con nome e dimensione. Il nome può ingannare (per esempio «fattura.pdf.zip» non è un PDF): il tipo vero lo stabilisce il contenuto del file.',
+        'A file attached to the message, with name and size. The name can mislead (for example “invoice.pdf.zip” is not a PDF): the real type is determined by the file’s content.'
       ),
       how: bi(
-        'Non aprirlo se non lo aspettavi; diffida di doppie estensioni, archivi e documenti che chiedono di abilitare macro.',
-        'Do not open it if you did not expect it; distrust double extensions, archives and documents asking you to enable macros.'
+        'Aprilo solo se lo aspettavi da quella persona. Diffida di archivi (.zip), doppie estensioni e documenti che chiedono di «abilitare le macro».',
+        'Open it only if you expected it from that person. Distrust archives (.zip), double extensions and documents asking you to “enable macros”.'
       )
     },
     source: {
-      tag: bi('Sorgente', 'Source'),
+      tag: bi('Dati tecnici (sorgente)', 'Technical data (source)'),
       where: bi(
-        'Nascosto nel menu «⋮ Altro → Mostra originale» (Gmail) o «Visualizza sorgente» (Thunderbird). Qui stanno Authentication-Results (SPF, DKIM, DMARC) e Return-Path.',
-        'Hidden in the “⋮ More → Show original” menu (Gmail) or “View source” (Thunderbird). Authentication-Results (SPF, DKIM, DMARC) and Return-Path live here.'
+        'Ogni email porta con sé righe tecniche che di solito non vedi: da dove è partita e se il server del mittente ha superato tre controlli automatici (SPF, DKIM, DMARC). Si aprono da «⋮ Altro → Mostra originale» (Gmail) o «Visualizza sorgente» (Thunderbird).',
+        'Every email carries technical lines you usually do not see: where it came from and whether the sender’s server passed three automatic checks (SPF, DKIM, DMARC). Open them from “⋮ More → Show original” (Gmail) or “View source” (Thunderbird).'
       ),
       how: bi(
-        'Cerca la riga Authentication-Results. «pass» dimostra che il dominio è configurato bene, non che sia onesto. Incolla il sorgente nell’Analizzatore per farlo leggere a BiteRadar.',
-        'Find the Authentication-Results line. “pass” proves the domain is well configured, not that it is honest. Paste the source into the Analyzer to have BiteRadar read it.'
+        'Cerca la riga «Authentication-Results». «pass» significa controllo superato, «fail» fallito. Attenzione: pass dimostra solo che il dominio è configurato bene, non che chi scrive sia onesto. Puoi incollare il sorgente nell’Analizzatore per farlo leggere a BiteRadar.',
+        'Find the “Authentication-Results” line. “pass” means check passed, “fail” failed. Careful: pass only proves the domain is well configured, not that whoever writes is honest. You can paste the source into the Analyzer to have BiteRadar read it.'
       )
     },
     context: {
-      tag: bi('Contesto', 'Context'),
+      tag: bi('Quello che sai tu', 'What you know'),
       where: bi(
-        'Non si vede da nessuna parte nel messaggio: è ciò che sai tu. È spesso l’indizio più forte.',
-        'Not visible anywhere in the message: it is what you know. It is often the strongest clue.'
+        'Nessuna webmail può mostrarlo: è ciò che sai già. Se hai chiesto tu quell’operazione, se aspettavi il messaggio, se conosci la persona. Spesso è l’indizio più forte.',
+        'No webmail can show it: it is what you already know. Whether you asked for that operation, whether you were expecting the message, whether you know the person. It is often the strongest clue.'
       ),
       how: bi(
-        'Chiediti: l’ho avviata io? aspettavo questo messaggio? conosco davvero questa persona? Poi verifica da un canale che scegli tu.',
-        'Ask yourself: did I start this? was I expecting this message? do I really know this person? Then verify through a channel you choose.'
+        'Chiediti: l’ho avviato io? me l’aspettavo? conosco davvero questa persona? Poi verifica da un canale che scegli tu (sito digitato a mano, telefono noto).',
+        'Ask yourself: did I start this? was I expecting it? do I really know this person? Then verify through a channel you choose (a hand-typed site, a known phone number).'
       )
     }
   }

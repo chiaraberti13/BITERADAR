@@ -368,3 +368,13 @@ Riscontro: i bottoni 1, 2, 3… non stanno bene nel contesto; l'interfaccia deve
 **Non verificato:** screen reader reale (BR-05); utenti principianti (BR-06).
 
 Avanzamento: 51 su 55 ID almeno funzionalmente completati (92,7%, denominatore BR-01–BR-55); aperti BR-05, BR-06, BR-15, BR-43.
+
+## 3 dicembre · Note in linguaggio semplice (BR-56)
+
+Riscontro: la nota sotto «Rispondi» non si capiva («che significa?»).
+
+| ID    | Stato        | Priorità · dipendenze · costo | Criterio di chiusura ed evidenza                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----- | ------------ | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR-56 | FEATURE_DONE | P0 · BR-55 · S                | Le note della webmail sono riscritte per un principiante e hanno tre parti: «Che cos’è» (definizione, es. cos’è il Reply-To e perché i truffatori lo usano), «In questo messaggio» (verdetto calcolato sul caso: risposta allo stesso mittente oppure ATTENZIONE con i due domini a confronto; testo del pulsante contro destinazione reale; esiti SPF/DKIM/DMARC letti dal caso) e «Che cosa fai». Test E2E su un caso con Reply-To su dominio diverso (BR-10) e su uno senza. 74 unitari e 55 E2E verdi. |
+
+**Non verificato:** comprensione da parte di principianti reali (BR-06).

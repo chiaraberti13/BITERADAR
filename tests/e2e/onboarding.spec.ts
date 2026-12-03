@@ -85,14 +85,15 @@ test('the webmail mock lets you use real controls and answers with a note under 
   await mock.locator('.mm-cta').hover();
   await expect(mock.locator('.mm-status')).toContainText('https://catalogo.biblioteca.example');
   await mock.locator('.mm-cta').click();
-  await expect(mock.locator('.mm-coach-link')).toContainText('Come si controlla');
+  await expect(mock.locator('.mm-coach-link')).toContainText('Che cosa fai');
   await mock.getByRole('button', { name: /Rispondi/ }).click();
   await expect(mock.locator('.mm-compose')).toContainText('prestiti@biblioteca.example');
+  await expect(mock.locator('.mm-coach-reply')).toContainText('lo stesso mittente');
   await mock.getByRole('button', { name: /Altro/ }).click();
   await mock.getByRole('button', { name: 'Mostra originale' }).click();
   await expect(mock.locator('.mm-source')).toContainText('Authentication-Results');
   await mock.getByRole('button', { name: 'Che cosa so di questo messaggio?' }).click();
-  await expect(mock.locator('.mm-coach-context')).toContainText('ciò che sai tu');
+  await expect(mock.locator('.mm-coach-context')).toContainText('ciò che sai già');
   await expect(mock.getByText('Hai esplorato 5 punti su 5.')).toBeVisible();
 });
 
@@ -183,4 +184,17 @@ test('facilitator can project the case as webmail', async ({ page }) => {
   await page.goto('/#trainer');
   await page.getByText('Mostra il messaggio come webmail (da proiettare)', { exact: true }).click();
   await expect(page.locator('details .mailmock .mm-subject')).toBeVisible();
+});
+
+test('Reply explains in plain words when the answer would go to a different domain', async ({ page }) => {
+  let day = 20000;
+  while (day % 32 !== 9) day++;
+  await page.clock.install({ time: day * 86400000 + 3600000 });
+  await page.goto('/#game');
+  await page.getByRole('button', { name: 'Sfida del giorno' }).click();
+  const mock = page.locator('.mailmock');
+  await mock.getByRole('button', { name: /Rispondi/ }).click();
+  await expect(mock.locator('.mm-compose')).toContainText('cassa@fornltore-pay.example');
+  await expect(mock.locator('.mm-coach-reply')).toContainText('ATTENZIONE');
+  await expect(mock.locator('.mm-coach-reply')).toContainText('I due domini sono diversi');
 });

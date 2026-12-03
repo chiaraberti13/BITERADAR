@@ -66,20 +66,61 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
       )
     );
   };
-  const value: Record<MailPart, string> = {
-    from: clues.from,
-    reply:
-      clues.replyTo ?? t('Nessun Reply-To: la risposta va al mittente.', 'No Reply-To: the reply goes to the sender.'),
-    link: content.cta
-      ? `${content.cta.label[lang]} → ${href}`
-      : t(
-          'Nessun link scritto: la destinazione è nascosta nel codice QR.',
-          'No written link: the destination is hidden in the QR code.'
-        ),
-    attach: clues.attachment ?? '',
-    source: clues.auth,
-    context: clues.context[lang]
-  };
+  const domainOf = (v: string) => /@([a-z0-9.-]+)/i.exec(v)?.[1]?.toLowerCase() ?? '';
+  const hostOf = (u: string) => /^[a-z]+:\/\/([^/?#]+)/i.exec(u)?.[1]?.toLowerCase() ?? '';
+  const verdict: Record<MailPart, string> = (() => {
+    const sender = bareAddress(clues.from);
+    const sDomain = domainOf(sender);
+    const rDomain = domainOf(clues.replyTo ?? '');
+    const label = content.cta?.label[lang] ?? '';
+    const labelHost = /^(?:https?:\/\/)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)/i.exec(label)?.[1]?.toLowerCase();
+    const auth = [...clues.auth.matchAll(/\b(spf|dkim|dmarc)=([a-z]+)/gi)].map((m) => `${m[1].toUpperCase()} ${m[2]}`);
+    return {
+      from: t(
+        `Il nome mostrato è «${displayName(clues.from)}», ma l’indirizzo vero è ${sender}: il dominio è «${sDomain || '?'}». È quello che ti aspetti da questo mittente?`,
+        `The displayed name is “${displayName(clues.from)}”, but the real address is ${sender}: the domain is “${sDomain || '?'}”. Is it the one you expect from this sender?`
+      ),
+      reply: !clues.replyTo
+        ? t(
+            `Non c’è un indirizzo di risposta diverso: se rispondi, la risposta va a ${sender}, lo stesso mittente. Su questo punto non c’è nulla di strano.`,
+            `There is no different reply address: if you reply, the answer goes to ${sender}, the same sender. Nothing odd on this point.`
+          )
+        : rDomain && sDomain && rDomain !== sDomain
+          ? t(
+              `ATTENZIONE: se rispondi, la risposta va a ${clues.replyTo} (dominio «${rDomain}»), non a ${sender} (dominio «${sDomain}»). I due domini sono diversi: chi riceve la tua risposta non è chi ti ha scritto.`,
+              `WARNING: if you reply, the answer goes to ${clues.replyTo} (domain “${rDomain}”), not to ${sender} (domain “${sDomain}”). The two domains differ: whoever receives your reply is not who wrote to you.`
+            )
+          : t(
+              `La risposta va a ${clues.replyTo}, che ha lo stesso dominio del mittente: su questo punto nulla di strano.`,
+              `The reply goes to ${clues.replyTo}, which has the same domain as the sender: nothing odd on this point.`
+            ),
+      link: !content.cta
+        ? t(
+            'Non c’è nessun link scritto: la destinazione è nascosta dentro il codice QR e non puoi leggerla. Un messaggio che ti porta fuori dalla posta senza mostrarti dove è già un motivo per fermarti.',
+            'There is no written link: the destination is hidden inside the QR code and you cannot read it. A message that takes you out of the mail without showing where is already a reason to stop.'
+          )
+        : labelHost && hostOf(href) && !hostOf(href).endsWith(labelHost)
+          ? t(
+              `ATTENZIONE: il pulsante dice «${label}» ma porta a ${hostOf(href)}. Il testo e la destinazione non coincidono.`,
+              `WARNING: the button says “${label}” but goes to ${hostOf(href)}. The text and the destination do not match.`
+            )
+          : t(
+              `Il pulsante «${label}» porta a ${hostOf(href) || href}. Confronta questo nome con il sito che conosci: è lo stesso?`,
+              `The button “${label}” goes to ${hostOf(href) || href}. Compare this name with the site you know: is it the same?`
+            ),
+      attach: t(
+        `Il messaggio ha l’allegato «${attachment?.name ?? ''}». Lo stavi aspettando da questo mittente?`,
+        `The message has the attachment “${attachment?.name ?? ''}”. Were you expecting it from this sender?`
+      ),
+      source: auth.length
+        ? t(
+            `Nelle righe tecniche si legge: ${auth.join(', ')}. «pass» = superato, «fail» = fallito, «none» = assente. Ricorda: anche un truffatore può avere un dominio con tutti i «pass».`,
+            `The technical lines read: ${auth.join(', ')}. “pass” = passed, “fail” = failed, “none” = absent. Remember: a scammer can also own a domain with every “pass”.`
+          )
+        : clues.auth,
+      context: clues.context[lang]
+    };
+  })();
   const hint = (p: MailPart) => (hints && !seen.has(p) ? ' is-hint' : '');
   const note = (p: MailPart): ReactNode => {
     if (active !== p) return null;
@@ -88,15 +129,15 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
       <div className={'mm-coach mm-coach-' + p} role="status">
         <h4>{info.tag[lang]}</h4>
         <p>
-          <strong>{t('Dove lo vedi: ', 'Where you see it: ')}</strong>
+          <strong>{t('Che cos’è: ', 'What it is: ')}</strong>
           {info.where[lang]}
         </p>
         <p>
-          <strong>{t('In questo caso: ', 'In this case: ')}</strong>
-          <code>{value[p]}</code>
+          <strong>{t('In questo messaggio: ', 'In this message: ')}</strong>
+          {verdict[p]}
         </p>
         <p>
-          <strong>{t('Come si controlla: ', 'How to check: ')}</strong>
+          <strong>{t('Che cosa fai: ', 'What you do: ')}</strong>
           {info.how[lang]}
         </p>
       </div>
