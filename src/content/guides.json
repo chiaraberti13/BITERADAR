@@ -626,8 +626,8 @@
         "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
       },
       {
-        "label": "FTC · How to recognize and avoid phishing scams",
-        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+        "label": "FTC · Scams and how to avoid them",
+        "url": "https://consumer.ftc.gov/scams"
       },
       {
         "label": "Polizia Postale · Commissariato di P.S. online",
@@ -803,8 +803,8 @@
         "url": "https://www.commissariatodips.it/"
       },
       {
-        "label": "FTC · How to recognize and avoid phishing scams",
-        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+        "label": "FTC · Scams and how to avoid them",
+        "url": "https://consumer.ftc.gov/scams"
       },
       {
         "label": "NCSC · Phishing and scam messages",
@@ -1145,8 +1145,8 @@
         "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
       },
       {
-        "label": "FTC · How to recognize and avoid phishing scams",
-        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+        "label": "FTC · Scams and how to avoid them",
+        "url": "https://consumer.ftc.gov/scams"
       },
       {
         "label": "Polizia Postale · Commissariato di P.S. online",
@@ -1170,7 +1170,7 @@
       "en": "Everyone · Job offers, investments and online relationships"
     },
     "sourceLabel": "FTC · Consumer scams",
-    "source": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+    "source": "https://consumer.ftc.gov/scams",
     "title": {
       "it": "Lavoro facile, investimenti miracolosi e finte relazioni: le truffe che costruiscono fiducia",
       "en": "Easy jobs, miracle investments and fake relationships: scams that build trust"
@@ -1314,8 +1314,8 @@
     },
     "references": [
       {
-        "label": "FTC · How to recognize and avoid phishing scams",
-        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+        "label": "FTC · Scams and how to avoid them",
+        "url": "https://consumer.ftc.gov/scams"
       },
       {
         "label": "CONSOB · Investor alerts",
