@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { mailMock, type MailPart } from '../content/onboarding';
+import { MAIL_CONTENT } from '../content/mailBodies';
 import type { Scenario } from '../content/dailyChallenge';
 import type { Language } from '../types';
 
@@ -15,6 +16,11 @@ interface Props {
 /** Interactive, fully synthetic mail-client window: shows what is visible, hidden or absent in a real client. */
 export function MailMock({ scenario, lang, rawHeader }: Props) {
   const clues = scenario.clues!;
+  const content = MAIL_CONTENT[scenario.id];
+  const senderLine = content?.sender ?? clues.from;
+  const hasLink = !!content?.cta || !!content?.qr;
+  const href = content?.cta?.href ?? clues.link ?? '';
+  const attachment = content?.attachment;
   const [active, setActive] = useState<MailPart | null>(null);
   const [seen, setSeen] = useState<Set<MailPart>>(new Set());
   const [showSource, setShowSource] = useState(false);
@@ -25,8 +31,8 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
   const parts: MailPart[] = [
     'from',
     'reply',
-    ...(clues.link ? (['link'] as const) : []),
-    ...(clues.attachment ? (['attach'] as const) : []),
+    ...(hasLink ? (['link'] as const) : []),
+    ...(attachment ? (['attach'] as const) : []),
     'source',
     'context'
   ];
@@ -43,7 +49,12 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
     from: clues.from,
     reply:
       clues.replyTo ?? t('Nessun Reply-To: la risposta va al mittente.', 'No Reply-To: the reply goes to the sender.'),
-    link: clues.link ?? '',
+    link: content?.cta
+      ? `${content.cta.label[lang]} → ${href}`
+      : t(
+          'Nessun link scritto: la destinazione è nascosta nel codice QR.',
+          'No written link: the destination is hidden in the QR code.'
+        ),
     attach: clues.attachment ?? '',
     source: clues.auth,
     context: clues.context[lang]
@@ -92,61 +103,102 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
           {tag('source', n('source'))}
         </div>
         <div className="mm-row mm-subject">
-          <strong>{scenario.title[lang]}</strong>
+          <strong>{content ? content.subject[lang] : scenario.title[lang]}</strong>
           {tag('context', n('context'))}
         </div>
         <div className="mm-row mm-sender">
           <span className="mm-avatar" aria-hidden="true">
-            {displayName(clues.from).charAt(0).toUpperCase()}
+            {displayName(senderLine).charAt(0).toUpperCase()}
           </span>
           <span className="mm-who">
             <button type="button" className="mm-name" onClick={() => pick('from')}>
-              {displayName(clues.from)}
+              {displayName(senderLine)}
             </button>
-            {showAddress && <span className="mm-addr"> &lt;{bareAddress(clues.from)}&gt;</span>}
+            {showAddress && <span className="mm-addr"> &lt;{bareAddress(senderLine)}&gt;</span>}
           </span>
+          {content && <span className="mm-date">{content.date.replace(/ \+\d{4}$/, '')}</span>}
           {tag('from', n('from'))}
         </div>
         <div className="mm-body">
-          <p>
-            {t(
-              'Gentile utente, il messaggio che segue è simulato per l’allenamento.',
-              'Dear user, the message below is simulated for training.'
-            )}
-          </p>
-          {clues.link && (
-            <div className="mm-row">
-              <button
-                type="button"
-                className="mm-cta"
-                onMouseEnter={() => setHoverLink(true)}
-                onMouseLeave={() => setHoverLink(active === 'link')}
-                onFocus={() => setHoverLink(true)}
-                onBlur={() => setHoverLink(active === 'link')}
-                onClick={() => pick('link')}
-              >
-                {t('Apri il messaggio', 'Open the message')}
-              </button>
-              {tag('link', n('link'))}
-            </div>
-          )}
-          {clues.attachment && (
-            <div className="mm-row">
-              <button type="button" className="mm-file" onClick={() => pick('attach')}>
-                📎 {clues.attachment}
-              </button>
-              {tag('attach', n('attach'))}
-            </div>
-          )}
+          {content ? (
+            <>
+              {content.body.map((para, i) => (
+                <p key={i} className="mm-para">
+                  {para[lang]}
+                </p>
+              ))}
+              {content.qr && (
+                <svg
+                  className="mm-qr"
+                  viewBox="0 0 21 21"
+                  role="img"
+                  aria-label={t('Codice QR simulato, non scansionabile', 'Simulated QR code, not scannable')}
+                >
+                  <rect width="21" height="21" fill="#fff" />
+                  {Array.from({ length: 21 * 21 }, (_, k) => {
+                    const x = k % 21,
+                      y = Math.floor(k / 21);
+                    const finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+                    const on = finder
+                      ? x % 6 === 0 || y % 6 === 0 || (x % 14 > 1 && x % 14 < 5 && y % 14 > 1 && y % 14 < 5)
+                      : (x * 7 + y * 13 + x * y) % 5 < 2;
+                    return on ? <rect key={k} x={x} y={y} width="1" height="1" fill="#111" /> : null;
+                  })}
+                </svg>
+              )}
+              {content.qr && <div className="mm-row">{tag('link', n('link'))}</div>}
+              {content.cta && (
+                <div className="mm-row">
+                  <button
+                    type="button"
+                    className="mm-cta"
+                    onMouseEnter={() => setHoverLink(true)}
+                    onMouseLeave={() => setHoverLink(active === 'link')}
+                    onFocus={() => setHoverLink(true)}
+                    onBlur={() => setHoverLink(active === 'link')}
+                    onClick={() => pick('link')}
+                  >
+                    {content.cta.label[lang]}
+                  </button>
+                  {tag('link', n('link'))}
+                </div>
+              )}
+              {content.after?.map((para, i) => (
+                <p key={'a' + i} className="mm-para mm-quote">
+                  {para[lang]}
+                </p>
+              ))}
+              {content.signature[lang] && <p className="mm-para mm-sign">{content.signature[lang]}</p>}
+              {attachment && (
+                <div className="mm-row">
+                  <button type="button" className="mm-file" onClick={() => pick('attach')}>
+                    <span aria-hidden="true">📎</span> {attachment.name}
+                    {attachment.size && <span className="mm-size"> · {attachment.size}</span>}
+                  </button>
+                  {tag('attach', n('attach'))}
+                </div>
+              )}
+              {content.footer && <p className="mm-foot">{content.footer[lang]}</p>}
+            </>
+          ) : null}
         </div>
         {showReply && (
           <div className="mm-compose" role="status">
             <strong>{t('A:', 'To:')}</strong> {bareAddress(clues.replyTo ?? clues.from)}
           </div>
         )}
-        {showSource && <pre className="mm-source">{rawHeader}</pre>}
+        {showSource && (
+          <pre className="mm-source">
+            {content?.noSource
+              ? t(
+                  'Nessun sorgente disponibile: ti è arrivato solo uno screenshot. Senza il file originale (.eml/.msg) e le intestazioni complete non puoi verificare nulla: chiedilo al collega.',
+                  'No source available: you only received a screenshot. Without the original file (.eml/.msg) and the full headers you cannot verify anything: ask your colleague for it.'
+                )
+              : rawHeader}
+          </pre>
+        )}
         <div className="mm-status" aria-live="polite">
-          {hoverLink && clues.link ? clues.link : ' '}
+          {hoverLink && href ? href : '\u00a0'}
         </div>
       </div>
       <div id="mm-detail" className="mm-detail" aria-live="polite">

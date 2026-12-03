@@ -332,3 +332,15 @@ Avanzamento: 47 su 51 ID almeno funzionalmente completati (92,2%, denominatore B
 **Non verificato:** uso con screen reader reale (BR-05) e comprensione da parte di principianti (BR-06); il corpo del messaggio nel mockup è generico (il testo realistico dello scenario resta nella descrizione).
 
 Avanzamento: 48 su 52 ID almeno funzionalmente completati (92,3%, denominatore BR-01–BR-52); aperti BR-05, BR-06, BR-15, BR-43.
+
+## 3 dicembre · Simulazione realistica del messaggio (BR-53)
+
+Riscontro della maintainer: il corpo del messaggio nel mockup era generico; la simulazione deve sembrare reale in ogni parte.
+
+| ID    | Stato        | Priorità · dipendenze · costo | Criterio di chiusura ed evidenza                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ----- | ------------ | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR-53 | FEATURE_DONE | P0 · BR-52 · M                | `src/content/mailBodies.ts`: per ciascuno dei 32 scenari oggetto, data, corpo, firma, piè di pagina, pulsante con etichetta e destinazione reale distinte, allegato con dimensione, citazione del filo, segnaposto QR non scansionabile (BR-25) e caso «solo screenshot» senza sorgente (BR-24); testi IT/EN con refusi voluti dove lo scenario li prevede (BR-16). `src/lib/mailSource.ts` genera un sorgente completo (Received, Return-Path, Authentication-Results RFC 8601, DKIM-Signature, Message-ID, List-Unsubscribe) con soli nomi `.example` e IP RFC 5737. Test unitari di parità e di nomi riservati, quattro test E2E nuovi; 73 unitari e 50 E2E verdi. |
+
+**Limiti.** I messaggi sono scritti a mano e sintetici: non sono tratti da campagne reali né riesaminati da madrelingua o da analisti. Il sorgente è plausibile ma semplificato (un solo hop, firme DKIM troncate). Non testato con screen reader (BR-05) né con principianti (BR-06).
+
+Avanzamento: 49 su 53 ID almeno funzionalmente completati (92,5%, denominatore BR-01–BR-53); aperti BR-05, BR-06, BR-15, BR-43.

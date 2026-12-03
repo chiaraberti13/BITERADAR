@@ -109,3 +109,28 @@ for (const width of [390, 1280]) {
     expect(over).toBe(false);
   });
 }
+
+for (const [idx, id, expected] of [
+  [24, 'BR-25', /Codice QR simulato/],
+  [23, 'BR-24', /Nessun sorgente disponibile/],
+  [1, 'BR-02', /portale-azienda\.example\/reset/]
+] as const) {
+  test(`${id}: the mock renders a realistic message and its own source`, async ({ page }) => {
+    let day = 20000;
+    while (day % 32 !== idx) day++;
+    await page.clock.install({ time: day * 86400000 + 3600000 });
+    await page.goto('/#game');
+    await page.getByRole('button', { name: 'Sfida del giorno' }).click();
+    const mock = page.locator('.mailmock');
+    await expect(mock.locator('.mm-body')).not.toBeEmpty();
+    if (id === 'BR-25') await expect(mock.getByRole('img', { name: expected })).toBeVisible();
+    await mock.getByRole('button', { name: /Sorgente/ }).click();
+    if (id === 'BR-24') await expect(mock.locator('.mm-source')).toContainText('Nessun sorgente disponibile');
+    else await expect(mock.locator('.mm-source')).toContainText('Message-ID:');
+    if (id === 'BR-02') {
+      await mock.locator('.mm-cta').hover();
+      await expect(mock.locator('.mm-status')).toContainText('portale-az1enda.example');
+      await expect(mock.locator('.mm-cta')).toContainText(expected);
+    }
+  });
+}

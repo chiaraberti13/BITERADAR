@@ -5,6 +5,8 @@ import { download } from '../report/download';
 import { answerHelp, clueLegend, gameHelp } from '../content/onboarding';
 import { HelpList } from './HelpList';
 import { MailMock } from './MailMock';
+import { buildSource } from '../lib/mailSource';
+import { MAIL_CONTENT } from '../content/mailBodies';
 import type { Language } from '../types';
 
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
@@ -14,34 +16,6 @@ type Pick = { answer: GameAnswer; action?: Action };
 
 function expectedAction(scenario: Scenario & { safeActionChoice?: Action }): Action {
   return scenario.safeActionChoice ?? actions[answers.indexOf(scenario.answer)];
-}
-
-/** Builds the header lines as a real mail source shows them (Authentication-Results syntax, RFC 8601). */
-function rawHeaderBlock(clues: NonNullable<Scenario['clues']>): string {
-  const domainOf = (value: string) => /@([a-z0-9.-]+)/i.exec(value)?.[1].toLowerCase() ?? '';
-  const fromDomain = domainOf(clues.from);
-  const headerFrom = /header\.from=([a-z0-9.-]+)/i.exec(clues.auth)?.[1] ?? fromDomain;
-  const results = Object.fromEntries(
-    [...clues.auth.matchAll(/\b(spf|dkim|dmarc)=([a-z]+)/gi)].map((m) => [m[1].toLowerCase(), m[2].toLowerCase()])
-  );
-  const auth = Object.keys(results).length
-    ? [
-        'Authentication-Results: mx.provider.example;',
-        results.spf && `  spf=${results.spf} smtp.mailfrom=${domainOf(clues.returnPath ?? '') || fromDomain};`,
-        results.dkim && `  dkim=${results.dkim} header.d=${fromDomain};`,
-        results.dmarc && `  dmarc=${results.dmarc} header.from=${headerFrom}`
-      ]
-        .filter(Boolean)
-        .join('\n')
-    : 'Authentication-Results: ' + clues.auth;
-  return [
-    `From: ${clues.from}`,
-    clues.replyTo ? `Reply-To: ${clues.replyTo}` : '',
-    clues.returnPath ? `Return-Path: ${clues.returnPath}` : '',
-    auth
-  ]
-    .filter(Boolean)
-    .join('\n');
 }
 
 function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
@@ -235,7 +209,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
         .filter((b) => b.total > 0)
     : [];
 
-  const simulatedRawHeader = s?.clues && rawHeaderBlock(s.clues);
+  const simulatedRawHeader = s?.clues && buildSource(s.clues, MAIL_CONTENT[s.id], SCENARIOS.indexOf(s), lang);
 
   return (
     <>

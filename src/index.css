@@ -2035,3 +2035,38 @@ h4 + ol li {
     }
   }
 }
+.mm-date {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.mm-para {
+  margin: 0.5rem 0.8rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.mm-quote {
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.mm-sign {
+  font-weight: 600;
+}
+.mm-foot {
+  margin: 0.6rem 0.8rem 0.3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.mm-size {
+  color: var(--muted);
+}
+.mm-qr {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0.5rem 0.8rem;
+  border: 4px solid #fff;
+  image-rendering: pixelated;
+}
