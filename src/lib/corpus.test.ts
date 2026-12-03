@@ -107,6 +107,56 @@ describe('labelled synthetic corpus', () => {
       'no-signal'
     ],
     [
+      'hidden preheader text is flagged but low',
+      message(
+        pass,
+        trace,
+        from,
+        'Content-Type: text/html',
+        '',
+        '<div style="display:none;font-size:0">Ricevuta del pagamento accreditata sul conto della società</div><p>Ciao</p>'
+      ),
+      'no-signal',
+      'body.hidden'
+    ],
+    [
+      'short hidden padding is ignored',
+      message(
+        pass,
+        trace,
+        from,
+        'Content-Type: text/html',
+        '',
+        '<span style="display:none">&nbsp;&zwnj; ok</span><p>Ciao</p>'
+      ),
+      'no-signal'
+    ],
+    [
+      'message-id from unrelated domain',
+      message(pass, trace, from, 'Message-ID: <abc123@bulkmailer.example>'),
+      'no-signal',
+      'trace.messageid'
+    ],
+    ['message-id on sender domain', message(pass, trace, from, 'Message-ID: <abc123@mail.riva.example>'), 'no-signal'],
+    [
+      'QR invitation with an image and no link',
+      message(
+        pass,
+        trace,
+        from,
+        'Content-Type: text/html',
+        '',
+        '<p>Per riattivare l’account inquadra il codice QR qui sotto entro oggi.</p><img src="cid:qr1">'
+      ),
+      'suspicious',
+      'body.qr'
+    ],
+    [
+      'QR wording without image is not flagged',
+      message(pass, trace, from, 'Content-Type: text/html', '', '<p>Scansiona il QR code sul biglietto cartaceo.</p>'),
+      'no-signal'
+    ],
+    [
       'link to IPv4 literal',
       message(pass, trace, from, 'Content-Type: text/html', '', '<a href="http://203.0.113.9/login">Accedi</a>'),
       'suspicious',

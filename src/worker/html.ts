@@ -26,6 +26,12 @@ const allowed = new Set([
   'pre'
 ]);
 const REDIRECT_PARAMS = ['url', 'u', 'next', 'redirect', 'redirect_uri', 'target', 'dest', 'redir', 'goto', 'continue'];
+const HIDING_STYLE =
+  /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?:px|pt|em|rem|%)?\s*(?:;|$|!)|opacity\s*:\s*0(?:\.0+)?\s*(?:;|$|!)|(?:max-height|height|width)\s*:\s*0(?:px|pt)?\s*(?:;|$|!)[^"]*overflow\s*:\s*hidden|text-indent\s*:\s*-\d{3,}/i;
+const isPadding = (c: string) => {
+  const n = c.charCodeAt(0);
+  return /\s/.test(c) || n === 0x34f || n === 0xad || (n >= 0x200b && n <= 0x200f) || n === 0x2060 || n === 0x2064;
+};
 const DANGEROUS_SCHEME = /^\s*(javascript|vbscript|data|ms-msdt|search-ms):/i;
 
 function web(raw: string) {
@@ -50,11 +56,16 @@ function extractNestedHost(url: URL): string | undefined {
 export function readContent(html: string, plain: string) {
   const links: Link[] = [],
     seen = new Set<string>(),
-    dangerous = new Set<string>();
+    dangerous = new Set<string>(),
+    concealStack: boolean[] = [];
   let safeHtml = '',
     body = '',
     hidden = 0,
     depth = 0,
+    images = 0,
+    concealed = 0,
+    concealedChars = 0,
+    concealedSample = '',
     anchor: { href: string; text: string; offset: number } | null = null;
   function add(target: string, label: string) {
     const schemeMatch = DANGEROUS_SCHEME.exec(target);
@@ -88,6 +99,10 @@ export function readContent(html: string, plain: string) {
       {
         onopentag(tag, attrs) {
           if (++depth > 128) throw Error('html');
+          const conceals = !hidden && (attrs.hidden !== undefined || HIDING_STYLE.test(attrs.style ?? ''));
+          concealStack.push(conceals);
+          if (conceals) concealed++;
+          if (tag === 'img' && !hidden) images++;
           if (hidden || ['script', 'style', 'head', 'template', 'svg', 'math', 'iframe', 'object'].includes(tag)) {
             hidden++;
             return;
@@ -101,12 +116,17 @@ export function readContent(html: string, plain: string) {
         },
         ontext(t) {
           if (hidden) return;
+          if (concealed) {
+            for (const c of t) if (!isPadding(c)) concealedChars++;
+            if (concealedSample.length < 80) concealedSample += t.trim().slice(0, 80 - concealedSample.length) + ' ';
+          }
           safeHtml += escapeHtml(t);
           body += t;
           if (anchor) anchor.text += t;
         },
         onclosetag(tag) {
           depth--;
+          if (concealStack.pop()) concealed--;
           if (hidden) {
             hidden--;
             return;
@@ -130,6 +150,8 @@ export function readContent(html: string, plain: string) {
     textBody: plain || body.trim(),
     safeHtml,
     links,
-    ...(dangerousUris.length ? { dangerousUris } : {})
+    ...(dangerousUris.length ? { dangerousUris } : {}),
+    ...(concealedChars > 0 ? { hiddenText: { chars: concealedChars, sample: concealedSample.trim() } } : {}),
+    ...(images ? { imageCount: images } : {})
   };
 }

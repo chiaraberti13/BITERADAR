@@ -4,7 +4,7 @@ import { domainOf, identifyTrustBoundary, parseReceivedHops } from './trustModel
 import { asciiLookalike, hasInvisibleUnicode, lookalike } from './lookalike';
 import type { AnalysisResult, EvidenceQuality, ParsedEmail, Rule, Signal } from '../types';
 
-export const ENGINE_VERSION = '1.1.0';
+export const ENGINE_VERSION = '1.2.0';
 const weight = { low: 1, medium: 2, high: 3 };
 const org = (d: string) => getDomain(d, { allowPrivateDomains: true }) ?? d;
 export function analyze(email: ParsedEmail, receiver = ''): AnalysisResult {
@@ -111,6 +111,26 @@ export function analyze(email: ParsedEmail, receiver = ''): AnalysisResult {
     const similar = lookalike(d);
     if (similar) add(rules.lookalike, similar);
   }
+  const messageIdDomain = /<[^<>@\s]+@([^<>\s]+)>/
+    .exec(h.find((x) => x.key === 'message-id')?.value ?? '')?.[1]
+    ?.toLowerCase();
+  if (
+    messageIdDomain &&
+    email.fromDomain &&
+    !hasListId &&
+    org(messageIdDomain) !== org(email.fromDomain) &&
+    !(domainOf(email.returnPath) && org(domainOf(email.returnPath)) === org(messageIdDomain))
+  )
+    add(rules.messageId, messageIdDomain);
+  if (email.hiddenText && email.hiddenText.chars >= 40)
+    add(rules.hiddenText, `${email.hiddenText.chars} · ${email.hiddenText.sample}`);
+  const qrWording = /\b(qr[\s-]?code|codice\s+qr|inquadra|scansiona|scan\s+(?:the|this|to))\b/i;
+  if (
+    qrWording.test(email.subject + ' ' + email.textBody) &&
+    !email.links.length &&
+    ((email.imageCount ?? 0) > 0 || email.attachments.some((a) => /^image\/|pdf/i.test(a.type)))
+  )
+    add(rules.qrCode, 'QR');
   const badHop = hops.find((hop) => hop.deltaSec !== null && hop.deltaSec < -600);
   if (badHop) {
     add(rules.hopAnomaly, `${badHop.by || badHop.from || 'hop'} (${badHop.deltaSec}s)`);

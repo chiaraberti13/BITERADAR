@@ -68,6 +68,8 @@ export interface ParsedEmail {
   safeHtml: string;
   links: Link[];
   dangerousUris?: string[];
+  hiddenText?: { chars: number; sample: string };
+  imageCount?: number;
   attachments: AttachmentInfo[];
 }
 export interface AuthMethod {
