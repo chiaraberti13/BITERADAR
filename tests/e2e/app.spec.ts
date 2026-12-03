@@ -50,6 +50,7 @@ for (const width of [390, 768, 1280])
   test('keyboard and axe at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Vai al contenuto' })).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

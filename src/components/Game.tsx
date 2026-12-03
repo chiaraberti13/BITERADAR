@@ -2,8 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { SCENARIOS, dailyScenario, type GameAnswer, type Scenario } from '../content/dailyChallenge';
 import { uiMessages } from '../i18n';
 import { download } from '../report/download';
+import { answerHelp, clueLegend, gameHelp } from '../content/onboarding';
+import { HelpList } from './HelpList';
 import type { Language } from '../types';
 
+// In-memory only (no storage): the help opens on first visit per page load, then stays collapsed.
+let helpSeen = false;
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
 const actions = ['proceed', 'report', 'verify'] as const;
 type Action = (typeof actions)[number];
@@ -27,6 +31,10 @@ function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
 export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[] }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const game = uiMessages(lang).game;
+  const [helpOpen] = useState(() => !helpSeen);
+  useEffect(() => {
+    helpSeen = true;
+  }, []);
   const [mode, setMode] = useState('practice'),
     [level, setLevel] = useState(1),
     [index, setIndex] = useState(0),
@@ -220,11 +228,20 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
         <h1>Spot the Phish</h1>
         <p>
           {t(
-            'Esamina la telemetria del messaggio e il contesto operativo, decidi come agire e verifica il ragionamento forense.',
-            'Inspect message telemetry and operational context, choose how to act and compare your decision against forensic reasoning.'
+            'Allenati a riconoscere un’email truffa: osserva gli indizi, decidi che cosa fare e confronta il tuo ragionamento con la spiegazione.',
+            'Practise spotting a scam email: look at the clues, decide what to do and compare your reasoning with the explanation.'
           )}
         </p>
       </header>
+      <details className="card help-panel" open={helpOpen}>
+        <summary>{gameHelp.title[lang]}</summary>
+        <p>{gameHelp.intro[lang]}</p>
+        <HelpList items={gameHelp.steps} lang={lang} label={t('I quattro passi', 'The four steps')} />
+        <p>{gameHelp.scoring[lang]}</p>
+        <p className="help-example">{gameHelp.example[lang]}</p>
+        <h3>{gameHelp.modesTitle[lang]}</h3>
+        <HelpList items={gameHelp.modes} lang={lang} label={gameHelp.modesTitle[lang]} />
+      </details>
       <div className="game-layout">
         <aside className="card">
           <h2>{t('Modalità', 'Mode')}</h2>
@@ -447,6 +464,11 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                     {showRawHeaders ? game.hideFields : game.showFields}
                   </button>
                   {showRawHeaders && simulatedRawHeader && <pre className="game-raw-headers">{simulatedRawHeader}</pre>}
+                  <details className="help-inline">
+                    <summary>{clueLegend.title[lang]}</summary>
+                    <p>{clueLegend.note[lang]}</p>
+                    <HelpList items={clueLegend.items} lang={lang} label={clueLegend.title[lang]} />
+                  </details>
                 </>
               )}
               <h3>{game.judgmentQuestion}</h3>
@@ -462,6 +484,14 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                 </button>
               ))}
               {!picked && (
+                <details className="help-inline">
+                  <summary>
+                    {t('Che differenza c’è tra le tre risposte?', 'What is the difference between the three answers?')}
+                  </summary>
+                  <HelpList items={answerHelp.judgments} lang={lang} label={game.judgmentQuestion} />
+                </details>
+              )}
+              {!picked && (
                 <p className="shortcut-hint">
                   {t(
                     'Tasti rapidi: 1 Legittima · 2 Phishing · 3 Dati insufficienti',
@@ -474,6 +504,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                   <h3 ref={actionHeading} tabIndex={-1}>
                     {game.actionQuestion}
                   </h3>
+                  {!picked.action && (
+                    <details className="help-inline">
+                      <summary>{t('Che cosa significano questi passi?', 'What do these steps mean?')}</summary>
+                      <HelpList items={answerHelp.actions} lang={lang} label={game.actionQuestion} />
+                    </details>
+                  )}
                   {actions.map((action, i) => (
                     <button
                       className="choice"

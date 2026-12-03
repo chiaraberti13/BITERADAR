@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
+import { trainerHelp } from '../content/onboarding';
+import { HelpList } from './HelpList';
 import { SCENARIOS, type GameAnswer, type Level, type Scenario } from '../content/dailyChallenge';
 import type { Language } from '../types';
 import { uiMessages } from '../i18n';
@@ -204,6 +206,39 @@ export function Trainer({
             : 'Design custom corporate or classroom phishing drills and run them directly in Spot the Phish, with zero backend.'}
         </p>
       </header>
+
+      <section className="card" aria-labelledby="trainer-what">
+        <h2 id="trainer-what">{trainerHelp.purposeTitle[lang]}</h2>
+        <p>{trainerHelp.purpose[lang]}</p>
+        <h3>{trainerHelp.quickTitle[lang]}</h3>
+        <ol className="guide-checklist list-decimal">
+          {trainerHelp.quick.map((step) => (
+            <li key={step.en}>{step[lang]}</li>
+          ))}
+        </ol>
+        <details className="help-inline">
+          <summary>{trainerHelp.wordsTitle[lang]}</summary>
+          <HelpList items={trainerHelp.words} lang={lang} label={trainerHelp.wordsTitle[lang]} />
+        </details>
+        <details className="help-inline">
+          <summary>{trainerHelp.caseTitle[lang]}</summary>
+          <HelpList items={trainerHelp.caseFields} lang={lang} label={trainerHelp.caseTitle[lang]} />
+          <h3>{trainerHelp.rulesTitle[lang]}</h3>
+          <ul className="guide-checklist">
+            {trainerHelp.rules.map((rule) => (
+              <li key={rule.en}>{rule[lang]}</li>
+            ))}
+          </ul>
+        </details>
+        <details className="help-inline">
+          <summary>{trainerHelp.planTitle[lang]}</summary>
+          <ol className="guide-checklist list-decimal">
+            {trainerHelp.plan.map((step) => (
+              <li key={step.en}>{step[lang]}</li>
+            ))}
+          </ol>
+        </details>
+      </section>
 
       <section className="card" aria-labelledby="trainer-how">
         <h2 id="trainer-how">{it ? 'Come si usa in 3 passi' : 'How to use it in 3 steps'}</h2>

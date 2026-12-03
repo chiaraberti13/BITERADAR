@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Language } from '../types';
 import guideData from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
+import { startHere } from '../content/onboarding';
 import { ArrowLeftIcon, ExternalIcon, SearchIcon } from './icons';
 
 type Localized = Record<Language, string>;
@@ -310,6 +311,17 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           ))}
         </div>
       </header>
+      <section className="card start-here" aria-labelledby="start-here-heading">
+        <h2 id="start-here-heading">{startHere.title[lang]}</h2>
+        <ol className="start-steps">
+          {startHere.steps.map((step) => (
+            <li key={step.href}>
+              <a href={step.href}>{step.label[lang]}</a>
+              <span>{step.def[lang]}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
       <ol className="guide-list">
         {ordered.map((guide) => {
           const level = guide.level as Level;
