@@ -121,7 +121,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                   {i + 1}
                 </span>
                 <div className="guide-step-body">
-                  <h3 className="guide-step-title">{section.heading[lang]}</h3>
+                  <h3 className="guide-step-title">{section.heading[lang].replace(/^\d+\.\s+/, '')}</h3>
                   <p>{section[lang]}</p>
                   {section.example && (
                     <figure className="guide-example">

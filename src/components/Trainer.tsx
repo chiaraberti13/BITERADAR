@@ -613,10 +613,12 @@ export function Trainer({
           >
             {it ? 'Ripristina base' : 'Reset'}
           </button>
-          <a href="/awareness-kit.md" download>
+          <a className="tap-link" href="/awareness-kit.md" download>
             {it ? 'Scarica kit awareness' : 'Download workshop kit'}
           </a>
-          <a href="#game">Spot the Phish →</a>
+          <a className="tap-link" href="#game">
+            Spot the Phish →
+          </a>
         </div>
         <p role="status">{feedback}</p>
       </section>
