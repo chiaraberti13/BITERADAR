@@ -1808,3 +1808,230 @@ h4 + ol li {
   font-size: 0.85rem;
   color: var(--muted, inherit);
 }
+
+/* Interactive mail-client mock (synthetic) */
+.mailmock {
+  margin: 0.8rem 0;
+}
+.mm-window {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.mm-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--deep);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.mm-dots i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.mm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.8rem;
+  min-width: 0;
+}
+.mm-toolbar {
+  border-bottom: 1px solid var(--line);
+}
+.mm-fake {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.mm-btn,
+.mm-cta,
+.mm-file,
+.mm-name {
+  font: inherit;
+  cursor: pointer;
+}
+.mm-btn {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+}
+.mm-subject strong {
+  flex: 1 1 14rem;
+  overflow-wrap: anywhere;
+}
+.mm-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.mm-who {
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
+.mm-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline dotted;
+}
+.mm-addr {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.mm-body {
+  padding: 0.3rem 0 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.mm-body > p {
+  margin: 0.5rem 0.8rem;
+}
+.mm-cta {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.mm-file {
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mm-hot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding: 0.15rem 0.55rem 0.15rem 0.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.mm-hot.is-seen {
+  border-color: var(--line);
+}
+.mm-hot.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.mm-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.mm-hot.is-active .mm-num {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.mm-arrow {
+  width: 1.1rem;
+  height: 0;
+  border-top: 2px solid currentColor;
+  position: relative;
+}
+.mm-arrow::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -5px;
+  border: solid transparent;
+  border-width: 4px 6px 4px 0;
+  border-right-color: currentColor;
+}
+.mm-compose,
+.mm-status {
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.mm-compose {
+  border-top: 1px solid var(--line);
+  background: var(--field);
+}
+.mm-status {
+  min-height: 1.6rem;
+  border-top: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--muted);
+}
+.mm-source {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-top: 1px solid var(--line);
+  background: var(--field);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.mm-detail {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--field);
+}
+.mm-detail h4 {
+  margin: 0 0 0.3rem;
+}
+.mm-detail p {
+  margin: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+.mm-progress {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+@media (max-width: 560px) {
+  .mm-hot {
+    margin-left: 0;
+  }
+  .mm-arrow {
+    transform: rotate(90deg);
+    width: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mm-hot.is-active .mm-arrow {
+    animation: mm-nudge 0.5s ease-out 2;
+  }
+  @keyframes mm-nudge {
+    50% {
+      transform: translateX(-4px);
+    }
+  }
+}

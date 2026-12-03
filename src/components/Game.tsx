@@ -4,6 +4,7 @@ import { uiMessages } from '../i18n';
 import { download } from '../report/download';
 import { answerHelp, clueLegend, gameHelp } from '../content/onboarding';
 import { HelpList } from './HelpList';
+import { MailMock } from './MailMock';
 import type { Language } from '../types';
 
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
@@ -425,6 +426,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
               )}
               {s.clues && (
                 <>
+                  <MailMock key={s.id} scenario={s} lang={lang} rawHeader={simulatedRawHeader ?? ''} />
                   <dl
                     className="game-telemetry"
                     aria-label={t('Telemetria simulata del messaggio', 'Simulated message telemetry')}

@@ -362,3 +362,82 @@ export const startHere = {
     }
   ]
 };
+
+export type MailPart = 'from' | 'reply' | 'link' | 'attach' | 'source' | 'context';
+export const mailMock = {
+  title: bi('Esplora un’email com’è davvero', 'Explore an email as it really looks'),
+  intro: bi(
+    'Questa è la finestra di un programma di posta, con dati simulati. Premi i pulsanti numerati: scopri che cosa si vede subito, che cosa si nasconde dietro un clic e che cosa non si vede affatto.',
+    'This is a mail program window, with simulated data. Press the numbered buttons: find out what you see straight away, what hides behind a click and what is not visible at all.'
+  ),
+  progress: (n: number, total: number): Localized =>
+    bi(`Hai esplorato ${n} ${n === 1 ? 'punto' : 'punti'} su ${total}.`, `You have explored ${n} of ${total} points.`),
+  parts: {
+    from: {
+      tag: bi('Mittente', 'Sender'),
+      where: bi(
+        'Visibile subito, ma di solito come solo nome. L’indirizzo compare toccando o passando il mouse sul nome.',
+        'Visible straight away, but usually as a name only. The address appears when you tap or hover the name.'
+      ),
+      how: bi(
+        'Guarda il dominio dopo la @ e confrontalo con quello che ti aspetti. Il nome può scriverlo chiunque.',
+        'Look at the domain after the @ and compare it with the one you expect. Anyone can write the name.'
+      )
+    },
+    reply: {
+      tag: bi('Risposta', 'Reply'),
+      where: bi(
+        'Nascosto: lo scopri solo premendo «Rispondi». Il destinatario che compare è il Reply-To, se esiste.',
+        'Hidden: you only find out by pressing “Reply”. The recipient that appears is the Reply-To, if there is one.'
+      ),
+      how: bi(
+        'Prima di rispondere controlla a chi va la risposta: se il dominio è diverso dal mittente, fermati.',
+        'Before replying check who the reply goes to: if the domain differs from the sender, stop.'
+      )
+    },
+    link: {
+      tag: bi('Link', 'Link'),
+      where: bi(
+        'Il testo del pulsante lo sceglie chi scrive. L’indirizzo vero compare in basso a sinistra passando il mouse (o tenendo premuto da telefono), senza cliccare.',
+        'The button text is chosen by the sender. The real address appears at the bottom left when you hover (or long-press on a phone), without clicking.'
+      ),
+      how: bi(
+        'Leggi il dominio registrabile (quello prima del primo “/” e subito prima del suffisso) e confrontalo con il sito che conosci.',
+        'Read the registrable domain (before the first “/”, just before the suffix) and compare it with the site you know.'
+      )
+    },
+    attach: {
+      tag: bi('Allegato', 'Attachment'),
+      where: bi(
+        'Visibile sotto il testo, con nome e dimensione. L’estensione può ingannare: il tipo reale lo dice il contenuto del file.',
+        'Visible under the text, with name and size. The extension can mislead: the real type is told by the file’s content.'
+      ),
+      how: bi(
+        'Non aprirlo se non lo aspettavi; diffida di doppie estensioni, archivi e documenti che chiedono di abilitare macro.',
+        'Do not open it if you did not expect it; distrust double extensions, archives and documents asking you to enable macros.'
+      )
+    },
+    source: {
+      tag: bi('Sorgente', 'Source'),
+      where: bi(
+        'Nascosto nel menu «⋮ Altro → Mostra originale» (Gmail) o «Visualizza sorgente» (Thunderbird). Qui stanno Authentication-Results (SPF, DKIM, DMARC) e Return-Path.',
+        'Hidden in the “⋮ More → Show original” menu (Gmail) or “View source” (Thunderbird). Authentication-Results (SPF, DKIM, DMARC) and Return-Path live here.'
+      ),
+      how: bi(
+        'Cerca la riga Authentication-Results. «pass» dimostra che il dominio è configurato bene, non che sia onesto. Incolla il sorgente nell’Analizzatore per farlo leggere a BiteRadar.',
+        'Find the Authentication-Results line. “pass” proves the domain is well configured, not that it is honest. Paste the source into the Analyzer to have BiteRadar read it.'
+      )
+    },
+    context: {
+      tag: bi('Contesto', 'Context'),
+      where: bi(
+        'Non si vede da nessuna parte nel messaggio: è ciò che sai tu. È spesso l’indizio più forte.',
+        'Not visible anywhere in the message: it is what you know. It is often the strongest clue.'
+      ),
+      how: bi(
+        'Chiediti: l’ho avviata io? aspettavo questo messaggio? conosco davvero questa persona? Poi verifica da un canale che scegli tu.',
+        'Ask yourself: did I start this? was I expecting this message? do I really know this person? Then verify through a channel you choose.'
+      )
+    }
+  }
+};

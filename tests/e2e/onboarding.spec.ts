@@ -73,3 +73,39 @@ test('the analyzer explanation sits above the input, not below the results', asy
   const [p, i] = [await panel.boundingBox(), await input.boundingBox()];
   expect(p && i && p.y < i.y).toBe(true);
 });
+
+test('the mail-client mock reveals what is visible, hidden or absent, and counts exploration', async ({ page }) => {
+  await page.goto('/#game');
+  const mock = page.locator('.mailmock');
+  await expect(mock.getByText('Hai esplorato 0 punti su')).toBeVisible();
+  await expect(mock.locator('.mm-addr')).toHaveCount(0);
+  await mock.getByRole('button', { name: /Mittente/ }).click();
+  await expect(mock.locator('.mm-addr')).toContainText('@biblioteca.example');
+  await mock.getByRole('button', { name: /Link/ }).click();
+  await expect(mock.locator('.mm-status')).toContainText('https://catalogo.biblioteca.example');
+  await mock.getByRole('button', { name: /Risposta/ }).click();
+  await expect(mock.locator('.mm-compose')).toContainText('prestiti@biblioteca.example');
+  await mock.getByRole('button', { name: /Sorgente/ }).click();
+  await expect(mock.locator('.mm-source')).toContainText('Authentication-Results');
+  await mock.getByRole('button', { name: /Contesto/ }).click();
+  await expect(mock.locator('#mm-detail')).toContainText('ciò che sai tu');
+  await expect(mock.getByText('Hai esplorato 5 punti su 5.')).toBeVisible();
+});
+
+for (const width of [390, 1280]) {
+  test(`the mail-client mock is accessible and fits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#game');
+    await page
+      .locator('.mailmock')
+      .getByRole('button', { name: /Mittente/ })
+      .click();
+    const results = await new AxeBuilder({ page })
+      .include('.mailmock')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(over).toBe(false);
+  });
+}
