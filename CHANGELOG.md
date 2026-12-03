@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Add `scripts/check-links.mjs` (`npm run check:links`) and a separate non-blocking monthly workflow that reports unreachable guide references; add no merge gate.
 - Deepen the 12 guides: each now carries an annotated worked example (synthetic headers, URLs, DNS records, a triage note, a detection rule), extra key terms, myths and checklist items, and 3–4 technical references (RFCs, MITRE ATT&CK, NIST, EU regulations). Example blocks and reference lists render in the app and in the static `/learn` pages; guide content is now covered by integrity tests (IT/EN parity, numbered sections, example and reference presence).
 - Engine `1.2.0`: `body.hidden` now also detects text whose colour matches its background (WCAG contrast ratio below 1.2:1, inline styles only).
 - Add two scenarios to Spot the Phish (26 cases): a QR enrolment lure with no text link and a newsletter with a benign hidden preheader, which teaches that a weak signal alone proves neither phishing nor legitimacy. Level 3 now holds 10 cases.
