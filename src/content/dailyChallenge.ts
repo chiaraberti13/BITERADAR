@@ -917,6 +917,217 @@ const rows: Row[] = [
         'Subscription started by you; List-Id present; about 90 characters of hidden text.'
       )
     }
+  },
+  {
+    title: bi('Il fornitore cambia IBAN: tutto “pass”', 'The supplier changes bank details: everything “pass”'),
+    observed: bi(
+      'Un fornitore abituale ti scrive nel filo di una fattura reale: “Da questo mese il bonifico va fatto sul nuovo IBAN, in allegato la comunicazione”. SPF, DKIM e DMARC sono tutti superati e il dominio è quello di sempre.',
+      'A regular supplier writes inside the thread of a real invoice: “From this month please pay the new IBAN, notice attached”. SPF, DKIM and DMARC all pass and the domain is the usual one.'
+    ),
+    answer: 'verify-elsewhere',
+    safeActionChoice: 'verify',
+    why: bi(
+      'Un’autenticazione perfetta prova che il messaggio parte davvero dal dominio del fornitore, non che a scriverlo sia il fornitore: la casella può essere stata compromessa e l’attaccante risponde dentro un filo vero. Il cambio di coordinate bancarie è la richiesta che va sempre confermata fuori dal messaggio.',
+      'Perfect authentication proves the message really leaves the supplier’s domain, not that the supplier wrote it: the mailbox may be compromised and the attacker replies inside a genuine thread. A change of bank details is the request that must always be confirmed outside the message.'
+    ),
+    reassess: bi(
+      'Se il fornitore confermasse la variazione da un numero in anagrafica, e un secondo addetto la registrasse, potresti procedere.',
+      'If the supplier confirmed the change from a number on file and a second clerk recorded it, you could proceed.'
+    ),
+    limit: bi(
+      'L’esito dei controlli non permette di stabilire chi abbia digitato il messaggio, né se l’IBAN nuovo sia quello del fornitore.',
+      'The check results cannot tell who typed the message, nor whether the new IBAN belongs to the supplier.'
+    ),
+    action: bi(
+      'Non pagare sul nuovo IBAN. Richiama il fornitore a un numero già in anagrafica (non quello nel messaggio) e fai approvare la variazione da una seconda persona.',
+      'Do not pay the new IBAN. Call the supplier on a number already on file (not the one in the message) and have a second person approve the change.'
+    ),
+    guideSlug: 'payments',
+    clues: {
+      from: '"Ufficio Amministrazione" <amministrazione@fornitore-verdi.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=fornitore-verdi.example)',
+      attachment: 'variazione-coordinate.pdf',
+      context: bi(
+        'Messaggio dentro il filo di una fattura reale; richiesta di nuovo IBAN; nessun contatto telefonico.',
+        'Message inside a real invoice thread; request for a new IBAN; no phone contact.'
+      )
+    }
+  },
+  {
+    title: bi('Newsletter vera, ma “fail” e dominio diverso', 'Genuine newsletter, yet “fail” and a different domain'),
+    observed: bi(
+      'Hai chiesto tu di ricevere gli avvisi di un negozio online. Il messaggio arriva da un servizio di invio esterno: Return-Path e DKIM usano il dominio del servizio, DMARC risulta “fail” per un solo controllo, e il link passa da un dominio di tracciamento. Il negozio, aprendo il sito dal segnalibro, mostra la stessa promozione.',
+      'You asked to receive a web shop’s alerts. The message comes from an external sending service: Return-Path and DKIM use the service’s domain, DMARC shows “fail” on one check, and the link goes through a tracking domain. The shop, opened from your bookmark, shows the same promotion.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Le aziende usano spesso piattaforme di invio che firmano con il proprio dominio. L’iscrizione volontaria e il riscontro indipendente sul sito ufficiale pesano più di un singolo “fail”, soprattutto se la richiesta non chiede dati né pagamenti.',
+      'Companies often use sending platforms that sign with their own domain. A voluntary subscription and independent confirmation on the official site weigh more than a single “fail”, especially when the message asks for no data or payment.'
+    ),
+    reassess: bi(
+      'Se il messaggio ti chiedesse di accedere per “non perdere il codice sconto”, la verifica andrebbe ripetuta dal sito.',
+      'If the message asked you to sign in “to keep the discount code”, you would repeat the check from the site.'
+    ),
+    limit: bi(
+      'Il riscontro vale per questa promozione. Un messaggio simile con richiesta di accesso o pagamento andrebbe verificato da capo.',
+      'The confirmation applies to this promotion. A similar message asking for sign-in or payment would need checking afresh.'
+    ),
+    action: bi(
+      'Leggi la promozione dal sito aperto dal segnalibro; se non vuoi più gli avvisi, gestisci l’iscrizione dalle impostazioni del tuo account.',
+      'Read the promotion from the site opened from your bookmark; if you no longer want alerts, manage the subscription from your account settings.'
+    ),
+    guideSlug: 'authentication',
+    clues: {
+      from: '"Negozio Aurora" <news@negozio-aurora.example>',
+      returnPath: 'bounce@mailer-esterno.example',
+      auth: 'spf=pass (smtp.mailfrom=mailer-esterno.example) · dkim=pass (d=mailer-esterno.example) · dmarc=fail (header.from=negozio-aurora.example)',
+      link: 'https://click.mailer-esterno.example/r/8c1f?u=negozio-aurora.example/promo',
+      context: bi(
+        'Iscrizione avviata da te; la promozione compare sul sito ufficiale.',
+        'Subscription started by you; the promotion appears on the official site.'
+      )
+    }
+  },
+  {
+    title: bi(
+      'Invito a un documento condiviso da un servizio vero',
+      'Invitation to a shared document from a real service'
+    ),
+    observed: bi(
+      'Un messaggio dal servizio di condivisione documenti che usi in azienda (autenticazione superata) dice che un collega “Marta R.” ti ha condiviso “Retribuzioni 2026”. Non conosci nessuna Marta R. e non aspettavi un file. Il link porta davvero al servizio, a un documento che chiede di accedere con un’altra pagina di login.',
+      'A message from the document-sharing service your company uses (authentication passes) says a colleague “Marta R.” shared “Salaries 2026” with you. You know no Marta R. and expected no file. The link really goes to the service, to a document that asks you to sign in through another login page.'
+    ),
+    answer: 'phishing',
+    safeActionChoice: 'report',
+    why: bi(
+      'Il servizio è vero, ma il contenuto è dell’attaccante: i servizi legittimi vengono abusati per far passare filtri e controlli. L’esca (retribuzioni), il mittente sconosciuto e la richiesta di un secondo accesso sono i segnali decisivi, non l’autenticazione.',
+      'The service is real but the content is the attacker’s: legitimate services are abused to pass filters and checks. The bait (salaries), the unknown sender and the request for a second sign-in are the decisive signals, not authentication.'
+    ),
+    reassess: bi(
+      'Se Marta R. fosse una collega reale che ti conferma di persona la condivisione, il giudizio cambierebbe.',
+      'If Marta R. were a real colleague confirming the share in person, the judgement would change.'
+    ),
+    limit: bi(
+      'L’autenticazione conferma che il messaggio viene dal servizio, non che il documento sia sicuro o che “Marta R.” esista.',
+      'Authentication confirms the message comes from the service, not that the document is safe or that “Marta R.” exists.'
+    ),
+    action: bi(
+      'Non aprire il documento. Segnala il messaggio alla sicurezza e verifica nell’elenco dei “Condivisi con me” dell’app, non dal link.',
+      'Do not open the document. Report the message to security and check the app’s “Shared with me” list, not the link.'
+    ),
+    guideSlug: 'oauth-and-cloud-phishing',
+    clues: {
+      from: '"Marta R. via DocShare" <notifiche@docshare.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=docshare.example)',
+      link: 'https://docshare.example/d/retribuzioni-2026',
+      context: bi(
+        'Nessuna collega di nome Marta R.; nessun file atteso; il documento chiede un nuovo accesso.',
+        'No colleague named Marta R.; no file expected; the document asks for a fresh sign-in.'
+      )
+    }
+  },
+  {
+    title: bi('Risposta dentro un filo che hai davvero scritto', 'Reply inside a thread you really wrote'),
+    observed: bi(
+      'Hai scritto tu a un hotel per chiedere un preventivo. Dopo due giorni arriva una risposta nello stesso filo, con il tuo testo citato, da un indirizzo quasi uguale (un dominio con “hotell” al posto di “hotel”): “Ecco il preventivo, per bloccare la data versa la caparra con il link”.',
+      'You wrote to a hotel yourself asking for a quote. Two days later a reply arrives in the same thread, quoting your text, from an almost identical address (a domain with “hotell” instead of “hotel”): “Here is the quote, to hold the date pay the deposit with the link”.'
+    ),
+    answer: 'phishing',
+    safeActionChoice: 'verify',
+    why: bi(
+      'Chi risponde dentro un filo reale ha letto il tuo messaggio: il contesto è credibile proprio per questo. Ma il dominio non è quello dell’hotel (un carattere in più) e la richiesta è di pagare tramite link. Il filo vero non convalida il mittente.',
+      'Whoever replies inside a real thread has read your message: the context is believable for that reason. But the domain is not the hotel’s (one extra character) and the request is to pay by link. A real thread does not validate the sender.'
+    ),
+    reassess: bi(
+      'Se il dominio fosse esattamente quello del sito ufficiale dell’hotel e il link portasse al suo dominio, il giudizio sarebbe diverso.',
+      'If the domain exactly matched the hotel’s official site and the link went to its domain, the judgement would differ.'
+    ),
+    limit: bi(
+      'Non puoi sapere come l’attaccante abbia visto il filo (casella compromessa, messaggio intercettato). Il fatto che citi il tuo testo non prova nulla sul mittente.',
+      'You cannot know how the attacker saw the thread (compromised mailbox, intercepted message). Quoting your text proves nothing about the sender.'
+    ),
+    action: bi(
+      'Non pagare dal link. Cerca il sito dell’hotel in autonomia, usa il numero lì indicato e chiedi di confermare il preventivo e la caparra.',
+      'Do not pay from the link. Find the hotel’s website yourself, use the number listed there and ask them to confirm the quote and deposit.'
+    ),
+    guideSlug: 'links-and-spoofing',
+    clues: {
+      from: '"Hotel Miramare" <prenotazioni@hotell-miramare.example>',
+      replyTo: 'prenotazioni@hotell-miramare.example',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=hotell-miramare.example)',
+      link: 'https://pagamenti.hotell-miramare.example/caparra/20481',
+      context: bi(
+        'Hai scritto tu all’hotel; il filo cita il tuo testo; il dominio ha una lettera in più.',
+        'You wrote to the hotel yourself; the thread quotes your text; the domain has an extra letter.'
+      )
+    }
+  },
+  {
+    title: bi('Avviso di accesso nuovo: arriva davvero', 'New sign-in alert: it really is genuine'),
+    observed: bi(
+      'Hai appena effettuato l’accesso al tuo account da un telefono nuovo e ricevi subito un avviso “Nuovo accesso rilevato”. Il messaggio non contiene link né richiede azioni: indica il dispositivo e l’ora, che coincidono con quelli appena usati, e suggerisce di cambiare password dalle impostazioni se non sei stato tu.',
+      'You have just signed in to your account from a new phone and immediately receive a “New sign-in detected” alert. The message contains no link and asks for no action: it names the device and time, which match what you just used, and suggests changing your password in settings if it was not you.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il messaggio è atteso, coerente con un’azione appena compiuta, non contiene link né chiede dati: non c’è nessuna richiesta da sfruttare. Il riscontro sta nei dettagli (dispositivo e ora) che solo tu potevi verificare.',
+      'The message is expected, consistent with an action you just took, contains no link and asks for no data: there is no request to exploit. The confirmation lies in the details (device and time) that only you could check.'
+    ),
+    reassess: bi(
+      'Se l’avviso arrivasse senza un tuo accesso recente, apriresti le impostazioni del servizio dall’app, non dal messaggio.',
+      'If the alert arrived without a recent sign-in of yours, you would open the service settings from the app, not the message.'
+    ),
+    limit: bi(
+      'Vale per questo avviso. Un avviso simile arrivato senza che tu abbia fatto nulla andrebbe trattato diversamente.',
+      'This holds for this alert. A similar alert arriving when you did nothing would need different handling.'
+    ),
+    action: bi(
+      'Non serve alcuna azione. Se vuoi controllare, apri le impostazioni di sicurezza dal tuo segnalibro e verifica l’elenco dei dispositivi.',
+      'No action needed. If you wish to check, open the security settings from your bookmark and review the device list.'
+    ),
+    guideSlug: 'passwords-and-mfa',
+    clues: {
+      from: '"Account Notifiche" <sicurezza@servizio-posta.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=servizio-posta.example)',
+      context: bi(
+        'Accesso da te effettuato pochi secondi prima; dispositivo e ora coincidono; nessun link.',
+        'Sign-in made by you seconds earlier; device and time match; no link.'
+      )
+    }
+  },
+  {
+    title: bi('Chiamata della banca che poi ti scrive', 'Bank call that then writes to you'),
+    observed: bi(
+      'Ti telefona una persona che dice di essere dell’antifrode della tua banca e ti invia, mentre parlate, un SMS con un codice “per annullare l’operazione sospetta”. Subito dopo arriva un’email, formalmente perfetta, che conferma la pratica e riporta il numero di telefono da cui ti stanno chiamando.',
+      'A caller says they are from your bank’s anti-fraud team and, while talking, sends an SMS with a code “to cancel the suspicious transaction”. Right after, a formally perfect email arrives confirming the case and quoting the phone number they are calling from.'
+    ),
+    answer: 'phishing',
+    safeActionChoice: 'report',
+    why: bi(
+      'Il codice ricevuto per SMS autorizza un pagamento o un accesso: nessuna banca ti chiede di leggerlo a voce. L’email “di conferma” è stata mandata per rinforzare la telefonata e il numero che riporta è proprio quello dell’attaccante.',
+      'The code received by SMS authorises a payment or a sign-in: no bank asks you to read it out. The “confirmation” email is sent to reinforce the call and the number it quotes is the attacker’s own.'
+    ),
+    reassess: bi(
+      'Se tu avessi chiamato la banca dal numero sul retro della carta e avessi ricevuto quel codice, la situazione sarebbe diversa.',
+      'If you had called the bank on the number on the back of your card and then received that code, the situation would differ.'
+    ),
+    limit: bi(
+      'Nessun controllo sull’email può smentire una truffa che si regge su una telefonata. Il numero scritto nel messaggio non è una verifica.',
+      'No check on the email can disprove a scam resting on a phone call. The number written in the message is not a verification.'
+    ),
+    action: bi(
+      'Non comunicare il codice e chiudi la chiamata. Richiama tu il numero sul retro della carta (da un altro telefono) e segnala il tentativo.',
+      'Do not share the code and hang up. Call back yourself on the number on the back of your card (from another phone) and report the attempt.'
+    ),
+    guideSlug: 'sms-voice-and-messaging-scams',
+    clues: {
+      from: '"Banca Riva Antifrode" <antifrode@bancariva.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=bancariva.example)',
+      context: bi(
+        'Telefonata non richiesta con richiesta del codice SMS; l’email ripete il numero del chiamante.',
+        'Unrequested call asking for the SMS code; the email repeats the caller’s number.'
+      )
+    }
   }
 ];
 

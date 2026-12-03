@@ -433,6 +433,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                       <dt>From</dt>
                       <dd>
                         <code>{s.clues.from}</code>
+                        <span className="where">
+                          {t(
+                            'Nel messaggio: in cima, accanto all’oggetto. Spesso vedi solo il nome; per l’indirizzo tocca il nome o passaci il mouse.',
+                            'In the message: at the top, next to the subject. You often see only the name; tap or hover the name to see the address.'
+                          )}
+                        </span>
                       </dd>
                     </div>
                     {s.clues.replyTo && (
@@ -440,6 +446,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                         <dt>Reply-To</dt>
                         <dd>
                           <code>{s.clues.replyTo}</code>
+                          <span className="where">
+                            {t(
+                              'Quasi invisibile: compare solo quando premi «Rispondi» (l’indirizzo nel campo destinatario) o nel sorgente.',
+                              'Almost invisible: it appears only when you press “Reply” (the address in the recipient field) or in the source.'
+                            )}
+                          </span>
                         </dd>
                       </div>
                     )}
@@ -448,6 +460,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                         <dt>Return-Path</dt>
                         <dd>
                           <code>{s.clues.returnPath}</code>
+                          <span className="where">
+                            {t(
+                              'Solo nel sorgente (Mostra originale / Visualizza sorgente).',
+                              'Only in the source (Show original / View source).'
+                            )}
+                          </span>
                         </dd>
                       </div>
                     )}
@@ -455,6 +473,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                       <dt>{t('Auth (riepilogo)', 'Auth (summary)')}</dt>
                       <dd>
                         <code>{s.clues.auth}</code>
+                        <span className="where">
+                          {t(
+                            'Solo nel sorgente: riga «Authentication-Results». Gmail la riassume in «Mostra originale» con SPF/DKIM/DMARC PASS o FAIL.',
+                            'Only in the source: the “Authentication-Results” line. Gmail summarises it in “Show original” as SPF/DKIM/DMARC PASS or FAIL.'
+                          )}
+                        </span>
                       </dd>
                     </div>
                     {s.clues.link && (
@@ -462,6 +486,12 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                         <dt>URL</dt>
                         <dd>
                           <code>{s.clues.link}</code>
+                          <span className="where">
+                            {t(
+                              'Passa il mouse sul link (senza cliccare): l’indirizzo vero appare in basso a sinistra. Da telefono, tieni premuto il link.',
+                              'Hover the link (without clicking): the real address shows at the bottom left. On a phone, long-press the link.'
+                            )}
+                          </span>
                         </dd>
                       </div>
                     )}
@@ -470,12 +500,26 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                         <dt>{t('Allegato', 'Attachment')}</dt>
                         <dd>
                           <code>{s.clues.attachment}</code>
+                          <span className="where">
+                            {t(
+                              'Nel messaggio: elenco degli allegati sotto il testo, con nome e dimensione.',
+                              'In the message: the attachment list under the text, with name and size.'
+                            )}
+                          </span>
                         </dd>
                       </div>
                     )}
                     <div>
                       <dt>{t('Contesto', 'Context')}</dt>
-                      <dd>{s.clues.context[lang]}</dd>
+                      <dd>
+                        {s.clues.context[lang]}
+                        <span className="where">
+                          {t(
+                            'Non è scritto nel messaggio: lo sai tu (hai richiesto tu l’operazione? conosci questa persona?).',
+                            'Not written in the message: you know it (did you start this? do you know this person?).'
+                          )}
+                        </span>
+                      </dd>
                     </div>
                   </dl>
                   <button

@@ -1801,3 +1801,10 @@ h4 + ol {
 h4 + ol li {
   margin: 0.25rem 0;
 }
+
+.game-telemetry .where {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted, inherit);
+}

@@ -57,3 +57,19 @@ test('the simulated source shows the real header notation, not an invented summa
   await expect(source).toContainText('dmarc=pass header.from=biblioteca.example');
   await expect(source).not.toContainText('Riepilogo autenticazione');
 });
+
+test('each simulated field says where to see it in a real mail client', async ({ page }) => {
+  await page.goto('/#game');
+  const fields = page.locator('.game-telemetry');
+  await expect(fields.getByText(/Passa il mouse sul link/)).toBeVisible();
+  await expect(fields.getByText(/Solo nel sorgente: riga «Authentication-Results»/)).toBeVisible();
+  await expect(fields.getByText(/Non è scritto nel messaggio: lo sai tu/)).toBeVisible();
+});
+
+test('the analyzer explanation sits above the input, not below the results', async ({ page }) => {
+  await page.goto('/');
+  const panel = page.locator('details.onboarding-panel');
+  const input = page.locator('.input-card');
+  const [p, i] = [await panel.boundingBox(), await input.boundingBox()];
+  expect(p && i && p.y < i.y).toBe(true);
+});

@@ -309,3 +309,16 @@ Riscontro della maintainer: pannello aiuto da tenere chiuso con pulsante «Come 
 **Evidenze.** `npm run verify` (71 test unitari, prettier, tsc, eslint) e `npm run build` superati; 42 test Chromium superati. **Non verificato:** liveness dei nuovi riferimenti (BR-43), revisione umana e madrelingua dei nuovi contenuti, test con principianti reali.
 
 Avanzamento: 45 su 49 ID almeno funzionalmente completati (91,8%, denominatore BR-01–BR-49); aperti BR-05, BR-06, BR-15, BR-43.
+
+## 3 dicembre · Spiegazione in alto, «dove lo vedo?», scenari non banali (BR-50, BR-51)
+
+Riscontro della maintainer: il blocco «Come funziona in tre passi e legenda degli esiti» deve stare sopra (era in fondo all'Analizzatore); i campi di Spot the Phish restano incomprensibili perché non si sa dove vederli in una vera email; gli esempi sono banali.
+
+| ID    | Stato        | Priorità · dipendenze · costo | Criterio di chiusura ed evidenza                                                                                                                                                                                                                                                                                                                                                       |
+| ----- | ------------ | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR-50 | FEATURE_DONE | P0 · BR-47 · S                | Pannello «Come funziona in tre passi e legenda degli esiti» spostato subito sotto l'intestazione dell'Analizzatore. In Spot the Phish ogni campo (From, Reply-To, Return-Path, Auth, URL, Allegato, Contesto) riporta «dove lo vedi» in un client reale (nel messaggio, passando il mouse sul link, solo nel sorgente, o «lo sai tu»). Due test E2E nuovi.                             |
+| BR-51 | FEATURE_DONE | P1 · BR-49 · M                | Sei scenari avanzati (26 → 32) in cui gli indizi classici ingannano: cambio IBAN con tutto «pass», newsletter vera con DMARC «fail» via servizio esterno, servizio di condivisione abusato, risposta dentro un filo reale da dominio con una lettera in più, avviso di accesso legittimo, telefonata + SMS + email di rinforzo. Dati sintetici, IT/EN, giudizio e azione per ciascuno. |
+
+**Non verificato:** se i nuovi scenari risultino davvero non banali a utenti esperti (serve revisione umana); la qualità linguistica non ha avuto revisione madrelingua. Mancano ancora uno screenshot/mockup di client di posta reale nell'interfaccia (idea per un'eventuale BR successiva).
+
+Avanzamento: 47 su 51 ID almeno funzionalmente completati (92,2%, denominatore BR-01–BR-51); aperti BR-05, BR-06, BR-15, BR-43.
