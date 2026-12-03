@@ -211,8 +211,8 @@
       "it": "Fattore umano · Leve psicologiche, MFA fatigue e Quishing (ENISA Threat Landscape)",
       "en": "Human factor · Psychological triggers, MFA fatigue and Quishing (ENISA Threat Landscape)"
     },
-    "sourceLabel": "ENISA · Social Engineering & Phishing",
-    "source": "https://www.enisa.europa.eu/topics/incident-response/glossary/social-engineering",
+    "sourceLabel": "ENISA · Threat Landscape",
+    "source": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends",
     "title": {
       "it": "Ingegneria sociale, urgenza, OTP e phishing tramite QR (Quishing)",
       "en": "Social engineering, urgency, OTP theft and QR-code phishing"
@@ -2895,7 +2895,7 @@
       },
       {
         "label": "CISA · Phishing guidance",
-        "url": "https://www.cisa.gov/topics/cybersecurity-best-practices/phishing"
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
       },
       {
         "label": "NIST CSRC Glossary · Phishing",
@@ -3002,7 +3002,7 @@
       },
       {
         "label": "CISA · Phishing guidance",
-        "url": "https://www.cisa.gov/topics/cybersecurity-best-practices/phishing"
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
       },
       {
         "label": "MITRE ATT&CK · T1204.002 Malicious File",
