@@ -4,14 +4,11 @@ import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
-const Trainer = lazy(() => import('./components/Trainer').then((m) => ({ default: m.Trainer })));
-import type { Scenario } from './content/dailyChallenge';
 
 export default function App() {
   const { language: lang, setLanguage } = useStore();
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'analyzer');
-  const [analyzerVisited, setAnalyzerVisited] = useState(() => !/^(game|guide|trainer|privacy)(\/|$)/.test(route));
-  const [custom, setCustom] = useState<Scenario[]>([]);
+  const [analyzerVisited, setAnalyzerVisited] = useState(() => !/^(game|guide|privacy)(\/|$)/.test(route));
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const content = useRef<HTMLElement>(null);
@@ -19,7 +16,7 @@ export default function App() {
     const onHash = () => {
       const next = location.hash.slice(1) || 'analyzer';
       setRoute(next);
-      if (!/^(game|guide|trainer|privacy)(\/|$)/.test(next)) setAnalyzerVisited(true);
+      if (!/^(game|guide|privacy)(\/|$)/.test(next)) setAnalyzerVisited(true);
       setMenuOpen(false);
     };
     window.addEventListener('hashchange', onHash);
@@ -43,8 +40,7 @@ export default function App() {
   const routes = [
     ['analyzer', t.nav.analyzer],
     ['game', 'Spot the Phish'],
-    ['guide', it ? 'Guida' : 'Guide'],
-    ['trainer', it ? 'Formatori' : 'Trainers']
+    ['guide', it ? 'Guida' : 'Guide']
   ];
   const baseRoute = route.split('/')[0];
   const current = routes.some(([r]) => r === baseRoute) || baseRoute === 'privacy' ? baseRoute : 'analyzer';
@@ -115,9 +111,7 @@ export default function App() {
             </div>
           )}
           {current === 'analyzer' ? null : current === 'game' ? (
-            <Game lang={lang} custom={custom} />
-          ) : current === 'trainer' ? (
-            <Trainer lang={lang} custom={custom} onSave={setCustom} />
+            <Game lang={lang} />
           ) : (
             <Guide lang={lang} privacy={current === 'privacy'} path={route} />
           )}

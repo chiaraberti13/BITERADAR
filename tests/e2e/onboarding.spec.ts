@@ -22,23 +22,13 @@ test('Spot the Phish explains itself, its clue fields and its answers to a first
   await expect(page.getByRole('button', { name: 'Close the explanation' })).toHaveAttribute('aria-expanded', 'true');
 });
 
-test('Trainer opens with purpose, a two-minute quick start and plain-language definitions', async ({ page }) => {
-  await page.goto('/#trainer');
-  await expect(page.getByRole('heading', { name: 'A che cosa serve e per chi' })).toBeVisible();
-  await expect(page.getByText('Come si usa, passo per passo')).toBeVisible();
-  await page.getByText('Le parole usate in questa pagina').click();
-  await expect(page.getByText(/Un formato di testo per salvare i dati/)).toBeVisible();
-  await page.getByText('Piano di una sessione da 45 minuti').click();
-  await expect(page.getByText(/Pre-test individuale/)).toBeVisible();
-});
-
 test('the guide hub starts with a suggested path for newcomers', async ({ page }) => {
   await page.goto('/#guide');
   await expect(page.getByRole('heading', { name: 'Nuovo qui? Un percorso consigliato' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Allenati con Spot the Phish/ })).toHaveAttribute('href', '#game');
 });
 
-for (const hash of ['#game', '#trainer', '#guide'])
+for (const hash of ['#game', '#guide'])
   for (const width of [390, 1280])
     test(`help content stays accessible and fits at ${width}px on ${hash}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 850 });
@@ -156,37 +146,6 @@ test('the mock is a webmail with a toolbar whose decorative buttons say they do 
   await expect(mock.locator('.mm-folders')).toContainText('Posta in arrivo');
   await mock.getByRole('button', { name: /Segnala phishing/ }).click();
   await expect(mock.locator('.mm-toast')).toContainText('non fa nulla');
-});
-
-test('trainer writes the message text and sees it as webmail, in the preview and in the list', async ({ page }) => {
-  await page.goto('/#trainer');
-  await page.getByText('Aggiungi uno scenario con modulo guidato', { exact: true }).click();
-  await page.getByRole('textbox', { name: 'Titolo (IT)', exact: true }).fill('Rimborso falso');
-  await page.getByRole('textbox', { name: 'Situazione osservata (IT)', exact: true }).fill('Caso di prova.');
-  await page.getByLabel(/Mittente simulato From/).fill('"Rimborsi" <info@rimborsi-veloci.example>');
-  await page
-    .getByLabel(/Esito Auth simulato/)
-    .fill('spf=pass · dkim=pass · dmarc=pass (header.from=rimborsi-veloci.example)');
-  await page.getByLabel(/URL osservato/).fill('https://pagamenti.rimborsi-veloci.example/ritira');
-  await page.getByLabel('Oggetto del messaggio (IT)').fill('Hai diritto a un rimborso');
-  await page.getByLabel('Testo del pulsante o link (IT)').fill('Ritira il rimborso');
-  await page
-    .getByLabel(/Testo del messaggio \(IT\)/)
-    .fill('Gentile cliente, abbiamo calcolato un rimborso di 48,20 €.');
-  const preview = page.locator('.trainer-live .mailmock');
-  await expect(preview.getByText('Gentile cliente, abbiamo calcolato un rimborso di 48,20 €.')).toBeVisible();
-  await expect(preview.locator('.mm-cta')).toHaveText('Ritira il rimborso');
-  await page.getByRole('button', { name: 'Aggiungi al set JSON' }).click();
-  const draft = JSON.parse(await page.getByRole('textbox', { name: 'JSON', exact: true }).inputValue());
-  expect(draft.at(-1).mail.cta.href).toBe('https://pagamenti.rimborsi-veloci.example/ritira');
-  await page.getByRole('button', { name: 'Anteprima webmail' }).last().click();
-  await expect(page.locator('.trainer-preview .mm-subject')).toContainText('Hai diritto a un rimborso');
-});
-
-test('facilitator can project the case as webmail', async ({ page }) => {
-  await page.goto('/#trainer');
-  await page.getByText('Mostra il messaggio come webmail (da proiettare)', { exact: true }).click();
-  await expect(page.locator('details .mailmock .mm-subject')).toBeVisible();
 });
 
 test('Reply explains in plain words when the answer would go to a different domain', async ({ page }) => {

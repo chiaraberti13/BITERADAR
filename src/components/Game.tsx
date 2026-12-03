@@ -29,7 +29,7 @@ function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
   return 'auth';
 }
 
-export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[] }) {
+export function Game({ lang }: { lang: Language }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const game = uiMessages(lang).game;
   const [helpOpen, setHelpOpen] = useState(false);
@@ -56,11 +56,9 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
       ? [dailyScenario(day)!]
       : mode === 'campaign'
         ? [...SCENARIOS.slice(0, 3), ...SCENARIOS.slice(8, 11), ...SCENARIOS.slice(18, 21)]
-        : mode === 'custom'
-          ? custom
-          : mode === 'retry'
-            ? retryCases
-            : SCENARIOS.filter((s) => s.level === level);
+        : mode === 'retry'
+          ? retryCases
+          : SCENARIOS.filter((s) => s.level === level);
 
   const s = pool[index],
     picked = picks[index],
@@ -116,11 +114,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
       'Protocollo a 9 casi: Pre-test (1–3 senza feedback), Allenamento guidato (4–6) e Post-test (7–9 senza feedback) per confrontare i punteggi.',
       '9-case awareness protocol: blind Pre-test (1–3), guided Practice (4–6) and blind Post-test (7–9) to compare scores.'
     ),
-    retry: game.retryDescription,
-    custom: t(
-      'Esegue i casi preparati o importati nella sezione Formatori.',
-      'Runs the custom scenario set prepared or imported in the Trainers workshop.'
-    )
+    retry: game.retryDescription
   };
 
   const levelDescriptions: Record<number, string> = {
@@ -246,8 +240,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
           {[
             ['practice', t('Allenamento', 'Practice')],
             ['daily', t('Sfida del giorno', 'Daily challenge')],
-            ['campaign', t('Campagna awareness', 'Awareness campaign')],
-            ...(custom.length ? [['custom', t('Set del formatore', 'Trainer set')]] : [])
+            ['campaign', t('Campagna awareness', 'Awareness campaign')]
           ].map(([k, v]) => (
             <button
               className="choice"

@@ -1,5 +1,4 @@
 import type { Scenario } from './dailyChallenge';
-import type { Localized } from '../types';
 function validLocalized(v: unknown, maxLen = 4000): boolean {
   if (!v || typeof v !== 'object') return false;
   const row = v as Record<string, unknown>;
@@ -78,10 +77,3 @@ export function validSet(data: unknown): data is Scenario[] {
     new Set(data.map((s) => s.id)).size === data.length
   );
 }
-export interface Collection {
-  title: Localized;
-  scenarios: Scenario[];
-}
-export const collections = Object.values(
-  import.meta.glob<Collection>('../../community/sets/*.json', { eager: true, import: 'default' })
-);

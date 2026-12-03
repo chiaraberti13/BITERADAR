@@ -145,6 +145,9 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
   };
   return (
     <section className="mailmock" aria-labelledby={uid + '-title'}>
+      <p className="mm-ribbon" aria-hidden="true">
+        {t('Simulazione', 'Simulation')}
+      </p>
       <h3 id={uid + '-title'}>{mailMock.title[lang]}</h3>
       <p>{mailMock.intro[lang]}</p>
       <label className="mm-hints">
@@ -171,6 +174,9 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
             <i />
             <i />
             <i />
+          </span>
+          <span className="mm-url" aria-hidden="true">
+            🔒 webmail.example/inbox
           </span>
           <span className="mm-brand">{t('Webmail · dati simulati', 'Webmail · simulated data')}</span>
           <span className="mm-search" aria-hidden="true">

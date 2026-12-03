@@ -68,8 +68,8 @@ export const gameHelp = {
     {
       term: bi('Campagna awareness', 'Awareness campaign'),
       def: bi(
-        'Pensata per i formatori: 9 casi in tre fasi (pre-test e post-test senza spiegazioni, allenamento in mezzo) per misurare se un gruppo ha imparato. Vedi la pagina Formatori.',
-        'Built for trainers: 9 cases in three phases (pre-test and post-test without explanations, practice in between) to measure whether a group has learned. See the Trainers page.'
+        '9 casi in tre fasi (pre-test e post-test senza spiegazioni, allenamento in mezzo) per misurare se si è imparato.',
+        '9 cases in three phases (pre-test and post-test without explanations, practice in between) to measure whether you have learned.'
       )
     }
   ] satisfies HelpItem[]
@@ -180,151 +180,6 @@ export const answerHelp = {
   ] as HelpItem[]
 };
 
-export const trainerHelp = {
-  purposeTitle: bi('A che cosa serve e per chi', 'What it is for and who it is for'),
-  purpose: bi(
-    'Il Laboratorio formatori serve a preparare una lezione o un’esercitazione sul phishing usando gli stessi casi di Spot the Phish. Puoi scegliere casi già pronti, modificarli o scriverne di tuoi con un modulo guidato, e ottenere una scheda per chi conduce la discussione. È pensato per docenti, responsabili della sicurezza, team lead e chiunque debba spiegare il phishing a un gruppo. Se vuoi solo allenarti da solo, non ti serve: usa Spot the Phish.',
-    'The Trainer workshop helps you prepare a lesson or drill on phishing using the same cases as Spot the Phish. You can pick ready-made cases, edit them or write your own with a guided form, and get a sheet for whoever leads the discussion. It is meant for teachers, security officers, team leads and anyone who must explain phishing to a group. If you only want to practise alone, you do not need it: use Spot the Phish.'
-  ),
-  quickTitle: bi('Come si usa, passo per passo', 'How to use it, step by step'),
-  quick: [
-    bi(
-      'Scegli un punto di partenza: premi una raccolta pronta qui sotto, per esempio “Segreteria e fornitori”. Si carica subito e diventa disponibile in Spot the Phish come “Set del formatore”.',
-      'Pick a starting point: press a ready-made pack below, for example “Office and suppliers”. It loads at once and becomes available in Spot the Phish as “Trainer set”.'
-    ),
-    bi(
-      'Guarda l’anteprima nell’editor: ogni riga è un caso, con livello e risposta attesa.',
-      'Look at the preview in the editor: each row is a case, with its level and expected answer.'
-    ),
-    bi(
-      'Prepara la discussione: scegli un caso, leggi le domande per il gruppo, apri “Note per chi conduce” e scarica la scheda docente.',
-      'Prepare the discussion: pick a case, read the group questions, open “Facilitator notes” and download the facilitator sheet.'
-    ),
-    bi(
-      'Per cambiare o aggiungere casi usa “Aggiungi uno scenario con modulo guidato”: non serve scrivere JSON. I pulsanti “Applica set” e “Importa JSON” servono solo se modifichi il testo a mano o carichi un file.',
-      'To change or add cases use “Add a scenario using guided form”: you do not need to write JSON. The “Apply set” and “Import JSON” buttons are only for editing the text by hand or loading a file.'
-    ),
-    bi(
-      'Prova il set: apri Spot the Phish e scegli “Set del formatore”. Per condividerlo con un collega usa “Esporta JSON”; per la lezione scarica il kit awareness.',
-      'Try the set: open Spot the Phish and choose “Trainer set”. To share it with a colleague use “Export JSON”; for the lesson download the awareness kit.'
-    )
-  ],
-  wordsTitle: bi('Le parole usate in questa pagina', 'The words used on this page'),
-  words: [
-    {
-      term: bi('Caso (o scenario)', 'Case (or scenario)'),
-      def: bi(
-        'Una situazione inventata con indizi, una risposta attesa e una spiegazione.',
-        'An invented situation with clues, an expected answer and an explanation.'
-      )
-    },
-    {
-      term: bi('Set', 'Set'),
-      def: bi(
-        'Un gruppo di casi pensato per una lezione. Resta nel tuo browser: non viene inviato a nessun server.',
-        'A group of cases designed for one lesson. It stays in your browser: it is not sent to any server.'
-      )
-    },
-    {
-      term: 'JSON',
-      def: bi(
-        'Un formato di testo per salvare i dati, come un modulo compilato. Non devi scriverlo a mano: usa il modulo guidato. Serve per esportare un set, condividerlo con un collega o importarlo.',
-        'A text format for saving data, like a filled-in form. You do not have to write it by hand: use the guided form. It is for exporting a set, sharing it with a colleague or importing one.'
-      )
-    },
-    {
-      term: bi('Giudizio e azione attesi', 'Expected judgment and action'),
-      def: bi(
-        'La risposta corretta del caso (Legittima, Phishing, Dati insufficienti) e il passo sicuro corrispondente. Possono differire: un caso può essere incerto ma richiedere comunque una segnalazione.',
-        'The case’s correct answer (Legitimate, Phishing, Insufficient evidence) and the matching safe step. They can differ: a case may be uncertain yet still call for a report.'
-      )
-    },
-    {
-      term: bi('Kit awareness', 'Awareness kit'),
-      def: bi(
-        'Un documento bilingue con il protocollo di lezione e le tre domande di comprensione da dare ai partecipanti.',
-        'A bilingual document with the lesson protocol and the three comprehension questions to give participants.'
-      )
-    }
-  ] as HelpItem[],
-  caseTitle: bi('Che cosa contiene un buon caso', 'What a good case contains'),
-  caseFields: [
-    {
-      term: bi('Situazione osservata', 'Observed situation'),
-      def: bi(
-        'Che cosa vede la persona, con dettagli concreti e verificabili. Evita frasi vaghe come “sembra strano”.',
-        'What the person sees, with concrete, checkable details. Avoid vague phrases such as “it looks odd”.'
-      )
-    },
-    {
-      term: bi('Perché conta', 'Why it matters'),
-      def: bi(
-        'Quali indizi sostengono la risposta e come si collegano tra loro.',
-        'Which clues support the answer and how they fit together.'
-      )
-    },
-    {
-      term: bi('Limite dell’evidenza', 'Evidence limit'),
-      def: bi(
-        'Che cosa non si può concludere dai dati. È la parte che insegna prudenza: nessun indizio da solo prova tutto.',
-        'What cannot be concluded from the data. This part teaches caution: no single clue proves everything.'
-      )
-    },
-    {
-      term: bi('Azione sicura', 'Safe action'),
-      def: bi(
-        'Il passo concreto e proporzionato: non solo “non cliccare”, ma verso chi e come segnalare o verificare.',
-        'The concrete, proportionate step: not just “do not click”, but whom to report to or how to verify.'
-      )
-    },
-    {
-      term: bi('Che cosa cambierebbe il giudizio', 'What would change the judgment'),
-      def: bi(
-        'Un riscontro che, se comparisse, porterebbe a un’altra decisione. Allena a ragionare, non a memorizzare.',
-        'A finding that, if it appeared, would lead to another decision. It trains reasoning, not memorisation.'
-      )
-    }
-  ] as HelpItem[],
-  rulesTitle: bi('Regole di buona scrittura', 'Good writing rules'),
-  rules: [
-    bi(
-      'Usa solo dati inventati: domini “.example”, nomi generici, nessuna email vera di colleghi o clienti.',
-      'Use invented data only: “.example” domains, generic names, no real emails of colleagues or customers.'
-    ),
-    bi(
-      'Un caso, un obiettivo: ogni scenario deve insegnare una sola cosa riconoscibile.',
-      'One case, one goal: each scenario should teach a single recognisable thing.'
-    ),
-    bi(
-      'Mescola casi onesti e truffe, e qualche caso incerto: se tutto è phishing, il gruppo impara a sospettare di tutto.',
-      'Mix honest cases and scams, plus a few uncertain ones: if everything is phishing, the group learns to suspect everything.'
-    ),
-    bi(
-      'Compila italiano e inglese: il set funziona in entrambe le lingue solo se entrambi i testi sono presenti.',
-      'Fill in Italian and English: the set works in both languages only if both texts are present.'
-    )
-  ],
-  planTitle: bi('Piano di una sessione da 45 minuti', 'A 45-minute session plan'),
-  plan: [
-    bi(
-      '5 min · Spiega l’obiettivo: imparare a verificare, non a indovinare. Mostra l’esempio svolto di Spot the Phish.',
-      '5 min · Explain the goal: learning to verify, not to guess. Show the worked example in Spot the Phish.'
-    ),
-    bi(
-      '10 min · Pre-test individuale: modalità Campagna, fase 1–3, senza spiegazioni.',
-      '10 min · Individual pre-test: Campaign mode, phase 1–3, no explanations.'
-    ),
-    bi(
-      '20 min · Discussione in gruppo su due o tre casi con la scheda docente: fai motivare la risposta con osservazione, limite e azione (rubrica 0–3).',
-      '20 min · Group discussion on two or three cases with the facilitator sheet: have people justify the answer with observation, limit and action (0–3 rubric).'
-    ),
-    bi(
-      '10 min · Post-test: fase 7–9. Confronta il punteggio prima/dopo con il kit e raccogli le osservazioni.',
-      '10 min · Post-test: phase 7–9. Compare before/after scores with the kit and collect observations.'
-    )
-  ]
-};
-
 export const startHere = {
   title: bi('Nuovo qui? Un percorso consigliato', 'New here? A suggested path'),
   steps: [
@@ -350,14 +205,6 @@ export const startHere = {
       def: bi(
         'Livello 1, modalità Allenamento: con la spiegazione dopo ogni caso.',
         'Level 1, Practice mode: with the explanation after every case.'
-      )
-    },
-    {
-      href: '#trainer',
-      label: bi('4 · Insegni ad altri? Apri Formatori', '4 · Teaching others? Open Trainers'),
-      def: bi(
-        'Prepara una lezione con casi pronti, scheda per chi conduce e kit di valutazione.',
-        'Prepare a lesson with ready-made cases, a facilitator sheet and an assessment kit.'
       )
     }
   ]

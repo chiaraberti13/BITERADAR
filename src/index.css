@@ -1346,74 +1346,6 @@ footer {
   text-decoration: underline;
 }
 
-/* ---- Trainer workshop: library, preview & guided builder ---- */
-.trainer-packs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.75rem;
-}
-
-.trainer-preview {
-  margin: 0.85rem 0 1rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--field);
-}
-
-.trainer-valid {
-  margin: 0 0 0.55rem !important;
-  font-size: 0.88rem !important;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.trainer-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.42rem;
-}
-
-.trainer-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.75rem;
-  padding-top: 0.42rem;
-  border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
-  font-size: 0.88rem;
-}
-
-.trainer-id {
-  font-family: var(--font-mono);
-  font-size: 0.79rem;
-  color: var(--muted);
-}
-
-.trainer-meta {
-  margin-left: auto;
-  font-size: 0.81rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.trainer-builder {
-  margin-top: 0.65rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--field);
-}
-
-.trainer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0 0.9rem;
-}
-
 /* ---- Guides: filters, key terms, myths & checklists ---- */
 .guide-filters {
   display: flex;
@@ -1655,21 +1587,6 @@ details.card.onboarding-panel > section {
   border-top: 1px solid var(--line);
   font-size: 0.9rem;
   font-weight: 500;
-}
-
-.trainer-remove {
-  min-height: 28px;
-  padding: 0.15rem 0.48rem;
-  font-size: 0.78rem;
-  line-height: 1;
-  color: var(--muted);
-}
-
-@media (max-width: 560px) {
-  .trainer-meta {
-    margin-left: 0;
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2442,12 +2359,6 @@ input[type='checkbox'] {
 }
 
 .start-steps a,
-.tap-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-
 /* ---- BR-59: in-page navigation, progress, Trainer hierarchy, residual fixes ---- */
 .guide-toc {
   display: flex;
@@ -2510,35 +2421,6 @@ input[type='checkbox'] {
   }
 }
 
-main {
-  counter-reset: tstep;
-}
-
-.trainer-step > h2 {
-  counter-increment: tstep;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.trainer-step > h2::before {
-  content: counter(tstep);
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.tap-link {
-  min-height: 44px;
-}
-
 input[type='checkbox'] {
   width: 1.7rem;
   height: 1.7rem;
@@ -2578,8 +2460,6 @@ input[type='checkbox'] {
 .step-index,
 .example-summary,
 .shortcut-hint,
-.trainer-id,
-.trainer-meta,
 .guide-toc-title,
 .guide-example figcaption,
 .mm-brand,
@@ -2590,4 +2470,103 @@ input[type='checkbox'] {
 .game-telemetry code,
 .card > small {
   font-size: 0.875rem;
+}
+
+/* ---- BR-61: the webmail is a separate "stage" ---- */
+.mailmock {
+  position: relative;
+  margin: 2.2rem 0 1.6rem;
+  padding: 1.6rem 1.2rem 1.2rem;
+  border: 1px solid #c7d2e6;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #e8eefb 0%, #dde6f6 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.mm-ribbon {
+  position: absolute;
+  top: -0.8rem;
+  left: 1.2rem;
+  margin: 0;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mailmock > h3 {
+  margin-top: 0;
+}
+
+.mailmock .mm-detail,
+.mailmock .mm-outside {
+  background: rgb(255 255 255 / 0.75);
+}
+
+.mm-window {
+  border-color: #aebbd6;
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.08),
+    0 14px 34px rgb(15 23 42 / 0.16);
+}
+
+.mm-bar {
+  padding: 0.55rem 0.8rem;
+  background: #eef1f6;
+}
+
+.mm-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mm-brand {
+  display: none;
+}
+
+@container (min-width: 700px) {
+  .mm-brand {
+    display: inline;
+  }
+}
+
+.mm-app {
+  min-height: 26rem;
+}
+
+.mm-list li {
+  padding-block: 0.7rem;
+}
+
+.mm-list li.is-on {
+  background: #e8f0fe;
+}
+
+.mm-toolbar .mm-btn {
+  min-height: 36px;
+}
+
+.mm-outside {
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .mailmock {
+    padding: 1.4rem 0.6rem 0.8rem;
+    margin-inline: -0.4rem;
+    border-radius: 12px;
+  }
 }
