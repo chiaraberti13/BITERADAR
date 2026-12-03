@@ -79,7 +79,7 @@ BiteRadar analizza un messaggio `.eml`, `.msg` o header grezzi interamente nel b
 - **Gestione sicura di contenuti ostili** — analisi isolata in un Web Worker con limiti di risorse; HTML reso in un `<iframe>` sandbox con CSP propria e sanificato con DOMPurify (`src/worker`, `src/components/Results.tsx`).
 - **Privacy by design** — nessun backend, nessun upload, nessuna telemetria; le query DNS-over-HTTPS opzionali (SPF, DMARC e controllo esteso MX/MTA-STS/BIMI/DKIM) partono solo su clic esplicito dell'utente e sono imposte dalla CSP.
 - **Accessibilità** — navigazione da tastiera, regioni live e disciplina WCAG 2.2 AA.
-- **Internazionalizzazione** — cataloghi IT/EN tipizzati con parità delle chiavi garantita, 12 guide progressive (4 per livello) con 24 pagine statiche generate, scenari Spot the Phish con telemetria e laboratorio Formatori a 3 pacchetti.
+- **Internazionalizzazione** — cataloghi IT/EN tipizzati con parità delle chiavi garantita, 20 guide progressive (8 base, 8 intermedie, 4 avanzate) con 40 pagine statiche generate, scenari Spot the Phish con telemetria e laboratorio Formatori a 3 pacchetti.
 - **Pratica ingegneristica** — TypeScript, React 19, Vite, Tailwind; test unitari (Vitest) ed end-to-end (Playwright), build offline/PWA ed estensione Thunderbird.
 
 ### Risultati verificati

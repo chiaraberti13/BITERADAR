@@ -334,6 +334,282 @@
         "it": "Correla il dominio disattivato, i tempi e le evidenze del ricevente. Verifica relazioni con servizi legittimi e impatto del blocco. Documenta criterio, eccezioni e conferma umana prima di cambiare i controlli.",
         "en": "Correlate the defanged domain, timing and recipient evidence. Check for links to legitimate services and assess blocking impact. Document the criterion, exceptions and human review before changing controls."
       }
+    },
+    "what-is-phishing": {
+      "scenario": {
+        "it": "Ricevi un messaggio: “Sono la Direzione, serve un favore riservato: acquista tre buoni regalo da 100 EUR e mandami i codici, ti rimborso domani. Non chiamarmi, sono in riunione.”",
+        "en": "You receive: “This is Management, I need a confidential favour: buy three 100 EUR gift cards and send me the codes, I will reimburse you tomorrow. Do not call me, I am in a meeting.”"
+      },
+      "question": {
+        "it": "Quali sono esca, gancio e azione? Come verifichi?",
+        "en": "What are the bait, hook and action? How do you verify?"
+      },
+      "solution": {
+        "it": "Esca: un favore della Direzione. Gancio: autorità, segretezza e divieto di chiamare. Azione: acquistare buoni e inviare i codici (denaro non recuperabile). Verifica contattando la persona con un numero già noto e segnala il messaggio, anche se l’indirizzo sembra giusto.",
+        "en": "Bait: a favour from Management. Hook: authority, secrecy and a ban on calling. Action: buy gift cards and send the codes (money that cannot be recovered). Verify by contacting the person on a number you already have and report the message, even if the address looks right."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Canale",
+            "en": "Canale"
+          },
+          "value": {
+            "it": "Email da un indirizzo non aziendale",
+            "en": "Email from a non-company address"
+          }
+        },
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Acquisto di buoni regalo e invio dei codici",
+            "en": "Buy gift cards and send the codes"
+          }
+        }
+      ],
+      "relatedGuide": "payments"
+    },
+    "sms-voice-and-messaging-scams": {
+      "scenario": {
+        "it": "Ti telefona una persona che dice di essere dell’antifrode della tua banca: “c’è un bonifico sospetto, per proteggere i fondi li sposti subito su un conto sicuro; le invio un codice per SMS e me lo legge”.",
+        "en": "A caller says they are from your bank’s anti-fraud team: “there is a suspicious transfer; to protect your funds move them now to a safe account; I am sending you an SMS code, read it out to me”."
+      },
+      "question": {
+        "it": "Che cosa fai e perché?",
+        "en": "What do you do and why?"
+      },
+      "solution": {
+        "it": "Chiudi la chiamata e non leggere nessun codice. Nessuna banca chiede di spostare denaro per proteggerlo né il codice di conferma di un pagamento. Richiama tu il numero sul retro della carta (da un altro telefono) e segnala il tentativo.",
+        "en": "Hang up and read out no code. No bank asks you to move money to protect it or for a payment confirmation code. Call back yourself on the number on the back of your card (from another phone) and report the attempt."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Canale",
+            "en": "Canale"
+          },
+          "value": {
+            "it": "Telefonata in arrivo",
+            "en": "Incoming call"
+          }
+        },
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Spostare denaro e leggere un codice SMS",
+            "en": "Move money and read out an SMS code"
+          }
+        }
+      ],
+      "relatedGuide": "payments"
+    },
+    "html-email-tracking-and-hidden-content": {
+      "scenario": {
+        "it": "Ricevi un messaggio non richiesto con un solo pulsante “Annulla l’iscrizione”. Nell’HTML c’è anche un’immagine di 1×1 pixel con un URL che contiene il tuo indirizzo codificato.",
+        "en": "You receive an unsolicited message with a single “Unsubscribe” button. The HTML also holds a 1×1 pixel image with a URL containing your encoded address."
+      },
+      "question": {
+        "it": "Che cosa può sapere il mittente e che cosa fai?",
+        "en": "What can the sender learn and what do you do?"
+      },
+      "solution": {
+        "it": "Il pixel permette al mittente di sapere che hai aperto il messaggio. Il pulsante, in un messaggio che non hai richiesto, può confermare che l’indirizzo è attivo. Non cliccare: segnala o cancella il messaggio e disattiva il caricamento automatico delle immagini.",
+        "en": "The pixel lets the sender learn that you opened the message. The button, in a message you did not request, can confirm that the address is live. Do not click: report or delete the message and turn off automatic image loading."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "HTML",
+            "en": "HTML"
+          },
+          "value": {
+            "it": "<img src=\"https://t.mailer.example/o.gif?u=…\" width=\"1\" height=\"1\">",
+            "en": "<img src=\"https://t.mailer.example/o.gif?u=…\" width=\"1\" height=\"1\">"
+          }
+        },
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Annullare l’iscrizione a una lista mai sottoscritta",
+            "en": "Unsubscribe from a list never joined"
+          }
+        }
+      ],
+      "relatedGuide": "infrastructure-and-detection"
+    },
+    "lookalike-domains-and-brand-impersonation": {
+      "scenario": {
+        "it": "Un messaggio proviene da assistenza@riva-supporto.example e promette un rimborso. L’autenticazione del dominio riva-supporto.example risulta tutta in regola. Il dominio ufficiale del marchio è riva.example.",
+        "en": "A message comes from assistenza@riva-support.example and promises a refund. All authentication for riva-support.example passes. The brand’s official domain is riva.example."
+      },
+      "question": {
+        "it": "L’autenticazione in regola basta? Che cosa controlli per primo?",
+        "en": "Does passing authentication suffice? What do you check first?"
+      },
+      "solution": {
+        "it": "No. L’autenticazione prova che il dominio imitativo è configurato bene, non che appartenga al marchio. Confronta il dominio registrabile con riva.example (qui è un altro), poi controlla l’età della registrazione con RDAP senza visitare il sito.",
+        "en": "No. Authentication proves the lookalike domain is well configured, not that it belongs to the brand. Compare the registrable domain with riva.example (here it differs), then check registration age with RDAP without visiting the site."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Dominio ufficiale",
+            "en": "Dominio ufficiale"
+          },
+          "value": {
+            "it": "riva.example",
+            "en": "riva.example"
+          }
+        },
+        {
+          "label": {
+            "it": "Dominio del mittente",
+            "en": "Dominio del mittente"
+          },
+          "value": {
+            "it": "riva-supporto.example · spf=pass · dkim=pass · dmarc=pass",
+            "en": "riva-support.example · spf=pass · dkim=pass · dmarc=pass"
+          }
+        }
+      ],
+      "relatedGuide": "links-and-spoofing"
+    },
+    "ai-generated-phishing-and-deepfakes": {
+      "scenario": {
+        "it": "Durante una videochiamata un “responsabile finanziario” che sembra e parla come il tuo capo ti chiede di avviare un bonifico urgente a un nuovo IBAN, chiedendo di non coinvolgere altri.",
+        "en": "During a video call a “finance manager” who looks and sounds like your boss asks you to start an urgent transfer to a new IBAN and not to involve anyone else."
+      },
+      "question": {
+        "it": "Che cosa fai, anche se il volto e la voce ti sembrano giusti?",
+        "en": "What do you do, even if the face and voice seem right?"
+      },
+      "solution": {
+        "it": "Sospendi il pagamento. Voce e video possono essere sintetici: non decidono. Conferma la richiesta richiamando un numero già in anagrafica, applica l’approvazione di una seconda persona e segnala il tentativo alla sicurezza.",
+        "en": "Suspend the payment. Voice and video can be synthetic: they do not decide. Confirm the request by calling a number already on file, apply a second person’s approval and report the attempt to security."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Canale",
+            "en": "Canale"
+          },
+          "value": {
+            "it": "Videochiamata con volto e voce familiari",
+            "en": "Video call with a familiar face and voice"
+          }
+        },
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Bonifico urgente a nuovo IBAN, senza coinvolgere altri",
+            "en": "Urgent transfer to a new IBAN, involving no one else"
+          }
+        }
+      ],
+      "relatedGuide": "payments"
+    },
+    "qr-codes-and-quishing": {
+      "scenario": {
+        "it": "Un’email “IT Helpdesk” scrive: “L’autenticazione a più fattori scade oggi. Scansiona il codice QR allegato con il telefono per riattivarla.” Nel messaggio c’è solo un’immagine, nessun link.",
+        "en": "An “IT Helpdesk” email says: “Your multi-factor authentication expires today. Scan the attached QR code with your phone to reactivate it.” The message holds only an image, no link."
+      },
+      "question": {
+        "it": "Perché è un segnale e cosa fai?",
+        "en": "Why is this a signal and what do you do?"
+      },
+      "solution": {
+        "it": "La destinazione è nascosta in un’immagine e la scansione sposta l’azione sul telefono personale. Non scansionare: apri l’app o il portale aziendale dal segnalibro, verifica con l’IT tramite canale noto e segnala il messaggio.",
+        "en": "The destination is hidden in an image and scanning moves the action to a personal phone. Do not scan: open the company app or portal from a bookmark, verify with IT through a known channel and report the message."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Corpo",
+            "en": "Corpo"
+          },
+          "value": {
+            "it": "Invito a scansionare, nessun link, un’immagine",
+            "en": "Invitation to scan, no links, one image"
+          }
+        }
+      ],
+      "relatedGuide": "infrastructure-and-detection"
+    },
+    "fake-updates-and-malicious-downloads": {
+      "scenario": {
+        "it": "Visitando una pagina compare: “Verifica di essere umano. Premi Win+R, incolla il testo copiato e premi Invio.” Il pulsante ha già copiato un comando negli appunti.",
+        "en": "A page shows: “Verify you are human. Press Win+R, paste the copied text and press Enter.” The button has already copied a command to your clipboard."
+      },
+      "question": {
+        "it": "Che cosa fai?",
+        "en": "What do you do?"
+      },
+      "solution": {
+        "it": "Non incollare e non premere Invio: nessun sito legittimo chiede di eseguire comandi nel sistema. Chiudi la pagina, svuota gli appunti e, se hai già eseguito, scollega il dispositivo dalla rete e avvisa la sicurezza.",
+        "en": "Do not paste or press Enter: no legitimate site asks you to run commands on your system. Close the page, clear the clipboard and, if you already ran it, disconnect the device from the network and alert security."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Incollare un comando in Esegui (Win+R)",
+            "en": "Paste a command into Run (Win+R)"
+          }
+        }
+      ],
+      "relatedGuide": "attachment-and-container-analysis"
+    },
+    "data-breaches-and-privacy": {
+      "scenario": {
+        "it": "Dopo una notizia di violazione dati di un negozio online, ricevi: “Per proteggere il tuo account, conferma ora la password al link seguente.” Il messaggio cita il tuo nome e l’ultimo ordine.",
+        "en": "After news of an online shop’s data breach, you receive: “To protect your account, confirm your password now at the link below.” The message quotes your name and last order."
+      },
+      "question": {
+        "it": "Perché non fidarti e cosa fai?",
+        "en": "Why not trust it and what do you do?"
+      },
+      "solution": {
+        "it": "Nome e ordine possono provenire dalla violazione stessa: non provano l’identità del mittente. Non usare il link. Cambia la password dal sito digitato a mano o dall’app, attiva l’autenticazione a più fattori e segnala il messaggio.",
+        "en": "Name and order can come from the breach itself: they do not prove the sender’s identity. Do not use the link. Change the password from a hand-typed site or the app, enable multi-factor authentication and report the message."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Pretesto",
+            "en": "Pretesto"
+          },
+          "value": {
+            "it": "Violazione dati + richiesta di conferma password",
+            "en": "Data breach + password confirmation request"
+          }
+        },
+        {
+          "label": {
+            "it": "Dati citati",
+            "en": "Dati citati"
+          },
+          "value": {
+            "it": "Nome e ultimo ordine",
+            "en": "Name and last order"
+          }
+        }
+      ],
+      "relatedGuide": "passwords-and-mfa"
     }
   }
 }

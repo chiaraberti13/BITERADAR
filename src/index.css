@@ -1792,3 +1792,12 @@ details.card.onboarding-panel > section {
 .start-steps a {
   font-weight: 600;
 }
+
+h4 + ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+h4 + ol li {
+  margin: 0.25rem 0;
+}

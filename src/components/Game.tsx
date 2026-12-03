@@ -6,8 +6,6 @@ import { answerHelp, clueLegend, gameHelp } from '../content/onboarding';
 import { HelpList } from './HelpList';
 import type { Language } from '../types';
 
-// In-memory only (no storage): the help opens on first visit per page load, then stays collapsed.
-let helpSeen = false;
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
 const actions = ['proceed', 'report', 'verify'] as const;
 type Action = (typeof actions)[number];
@@ -15,6 +13,34 @@ type Pick = { answer: GameAnswer; action?: Action };
 
 function expectedAction(scenario: Scenario & { safeActionChoice?: Action }): Action {
   return scenario.safeActionChoice ?? actions[answers.indexOf(scenario.answer)];
+}
+
+/** Builds the header lines as a real mail source shows them (Authentication-Results syntax, RFC 8601). */
+function rawHeaderBlock(clues: NonNullable<Scenario['clues']>): string {
+  const domainOf = (value: string) => /@([a-z0-9.-]+)/i.exec(value)?.[1].toLowerCase() ?? '';
+  const fromDomain = domainOf(clues.from);
+  const headerFrom = /header\.from=([a-z0-9.-]+)/i.exec(clues.auth)?.[1] ?? fromDomain;
+  const results = Object.fromEntries(
+    [...clues.auth.matchAll(/\b(spf|dkim|dmarc)=([a-z]+)/gi)].map((m) => [m[1].toLowerCase(), m[2].toLowerCase()])
+  );
+  const auth = Object.keys(results).length
+    ? [
+        'Authentication-Results: mx.provider.example;',
+        results.spf && `  spf=${results.spf} smtp.mailfrom=${domainOf(clues.returnPath ?? '') || fromDomain};`,
+        results.dkim && `  dkim=${results.dkim} header.d=${fromDomain};`,
+        results.dmarc && `  dmarc=${results.dmarc} header.from=${headerFrom}`
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : 'Authentication-Results: ' + clues.auth;
+  return [
+    `From: ${clues.from}`,
+    clues.replyTo ? `Reply-To: ${clues.replyTo}` : '',
+    clues.returnPath ? `Return-Path: ${clues.returnPath}` : '',
+    auth
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
@@ -31,10 +57,7 @@ function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
 export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[] }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const game = uiMessages(lang).game;
-  const [helpOpen] = useState(() => !helpSeen);
-  useEffect(() => {
-    helpSeen = true;
-  }, []);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [mode, setMode] = useState('practice'),
     [level, setLevel] = useState(1),
     [index, setIndex] = useState(0),
@@ -211,16 +234,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
         .filter((b) => b.total > 0)
     : [];
 
-  const simulatedRawHeader =
-    s?.clues &&
-    [
-      `From: ${s.clues.from}`,
-      s.clues.replyTo ? `Reply-To: ${s.clues.replyTo}` : '',
-      s.clues.returnPath ? `Return-Path: ${s.clues.returnPath}` : '',
-      game.authSummary + ' · ' + s.clues.auth
-    ]
-      .filter(Boolean)
-      .join('\n');
+  const simulatedRawHeader = s?.clues && rawHeaderBlock(s.clues);
 
   return (
     <>
@@ -232,16 +246,25 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
             'Practise spotting a scam email: look at the clues, decide what to do and compare your reasoning with the explanation.'
           )}
         </p>
+        <button
+          type="button"
+          className="primary help-toggle"
+          aria-expanded={helpOpen}
+          aria-controls="game-help"
+          onClick={() => setHelpOpen(!helpOpen)}
+        >
+          {helpOpen ? t('Chiudi la spiegazione', 'Close the explanation') : t('Come funziona?', 'How does it work?')}
+        </button>
       </header>
-      <details className="card help-panel" open={helpOpen}>
-        <summary>{gameHelp.title[lang]}</summary>
+      <section id="game-help" className="card help-panel" hidden={!helpOpen} aria-label={gameHelp.title[lang]}>
+        <h2>{gameHelp.title[lang]}</h2>
         <p>{gameHelp.intro[lang]}</p>
         <HelpList items={gameHelp.steps} lang={lang} label={t('I quattro passi', 'The four steps')} />
         <p>{gameHelp.scoring[lang]}</p>
         <p className="help-example">{gameHelp.example[lang]}</p>
         <h3>{gameHelp.modesTitle[lang]}</h3>
         <HelpList items={gameHelp.modes} lang={lang} label={gameHelp.modesTitle[lang]} />
-      </details>
+      </section>
       <div className="game-layout">
         <aside className="card">
           <h2>{t('Modalità', 'Mode')}</h2>
@@ -429,7 +452,7 @@ export function Game({ lang, custom = [] }: { lang: Language; custom?: Scenario[
                       </div>
                     )}
                     <div>
-                      <dt>Auth</dt>
+                      <dt>{t('Auth (riepilogo)', 'Auth (summary)')}</dt>
                       <dd>
                         <code>{s.clues.auth}</code>
                       </dd>

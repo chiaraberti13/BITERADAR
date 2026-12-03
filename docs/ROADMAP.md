@@ -295,3 +295,17 @@ Riscontro della maintainer (principiante): «non capisco come funzionano Spot th
 **Non verificato.** La comprensione reale da parte di principianti: serve un test con utenti non esperti (si somma a BR-06; criterio proposto: cinque persone che, senza aiuto, completano un caso e spiegano la differenza tra «Phishing» e «Dati insufficienti»). I testi non hanno avuto revisione di un madrelingua. Nessun video né tour guidato interattivo: valutati e rinviati, perché costano manutenzione e il testo rende il contenuto ricercabile e accessibile.
 
 Avanzamento: 42 su 46 ID almeno funzionalmente completati (91,3%, denominatore BR-01–BR-46); aperti BR-05, BR-06, BR-15, BR-43.
+
+## 3 dicembre · Aiuto chiuso, intestazioni reali, guide ampliate (BR-47, BR-48, BR-49)
+
+Riscontro della maintainer: pannello aiuto da tenere chiuso con pulsante «Come funziona?» in alto; la riga «Riepilogo autenticazione» non corrisponde a ciò che si vede in una vera email; la guida deve coprire più argomenti; dubbio sulla qualità di Formatori.
+
+| ID    | Stato        | Priorità · dipendenze · costo | Criterio di chiusura ed evidenza                                                                                                                                                                                                                                                                                                                                  |
+| ----- | ------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR-47 | FEATURE_DONE | P0 · BR-45 · S                | Pannello aiuto chiuso all'avvio, pulsante «Come funziona?» in cima a Spot the Phish (`aria-expanded`/`aria-controls`). Il messaggio simulato spiega che un client mostra solo nome e indirizzo; la tabella è etichettata «Auth (riepilogo)» e il pulsante dei campi mostra l'origine in notazione reale `Authentication-Results` (RFC 8601). Test E2E dedicati.   |
+| BR-48 | FEATURE_DONE | P0 · BR-46 · S                | Formatori: eliminato il blocco duplicato «Come si usa in 3 passi», un solo avvio rapido numerato in 5 passi, correzione di plurale e testi EN. Verificato da test E2E (contenuto, axe, assenza di overflow). Non verificata la comprensione reale da parte di principianti (resta nel criterio di BR-06).                                                         |
+| BR-49 | FEATURE_DONE | P1 · BR-25 · M                | Guide da 12 a 20 (8 base, 8 intermedie, 4 avanzate): cos'è il phishing, SMS/voce/messaggistica, codici QR, violazioni e privacy, HTML/tracciamento/testo nascosto, domini simili, falsi aggiornamenti, IA e deepfake. Ognuna con esempio sintetico, ≥3 riferimenti, caso pratico; `body.hidden` e `body.qr` rimandano alle nuove guide. 40 pagine statiche IT/EN. |
+
+**Evidenze.** `npm run verify` (71 test unitari, prettier, tsc, eslint) e `npm run build` superati; 42 test Chromium superati. **Non verificato:** liveness dei nuovi riferimenti (BR-43), revisione umana e madrelingua dei nuovi contenuti, test con principianti reali.
+
+Avanzamento: 45 su 49 ID almeno funzionalmente completati (91,8%, denominatore BR-01–BR-49); aperti BR-05, BR-06, BR-15, BR-43.

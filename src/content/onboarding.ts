@@ -78,8 +78,8 @@ export const gameHelp = {
 export const clueLegend = {
   title: bi('Che cosa significano questi campi?', 'What do these fields mean?'),
   note: bi(
-    'Sono dati simulati: nella vita reale li trovi nelle “intestazioni” dell’email, che l’Analizzatore legge per te.',
-    'These are simulated data: in real life they sit in the email “headers”, which the Analyzer reads for you.'
+    'Nel tuo programma di posta di solito vedi soltanto nome e indirizzo del mittente: gli altri campi non compaiono nel messaggio. Stanno nel “sorgente” (Gmail: Mostra originale; Outlook: Visualizza dettagli messaggio; Thunderbird: Visualizza sorgente). Qui sono riassunti in tabella, con dati simulati; il pulsante “Mostra come appare nel sorgente dell’email” li mostra con la scrittura reale. L’Analizzatore li legge per te.',
+    'In your mail program you usually see only the sender’s name and address: the other fields do not appear in the message. They live in the “source” (Gmail: Show original; Outlook: View message details; Thunderbird: View source). Here they are summarised in a table, with simulated data; the “Show how it looks in the email source” button shows them in their real notation. The Analyzer reads them for you.'
   ),
   items: [
     {
@@ -186,23 +186,27 @@ export const trainerHelp = {
     'Il Laboratorio formatori serve a preparare una lezione o un’esercitazione sul phishing usando gli stessi casi di Spot the Phish. Puoi scegliere casi già pronti, modificarli o scriverne di tuoi con un modulo guidato, e ottenere una scheda per chi conduce la discussione. È pensato per docenti, responsabili della sicurezza, team lead e chiunque debba spiegare il phishing a un gruppo. Se vuoi solo allenarti da solo, non ti serve: usa Spot the Phish.',
     'The Trainer workshop helps you prepare a lesson or drill on phishing using the same cases as Spot the Phish. You can pick ready-made cases, edit them or write your own with a guided form, and get a sheet for whoever leads the discussion. It is meant for teachers, security officers, team leads and anyone who must explain phishing to a group. If you only want to practise alone, you do not need it: use Spot the Phish.'
   ),
-  quickTitle: bi('Prova subito in due minuti', 'Try it in two minutes'),
+  quickTitle: bi('Come si usa, passo per passo', 'How to use it, step by step'),
   quick: [
     bi(
-      'Premi una raccolta pronta qui sotto, per esempio “Segreteria e fornitori”.',
-      'Press a ready-made pack below, for example “Office and suppliers”.'
+      'Scegli un punto di partenza: premi una raccolta pronta qui sotto, per esempio “Segreteria e fornitori”. Si carica subito e diventa disponibile in Spot the Phish come “Set del formatore”.',
+      'Pick a starting point: press a ready-made pack below, for example “Office and suppliers”. It loads at once and becomes available in Spot the Phish as “Trainer set”.'
     ),
     bi(
-      'Guarda l’anteprima: ogni riga è un caso, con livello e risposta attesa.',
-      'Look at the preview: each row is a case, with its level and expected answer.'
+      'Guarda l’anteprima nell’editor: ogni riga è un caso, con livello e risposta attesa.',
+      'Look at the preview in the editor: each row is a case, with its level and expected answer.'
     ),
     bi(
-      'Scegli un caso nella sezione “Prepara la discussione in aula” e apri “Note per chi conduce”.',
-      'Pick a case in “Prepare the classroom discussion” and open “Facilitator notes”.'
+      'Prepara la discussione: scegli un caso, leggi le domande per il gruppo, apri “Note per chi conduce” e scarica la scheda docente.',
+      'Prepare the discussion: pick a case, read the group questions, open “Facilitator notes” and download the facilitator sheet.'
     ),
     bi(
-      'Apri Spot the Phish e scegli “Set del formatore” per giocare gli stessi casi come li vedrebbe il tuo gruppo.',
-      'Open Spot the Phish and choose “Trainer set” to play the same cases as your group would.'
+      'Per cambiare o aggiungere casi usa “Aggiungi uno scenario con modulo guidato”: non serve scrivere JSON. I pulsanti “Applica set” e “Importa JSON” servono solo se modifichi il testo a mano o carichi un file.',
+      'To change or add cases use “Add a scenario using guided form”: you do not need to write JSON. The “Apply set” and “Import JSON” buttons are only for editing the text by hand or loading a file.'
+    ),
+    bi(
+      'Prova il set: apri Spot the Phish e scegli “Set del formatore”. Per condividerlo con un collega usa “Esporta JSON”; per la lezione scarica il kit awareness.',
+      'Try the set: open Spot the Phish and choose “Trainer set”. To share it with a colleague use “Export JSON”; for the lesson download the awareness kit.'
     )
   ],
   wordsTitle: bi('Le parole usate in questa pagina', 'The words used on this page'),

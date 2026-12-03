@@ -333,7 +333,7 @@ it('attachment metadata and modern smuggling/container flags', async () => {
   expect(ruleGuideSlug('attachment.flags')).toBe('attachment-and-container-analysis');
 
   const validSlugs = new Set(guides.map((g) => g.slug));
-  expect(guides).toHaveLength(12);
+  expect(guides).toHaveLength(20);
   for (const r of RULES) {
     expect(validSlugs.has(ruleGuideSlug(r.id))).toBe(true);
   }

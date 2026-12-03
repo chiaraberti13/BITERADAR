@@ -240,51 +240,6 @@ export function Trainer({
         </details>
       </section>
 
-      <section className="card" aria-labelledby="trainer-how">
-        <h2 id="trainer-how">{it ? 'Come si usa in 3 passi' : 'How to use it in 3 steps'}</h2>
-        <ol className="steps">
-          <li>
-            <span className="step-index" aria-hidden="true">
-              1
-            </span>
-            <div>
-              <strong>{it ? 'Scegli o costruisci un set' : 'Pick or build a set'}</strong>
-              <p>
-                {it
-                  ? 'Carica una delle raccolte pronte qui sotto, importa un file JSON o aggiungi un caso su misura con il modulo guidato.'
-                  : 'Load one of the ready-made packs below, import a JSON file or add a tailored case with the guided builder.'}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="step-index" aria-hidden="true">
-              2
-            </span>
-            <div>
-              <strong>{it ? 'Applica e controlla l’anteprima' : 'Apply and verify preview'}</strong>
-              <p>
-                {it
-                  ? 'Premi “Applica set” per validare i campi bilingui e caricare i casi nella sessione locale del browser.'
-                  : 'Click “Apply set” to validate bilingual fields and load the cases into your local browser session.'}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="step-index" aria-hidden="true">
-              3
-            </span>
-            <div>
-              <strong>{it ? 'Avvia in aula o esporta' : 'Run in class or export'}</strong>
-              <p>
-                {it
-                  ? 'Apri Spot the Phish e seleziona “Set del formatore”, oppure esporta il JSON e scarica il Kit workshop.'
-                  : 'Open Spot the Phish and pick “Trainer set”, or export the JSON and download the workshop kit.'}
-              </p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
       <section className="card">
         <h2>{it ? 'Raccolte pronte per settore' : 'Ready-made scenario library'}</h2>
         <p>
@@ -318,8 +273,8 @@ export function Trainer({
           <div className="trainer-preview" aria-label={it ? 'Anteprima set valido' : 'Valid set preview'}>
             <p className="trainer-valid">
               {it
-                ? `✔ Set valido: ${parsedSet.length} scenari pronti`
-                : `✔ Valid set: ${parsedSet.length} scenarios ready`}
+                ? `✔ Set valido: ${parsedSet.length} ${parsedSet.length === 1 ? 'scenario pronto' : 'scenari pronti'}`
+                : `✔ Valid set: ${parsedSet.length} ${parsedSet.length === 1 ? 'scenario' : 'scenarios'} ready`}
             </p>
             <ul className="trainer-list">
               {parsedSet.map((item, idx) => (

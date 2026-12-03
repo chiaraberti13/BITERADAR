@@ -2097,5 +2097,1028 @@
         "url": "https://www.rfc-editor.org/rfc/rfc8461"
       }
     ]
+  },
+  {
+    "slug": "what-is-phishing",
+    "level": "base",
+    "readingTime": {
+      "it": "7 min",
+      "en": "7 min"
+    },
+    "audience": {
+      "it": "Fondamenta · Che cos’è il phishing e come si presenta",
+      "en": "Foundations · What phishing is and how it presents"
+    },
+    "sourceLabel": "MITRE ATT&CK · T1566 Phishing",
+    "source": "https://attack.mitre.org/techniques/T1566/",
+    "title": {
+      "it": "Che cos’è il phishing: esca, gancio e azione",
+      "en": "What phishing is: bait, hook and action"
+    },
+    "goal": {
+      "it": "Capire come è fatto ogni attacco di phishing e distinguere le varianti principali, per sapere che cosa osservare e quando fermarsi.",
+      "en": "Understand how every phishing attack is built and tell the main variants apart, so you know what to observe and when to stop."
+    },
+    "keyTerms": [
+      {
+        "term": "Spear phishing",
+        "def": {
+          "it": "Phishing mirato a una persona o a un piccolo gruppo, costruito con informazioni reali (ruolo, colleghi, progetti). È più credibile e più raro del phishing di massa.",
+          "en": "Phishing aimed at one person or a small group, built with real information (role, colleagues, projects). It is more believable and rarer than mass phishing."
+        }
+      },
+      {
+        "term": "Whaling",
+        "def": {
+          "it": "Spear phishing rivolto ai dirigenti o a chi autorizza pagamenti. Il danno possibile è più alto, quindi l’attaccante investe più tempo.",
+          "en": "Spear phishing aimed at executives or people who authorise payments. The possible damage is higher, so the attacker invests more time."
+        }
+      },
+      {
+        "term": "Clone phishing",
+        "def": {
+          "it": "L’attaccante copia un messaggio vero già ricevuto, sostituisce un link o un allegato e lo rinvia da un indirizzo simile, dicendo “rinvio la versione corretta”.",
+          "en": "The attacker copies a genuine message you already received, swaps a link or attachment and resends it from a similar address saying “here is the corrected version”."
+        }
+      },
+      {
+        "term": "Pharming",
+        "def": {
+          "it": "Reindirizzamento verso un sito falso anche digitando l’indirizzo giusto, per esempio alterando il DNS o il file hosts. Si difende con HTTPS corretto e DNS affidabili.",
+          "en": "Redirection to a fake site even when typing the right address, for example by tampering with DNS or the hosts file. Correct HTTPS and trustworthy DNS defend against it."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Ogni attacco ha tre parti: esca, gancio, azione",
+          "en": "1. Every attack has three parts: bait, hook and action"
+        },
+        "it": "L’esca è il motivo per cui apri il messaggio: una consegna, una fattura, un avviso di sicurezza, un capo che chiede un favore. Il gancio è la leva psicologica che ti fa agire in fretta: autorità, urgenza, paura, curiosità, convenienza. L’azione è ciò che l’attaccante vuole da te: inserire una password, pagare, aprire un file, rispondere con informazioni o telefonare. Riconoscere le tre parti ti aiuta più di cercare “errori di scrittura”, perché oggi i testi sono spesso impeccabili. Chiediti sempre: che cosa mi viene chiesto di fare, e posso farlo partendo da un canale che conosco già?",
+        "en": "The bait is the reason you open the message: a delivery, an invoice, a security alert, a boss asking a favour. The hook is the psychological lever that makes you act fast: authority, urgency, fear, curiosity, convenience. The action is what the attacker wants from you: enter a password, pay, open a file, reply with information or phone. Recognising the three parts helps you more than hunting for “spelling mistakes”, because texts are often flawless today. Always ask: what am I being asked to do, and can I do it starting from a channel I already know?",
+        "example": {
+          "title": {
+            "it": "Esca, gancio e azione in due esempi sintetici",
+            "en": "Bait, hook and action in two synthetic examples"
+          },
+          "code": "ESCA      \"Il tuo pacco è fermo in dogana\"\nGANCIO    paura di perdere il pacco + scadenza \"entro 24 ore\"\nAZIONE    pagare 2,90 EUR tramite un link → i dati della carta vanno all'attaccante\n\nESCA      \"Il Direttore ti scrive: serve un favore riservato\"\nGANCIO    autorità + segretezza\nAZIONE    acquistare buoni regalo e inviarne i codici",
+          "note": {
+            "it": "Cambia il tema, la struttura resta identica. Dove cade l’azione, lì va inserita la verifica: prima di pagare, prima di inserire la password, prima di aprire il file.",
+            "en": "The theme changes, the structure stays the same. Wherever the action falls, that is where the check belongs: before paying, before entering the password, before opening the file."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Le varianti principali e dove si presentano",
+          "en": "2. The main variants and where they appear"
+        },
+        "it": "Il phishing non è solo email. Lo smishing usa gli SMS, il vishing la telefonata, il quishing un codice QR, e altre truffe passano da messaggistica e social. Il phishing di massa invia lo stesso messaggio a molti; lo spear phishing e la whaling sono costruiti su una persona o su un ruolo; il clone phishing riusa un messaggio autentico; la Business Email Compromise (BEC) punta a un pagamento e spesso non contiene né link né allegati. Cambia il canale ma non cambia la regola: l’azione richiesta va verificata partendo da un percorso che hai scelto tu.",
+        "en": "Phishing is not only email. Smishing uses SMS, vishing the phone call, quishing a QR code, and other scams travel through messaging apps and social media. Mass phishing sends the same message to many; spear phishing and whaling are built around a person or role; clone phishing reuses a genuine message; Business Email Compromise (BEC) aims at a payment and often contains neither link nor attachment. The channel changes but the rule does not: the requested action must be verified through a path you chose yourself.",
+        "pro": {
+          "it": "Nota tecnica (Threat Intelligence): MITRE ATT&CK cataloga il phishing via email come T1566 (.001 allegato, .002 link, .003 tramite servizio, .004 voce) e il phishing per raccogliere informazioni come T1598. Usare lo stesso vocabolario rende i tuoi rapporti confrontabili con quelli di altri team.",
+          "en": "Technical note (Threat Intelligence): MITRE ATT&CK catalogues email phishing as T1566 (.001 attachment, .002 link, .003 via service, .004 voice) and phishing for information as T1598. Using the same vocabulary makes your reports comparable with other teams’."
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Che cosa fa davvero la differenza",
+          "en": "3. What really makes the difference"
+        },
+        "it": "Nessun indizio da solo decide. Un messaggio ben scritto può essere falso e un messaggio sgrammaticato può essere vero. Funzionano invece tre abitudini: partire da un canale che conosci (segnalibro, app ufficiale, numero già in tuo possesso), non avere fretta quando qualcuno te la mette, e segnalare anche quando non sei sicuro. Segnalare un messaggio dubbio non è un’accusa: è un dato che permette a chi gestisce la sicurezza di fermare lo stesso messaggio nelle caselle degli altri.",
+        "en": "No single clue decides. A well-written message can be fake and a clumsy one can be genuine. Three habits work instead: start from a channel you know (bookmark, official app, a number you already hold), do not hurry when someone is pushing you, and report even when you are unsure. Reporting a doubtful message is not an accusation: it is data that lets whoever handles security stop the same message in other people’s mailboxes."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Il phishing arriva solo via email.”",
+          "en": "“Phishing arrives only by email.”"
+        },
+        "reality": {
+          "it": "Arriva anche per SMS, telefonata, app di messaggistica, social e codici QR. Il metodo (esca, gancio, azione) è lo stesso.",
+          "en": "It also arrives by SMS, phone call, messaging apps, social media and QR codes. The method (bait, hook, action) is the same."
+        }
+      },
+      {
+        "myth": {
+          "it": "“Se non clicco nessun link sono al sicuro.”",
+          "en": "“If I click no link I am safe.”"
+        },
+        "reality": {
+          "it": "Si può essere truffati anche rispondendo, aprendo un allegato, telefonando a un numero indicato o comunicando un codice. Il clic è solo una delle azioni possibili.",
+          "en": "You can also be scammed by replying, opening an attachment, phoning a number given or reading out a code. A click is only one of the possible actions."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Identifica esca, gancio e azione di ogni messaggio che ti mette fretta.",
+        "Parti sempre da un canale che conosci già per verificare una richiesta.",
+        "Segnala i messaggi dubbi anche se non hai cliccato nulla.",
+        "Ricorda che una richiesta di segretezza è un segnale d’allarme, non una prova di riservatezza."
+      ],
+      "en": [
+        "Identify the bait, hook and action of any message that rushes you.",
+        "Always start from a channel you already know to verify a request.",
+        "Report doubtful messages even if you clicked nothing.",
+        "Remember that a request for secrecy is a warning sign, not proof of confidentiality."
+      ]
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1566 Phishing",
+        "url": "https://attack.mitre.org/techniques/T1566/"
+      },
+      {
+        "label": "MITRE ATT&CK · T1598 Phishing for Information",
+        "url": "https://attack.mitre.org/techniques/T1598/"
+      },
+      {
+        "label": "NIST CSRC Glossary · Phishing",
+        "url": "https://csrc.nist.gov/glossary/term/phishing"
+      }
+    ]
+  },
+  {
+    "slug": "sms-voice-and-messaging-scams",
+    "level": "base",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Fondamenta · SMS, telefonate e app di messaggistica",
+      "en": "Foundations · SMS, phone calls and messaging apps"
+    },
+    "sourceLabel": "MITRE ATT&CK · T1566.004 Spearphishing Voice",
+    "source": "https://attack.mitre.org/techniques/T1566/004/",
+    "title": {
+      "it": "SMS, telefonate e messaggi: truffe senza intestazioni da leggere",
+      "en": "SMS, calls and messages: scams with no headers to read"
+    },
+    "goal": {
+      "it": "Riconoscere smishing, vishing e truffe via messaggistica, dove mancano le prove tecniche dell’email e conta ancora di più il canale di verifica.",
+      "en": "Recognise smishing, vishing and messaging-app scams, where the technical evidence of email is missing and the verification channel matters even more."
+    },
+    "keyTerms": [
+      {
+        "term": "Smishing",
+        "def": {
+          "it": "Phishing via SMS. Il messaggio contiene un link o un numero da richiamare, spesso con scadenze (“entro 24 ore”).",
+          "en": "Phishing via SMS. The message holds a link or a number to call back, often with deadlines (“within 24 hours”)."
+        }
+      },
+      {
+        "term": "Vishing",
+        "def": {
+          "it": "Phishing via telefonata. L’interlocutore finge di essere la banca, un corriere o un tecnico e cerca di ottenere codici o un’azione immediata.",
+          "en": "Phishing by phone call. The caller pretends to be the bank, a courier or a technician and tries to obtain codes or immediate action."
+        }
+      },
+      {
+        "term": "Falsificazione dell’identificativo del mittente",
+        "def": {
+          "it": "Un SMS può mostrare un nome alfanumerico (per esempio il nome di una banca) scelto dal mittente e comparire nella stessa conversazione dei messaggi veri. Anche il numero di chi chiama può essere falsificato.",
+          "en": "An SMS can show an alphanumeric name (for example a bank’s name) chosen by the sender and appear in the same conversation as genuine messages. A caller’s number can also be spoofed."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché SMS e telefono sono più difficili da giudicare",
+          "en": "1. Why SMS and phone are harder to judge"
+        },
+        "it": "Nell’email puoi leggere intestazioni e controlli di autenticazione. In un SMS o in una chiamata non esiste nulla di equivalente: il nome del mittente è scelto da chi invia, e un messaggio falso può comparire dentro la conversazione di quelli veri. Ne segue che il mittente visualizzato non prova nulla e che l’unico controllo affidabile è fuori dal messaggio: l’app ufficiale, il sito digitato a mano o un numero preso dalla carta o dal sito ufficiale. Diffida soprattutto di scadenze strette, di richieste di “verificare” un pagamento e di link accorciati.",
+        "en": "In email you can read headers and authentication checks. An SMS or a call has no equivalent: the sender’s name is chosen by whoever sends it, and a fake message can appear inside the conversation of genuine ones. It follows that the displayed sender proves nothing and that the only reliable check lies outside the message: the official app, a site typed by hand or a number taken from the card or the official website. Be especially wary of tight deadlines, requests to “verify” a payment and shortened links.",
+        "example": {
+          "title": {
+            "it": "SMS sintetico e dove verificarlo",
+            "en": "Synthetic SMS and where to verify it"
+          },
+          "code": "SMS (sintetico):\nMittente visualizzato : \"BancaRiva\"   (nome scelto dal mittente, nessuna prova)\nTesto                 : \"Rilevato accesso anomalo. Conferma entro 2 ore: https://banca-riva-verifica[.]example\"\n\nChe cosa controlli          Dove lo controlli\nEsiste un accesso anomalo?  App ufficiale o sito digitato a mano\nChi mi sta scrivendo?       Numero sul retro della carta o sul sito ufficiale",
+          "note": {
+            "it": "Il link porta a un dominio che non è quello della banca e la scadenza serve a impedirti di verificare. Non c’è nessuna intestazione da esaminare: conta il percorso di verifica.",
+            "en": "The link leads to a domain that is not the bank’s and the deadline exists to stop you verifying. There is no header to examine: the verification path is what counts."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. La telefonata del “consulente sicurezza” della banca",
+          "en": "2. The call from the bank’s “security adviser”"
+        },
+        "it": "Lo schema più frequente è questo: qualcuno ti telefona dicendo di essere dell’antifrode, ti informa di un’operazione sospetta e ti guida a “mettere in sicurezza” il conto, per esempio spostando il denaro su un altro IBAN, comunicando un codice ricevuto per SMS o installando un’app di controllo remoto. Una banca non ti chiede di spostare soldi per proteggerli e non ti chiede mai il codice di una conferma di pagamento. Chiudi la telefonata, attendi un po’ e richiama tu, usando il numero sul retro della carta: la linea può restare aperta se a chiamare era un truffatore, perciò usa un altro telefono o verifica il tono di chiamata prima di comporre.",
+        "en": "The most common script is this: someone phones claiming to be from anti-fraud, tells you about a suspicious transaction and guides you to “secure” your account, for example by moving the money to another IBAN, reading out a code received by SMS or installing a remote-control app. A bank never asks you to move money to protect it and never asks for the code of a payment confirmation. Hang up, wait a moment and call back yourself on the number on the back of your card: the line can stay open if a fraudster called, so use another phone or check for a dial tone before dialling.",
+        "pro": {
+          "it": "Nota tecnica (Fraud): è il pretesto classico del “conto sicuro”. Il segnale decisivo non è l’audio ma la richiesta: ogni istruzione che sposta denaro o cede un codice di conferma è, da sola, motivo per interrompere.",
+          "en": "Technical note (Fraud): this is the classic “safe account” pretext. The decisive signal is not the audio but the request: any instruction that moves money or hands over a confirmation code is, on its own, reason to stop."
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Messaggistica: “Ciao mamma” e il codice a sei cifre",
+          "en": "3. Messaging apps: “Hi mum” and the six-digit code"
+        },
+        "it": "Su WhatsApp, Telegram e simili le truffe più comuni sono due. Nella prima un numero sconosciuto scrive “Ciao mamma, ho cambiato telefono” e poi chiede un bonifico urgente. Nella seconda un contatto reale, già compromesso, ti chiede il codice a sei cifre che hai ricevuto “per sbaglio”: quel codice serve a registrare il tuo account su un altro telefono. Non comunicare mai codici di verifica. Per la prima truffa, telefona al numero che conosci; per la seconda, attiva la verifica in due passaggi dell’app e avvisa il contatto per un altro canale.",
+        "en": "On WhatsApp, Telegram and the like, two scams are the most common. In the first, an unknown number writes “Hi mum, I changed phone” and then asks for an urgent transfer. In the second, a real contact, already compromised, asks you for the six-digit code you received “by mistake”: that code registers your account on another phone. Never share verification codes. For the first scam, call the number you know; for the second, enable the app’s two-step verification and warn the contact through another channel."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Se il nome del mittente è quello della mia banca, il messaggio è vero.”",
+          "en": "“If the sender name is my bank’s, the message is genuine.”"
+        },
+        "reality": {
+          "it": "Il nome visualizzato in un SMS è scelto da chi lo invia e può comparire nella stessa conversazione dei messaggi veri. Non è una prova.",
+          "en": "The name displayed in an SMS is chosen by whoever sends it and can appear in the same conversation as genuine messages. It is not proof."
+        }
+      },
+      {
+        "myth": {
+          "it": "“Chi mi telefona conosce i miei dati, quindi è davvero la banca.”",
+          "en": "“Whoever phones knows my details, so it really is the bank.”"
+        },
+        "reality": {
+          "it": "Nome, indirizzo e persino ultime operazioni possono provenire da fughe di dati o da altre truffe. Conoscere un dato non dimostra chi sei: ciò che conta è chi chiede, non quanto sa.",
+          "en": "Name, address and even recent transactions can come from data leaks or other scams. Knowing a detail does not prove who is calling: what counts is what is asked, not how much the caller knows."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non comunicare mai a nessuno codici ricevuti per SMS o app, nemmeno “all’operatore”.",
+        "Non spostare denaro per “metterlo al sicuro”: nessuna banca lo chiede.",
+        "Richiama sempre tu, con un numero preso dalla carta o dal sito ufficiale.",
+        "Attiva la verifica in due passaggi sulle app di messaggistica."
+      ],
+      "en": [
+        "Never read out codes received by SMS or app to anyone, not even “to the operator”.",
+        "Do not move money to “keep it safe”: no bank asks for that.",
+        "Always call back yourself, using a number from the card or the official website.",
+        "Enable two-step verification on messaging apps."
+      ]
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1566.004 Spearphishing Voice",
+        "url": "https://attack.mitre.org/techniques/T1566/004/"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "CSIRT Italia",
+        "url": "https://www.csirt.gov.it/"
+      }
+    ]
+  },
+  {
+    "slug": "html-email-tracking-and-hidden-content",
+    "level": "intermediate",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Contesto · Contenuto HTML, tracciamento e testo nascosto",
+      "en": "Context · HTML content, tracking and hidden text"
+    },
+    "sourceLabel": "RFC 2392 · cid e mid URL",
+    "source": "https://www.rfc-editor.org/rfc/rfc2392",
+    "title": {
+      "it": "Email HTML: pixel di tracciamento, contenuto nascosto e immagini remote",
+      "en": "HTML email: tracking pixels, hidden content and remote images"
+    },
+    "goal": {
+      "it": "Capire che cosa può fare un messaggio HTML senza che tu clicchi nulla, perché BiteRadar non carica mai contenuti remoti e che cosa significano testo nascosto e Message-ID incoerenti.",
+      "en": "Understand what an HTML message can do without you clicking anything, why BiteRadar never loads remote content and what hidden text and an inconsistent Message-ID mean."
+    },
+    "keyTerms": [
+      {
+        "term": "Pixel di tracciamento",
+        "def": {
+          "it": "Immagine di 1×1 pixel (spesso invisibile) con un URL unico per destinatario. Quando il client la scarica, il server sa che hai aperto il messaggio, quando e da quale rete.",
+          "en": "A 1×1 pixel image (often invisible) with a per-recipient URL. When the client downloads it, the server learns that you opened the message, when and from which network."
+        }
+      },
+      {
+        "term": "Preheader",
+        "def": {
+          "it": "Riga di anteprima mostrata dai client accanto all’oggetto. Si scrive spesso nell’HTML con stile nascosto e si riempie di spazi invisibili. È legittima nelle newsletter ma può essere abusata.",
+          "en": "Preview line shown by clients next to the subject. It is often written into the HTML with hidden styling and padded with invisible spaces. It is legitimate in newsletters but can be abused."
+        }
+      },
+      {
+        "term": "URL cid:",
+        "def": {
+          "it": "Riferimento (RFC 2392) a un’immagine incorporata nel messaggio stesso. Non richiede rete; un’immagine con indirizzo http(s) invece viene scaricata da un server esterno.",
+          "en": "A reference (RFC 2392) to an image embedded in the message itself. It needs no network; an image with an http(s) address is instead fetched from an external server."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Aprire un messaggio può già dire qualcosa all’attaccante",
+          "en": "1. Opening a message can already tell the attacker something"
+        },
+        "it": "Un’email HTML è una piccola pagina web. Se il client carica automaticamente le immagini remote, ogni richiesta rivela all’altro lato che il messaggio è stato aperto, a che ora, con quale indirizzo IP e a volte quale programma. Per questo i messaggi di phishing e di spam usano indirizzi unici per destinatario: confermano che la casella è attiva. La difesa è semplice: non caricare automaticamente le immagini remote e non cliccare su “annulla iscrizione” in messaggi che non hai richiesto. BiteRadar per questo mostra l’anteprima del messaggio con immagini sostituite da un segnaposto e senza mai eseguire script o aprire connessioni.",
+        "en": "An HTML email is a small web page. If the client automatically loads remote images, each request tells the other side that the message was opened, at what time, from which IP address and sometimes with which program. That is why phishing and spam use per-recipient URLs: they confirm the mailbox is live. The defence is simple: do not auto-load remote images and do not click “unsubscribe” in messages you never asked for. For this reason BiteRadar shows the message preview with images replaced by a placeholder and never runs scripts or opens connections.",
+        "example": {
+          "title": {
+            "it": "Tre frammenti HTML e che cosa significano",
+            "en": "Three HTML fragments and what they mean"
+          },
+          "code": "<!-- pixel di tracciamento: l'URL contiene un identificativo del destinatario -->\n<img src=\"https://t.mailer-esterno.example/o.gif?u=U-83412&m=2291\" width=\"1\" height=\"1\" alt=\"\">\n\n<!-- immagine incorporata: nessuna rete -->\n<img src=\"cid:logo123@vendor.example\" alt=\"Logo\">\n\n<!-- preheader nascosto con riempitivo invisibile -->\n<div style=\"display:none;font-size:0;max-height:0;overflow:hidden\">\n  Ricevuta del tuo ordine &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;\n</div>",
+          "note": {
+            "it": "Il primo è un tracciamento, il secondo è inoffensivo, il terzo è un uso normale dello stile nascosto. BiteRadar segnala il testo nascosto solo quando supera 40 caratteri visibili, e con severità bassa.",
+            "en": "The first is tracking, the second is harmless, the third is normal use of hidden styling. BiteRadar flags hidden text only when it exceeds 40 visible characters, and with low severity."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Testo nascosto: quando è normale e quando no",
+          "en": "2. Hidden text: when it is normal and when it is not"
+        },
+        "it": "Nascondere testo con display:none, font-size:0, opacità zero o colore uguale allo sfondo ha usi leciti (il preheader) e usi ostili. Gli attaccanti inseriscono paragrafi di testo innocuo, come notizie o frasi comuni, per diluire le parole sospette e abbassare il punteggio dei filtri antispam. La regola body.hidden di BiteRadar legge lo stile in linea: segnala il testo nascosto, calcola il contrasto tra colore e sfondo (sotto 1,2:1 il testo è praticamente invisibile) e ignora i riempitivi invisibili. È un segnale debole: va letto insieme al resto.",
+        "en": "Hiding text with display:none, font-size:0, zero opacity or a colour equal to the background has legitimate uses (the preheader) and hostile ones. Attackers insert paragraphs of harmless text, such as news or common phrases, to dilute suspicious words and lower spam-filter scores. BiteRadar’s body.hidden rule reads inline styles: it flags hidden text, computes the colour-to-background contrast (below 1.2:1 the text is practically invisible) and ignores invisible padding. It is a weak signal: read it together with the rest.",
+        "pro": {
+          "it": "Nota tecnica (Detection Engineering): le regole sullo stile in linea non vedono i fogli di stile esterni o le classi CSS; una difesa più forte renderizza il messaggio in un ambiente isolato e confronta testo visibile e testo estratto. Documenta sempre questo limite.",
+          "en": "Technical note (Detection Engineering): rules on inline style do not see external stylesheets or CSS classes; a stronger defence renders the message in an isolated environment and compares visible and extracted text. Always document this limit."
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Intestazioni di lista e annullamento dell’iscrizione",
+          "en": "3. List headers and unsubscribing"
+        },
+        "it": "Le newsletter oneste includono le intestazioni List-Unsubscribe (RFC 2369) e, per l’annullamento con un solo clic, List-Unsubscribe-Post (RFC 8058): il client mostra un pulsante “annulla iscrizione” senza aprire pagine esterne. Un link di annullamento nel corpo del messaggio è invece un normale collegamento e, in un messaggio non richiesto, serve spesso a confermare che l’indirizzo è attivo. Se non conosci il mittente, segnala e cancella invece di annullare l’iscrizione. Se conosci il mittente, usa il pulsante del client o la pagina del servizio raggiunta dal sito ufficiale.",
+        "en": "Honest newsletters include List-Unsubscribe headers (RFC 2369) and, for one-click unsubscribe, List-Unsubscribe-Post (RFC 8058): the client shows an “unsubscribe” button without opening external pages. An unsubscribe link in the message body is instead an ordinary link and, in an unsolicited message, often serves to confirm that the address is live. If you do not know the sender, report and delete instead of unsubscribing. If you know the sender, use the client’s button or the service page reached from the official site."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Se non clicco nulla, il mittente non sa che ho aperto l’email.”",
+          "en": "“If I click nothing, the sender does not know I opened the email.”"
+        },
+        "reality": {
+          "it": "Le immagini remote caricate automaticamente bastano a segnalare l’apertura. Disattiva il caricamento automatico delle immagini nel tuo client.",
+          "en": "Automatically loaded remote images are enough to signal the opening. Turn off automatic image loading in your client."
+        }
+      },
+      {
+        "myth": {
+          "it": "“Il testo nascosto prova che l’email è una truffa.”",
+          "en": "“Hidden text proves the email is a scam.”"
+        },
+        "reality": {
+          "it": "Il preheader nascosto è una tecnica normale delle newsletter. Il testo nascosto è un indizio da valutare con il resto (mittente, autenticazione, richiesta), non una prova.",
+          "en": "The hidden preheader is a normal newsletter technique. Hidden text is a clue to weigh with the rest (sender, authentication, request), not proof."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Disattiva il caricamento automatico delle immagini remote nel client di posta.",
+        "Non annullare l’iscrizione da messaggi non richiesti.",
+        "Valuta il testo nascosto insieme a mittente, autenticazione e richiesta.",
+        "Per un caso dubbio carica il file nell’Analizzatore invece di aprirlo nel client."
+      ],
+      "en": [
+        "Turn off automatic loading of remote images in your mail client.",
+        "Do not unsubscribe from unsolicited messages.",
+        "Weigh hidden text together with sender, authentication and request.",
+        "For a doubtful case load the file into the Analyzer instead of opening it in your client."
+      ]
+    },
+    "references": [
+      {
+        "label": "RFC 2392 · Content-ID and Message-ID URLs",
+        "url": "https://www.rfc-editor.org/rfc/rfc2392"
+      },
+      {
+        "label": "RFC 2369 · URLs as Meta-Syntax for Core Mail List Commands",
+        "url": "https://www.rfc-editor.org/rfc/rfc2369"
+      },
+      {
+        "label": "RFC 8058 · Signaling One-Click Functionality for List Email Headers",
+        "url": "https://www.rfc-editor.org/rfc/rfc8058"
+      }
+    ]
+  },
+  {
+    "slug": "lookalike-domains-and-brand-impersonation",
+    "level": "intermediate",
+    "readingTime": {
+      "it": "9 min",
+      "en": "9 min"
+    },
+    "audience": {
+      "it": "Contesto · Domini simili e imitazione dei marchi",
+      "en": "Context · Lookalike domains and brand impersonation"
+    },
+    "sourceLabel": "Unicode UTR #39 · Security Mechanisms",
+    "source": "https://www.unicode.org/reports/tr39/",
+    "title": {
+      "it": "Domini simili: come si costruiscono e come si indagano",
+      "en": "Lookalike domains: how they are built and how to investigate them"
+    },
+    "goal": {
+      "it": "Riconoscere le tecniche con cui si imita un dominio e imparare a ricavare, senza visitare il sito sospetto, età della registrazione e certificati emessi.",
+      "en": "Recognise the techniques used to imitate a domain and learn to obtain, without visiting the suspect site, registration age and issued certificates."
+    },
+    "keyTerms": [
+      {
+        "term": "Combosquatting",
+        "def": {
+          "it": "Il marchio reale viene unito a una parola plausibile: riva-login.example, supporto-riva.example. Più frequente del semplice errore di battitura perché non richiede errori visibili.",
+          "en": "The real brand is joined with a plausible word: riva-login.example, riva-support.example. More frequent than a plain typo because it needs no visible mistake."
+        }
+      },
+      {
+        "term": "RDAP",
+        "def": {
+          "it": "Protocollo standard (RFC 9082/9083) per interrogare i dati di registrazione di un dominio in formato strutturato. Sostituisce WHOIS e mostra eventi come la data di registrazione.",
+          "en": "Standard protocol (RFC 9082/9083) for querying a domain’s registration data in a structured format. It replaces WHOIS and shows events such as the registration date."
+        }
+      },
+      {
+        "term": "Certificate Transparency",
+        "def": {
+          "it": "Registri pubblici in cui le autorità di certificazione dichiarano ogni certificato emesso (RFC 6962). Permettono di scoprire domini imitativi appena ottengono un certificato.",
+          "en": "Public logs in which certificate authorities declare every certificate issued (RFC 6962). They let you discover lookalike domains as soon as they obtain a certificate."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Le famiglie di domini imitativi",
+          "en": "1. The families of lookalike domains"
+        },
+        "it": "Le tecniche principali sono cinque: l’errore di battitura (rivva.example), la sostituzione di caratteri simili (riva con l maiuscola o rn al posto di m), l’aggiunta di parole (riva-login.example), il cambio di suffisso (riva.co invece di riva.com) e il carattere di un altro alfabeto (omografi, rappresentati con xn--). A queste si aggiunge l’uso di sottodomini del dominio dell’attaccante per far leggere il marchio a sinistra. Ogni tecnica ha un controllo diverso, ma tutte si riducono a una domanda: il dominio registrabile è quello che mi aspetto?",
+        "en": "There are five main techniques: the typo (rivva.example), swapping look-alike characters (riva with a capital L or rn in place of m), adding words (riva-login.example), changing the suffix (riva.co instead of riva.com) and a character from another alphabet (homographs, written with xn--). Adding to these is the use of subdomains of the attacker’s own domain so the brand is read on the left. Each technique has its own check, but all reduce to one question: is the registrable domain the one I expect?",
+        "example": {
+          "title": {
+            "it": "Famiglie di imitazione di un dominio (sintetico)",
+            "en": "Families of domain imitation (synthetic)"
+          },
+          "code": "Marchio reale      : riva.example\n\nErrore di battitura: rivva.example           (lettera doppia)\nCaratteri simili   : rlva.example  riva-corn.example   (l al posto di i, rn al posto di m)\nCombosquatting     : riva-login.example  supporto-riva.example\nCambio di suffisso : riva.example.co  riva-example.net\nOmografo (IDN)     : xn--riva-xxxx.example   (carattere non latino)\nSottodominio       : riva.example.verifica-conto.example   ← il dominio vero è verifica-conto.example",
+          "note": {
+            "it": "Per ogni riga si confronta il dominio registrabile con quello atteso. BiteRadar applica distanza di modifica, scheletro visivo ASCII e lo scheletro Unicode UTR #39 per i confusabili.",
+            "en": "For every row the registrable domain is compared with the expected one. BiteRadar applies edit distance, an ASCII visual skeleton and the Unicode UTR #39 skeleton for confusables."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Indagare senza visitare: RDAP e registri di trasparenza",
+          "en": "2. Investigating without visiting: RDAP and transparency logs"
+        },
+        "it": "Non serve aprire il sito sospetto per saperne di più. Un’interrogazione RDAP mostra quando il dominio è stato registrato e da chi gestisce la registrazione: un dominio nato da pochi giorni che imita un marchio è un forte indizio, anche se non una prova. I registri di Certificate Transparency elencano i certificati emessi per un nome: servono a scoprire altri domini della stessa campagna. Esegui queste ricerche solo in ambienti autorizzati e da un dispositivo che non contiene dati sensibili: sono richieste a servizi esterni e rivelano il tuo interesse per quel nome.",
+        "en": "You do not need to open the suspect site to learn more. An RDAP query shows when the domain was registered and by whom the registration is managed: a domain a few days old that imitates a brand is a strong clue, though not proof. Certificate Transparency logs list the certificates issued for a name: they help discover other domains in the same campaign. Run these lookups only in authorised environments and from a device holding no sensitive data: they are requests to external services and reveal your interest in that name.",
+        "example": {
+          "title": {
+            "it": "Interrogazione RDAP (sintetica)",
+            "en": "RDAP query (synthetic)"
+          },
+          "code": "# RDAP: eventi del dominio (data di registrazione, ultima modifica)\ncurl -s https://rdap.org/domain/riva-login.example | jq '.events'\n\n# Esempio di risposta (sintetica)\n[ { \"eventAction\": \"registration\", \"eventDate\": \"2026-03-01T08:12:44Z\" },\n  { \"eventAction\": \"last changed\",  \"eventDate\": \"2026-03-01T08:12:44Z\" } ]\n\nLettura: dominio registrato 2 giorni prima del messaggio → indizio forte, non prova.",
+          "note": {
+            "it": "Un dominio recente non è colpevole per definizione: nuovi marchi e campagne legittime ne usano di nuovi. Il peso dell’indizio cresce se coincide con imitazione del marchio, autenticazione debole e richiesta sospetta.",
+            "en": "A recent domain is not guilty by definition: new brands and legitimate campaigns use new ones. The clue’s weight grows when it coincides with brand imitation, weak authentication and a suspicious request."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Difendere un marchio",
+          "en": "3. Defending a brand"
+        },
+        "it": "Per chi gestisce un dominio le difese combinano più strati. Registrare i domini imitativi più probabili riduce la superficie ma non può coprire tutto. DMARC con policy reject sul proprio dominio impedisce che altri lo usino come mittente, ma non protegge dai domini simili. Il monitoraggio dei certificati e delle nuove registrazioni segnala le imitazioni appena nascono, e la segnalazione al registrar e al provider di hosting permette di chiedere la rimozione. Ricorda che un dominio simile non è un’infrazione automatica: serve documentare l’uso fraudolento.",
+        "en": "For whoever manages a domain, defences combine several layers. Registering the most probable lookalikes reduces the surface but cannot cover everything. DMARC with a reject policy on your own domain stops others using it as a sender, but does not protect against lookalike domains. Monitoring certificates and new registrations flags imitations as soon as they appear, and reporting to the registrar and hosting provider lets you request removal. Remember that a similar domain is not an automatic infringement: the fraudulent use must be documented."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Se il dominio è nuovo, è sicuramente falso.”",
+          "en": "“If the domain is new, it is certainly fake.”"
+        },
+        "reality": {
+          "it": "L’età è un indizio, non una prova: esistono domini legittimi appena nati. Pesa quando si somma a imitazione del marchio, autenticazione debole e richiesta sospetta.",
+          "en": "Age is a clue, not proof: legitimate domains are born every day. It weighs when it adds to brand imitation, weak authentication and a suspicious request."
+        }
+      },
+      {
+        "myth": {
+          "it": "“Basta che il dominio sia uguale a quello vero, a occhio.”",
+          "en": "“It is enough that the domain looks the same as the real one.”"
+        },
+        "reality": {
+          "it": "Omografi e caratteri simili sono costruiti per ingannare l’occhio. Il confronto va fatto sul dominio registrabile estratto, non sulla lettura visiva.",
+          "en": "Homographs and similar characters are built to fool the eye. The comparison must be made on the extracted registrable domain, not on visual reading."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Isola il dominio registrabile prima di giudicare un link o un mittente.",
+        "Controlla l’età della registrazione con RDAP senza aprire il sito.",
+        "Cerca altri domini della stessa campagna nei registri di trasparenza.",
+        "Esegui le ricerche solo in ambienti autorizzati e isolati."
+      ],
+      "en": [
+        "Isolate the registrable domain before judging a link or sender.",
+        "Check registration age with RDAP without opening the site.",
+        "Look for other domains of the same campaign in transparency logs.",
+        "Run lookups only in authorised, isolated environments."
+      ]
+    },
+    "references": [
+      {
+        "label": "Unicode UTR #39 · Security Mechanisms",
+        "url": "https://www.unicode.org/reports/tr39/"
+      },
+      {
+        "label": "RFC 9083 · JSON Responses for RDAP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9083"
+      },
+      {
+        "label": "RFC 6962 · Certificate Transparency",
+        "url": "https://www.rfc-editor.org/rfc/rfc6962"
+      }
+    ]
+  },
+  {
+    "slug": "ai-generated-phishing-and-deepfakes",
+    "level": "intermediate",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Contesto · Messaggi, voci e video generati con l’IA",
+      "en": "Context · AI-generated messages, voices and video"
+    },
+    "sourceLabel": "C2PA · Content Credentials",
+    "source": "https://c2pa.org/",
+    "title": {
+      "it": "Phishing con l’IA e deepfake: che cosa cambia e che cosa no",
+      "en": "AI-generated phishing and deepfakes: what changes and what does not"
+    },
+    "goal": {
+      "it": "Capire come l’IA rende più credibili i messaggi, le voci e i video falsi e perché la difesa efficace resta una procedura, non il fiuto.",
+      "en": "Understand how AI makes fake messages, voices and video more believable and why the effective defence remains a procedure, not intuition."
+    },
+    "keyTerms": [
+      {
+        "term": "Clonazione vocale",
+        "def": {
+          "it": "Riproduzione sintetica della voce di una persona a partire da pochi secondi di registrazione. Rende poco affidabile il riconoscimento “a orecchio” in una telefonata.",
+          "en": "Synthetic reproduction of a person’s voice from a few seconds of recording. It makes recognition “by ear” unreliable in a phone call."
+        }
+      },
+      {
+        "term": "Deepfake",
+        "def": {
+          "it": "Contenuto audio o video generato o alterato con tecniche di apprendimento automatico per far apparire una persona mentre dice o fa qualcosa. Può comparire anche in videochiamate.",
+          "en": "Audio or video content generated or altered with machine-learning techniques so a person appears to say or do something. It can appear in video calls too."
+        }
+      },
+      {
+        "term": "Content Credentials (C2PA)",
+        "def": {
+          "it": "Standard che aggiunge a un file informazioni firmate su origine e modifiche. Se presenti aiutano a verificare la provenienza; la loro assenza non dimostra falsità.",
+          "en": "A standard that adds signed information about origin and edits to a file. When present they help verify provenance; their absence does not prove falsity."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Che cosa cambia: la qualità del testo non è più un indizio",
+          "en": "1. What changes: text quality is no longer a clue"
+        },
+        "it": "Per anni si è consigliato di diffidare dei messaggi con errori e traduzioni goffe. I modelli linguistici cancellano questo indizio: producono testi corretti in qualsiasi lingua, adattano il tono al ruolo del destinatario e permettono di personalizzare migliaia di messaggi a basso costo. Restano invece invariati gli elementi tecnici e di contesto: dominio del mittente, autenticazione, destinazione dei link, canale della richiesta, urgenza e richiesta di segretezza. Per questo BiteRadar non valuta lo stile della scrittura: analizza prove osservabili e dichiara che cosa non può concludere.",
+        "en": "For years people were advised to distrust messages with mistakes and clumsy translation. Language models erase that clue: they produce correct text in any language, adapt tone to the recipient’s role and allow thousands of messages to be personalised cheaply. What stays unchanged are the technical and contextual elements: sender domain, authentication, link destinations, the channel of the request, urgency and the demand for secrecy. That is why BiteRadar does not judge writing style: it analyses observable evidence and states what it cannot conclude.",
+        "example": {
+          "title": {
+            "it": "Quali indizi restano affidabili",
+            "en": "Which clues remain reliable"
+          },
+          "code": "Indizio tradizionale            Con l'IA           Indizio che resta valido\nErrori di grammatica            scompare           dominio e autenticazione del mittente\nTraduzione goffa                scompare           destinazione reale dei link\nTono generico                   scompare           richiesta fuori procedura (IBAN, buoni, codici)\nSaluto impersonale              scompare           canale e urgenza della richiesta",
+          "note": {
+            "it": "Ciò che l’IA può imitare è la forma, non l’infrastruttura. Per questo le verifiche tecniche e di procedura valgono più di prima.",
+            "en": "What AI can imitate is form, not infrastructure. That is why technical and procedural checks matter more than before."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Voce e video: il falso che puoi sentire e vedere",
+          "en": "2. Voice and video: the fake you can hear and see"
+        },
+        "it": "Con pochi secondi di registrazione è possibile riprodurre una voce, e le videochiamate con volti sintetici sono state usate per autorizzare pagamenti. Il metodo difensivo non è cercare difetti nell’immagine, perché i difetti diminuiscono, ma cambiare la procedura. Una richiesta di denaro o di dati ricevuta in voce o in video, anche da una persona che riconosci, va confermata su un canale già registrato (richiamata a un numero in anagrafica) e, per importi rilevanti, approvata da una seconda persona. In famiglia e nei team è utile concordare una parola di verifica che non compare mai online.",
+        "en": "With a few seconds of recording a voice can be reproduced, and video calls with synthetic faces have been used to authorise payments. The defensive method is not to hunt for flaws in the image, because flaws are shrinking, but to change the procedure. A request for money or data received by voice or video, even from a person you recognise, must be confirmed on an already registered channel (a callback to a number on file) and, for significant amounts, approved by a second person. In families and teams it helps to agree a verification word that never appears online.",
+        "pro": {
+          "it": "Nota tecnica (Fraud/GRC): i rilevatori automatici di contenuti generati sono inaffidabili e non vanno usati come unica prova. Tratta l’esito come un indizio e documenta la procedura di richiamata come controllo principale.",
+          "en": "Technical note (Fraud/GRC): automatic detectors of generated content are unreliable and must not be used as sole proof. Treat the result as a clue and document the callback procedure as the primary control."
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Usare l’IA con prudenza quando analizzi un messaggio",
+          "en": "3. Using AI with care when analysing a message"
+        },
+        "it": "Incollare un’email sospetta in un servizio di IA esterno significa inviare a terzi dati personali, nomi, importi e a volte credenziali. Può inoltre indurre falsa sicurezza, perché un modello può dichiarare “sembra legittimo” senza avere le intestazioni. BiteRadar è stato progettato per l’opposto: nessun invio, nessuna IA, regole deterministiche con evidenza e limiti dichiarati. Se usi strumenti di IA, rimuovi o oscura i dati personali, non incollare mai segreti e considera la risposta un’ipotesi da verificare, non un verdetto.",
+        "en": "Pasting a suspicious email into an external AI service means sending third parties personal data, names, amounts and sometimes credentials. It can also create false confidence, because a model may say “it looks legitimate” without having the headers. BiteRadar was designed for the opposite: no upload, no AI, deterministic rules with stated evidence and limits. If you use AI tools, remove or redact personal data, never paste secrets and treat the answer as a hypothesis to verify, not a verdict."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Riconosco subito un messaggio scritto da un’IA.”",
+          "en": "“I can immediately tell an AI-written message.”"
+        },
+        "reality": {
+          "it": "Non esiste un segno affidabile: i testi generati possono essere indistinguibili da quelli umani. Si valutano prove tecniche e richieste, non lo stile.",
+          "en": "There is no reliable sign: generated text can be indistinguishable from human text. Technical evidence and requests are what you assess, not style."
+        }
+      },
+      {
+        "myth": {
+          "it": "“Se riconosco la voce, è la persona.”",
+          "en": "“If I recognise the voice, it is the person.”"
+        },
+        "reality": {
+          "it": "Una voce può essere riprodotta con pochi secondi di registrazione. Una richiesta di denaro va confermata su un canale già registrato.",
+          "en": "A voice can be reproduced from a few seconds of recording. A request for money must be confirmed on an already registered channel."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non usare la correttezza del testo come prova di autenticità.",
+        "Conferma ogni richiesta di denaro o dati ricevuta in voce o video tramite richiamata a un numero in anagrafica.",
+        "Per importi rilevanti prevedi sempre l’approvazione di una seconda persona.",
+        "Non incollare messaggi con dati personali in servizi di IA esterni."
+      ],
+      "en": [
+        "Do not use text correctness as proof of authenticity.",
+        "Confirm every request for money or data received by voice or video through a callback to a number on file.",
+        "For significant amounts always require a second person’s approval.",
+        "Do not paste messages containing personal data into external AI services."
+      ]
+    },
+    "references": [
+      {
+        "label": "C2PA · Coalition for Content Provenance and Authenticity",
+        "url": "https://c2pa.org/"
+      },
+      {
+        "label": "ENISA · Cyber threats and trends",
+        "url": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"
+      },
+      {
+        "label": "MITRE ATT&CK · T1598 Phishing for Information",
+        "url": "https://attack.mitre.org/techniques/T1598/"
+      }
+    ]
+  },
+  {
+    "slug": "qr-codes-and-quishing",
+    "level": "base",
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
+    "audience": {
+      "it": "Fondamenta · Codici QR e quishing",
+      "en": "Foundations · QR codes and quishing"
+    },
+    "sourceLabel": "MITRE ATT&CK · T1566 Phishing",
+    "source": "https://attack.mitre.org/techniques/T1566/",
+    "title": {
+      "it": "Codici QR: perché il quishing aggira i filtri e come difendersi",
+      "en": "QR codes: why quishing bypasses filters and how to defend"
+    },
+    "goal": {
+      "it": "Capire perché un codice QR in un’immagine sfugge all’analisi dei link e come verificarne la destinazione prima di aprirla.",
+      "en": "Understand why a QR code in an image escapes link analysis and how to check its destination before opening it."
+    },
+    "keyTerms": [
+      {
+        "term": "Quishing",
+        "def": {
+          "it": "Phishing che usa un codice QR al posto di un link. La destinazione è codificata in un’immagine e non è leggibile a occhio.",
+          "en": "Phishing that uses a QR code instead of a link. The destination is encoded in an image and cannot be read by eye."
+        }
+      },
+      {
+        "term": "Cambio di dispositivo",
+        "def": {
+          "it": "Chi scansiona dal telefono esce dal perimetro protetto del computer aziendale (filtri, proxy, antivirus). L’attaccante conta su questo passaggio.",
+          "en": "Whoever scans with a phone leaves the protected perimeter of the work computer (filters, proxy, antivirus). The attacker counts on this hop."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché funziona",
+          "en": "1. Why it works"
+        },
+        "it": "Un filtro email esamina testo e link. Un codice QR è un’immagine: nel messaggio non compare nessun URL da controllare. Inoltre la scansione avviene dal telefono personale, spesso fuori dai controlli aziendali. I messaggi tipici dicono “scansiona per riattivare l’autenticazione a più fattori” o “scarica il documento”. BiteRadar rileva il caso in cui il testo invita a scansionare, non ci sono link e c’è un’immagine o un PDF (regola body.qr); non decodifica il QR, quindi non conosce la destinazione e lo dichiara.",
+        "en": "An email filter inspects text and links. A QR code is an image: the message contains no URL to check. The scan also happens on a personal phone, often outside company controls. Typical messages say “scan to reactivate multi-factor authentication” or “scan to download the document”. BiteRadar detects the case where the text invites scanning, there are no links and there is an image or PDF (rule body.qr); it does not decode the QR, so it does not know the destination and says so."
+      },
+      {
+        "heading": {
+          "it": "2. Come verificare prima di aprire",
+          "en": "2. How to check before opening"
+        },
+        "it": "Molti lettori di QR mostrano l’indirizzo prima di aprirlo: leggilo per intero e applica le stesse regole dei link (dominio registrabile, non il testo iniziale). Non scansionare codici in messaggi che ti chiedono di accedere o autenticarti: raggiungi il servizio dal segnalibro o dall’app ufficiale. Per i codici fisici, come adesivi su parcheggi o menu, controlla che non siano incollati sopra un altro codice.",
+        "en": "Many QR readers show the address before opening it: read it in full and apply the same rules as for links (registrable domain, not the leading text). Do not scan codes in messages asking you to sign in or authenticate: reach the service from a bookmark or the official app. For physical codes, such as stickers on parking meters or menus, check they are not stuck over another code.",
+        "pro": {
+          "it": "Nota tecnica: per l’analisi in laboratorio decodifica il QR in un ambiente isolato con uno strumento locale (per esempio zbarimg) e tratta l’URL ottenuto come qualsiasi indicatore, senza aprirlo.",
+          "en": "Technical note: for lab analysis decode the QR in an isolated environment with a local tool (for example zbarimg) and treat the resulting URL like any indicator, without opening it."
+        },
+        "example": {
+          "title": {
+            "it": "Che cosa mostra un lettore QR (sintetico)",
+            "en": "What a QR reader shows (synthetic)"
+          },
+          "code": "Lettore QR (sintetico)       Che cosa leggi\nIndirizzo mostrato           https://accesso-mfa-verifica.example/login?id=77\nDominio registrabile         accesso-mfa-verifica.example   (non è il portale aziendale)\nContesto                     messaggio che chiede di \"riattivare\" l'autenticazione\n\nDecisione: non aprire. Raggiungi il portale dal segnalibro e verifica con l'IT.",
+          "note": {
+            "it": "Il controllo è lo stesso dei link: si ricava il dominio registrabile e lo si confronta con quello atteso. Qui il contesto (richiesta di riattivare l’MFA) è già un motivo sufficiente per non scansionare.",
+            "en": "The check is the same as for links: derive the registrable domain and compare it with the expected one. Here the context (a request to reactivate MFA) is already reason enough not to scan."
+          }
+        }
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Un QR code è sicuro perché non contiene un link.”",
+          "en": "“A QR code is safe because it contains no link.”"
+        },
+        "reality": {
+          "it": "Un QR codifica proprio un URL: è solo nascosto in un’immagine.",
+          "en": "A QR code encodes precisely a URL: it is only hidden in an image."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Leggi l’indirizzo mostrato dal lettore prima di aprirlo.",
+        "Non scansionare codici che chiedono accesso o autenticazione.",
+        "Raggiungi i servizi dal segnalibro o dall’app ufficiale.",
+        "Segnala i messaggi con QR non richiesti."
+      ],
+      "en": [
+        "Read the address shown by the reader before opening it.",
+        "Do not scan codes that ask for sign-in or authentication.",
+        "Reach services from a bookmark or the official app.",
+        "Report unsolicited messages with QR codes."
+      ]
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1566 Phishing",
+        "url": "https://attack.mitre.org/techniques/T1566/"
+      },
+      {
+        "label": "CISA · Phishing guidance",
+        "url": "https://www.cisa.gov/topics/cybersecurity-best-practices/phishing"
+      },
+      {
+        "label": "NIST CSRC Glossary · Phishing",
+        "url": "https://csrc.nist.gov/glossary/term/phishing"
+      }
+    ]
+  },
+  {
+    "slug": "fake-updates-and-malicious-downloads",
+    "level": "intermediate",
+    "readingTime": {
+      "it": "7 min",
+      "en": "7 min"
+    },
+    "audience": {
+      "it": "Contesto · Falsi aggiornamenti e download malevoli",
+      "en": "Context · Fake updates and malicious downloads"
+    },
+    "sourceLabel": "MITRE ATT&CK · T1204 User Execution",
+    "source": "https://attack.mitre.org/techniques/T1204/",
+    "title": {
+      "it": "Falsi aggiornamenti, “correggi l’errore” e allegati che chiedono di eseguire qualcosa",
+      "en": "Fake updates, “fix the error” prompts and attachments that ask you to run something"
+    },
+    "goal": {
+      "it": "Riconoscere i pretesti con cui si induce a eseguire un file o un comando, per fermarsi prima dell’esecuzione.",
+      "en": "Recognise the pretexts used to make you run a file or a command, so you stop before execution."
+    },
+    "keyTerms": [
+      {
+        "term": "Esecuzione indotta",
+        "def": {
+          "it": "L’utente avvia lui stesso il codice malevolo, spinto da un pretesto. Non serve una vulnerabilità: serve la sua azione.",
+          "en": "The user launches the malicious code themselves, pushed by a pretext. No vulnerability is needed: only their action."
+        }
+      },
+      {
+        "term": "Copia e incolla di comandi",
+        "def": {
+          "it": "Una pagina falsa (errore, CAPTCHA, aggiornamento) chiede di copiare un comando e incollarlo in una finestra di sistema. Così il malware viene eseguito senza scaricare un file riconoscibile.",
+          "en": "A fake page (error, CAPTCHA, update) asks you to copy a command and paste it into a system window. The malware thus runs without downloading a recognisable file."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. I pretesti più comuni",
+          "en": "1. The most common pretexts"
+        },
+        "it": "Il pretesto cambia ma l’azione richiesta è la stessa: far eseguire qualcosa. Esempi: “Il browser è obsoleto, installa questo aggiornamento”, “Il documento non si visualizza, abilita le macro”, “Verifica di essere umano: premi Win+R, incolla e invio”, “Il PDF è protetto: apri il file allegato .html”. Un aggiornamento vero arriva dal sistema operativo o dall’app, mai da una pagina web o da un messaggio. Nessun sito legittimo chiede di incollare comandi nel sistema.",
+        "en": "The pretext changes but the requested action is the same: make you run something. Examples: “Your browser is out of date, install this update”, “The document will not display, enable macros”, “Verify you are human: press Win+R, paste and Enter”, “The PDF is protected: open the attached .html file”. A genuine update arrives from the operating system or the app, never from a web page or message. No legitimate site asks you to paste commands into your system.",
+        "example": {
+          "title": {
+            "it": "Pretesti e conseguenze reali",
+            "en": "Pretexts and real consequences"
+          },
+          "code": "Pretesto                              Cosa succede davvero\n\"Abilita le macro per vedere\"         esegue codice dentro il documento\n\"Premi Win+R e incolla\"               esegue un comando scelto dall'attaccante\n\"Installa aggiornamento browser\"      installa un programma da una pagina web\nAllegato .html che chiede il login    pagina locale che invia i dati a un server esterno",
+          "note": {
+            "it": "In tutti i casi il file o il comando arriva da un messaggio o da una pagina: la fonte legittima di aggiornamenti è un’altra.",
+            "en": "In all cases the file or command comes from a message or page: the legitimate source of updates is another."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Che cosa controlla BiteRadar e che cosa no",
+          "en": "2. What BiteRadar checks and what it does not"
+        },
+        "it": "Sugli allegati BiteRadar identifica il tipo reale dalla firma del file (non dall’estensione), calcola l’hash SHA-256 e segnala combinazioni rischiose, come doppia estensione, eseguibili, contenitori compressi o documenti con macro. Non esegue il file e non lo invia a servizi esterni. Non può dire se il contenuto sia malevolo: per questo il giudizio resta “elementi sospetti da verificare” e l’approfondimento va fatto in un laboratorio isolato.",
+        "en": "On attachments BiteRadar identifies the real type from the file signature (not the extension), computes the SHA-256 hash and flags risky combinations, such as double extensions, executables, compressed containers or macro documents. It does not run the file nor send it to external services. It cannot say whether the content is malicious: hence the verdict remains “suspicious elements to verify” and deeper analysis must happen in an isolated lab."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Se l’antivirus non dice nulla, posso aprire il file.”",
+          "en": "“If the antivirus says nothing, I can open the file.”"
+        },
+        "reality": {
+          "it": "Il malware nuovo non è ancora riconosciuto. Il pretesto e la fonte contano più dell’esito di una scansione.",
+          "en": "New malware is not yet recognised. The pretext and the source matter more than the outcome of a scan."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non incollare mai comandi richiesti da una pagina o da un messaggio.",
+        "Aggiorna solo dal sistema operativo o dall’app ufficiale.",
+        "Non abilitare le macro in documenti ricevuti.",
+        "Per un file dubbio usa un ambiente isolato e non aprirlo sul tuo dispositivo."
+      ],
+      "en": [
+        "Never paste commands requested by a page or message.",
+        "Update only from the operating system or the official app.",
+        "Do not enable macros in received documents.",
+        "For a doubtful file use an isolated environment and do not open it on your device."
+      ]
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1204 User Execution",
+        "url": "https://attack.mitre.org/techniques/T1204/"
+      },
+      {
+        "label": "CISA · Phishing guidance",
+        "url": "https://www.cisa.gov/topics/cybersecurity-best-practices/phishing"
+      },
+      {
+        "label": "MITRE ATT&CK · T1204.002 Malicious File",
+        "url": "https://attack.mitre.org/techniques/T1204/002/"
+      }
+    ]
+  },
+  {
+    "slug": "data-breaches-and-privacy",
+    "level": "base",
+    "readingTime": {
+      "it": "7 min",
+      "en": "7 min"
+    },
+    "audience": {
+      "it": "Fondamenta · Violazioni di dati e privacy personale",
+      "en": "Foundations · Data breaches and personal privacy"
+    },
+    "sourceLabel": "ENISA · Threat Landscape",
+    "source": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends",
+    "title": {
+      "it": "Dati già trapelati: come alimentano il phishing e che cosa fare",
+      "en": "Leaked data: how it fuels phishing and what to do"
+    },
+    "goal": {
+      "it": "Capire perché i messaggi truffa conoscono i tuoi dati, ridurre l’esposizione e sapere come reagire dopo una violazione.",
+      "en": "Understand why scam messages know your details, reduce exposure and know how to react after a breach."
+    },
+    "keyTerms": [
+      {
+        "term": "Violazione dei dati",
+        "def": {
+          "it": "Accesso, perdita o divulgazione non autorizzata di dati personali. Per il GDPR (art. 33) il titolare deve notificarla al Garante entro 72 ore dalla scoperta, se c’è rischio per gli interessati.",
+          "en": "Unauthorised access, loss or disclosure of personal data. Under the GDPR (art. 33) the controller must notify the supervisory authority within 72 hours of discovery, if there is a risk to individuals."
+        }
+      },
+      {
+        "term": "Riutilizzo delle credenziali",
+        "def": {
+          "it": "Le credenziali trapelate da un servizio vengono provate su altri servizi. Funziona solo se riusi la stessa password.",
+          "en": "Credentials leaked from one service are tried on others. It works only if you reuse the same password."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché il messaggio conosce i tuoi dati",
+          "en": "1. Why the message knows your details"
+        },
+        "it": "Nome, telefono, indirizzo, ordini passati o datore di lavoro provengono quasi sempre da fughe di dati, da elenchi acquistati o da profili pubblici. Conoscere un dato non prova l’identità di chi scrive: prova solo che il dato circola. Più sono i dati reali, più il messaggio sembra credibile, ma la verifica resta la stessa: parti da un canale che conosci.",
+        "en": "Name, phone, address, past orders or employer almost always come from data leaks, purchased lists or public profiles. Knowing a detail does not prove the writer’s identity: it only proves the detail is circulating. The more real data, the more believable the message looks, but the check stays the same: start from a channel you know."
+      },
+      {
+        "heading": {
+          "it": "2. Dopo una violazione: cosa fare",
+          "en": "2. After a breach: what to do"
+        },
+        "it": "Se un servizio comunica una violazione: cambia la password su quel servizio e ovunque l’avessi riutilizzata, attiva l’autenticazione a più fattori, diffida di messaggi che citano la violazione (sono frequenti le finte “istruzioni per proteggere l’account”) e controlla i movimenti economici. Servizi pubblici di verifica come Have I Been Pwned dicono se un indirizzo compare in violazioni note, ma sono servizi esterni: usali con consapevolezza e non inserire password.",
+        "en": "If a service announces a breach: change the password on that service and everywhere you reused it, enable multi-factor authentication, distrust messages citing the breach (fake “instructions to protect your account” are frequent) and watch your finances. Public checkers like Have I Been Pwned tell you whether an address appears in known breaches, but they are external services: use them knowingly and never enter passwords.",
+        "pro": {
+          "it": "Nota (GRC/Privacy): per chi gestisce dati, minimizzare ciò che si raccoglie e per quanto tempo si conserva riduce il danno possibile di una violazione più di qualsiasi filtro.",
+          "en": "Note (GRC/Privacy): for those who manage data, minimising what is collected and for how long it is kept reduces the possible damage of a breach more than any filter."
+        },
+        "example": {
+          "title": {
+            "it": "Dati veri, mittente falso (sintetico)",
+            "en": "Real data, fake sender (synthetic)"
+          },
+          "code": "Messaggio ricevuto dopo la notizia di una violazione (sintetico)\n  \"Gentile Mario, il tuo ordine #4471 è stato esposto. Conferma la password: https://sicurezza-negozio.example/verifica\"\n\nChe cosa sa il messaggio          Da dove può venire\nnome e ordine                     la violazione stessa, o un elenco acquistato\nChe cosa NON dimostra             che il mittente sia il negozio\n\nAzione corretta: cambia la password dal sito digitato a mano o dall'app, attiva l'MFA.",
+          "note": {
+            "it": "I dati personali nel messaggio non provano il mittente. L’azione richiesta (confermare la password da un link) è quella che va verificata.",
+            "en": "Personal details in the message do not prove the sender. The requested action (confirming a password from a link) is what must be verified."
+          }
+        }
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Se sa il mio nome e il mio ordine, è il negozio vero.”",
+          "en": "“If it knows my name and my order, it is the real shop.”"
+        },
+        "reality": {
+          "it": "Quei dati possono provenire da una violazione o da altre fonti. Verifica sull’app o sul sito digitato a mano.",
+          "en": "Those details may come from a breach or other sources. Verify on the app or a hand-typed site."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Usa password diverse per ogni servizio e un gestore di password.",
+        "Attiva l’autenticazione a più fattori.",
+        "Diffida di messaggi che citano una violazione e chiedono di agire via link.",
+        "Minimizza i dati che condividi online."
+      ],
+      "en": [
+        "Use different passwords for every service and a password manager.",
+        "Enable multi-factor authentication.",
+        "Distrust messages that cite a breach and ask you to act via a link.",
+        "Minimise the data you share online."
+      ]
+    },
+    "references": [
+      {
+        "label": "ENISA · Threats and trends",
+        "url": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"
+      },
+      {
+        "label": "Garante Privacy · Data breach",
+        "url": "https://www.garanteprivacy.it/temi/databreach"
+      },
+      {
+        "label": "Have I Been Pwned",
+        "url": "https://haveibeenpwned.com/"
+      }
+    ]
   }
 ]

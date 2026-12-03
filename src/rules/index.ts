@@ -413,9 +413,9 @@ export function ruleGuideSlug(ruleId: string): string {
     case 'body.urgency':
       return 'social-engineering';
     case 'body.hidden':
-      return 'infrastructure-and-detection';
+      return 'html-email-tracking-and-hidden-content';
     case 'body.qr':
-      return 'links-and-spoofing';
+      return 'qr-codes-and-quishing';
     case 'attachment.flags':
       return 'attachment-and-container-analysis';
     default:
