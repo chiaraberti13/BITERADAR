@@ -5,6 +5,7 @@ import { download } from '../report/download';
 import { answerHelp, clueLegend, gameHelp } from '../content/onboarding';
 import { HelpList } from './HelpList';
 import { MailMock } from './MailMock';
+import { ChatMock } from './ChatMock';
 import { buildSource } from '../lib/mailSource';
 import { resolveMail } from '../content/mailBodies';
 import type { Language } from '../types';
@@ -211,8 +212,8 @@ export function Game({ lang }: { lang: Language }) {
         <h1>Spot the Phish</h1>
         <p>
           {t(
-            'Allenati a riconoscere un’email truffa: osserva gli indizi, decidi che cosa fare e confronta il tuo ragionamento con la spiegazione.',
-            'Practise spotting a scam email: look at the clues, decide what to do and compare your reasoning with the explanation.'
+            'Allenati a riconoscere una truffa in email, SMS o chat: osserva gli indizi, decidi che cosa fare e confronta il tuo ragionamento con la spiegazione.',
+            'Practise spotting a scam in email, SMS or chat: look at the clues, decide what to do and compare your reasoning with the explanation.'
           )}
         </p>
         <button
@@ -394,6 +395,7 @@ export function Game({ lang }: { lang: Language }) {
                   </ol>
                 </details>
               )}
+              {s.chat && <ChatMock key={s.id} scenario={s} lang={lang} />}
               {s.clues && (
                 <>
                   <MailMock key={s.id} scenario={s} lang={lang} rawHeader={simulatedRawHeader ?? ''} />

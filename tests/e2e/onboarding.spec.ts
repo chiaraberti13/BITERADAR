@@ -121,7 +121,7 @@ for (const [idx, id, expected] of [
 ] as const) {
   test(`${id}: the mock renders a realistic message and its own source`, async ({ page }) => {
     let day = 20000;
-    while (day % 48 !== idx) day++;
+    while (day % 60 !== idx) day++;
     await page.clock.install({ time: day * 86400000 + 3600000 });
     await page.goto('/#game');
     await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -150,7 +150,7 @@ test('the mock is a webmail with a toolbar whose decorative buttons say they do 
 
 test('Reply explains in plain words when the answer would go to a different domain', async ({ page }) => {
   let day = 20000;
-  while (day % 48 !== 9) day++;
+  while (day % 60 !== 9) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -169,3 +169,54 @@ test('guide article has an in-page contents nav that moves to the section', asyn
   await expect(page.locator('#g-checklist h2').first()).toBeFocused();
   await expect(page).toHaveURL(/#guide\/what-is-phishing$/);
 });
+
+async function openDaily(page: import('@playwright/test').Page, idx: number) {
+  let day = 20000;
+  while (day % 60 !== idx) day++;
+  await page.clock.install({ time: day * 86400000 + 3600000 });
+  await page.goto('/#game');
+  await page.getByRole('button', { name: 'Sfida del giorno' }).click();
+}
+
+test('SMS case: the phone shows the shortened link and never opens it', async ({ page }) => {
+  await openDaily(page, 48); // BR-49
+  const phone = page.locator('.phone-sms');
+  await expect(phone).toBeVisible();
+  await phone.getByRole('button', { name: /brevi\.example/ }).click();
+  await expect(phone.locator('.ph-urlbar')).toContainText('https://brevi.example/k9Pq');
+  await expect(page.locator('.mm-coach-link')).toContainText('accorciato');
+  await expect(page.locator('.ph-msg a')).toHaveCount(0);
+  await phone.getByRole('button', { name: 'Altro' }).click();
+  await phone.getByRole('menuitem', { name: 'Segnala e blocca' }).click();
+  await expect(page.locator('.mm-coach-report')).toContainText('Segnala e blocca');
+});
+
+test('WhatsApp case: contact info, reply note, voice transcript and outside clue', async ({ page }) => {
+  await openDaily(page, 53); // BR-54
+  const phone = page.locator('.phone-whatsapp');
+  await phone.locator('.ph-who').click();
+  await expect(phone.locator('.ph-info')).toContainText('Non è nei tuoi contatti');
+  await phone.getByRole('button', { name: 'Scrivi un messaggio' }).click();
+  await expect(page.locator('.mm-coach-reply')).toContainText('Che cosa succede se rispondi');
+  await page.getByRole('button', { name: 'Che cosa so di questo messaggio?' }).click();
+  await expect(page.locator('.mm-coach-context')).toContainText('non ti ha avvisato');
+  await openDaily(page, 58); // BR-59: voice note
+  await page
+    .locator('.phone-whatsapp')
+    .getByRole('button', { name: /Ascolta/ })
+    .click();
+  await expect(page.locator('.ph-transcript')).toContainText('bonifico');
+});
+
+for (const width of [390, 1280])
+  test(`the chat simulation is accessible and fits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await openDaily(page, 54);
+    await page.locator('.phone .ph-who').click();
+    const results = await new AxeBuilder({ page })
+      .include('.chatmock')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+  });

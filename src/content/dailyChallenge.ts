@@ -1,5 +1,6 @@
 import { bi, type Localized } from '../types';
 import type { MailContent } from './mailBodies';
+import type { ChatContent } from './chat';
 
 export type GameAnswer = 'legitimate' | 'phishing' | 'verify-elsewhere';
 export type Level = 1 | 2 | 3;
@@ -27,6 +28,8 @@ export interface Scenario {
   safeActionChoice?: 'proceed' | 'report' | 'verify';
   guideSlug?: string;
   clues?: ScenarioClues;
+  /** Chat (SMS / WhatsApp) simulation; scenarios with this field have no email `clues`. */
+  chat?: ChatContent;
   /** Optional synthetic message text shown in the webmail mock (trainer-written). */
   mail?: MailContent;
 }
@@ -42,7 +45,8 @@ type Row = {
   reassess: Localized;
   action: Localized;
   guideSlug: string;
-  clues: ScenarioClues;
+  clues?: ScenarioClues;
+  chat?: ChatContent;
 };
 
 const rows: Row[] = [
@@ -1695,6 +1699,800 @@ const rows: Row[] = [
       ),
       link: 'Label: rete-sociale.example/contesta → Target: hxxps://rete-sociale-contesta[.]example/appello'
     }
+  },
+  {
+    level: 1,
+    title: bi('SMS: pacco in giacenza', 'SMS: parcel on hold'),
+    observed: bi(
+      'Non aspetti pacchi, ma arriva un SMS dal mittente «POSTE», nello stesso thread dei messaggi veri del corriere: «Pacco in giacenza, paga 1,95 € entro 24 ore». Il link è accorciato.',
+      'You expect no parcels, yet an SMS arrives from sender “POST”, inside the same thread as the courier’s genuine messages: “Parcel on hold, pay €1.95 within 24 hours”. The link is shortened.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Il nome del mittente di un SMS può essere falsificato e inserito in un thread esistente; piccolo importo, scadenza e link accorciato sono la formula classica dello smishing.',
+      'An SMS sender name can be forged and slipped into an existing thread; a small amount, a deadline and a shortened link are the classic smishing formula.'
+    ),
+    limit: bi(
+      'Un thread «giusto» non prova che il messaggio sia del corriere: in un SMS non esistono controlli di autenticazione da leggere.',
+      'A “right” thread does not prove the message is the courier’s: an SMS has no authentication checks to read.'
+    ),
+    reassess: bi(
+      'Se avessi un ordine in corso e il sito del corriere, digitato a mano, mostrasse una giacenza, la giacenza potrebbe essere vera ma non il pagamento da quel link.',
+      'If you had an order in progress and the courier’s hand-typed site showed a hold, the hold could be real but not the payment from that link.'
+    ),
+    action: bi(
+      'Non aprire il link. Controlla il tracciamento dal sito ufficiale digitato a mano e inoltra l’SMS al servizio di segnalazione del tuo operatore.',
+      'Do not open the link. Check tracking on the official site typed by hand and forward the SMS to your operator’s reporting service.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    chat: {
+      channel: 'sms',
+      sender: {
+        name: bi('POSTE', 'POSTE'),
+        number: 'POSTE (nome scelto da chi invia)',
+        saved: false,
+        facts: [
+          bi(
+            'Mittente alfanumerico: il nome lo sceglie chi invia, non è un numero verificato.',
+            'Alphanumeric sender: the sender chooses the name, it is not a verified number.'
+          ),
+          bi(
+            'Il messaggio compare nello stesso thread di un SMS reale di marzo.',
+            'The message appears in the same thread as a genuine SMS from March.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Il tuo pacco è stato consegnato al punto di ritiro. Codice ritiro: 7731.',
+            'Your parcel was delivered to the pick-up point. Pick-up code: 7731.'
+          ),
+          time: 'Mar 12 · 10:02'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'POSTE: pacco in giacenza. Paga 1,95 € entro 24h per evitare la restituzione:',
+            'POSTE: parcel on hold. Pay €1.95 within 24h to avoid return:'
+          ),
+          time: '09:41',
+          link: { href: 'https://brevi.example/k9Pq', short: true }
+        }
+      ],
+      replyNote: bi(
+        'Rispondere conferma che il numero è attivo e ti espone a nuovi tentativi: non serve rispondere a un SMS che non aspettavi.',
+        'Replying confirms the number is active and exposes you to more attempts: there is no need to answer an SMS you did not expect.'
+      ),
+      context: bi(
+        'Non hai ordinato nulla; il thread contiene un messaggio vero di marzo.',
+        'You ordered nothing; the thread holds a genuine message from March.'
+      )
+    }
+  },
+  {
+    level: 1,
+    title: bi('SMS: codice appena richiesto', 'SMS: code you just requested'),
+    observed: bi(
+      'Stai pagando con la carta su un sito e, un attimo dopo, ricevi un SMS dalla banca con un codice di conferma e l’importo esatto del tuo acquisto. Nessun link, nessuna richiesta di richiamare.',
+      'You are paying by card on a site and, a moment later, receive an SMS from the bank with a confirmation code and the exact amount of your purchase. No link, no request to call back.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il codice arriva subito dopo un’azione tua, riporta l’importo che conosci e non chiede nulla di diverso dall’inserirlo nella pagina di pagamento che hai aperto.',
+      'The code arrives right after your own action, shows the amount you know and asks nothing other than entering it on the payment page you opened.'
+    ),
+    limit: bi(
+      'Il testo dell’SMS non dimostra che la pagina in cui stai per digitarlo sia quella giusta: controlla il sito prima di inserire il codice.',
+      'The SMS text does not prove the page where you are about to type it is the right one: check the site before entering the code.'
+    ),
+    reassess: bi(
+      'Se il codice arrivasse senza che tu stessi pagando, o con un importo che non riconosci, non lo useresti e chiameresti la banca.',
+      'If the code arrived when you were not paying, or with an amount you do not recognise, you would not use it and would call the bank.'
+    ),
+    action: bi(
+      'Inserisci il codice solo nella pagina di pagamento che hai aperto tu e non comunicarlo a nessuno, nemmeno a chi dice di essere della banca.',
+      'Enter the code only on the payment page you opened yourself and share it with nobody, not even someone claiming to be from the bank.'
+    ),
+    guideSlug: 'passwords-and-mfa',
+    chat: {
+      channel: 'sms',
+      sender: {
+        name: bi('BancaRiva', 'BancaRiva'),
+        number: 'BancaRiva (nome del mittente)',
+        saved: false,
+        facts: [
+          bi(
+            'Mittente alfanumerico già presente nei tuoi messaggi della banca.',
+            'Alphanumeric sender already present in your bank messages.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'BancaRiva: codice 482913 per confermare il pagamento di 39,90 € a LIBRERIA AURORA. Non comunicarlo a nessuno.',
+            'BancaRiva: code 482913 to confirm the payment of €39.90 to LIBRERIA AURORA. Do not share it with anyone.'
+          ),
+          time: '11:03'
+        }
+      ],
+      replyNote: bi(
+        'Non serve rispondere: il codice si digita nella pagina di pagamento.',
+        'No reply is needed: the code is typed into the payment page.'
+      ),
+      context: bi(
+        'Stai pagando proprio ora e l’importo coincide con il carrello.',
+        'You are paying right now and the amount matches the basket.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('SMS: «accesso anomalo, richiama subito»', 'SMS: “unusual login, call back now”'),
+    observed: bi(
+      'Un SMS dal mittente «Antifrode» dice che il tuo conto è stato usato da un dispositivo sconosciuto e ti chiede di richiamare un numero entro 30 minuti. Il numero è diverso da quello stampato sulla tua carta.',
+      'An SMS from sender “Antifraud” says your account was used from an unknown device and asks you to call a number within 30 minutes. The number differs from the one printed on your card.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'La richiesta di richiamare è il primo passo del vishing: al telefono un finto operatore ti guida a «annullare» un bonifico autorizzandolo davvero. Il numero non coincide con quello ufficiale.',
+      'The call-back request is the first step of vishing: on the phone a fake agent guides you to “cancel” a transfer by really authorising it. The number does not match the official one.'
+    ),
+    limit: bi(
+      'L’SMS non prova che il conto sia a rischio: dice solo che chi scrive vuole che tu chiami un numero scelto da lui.',
+      'The SMS does not prove the account is at risk: it only shows the writer wants you to call a number of their choosing.'
+    ),
+    reassess: bi(
+      'Se l’app della banca mostrasse un avviso identico, useresti comunque il numero stampato sulla carta e non quello dell’SMS.',
+      'If the bank app showed an identical alert, you would still use the number printed on your card and not the SMS’s.'
+    ),
+    action: bi(
+      'Non richiamare. Apri l’app o chiama il numero sulla carta, controlla i movimenti e inoltra l’SMS al servizio di segnalazione.',
+      'Do not call back. Open the app or call the number on your card, check the transactions and forward the SMS to the reporting service.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    chat: {
+      channel: 'sms',
+      sender: {
+        name: bi('Antifrode', 'Antifraud'),
+        number: '+39 02 0000 0000 (numero indicato nel testo)',
+        saved: false,
+        facts: [
+          bi('Mittente sconosciuto, non presente tra i contatti.', 'Unknown sender, not among your contacts.'),
+          bi(
+            'Il numero da richiamare non è quello sul retro della tua carta.',
+            'The number to call is not the one on the back of your card.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'ANTIFRODE: rilevato accesso anomalo al tuo conto da dispositivo sconosciuto.',
+            'ANTIFRAUD: unusual access to your account from an unknown device detected.'
+          ),
+          time: '08:15'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Richiama entro 30 minuti il numero 02 0000 0000 per bloccare l’operazione.',
+            'Call 02 0000 0000 within 30 minutes to block the operation.'
+          ),
+          time: '08:15'
+        }
+      ],
+      replyNote: bi(
+        'Non rispondere e non richiamare: chi scrive vuole portarti al telefono, dove la pressione è più forte.',
+        'Do not reply or call back: the writer wants to bring you to the phone, where pressure is stronger.'
+      ),
+      context: bi(
+        'Nessun avviso nell’app della banca; il numero non coincide con quello sulla carta.',
+        'No alert in the bank app; the number does not match the one on your card.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('SMS: pedaggio non pagato', 'SMS: unpaid toll'),
+    observed: bi(
+      'Un SMS da un numero sconosciuto dice che hai un pedaggio non pagato e che l’importo aumenterà dopo 48 ore. Il link porta a un dominio generico di pagamento, non al sito del gestore autostradale.',
+      'An SMS from an unknown number says you have an unpaid toll and that the amount will increase after 48 hours. The link goes to a generic payment domain, not the toll operator’s site.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Importo piccolo, minaccia di aumento e pagamento da un link ricevuto per SMS sono la formula tipica; i gestori usano aree riservate e bollettini ufficiali.',
+      'A small amount, a threat of increase and payment from a link received by SMS are the typical formula; operators use personal areas and official payment slips.'
+    ),
+    limit: bi(
+      'Non sappiamo se tu abbia davvero un pedaggio aperto: l’SMS non è però un canale affidabile per scoprirlo.',
+      'We do not know whether you really have an open toll: the SMS is however not a reliable channel to find out.'
+    ),
+    reassess: bi(
+      'Se l’area riservata del gestore mostrasse un pedaggio aperto, pagheresti da lì e non dal link.',
+      'If the operator’s personal area showed an open toll, you would pay from there and not from the link.'
+    ),
+    action: bi(
+      'Non pagare dal link. Accedi al sito del gestore digitando l’indirizzo e verifica; segnala e blocca il numero.',
+      'Do not pay from the link. Log in to the operator’s site by typing the address and verify; report and block the number.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    chat: {
+      channel: 'sms',
+      sender: {
+        name: bi('+39 351 000 0412', '+39 351 000 0412'),
+        number: '+39 351 000 0412',
+        saved: false,
+        facts: [
+          bi('Numero mobile sconosciuto, nessun nome salvato.', 'Unknown mobile number, no saved name.'),
+          bi(
+            'Il gestore autostradale non scrive da numeri privati.',
+            'The toll operator does not write from private numbers.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Gentile cliente, risulta un pedaggio non pagato di 3,40 €. Dopo 48 ore l’importo salirà a 29 €. Paga ora:',
+            'Dear customer, an unpaid toll of €3.40 is recorded. After 48 hours the amount will rise to €29. Pay now:'
+          ),
+          time: '14:27',
+          link: { href: 'https://pedaggio-pagamento-rapido.example/p/3399' }
+        }
+      ],
+      replyNote: bi(
+        'Rispondere segnala che il numero è attivo: aspettati altri messaggi simili.',
+        'Replying shows the number is active: expect more messages like it.'
+      ),
+      context: bi(
+        'Non ricordi tratte recenti; l’importo cresce da 3,40 € a 29 €.',
+        'You recall no recent trips; the amount grows from €3.40 to €29.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi('SMS: consegna da un corriere che non ricordi', 'SMS: delivery from a courier you do not recall'),
+    observed: bi(
+      'Hai un ordine in arrivo, ma da un negozio che spedisce con più corrieri. Arriva un SMS con un codice di tracciamento e un link al sito del corriere: il dominio sembra quello corretto, ma non lo avevi mai visto.',
+      'You have an order on the way, but from a shop that ships with several couriers. An SMS arrives with a tracking code and a link to the courier’s site: the domain looks right, but you had never seen it.'
+    ),
+    answer: 'verify-elsewhere',
+    why: bi(
+      'L’ordine esiste e il link porta a un dominio plausibile: i dati non bastano per dire se il messaggio sia vero, perché in un SMS non ci sono controlli da leggere.',
+      'The order exists and the link goes to a plausible domain: the data are not enough to say whether the message is genuine, because an SMS has no checks to read.'
+    ),
+    limit: bi(
+      'Il codice potrebbe essere vero o inventato: nessun elemento dell’SMS lo conferma da solo.',
+      'The code could be genuine or invented: nothing in the SMS confirms it on its own.'
+    ),
+    reassess: bi(
+      'Se il tuo ordine nel negozio mostrasse lo stesso codice di tracciamento e lo stesso corriere, il messaggio sarebbe attendibile.',
+      'If your order in the shop showed the same tracking code and the same courier, the message would be reliable.'
+    ),
+    action: bi(
+      'Non usare il link: apri l’ordine nell’app o nel sito del negozio e confronta corriere e codice di tracciamento.',
+      'Do not use the link: open the order in the shop’s app or site and compare courier and tracking code.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    chat: {
+      channel: 'sms',
+      sender: {
+        name: bi('Spedizioni', 'Shipping'),
+        number: 'SPEDIZIONI (nome scelto da chi invia)',
+        saved: false,
+        facts: [
+          bi('Mittente alfanumerico, nome non verificabile.', 'Alphanumeric sender, name not verifiable.'),
+          bi('Nessun messaggio precedente da questo mittente.', 'No previous message from this sender.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'La tua spedizione n. TRK-55120 è in consegna oggi. Segui il pacco:',
+            'Your shipment no. TRK-55120 is out for delivery today. Track your parcel:'
+          ),
+          time: '09:58',
+          link: { href: 'https://tracciamento-corriere.example/TRK-55120' }
+        }
+      ],
+      replyNote: bi(
+        'Non serve rispondere: per il tracciamento usa l’app o il sito del negozio.',
+        'No reply is needed: for tracking use the shop’s app or site.'
+      ),
+      context: bi(
+        'Hai davvero un ordine in arrivo, ma non conosci questo corriere.',
+        'You do have an order on the way, but you do not know this courier.'
+      )
+    }
+  },
+  {
+    level: 1,
+    title: bi('WhatsApp: «Ciao mamma, ho cambiato numero»', 'WhatsApp: “Hi mum, I changed my number”'),
+    observed: bi(
+      'Un numero sconosciuto ti scrive: «Ciao mamma, ho rotto il telefono, questo è il mio nuovo numero». Dopo due messaggi chiede un bonifico urgente per una fattura e di non dirlo al padre.',
+      'An unknown number writes: “Hi mum, I broke my phone, this is my new number”. After two messages they ask for an urgent transfer for an invoice and not to tell the father.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Numero nuovo, urgenza, denaro e segreto sono i quattro segnali del falso figlio: un canale insolito che chiede un’azione immediata e di non verificare.',
+      'New number, urgency, money and secrecy are the four signals of the fake child: an unusual channel asking for immediate action and no verification.'
+    ),
+    limit: bi(
+      'Il messaggio non dice se il figlio abbia davvero cambiato numero: dice solo che non puoi saperlo da questa chat.',
+      'The message does not say whether the child really changed number: it only says you cannot know from this chat.'
+    ),
+    reassess: bi(
+      'Se il figlio rispondesse al telefono sul vecchio numero e confermasse tutto, potresti ragionare sulla richiesta, ma resta strano chiedere segretezza.',
+      'If the child answered on the old number and confirmed everything, you could consider the request, but asking for secrecy would still be odd.'
+    ),
+    action: bi(
+      'Non fare il bonifico. Chiama il numero che hai già salvato, o fai una domanda che sa solo lui, e segnala e blocca il contatto.',
+      'Do not make the transfer. Call the number you already have saved, or ask a question only they know, and report and block the contact.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'whatsapp',
+      sender: {
+        name: bi('+39 347 000 0188', '+39 347 000 0188'),
+        number: '+39 347 000 0188',
+        saved: false,
+        facts: [
+          bi('Non è nei tuoi contatti.', 'Not in your contacts.'),
+          bi('Nessuna foto del profilo.', 'No profile photo.'),
+          bi('Nessun gruppo in comune.', 'No groups in common.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Ciao mamma, ho rotto il telefono. Questo è il mio nuovo numero, puoi salvarlo?',
+            'Hi mum, I broke my phone. This is my new number, can you save it?'
+          ),
+          time: '10:02'
+        },
+        { from: 'me', text: bi('Ciao! Chi sei?', 'Hi! Who are you?'), time: '10:04' },
+        {
+          from: 'them',
+          text: bi(
+            'Sono io, tuo figlio 😅 Mi serve un favore urgente: devo pagare una fattura e la banca non funziona dal nuovo telefono.',
+            'It is me, your son 😅 I need an urgent favour: I must pay an invoice and the bank does not work from the new phone.'
+          ),
+          time: '10:05'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Mi fai un bonifico? Non dire niente a papà, è una sorpresa.',
+            'Can you make a transfer? Do not tell dad, it is a surprise.'
+          ),
+          time: '10:06'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere con dati o conferme ti lega alla conversazione: il truffatore ha bisogno che tu continui a scrivere.',
+        'Replying with details or confirmations ties you to the conversation: the scammer needs you to keep writing.'
+      ),
+      context: bi(
+        'Tuo figlio non ti ha avvisato; il vecchio numero non è stato disattivato.',
+        'Your son did not warn you; the old number was not switched off.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('WhatsApp: «Mi giri il codice che ti è arrivato?»', 'WhatsApp: “Can you forward the code you received?”'),
+    observed: bi(
+      'Un contatto salvato ti scrive: «Ti è arrivato un codice per sbaglio? Me lo giri?». Pochi minuti prima hai ricevuto davvero un SMS con un codice di verifica che non hai richiesto.',
+      'A saved contact writes: “Did you get a code by mistake? Can you forward it?”. A few minutes earlier you really received an SMS with a verification code you did not request.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Il truffatore ha chiesto a WhatsApp di collegare il tuo numero al suo telefono: quel codice serve a lui. Il contatto è con ogni probabilità un account già rubato.',
+      'The scammer asked WhatsApp to link your number to their phone: that code is for them. The contact is very probably an already stolen account.'
+    ),
+    limit: bi(
+      'Il nome è quello del tuo amico, ma la chat non prova che a scrivere sia lui: il suo account potrebbe essere stato preso.',
+      'The name is your friend’s, but the chat does not prove it is them writing: their account may have been taken over.'
+    ),
+    reassess: bi(
+      'Se il tuo amico, chiamato al telefono, dicesse di non aver scritto nulla, avresti la conferma che l’account è compromesso.',
+      'If your friend, called by phone, said they wrote nothing, you would have confirmation the account is compromised.'
+    ),
+    action: bi(
+      'Non girare il codice a nessuno. Attiva la verifica in due passaggi, avvisa l’amico con una telefonata e segnala e blocca la chat.',
+      'Do not forward the code to anyone. Turn on two-step verification, warn your friend with a phone call and report and block the chat.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'whatsapp',
+      sender: {
+        name: bi('Marco (collega)', 'Marco (colleague)'),
+        number: '+39 340 000 0276',
+        saved: true,
+        facts: [
+          bi('È nei tuoi contatti come «Marco (collega)».', 'Saved in your contacts as “Marco (colleague)”.'),
+          bi('Foto profilo uguale al solito.', 'Profile photo unchanged.'),
+          bi(
+            'Il suo stile di scrittura è più freddo del solito: tu non lo vedi da qui, ma lo sai.',
+            'The writing style is colder than usual: you cannot see it here, but you know it.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        { from: 'them', text: bi('Ciao! Scusa il disturbo 🙏', 'Hi! Sorry to bother you 🙏'), time: '16:21' },
+        {
+          from: 'them',
+          text: bi(
+            'Ti è arrivato un codice di 6 cifre per sbaglio? Me lo giri? È del mio telefono.',
+            'Did you get a 6-digit code by mistake? Can you forward it? It is for my phone.'
+          ),
+          time: '16:21'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere con il codice significherebbe cedere il controllo del tuo account: nessun amico vero ne ha bisogno.',
+        'Replying with the code would hand over control of your account: no real friend needs it.'
+      ),
+      context: bi(
+        'Hai appena ricevuto un SMS con un codice che non hai richiesto.',
+        'You just received an SMS with a code you did not request.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('WhatsApp: lavoro da casa a 150 € al giorno', 'WhatsApp: work from home at €150 a day'),
+    observed: bi(
+      'Un numero con prefisso estero ti scrive su WhatsApp senza che tu abbia candidato: offre 150 € al giorno per 30 minuti di compiti e ti manda a un link.',
+      'A number with a foreign prefix writes to you on WhatsApp though you applied nowhere: it offers €150 a day for 30 minutes of tasks and sends you to a link.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Offerta non richiesta, guadagno alto e spostamento su un canale privato sono i segnali delle truffe del compito, che poi chiedono denaro anticipato.',
+      'An unsolicited offer, high earnings and a move to a private channel are the signals of task scams, which later ask for money up front.'
+    ),
+    limit: bi(
+      'Non si può dire che l’azienda non esista: si può dire che nessun datore di lavoro serio contatta così.',
+      'One cannot say the company does not exist: one can say no serious employer makes contact this way.'
+    ),
+    reassess: bi(
+      'Se l’azienda comparisse con la stessa offerta sul suo sito ufficiale, potresti candidarti da lì, mai dal link ricevuto.',
+      'If the company appeared with the same offer on its official site, you could apply from there, never from the received link.'
+    ),
+    action: bi(
+      'Non rispondere e non aprire il link. Segnala e blocca il numero; per cercare lavoro usa portali e siti ufficiali.',
+      'Do not reply or open the link. Report and block the number; to look for work use official portals and sites.'
+    ),
+    guideSlug: 'job-investment-and-romance-scams',
+    chat: {
+      channel: 'whatsapp',
+      sender: {
+        name: bi('+44 7700 900123', '+44 7700 900123'),
+        number: '+44 7700 900123',
+        saved: false,
+        facts: [
+          bi('Prefisso estero (+44), non è nei tuoi contatti.', 'Foreign prefix (+44), not in your contacts.'),
+          bi('Nessuna foto profilo e account creato di recente.', 'No profile photo and recently created account.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Ciao! Siamo Talent Plus. Offriamo lavoro da casa: 150 €/giorno, solo 30 minuti, nessuna esperienza.',
+            'Hi! We are Talent Plus. We offer work from home: €150/day, only 30 minutes, no experience.'
+          ),
+          time: '12:40'
+        },
+        {
+          from: 'them',
+          text: bi('Registrati qui e inizia oggi:', 'Sign up here and start today:'),
+          time: '12:40',
+          link: { href: 'https://talent-plus-lavoro.example/inizia' }
+        }
+      ],
+      replyNote: bi(
+        'Rispondere sposta la conversazione su un canale controllato da chi scrive: il passo successivo sarà una richiesta di denaro.',
+        'Replying moves the conversation onto a channel controlled by the writer: the next step will be a money request.'
+      ),
+      context: bi(
+        'Non hai inviato candidature; la cifra offerta è sproporzionata al lavoro.',
+        'You sent no applications; the figure offered is out of proportion to the work.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('WhatsApp: le foto che avevi chiesto', 'WhatsApp: the photos you asked for'),
+    observed: bi(
+      'Ieri hai chiesto a un’amica di mandarti le foto di sabato. Oggi la stessa amica, già salvata nei contatti e con cui chatti spesso, ti scrive: «Ecco l’album!» con un link al servizio di condivisione che usate sempre.',
+      'Yesterday you asked a friend to send you Saturday’s photos. Today the same friend, already in your contacts and someone you chat with often, writes: “Here is the album!” with a link to the sharing service you always use.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il messaggio risponde a una tua richiesta, arriva dal contatto giusto, nello stesso tono e dentro la conversazione che conosci: il contesto lo rende coerente.',
+      'The message answers your own request, arrives from the right contact, in the same tone and inside the conversation you know: the context makes it consistent.'
+    ),
+    limit: bi(
+      'Un account può sempre essere rubato: il contesto rende il messaggio credibile, non infallibile.',
+      'An account can always be stolen: the context makes the message credible, not infallible.'
+    ),
+    reassess: bi(
+      'Se l’amica scrivesse un messaggio inatteso o strano accanto al link, ti fermeresti e la chiameresti.',
+      'If your friend wrote something unexpected or odd beside the link, you would stop and call her.'
+    ),
+    action: bi(
+      'Puoi aprire l’album dal servizio che usate sempre. Se qualcosa ti sembra diverso dal solito, controlla con una telefonata.',
+      'You can open the album from the service you always use. If anything seems different from usual, check with a phone call.'
+    ),
+    guideSlug: 'message-scam-field-guide',
+    chat: {
+      channel: 'whatsapp',
+      sender: {
+        name: bi('Giulia', 'Giulia'),
+        number: '+39 338 000 0451',
+        saved: true,
+        facts: [
+          bi('È nei tuoi contatti come «Giulia».', 'Saved in your contacts as “Giulia”.'),
+          bi(
+            'Conversazione attiva da anni, con molti messaggi precedenti.',
+            'Active conversation for years, with many previous messages.'
+          )
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'me',
+          text: bi('Mi mandi le foto di sabato quando puoi? 🙂', 'Can you send me Saturday’s photos when you can? 🙂'),
+          time: 'Ieri · 21:10'
+        },
+        { from: 'them', text: bi('Certo, domani!', 'Sure, tomorrow!'), time: 'Ieri · 21:12' },
+        {
+          from: 'them',
+          text: bi(
+            'Ecco l’album! Le più belle sono quelle al tramonto 😍',
+            'Here is the album! The best ones are at sunset 😍'
+          ),
+          time: '09:20',
+          link: { href: 'https://album-foto.example/giulia/sabato' }
+        }
+      ],
+      replyNote: bi(
+        'Rispondere è normale: stai continuando una conversazione che hai avviato tu.',
+        'Replying is normal: you are continuing a conversation you started yourself.'
+      ),
+      context: bi(
+        'Avevi chiesto tu le foto; il servizio di condivisione è quello abituale.',
+        'You asked for the photos yourself; the sharing service is the usual one.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi('WhatsApp: gruppo di «investitori»', 'WhatsApp: a group of “investors”'),
+    observed: bi(
+      'Sei stato aggiunto da uno sconosciuto a un gruppo di 247 «investitori». Un membro mostra screenshot di guadagni e un «analista» propone una piattaforma, con un link e un invito a non aspettare.',
+      'You were added by a stranger to a group of 247 “investors”. A member shows profit screenshots and an “analyst” proposes a platform, with a link and an invitation not to wait.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Aggiunta senza consenso, guadagni mostrati da altri membri e fretta di versare sono la costruzione di una truffa di investimento: i «membri» sono in gran parte account dello stesso gruppo.',
+      'Being added without consent, profits shown by other members and urgency to deposit are the build-up of an investment scam: the “members” are largely accounts of the same group.'
+    ),
+    limit: bi(
+      'Non si può dire che ogni messaggio sia falso: si può dire che nulla di ciò che vedi è verificabile e che i guadagni sono mostrati da chi ha interesse.',
+      'One cannot say every message is false: one can say nothing you see is verifiable and that the profits are shown by those with an interest.'
+    ),
+    reassess: bi(
+      'Se l’intermediario comparisse negli elenchi ufficiali di CONSOB e Banca d’Italia, potresti valutare l’offerta da quei canali, non dal gruppo.',
+      'If the intermediary appeared in the official CONSOB and Bank of Italy registers, you could assess the offer from those channels, not from the group.'
+    ),
+    action: bi(
+      'Esci dal gruppo, non aprire il link, non versare nulla. Segnala il gruppo e verifica l’intermediario negli elenchi ufficiali.',
+      'Leave the group, do not open the link, deposit nothing. Report the group and check the intermediary in the official registers.'
+    ),
+    guideSlug: 'job-investment-and-romance-scams',
+    chat: {
+      channel: 'whatsapp',
+      sender: {
+        name: bi('Trading Italia VIP', 'Trading Italia VIP'),
+        number: '+39 320 000 0933 (amministratore)',
+        saved: false,
+        facts: [
+          bi('Gruppo con 247 membri; tu non lo avevi richiesto.', 'Group with 247 members; you did not ask to join.'),
+          bi('Amministratore sconosciuto; nessun contatto in comune.', 'Unknown admin; no contacts in common.')
+        ]
+      },
+      group: { name: bi('Trading Italia VIP', 'Trading Italia VIP'), members: 247 },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Sofia: Questo mese +38% in 9 giorni 🚀 grazie all’analista!',
+            'Sofia: This month +38% in 9 days 🚀 thanks to the analyst!'
+          ),
+          time: '18:02'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Analista Luca: Oggi apro 20 posti sulla piattaforma. Con 250 € parti subito, rendimento garantito.',
+            'Analyst Luca: Today I open 20 spots on the platform. With €250 you start now, guaranteed return.'
+          ),
+          time: '18:05'
+        },
+        {
+          from: 'them',
+          text: bi('Registrati prima che chiudano i posti:', 'Sign up before the spots close:'),
+          time: '18:05',
+          link: { href: 'https://trading-vip-piattaforma.example/entra' }
+        }
+      ],
+      replyNote: bi(
+        'Scrivere nel gruppo o all’«analista» in privato è esattamente ciò che la costruzione richiede: da lì parte la pressione personale.',
+        'Writing in the group or privately to the “analyst” is exactly what the build-up needs: personal pressure starts from there.'
+      ),
+      context: bi(
+        'Non conosci nessuno; nessuno ti ha chiesto se volevi entrare; il rendimento è «garantito».',
+        'You know nobody; nobody asked whether you wanted to join; the return is “guaranteed”.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi('WhatsApp: vocale del capo, «paga adesso»', 'WhatsApp: boss’s voice note, “pay now”'),
+    observed: bi(
+      'Il tuo responsabile, salvato in rubrica, ti manda un vocale di 23 secondi e un breve testo: devi pagare subito una fattura a un fornitore nuovo e non ha tempo di spiegare perché. Non scrive mai così.',
+      'Your manager, saved in your contacts, sends a 23-second voice note and a short text: you must pay an invoice to a new supplier immediately and he has no time to explain why. He never writes like this.'
+    ),
+    answer: 'verify-elsewhere',
+    why: bi(
+      'Il contatto è quello giusto e la voce somiglia, ma voce clonata e account rubato sono possibili: urgenza, denaro e un fornitore nuovo richiedono conferma su un secondo canale.',
+      'The contact is the right one and the voice sounds similar, but a cloned voice and a stolen account are possible: urgency, money and a new supplier require confirmation through a second channel.'
+    ),
+    limit: bi(
+      'Il vocale non può essere analizzato qui: né il timbro né il contatto bastano per dire che sia davvero lui.',
+      'The voice note cannot be analysed here: neither the timbre nor the contact is enough to say it is really him.'
+    ),
+    reassess: bi(
+      'Se il responsabile confermasse a voce, al numero che già conosci, e il pagamento rispettasse la procedura aziendale, potresti procedere.',
+      'If the manager confirmed by voice, on the number you already know, and the payment followed company procedure, you could proceed.'
+    ),
+    action: bi(
+      'Non pagare. Richiama il responsabile al numero noto o usa la procedura aziendale di approvazione; avvisa l’IT del tentativo.',
+      'Do not pay. Call the manager back on the known number or use the company approval procedure; tell IT about the attempt.'
+    ),
+    guideSlug: 'protecting-family-and-colleagues',
+    chat: {
+      channel: 'whatsapp',
+      sender: {
+        name: bi('Dott. Ferri (responsabile)', 'Mr. Ferri (manager)'),
+        number: '+39 335 000 0720',
+        saved: true,
+        facts: [
+          bi(
+            'È nei tuoi contatti come «Dott. Ferri (responsabile)».',
+            'Saved in your contacts as “Mr. Ferri (manager)”.'
+          ),
+          bi('Di solito ti scrive via email, mai con vocali.', 'He usually writes by email, never with voice notes.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi('Vocale', 'Voice note'),
+          time: '19:41',
+          voice: {
+            length: '0:23',
+            transcript: bi(
+              '«Sono in riunione, non posso parlare. Devi fare subito un bonifico a questo fornitore, è urgente, poi ti spiego. Ti mando l’IBAN qui sotto.»',
+              '“I am in a meeting, I cannot talk. You must make a transfer to this supplier right away, it is urgent, I will explain later. I am sending the IBAN below.”'
+            )
+          }
+        },
+        {
+          from: 'them',
+          text: bi(
+            'IBAN: IT00 X000 0000 0000 0000 0000 000 · 4.800 €. Non mi chiamare, ti scrivo dopo.',
+            'IBAN: IT00 X000 0000 0000 0000 0000 000 · €4,800. Do not call me, I will write later.'
+          ),
+          time: '19:42'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere «ok, pago» chiude la porta alla verifica: l’unica risposta utile è una telefonata al numero noto.',
+        'Replying “ok, I will pay” closes the door to verification: the only useful reply is a call to the known number.'
+      ),
+      context: bi(
+        'Non è la procedura abituale, il fornitore è nuovo e ti chiede di non chiamare.',
+        'This is not the usual procedure, the supplier is new and you are told not to call.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi('WhatsApp: «supporto» e QR per ricevere un premio', 'WhatsApp: “support” and a QR to claim a prize'),
+    observed: bi(
+      'Un numero che si presenta come «Supporto WhatsApp» ti scrive: hai vinto un premio e, per riceverlo, devi scansionare un QR con la funzione «Dispositivi collegati». Insiste che serve «per verificare l’account».',
+      'A number presenting itself as “WhatsApp Support” writes: you won a prize and, to receive it, you must scan a QR with the “Linked devices” function. It insists this is “to verify the account”.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Scansionare quel QR collega il TUO account al dispositivo di chi scrive, che leggerà le tue chat. Nessun supporto vero contatta per primo né chiede di collegare dispositivi.',
+      'Scanning that QR links YOUR account to the writer’s device, who will read your chats. No genuine support contacts you first or asks you to link devices.'
+    ),
+    limit: bi(
+      'Non si può sapere se esista un premio: sappiamo che il metodo per riceverlo è quello usato per rubare l’account.',
+      'One cannot know whether a prize exists: we know the method to receive it is the one used to steal the account.'
+    ),
+    reassess: bi(
+      'Se aprissi tu le impostazioni dell’app e vedessi un avviso ufficiale, lo gestiresti da lì, mai tramite una chat con uno sconosciuto.',
+      'If you opened the app settings yourself and saw an official notice, you would handle it from there, never through a chat with a stranger.'
+    ),
+    action: bi(
+      'Non scansionare il QR. Segnala e blocca il numero; controlla in Impostazioni → Dispositivi collegati che non ci siano dispositivi sconosciuti.',
+      'Do not scan the QR. Report and block the number; check in Settings → Linked devices that there are no unknown devices.'
+    ),
+    guideSlug: 'whatsapp-and-messaging-app-scams',
+    chat: {
+      channel: 'whatsapp',
+      sender: {
+        name: bi('Supporto WhatsApp', 'WhatsApp Support'),
+        number: '+234 800 000 0000',
+        saved: false,
+        facts: [
+          bi('Prefisso estero (+234), non è un account ufficiale.', 'Foreign prefix (+234), not an official account.'),
+          bi('Nessun nome verificato, nessuna spunta.', 'No verified name, no tick.')
+        ]
+      },
+      day: bi('Oggi', 'Today'),
+      messages: [
+        {
+          from: 'them',
+          text: bi(
+            'Gentile utente, il suo numero è stato estratto: ha vinto un premio da 500 €.',
+            'Dear user, your number was drawn: you won a €500 prize.'
+          ),
+          time: '13:11'
+        },
+        {
+          from: 'them',
+          text: bi(
+            'Per verificare l’account scansioni il QR con «Dispositivi collegati» entro 10 minuti.',
+            'To verify the account, scan the QR with “Linked devices” within 10 minutes.'
+          ),
+          time: '13:11'
+        }
+      ],
+      replyNote: bi(
+        'Rispondere dà a chi scrive un motivo per insistere: la pressione dei 10 minuti serve a non farti ragionare.',
+        'Replying gives the writer a reason to insist: the 10-minute pressure is meant to stop you thinking.'
+      ),
+      context: bi(
+        'Non hai partecipato a nessun concorso; il «supporto» ti ha scritto per primo.',
+        'You entered no contest; the “support” wrote to you first.'
+      )
+    }
   }
 ];
 
@@ -1710,7 +2508,8 @@ export const SCENARIOS: Scenario[] = rows.map((row, i) => ({
   reassess: row.reassess,
   ...(row.safeActionChoice ? { safeActionChoice: row.safeActionChoice } : {}),
   guideSlug: row.guideSlug,
-  clues: row.clues
+  ...(row.clues ? { clues: row.clues } : {}),
+  ...(row.chat ? { chat: row.chat } : {})
 }));
 
 export function dailyScenario(date: Date, pool = SCENARIOS) {

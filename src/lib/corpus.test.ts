@@ -272,7 +272,7 @@ it('limits input and rejects a truncated MSG', async () => {
 });
 it('daily UTC and factual indicators', () => {
   expect(dailyScenario(new Date('2026-11-26T00:00:00Z'))).toEqual(dailyScenario(new Date('2026-11-26T23:59:59Z')));
-  expect(SCENARIOS).toHaveLength(48);
+  expect(SCENARIOS).toHaveLength(60);
   expect(ips('192.0.2.1 [IPv6:2001:db8::1] 999.2.3.4')).toEqual(['192.0.2.1', '2001:db8::1']);
   expect(lookalike('ordinary.example')).toBe('');
   expect(lookalike('xn--80ak6aa92e.example')).toBeTruthy();

@@ -4,8 +4,9 @@ import { MAIL_CONTENT } from './mailBodies';
 import { buildSource } from '../lib/mailSource';
 
 it('gives every scenario a realistic, bilingual, synthetic message', () => {
-  expect(Object.keys(MAIL_CONTENT).sort()).toEqual(SCENARIOS.map((s) => s.id).sort());
-  for (const s of SCENARIOS) {
+  const emailCases = SCENARIOS.filter((s) => !s.chat);
+  expect(Object.keys(MAIL_CONTENT).sort()).toEqual(emailCases.map((s) => s.id).sort());
+  for (const s of emailCases) {
     const c = MAIL_CONTENT[s.id];
     expect(c.subject.it.length && c.subject.en.length, s.id + ' subject').toBeTruthy();
     expect(c.body.length > 0 || !!c.attachment, s.id + ' has content').toBe(true);

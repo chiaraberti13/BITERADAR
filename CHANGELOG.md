@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Chat simulations: twelve new Spot the Phish cases (5 SMS, 7 WhatsApp-style, 60 in total) shown on a simulated phone with contact info, a link that never opens (destination shown in a bar), voice-note transcripts, reply and report controls and plain-language notes.
 - Removed the Trainer section (route, editor, facilitator sheet, community sets). Webmail simulation now sits in a separate stage with a simulated browser bar. Eight new awareness guides (message-scam field guide, WhatsApp and messaging apps, delivery/bank/authority messages, "I clicked", job/investment/romance scams, SIM swap and account takeover, social media and marketplaces, protecting family and colleagues) and sixteen new Spot the Phish cases (48 total) with simulated messages and sources.
 - UX/UI follow-up: in-page contents nav in guide articles, progress bar in Spot the Phish, numbered Trainer sections, larger secondary text and touch targets, webmail menu as bottom sheet on narrow containers.
 - UX/UI review: accordions with chevrons and larger touch targets, readable guide articles (no double numbering, check-marked checklists, card-style previous/next), two-column guide hub on wide screens, minimum 13px small text, contained code blocks on narrow screens.

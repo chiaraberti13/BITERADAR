@@ -304,3 +304,101 @@ export const mailMock = {
     }
   }
 };
+
+export type ChatPart = 'sender' | 'link' | 'voice' | 'reply' | 'report' | 'context';
+export const chatMock = {
+  title: bi('Esplora una chat com’è davvero', 'Explore a chat as it really looks'),
+  intro: bi(
+    'Questo è un telefono simulato con una conversazione inventata, come la vedresti in un SMS o in WhatsApp. Usalo come useresti il tuo: tocca il nome in alto, tocca il link, premi il campo per scrivere, apri il menu ⋮. Dove tocchi, compare una nota che spiega che cosa stai vedendo e come controllarlo. Nessun link viene aperto e nessun messaggio parte davvero.',
+    'This is a simulated phone with a made-up conversation, as you would see it in an SMS or in WhatsApp. Use it as you would use your own: tap the name at the top, tap the link, press the writing field, open the ⋮ menu. Wherever you tap, a note appears explaining what you are looking at and how to check it. No link is opened and no message is really sent.'
+  ),
+  hintsLabel: bi('Evidenzia che cosa si può provare', 'Highlight what you can try'),
+  todoTitle: bi('Da provare sul telefono', 'To try on the phone'),
+  todo: {
+    sender: bi('Tocca il nome in alto per vedere chi scrive', 'Tap the name at the top to see who writes'),
+    link: bi('Tocca il link nel messaggio (non si apre)', 'Tap the link in the message (it does not open)'),
+    voice: bi('Premi «Ascolta» sul vocale', 'Press “Play” on the voice note'),
+    reply: bi(
+      'Tocca il campo per scrivere e leggi che cosa comporta',
+      'Tap the writing field and read what it implies'
+    ),
+    report: bi('Apri ⋮ → Segnala e blocca', 'Open ⋮ → Report and block'),
+    context: bi('Chiediti che cosa sai tu di questo messaggio', 'Ask yourself what you know about this message')
+  } as Record<ChatPart, Localized>,
+  outsideTitle: bi('Fuori dal telefono', 'Outside the phone'),
+  outsideText: bi(
+    'Un indizio non compare su nessuno schermo: ciò che sai tu. Premi il pulsante per ragionarci.',
+    'One clue appears on no screen: what you know. Press the button to think it through.'
+  ),
+  outsideButton: bi('Che cosa so di questo messaggio?', 'What do I know about this message?'),
+  progress: (n: number, total: number): Localized =>
+    bi(`Hai esplorato ${n} ${n === 1 ? 'punto' : 'punti'} su ${total}.`, `You have explored ${n} of ${total} points.`),
+  parts: {
+    sender: {
+      tag: bi('Chi ti scrive', 'Who is writing to you'),
+      where: bi(
+        'In una chat non ci sono intestazioni né controlli di autenticazione: hai solo un nome e un numero. Il nome in un SMS può essere scelto da chi invia, e un numero può essere stato rubato o clonato.',
+        'A chat has no headers and no authentication checks: you only have a name and a number. In an SMS the name can be chosen by whoever sends it, and a number can be stolen or cloned.'
+      ),
+      how: bi(
+        'Guarda se il numero è nei tuoi contatti, da quale paese viene e se c’è una storia di messaggi precedenti. Anche un contatto salvato può essere un account rubato: conta ciò che chiede.',
+        'Check whether the number is in your contacts, which country it comes from and whether there is a history of earlier messages. Even a saved contact can be a stolen account: what it asks matters.'
+      )
+    },
+    link: {
+      tag: bi('Dove porta il link', 'Where the link goes'),
+      where: bi(
+        'Un link in una chat si legge così com’è: nessuna riga tecnica dice chi lo ha creato. I link accorciati nascondono del tutto la destinazione.',
+        'A link in a chat is read as is: no technical line says who created it. Shortened links hide the destination entirely.'
+      ),
+      how: bi(
+        'Non aprirlo. Se serve, raggiungi lo stesso servizio dall’app ufficiale o digitando tu l’indirizzo, e confronta.',
+        'Do not open it. If needed, reach the same service from the official app or by typing the address yourself, and compare.'
+      )
+    },
+    voice: {
+      tag: bi('Un vocale non prova chi sei tu', 'A voice note does not prove who is speaking'),
+      where: bi(
+        'Un vocale sembra più «vero» di un testo, ma oggi una voce si può clonare con pochi secondi di registrazione. Qui non senti l’audio: leggi una trascrizione simulata.',
+        'A voice note feels more “real” than text, but today a voice can be cloned from a few seconds of recording. Here you hear no audio: you read a simulated transcript.'
+      ),
+      how: bi(
+        'Per richieste di denaro o dati richiama tu il numero che già conosci, oppure usa la parola in codice concordata.',
+        'For money or data requests call back the number you already know, or use the agreed code word.'
+      )
+    },
+    reply: {
+      tag: bi('Che cosa succede se rispondi', 'What happens if you reply'),
+      where: bi(
+        'Rispondere a un messaggio inatteso dice a chi scrive che il numero è attivo e che c’è qualcuno che legge. Un truffatore vive di conversazioni.',
+        'Replying to an unexpected message tells the writer the number is active and someone is reading. A scammer lives on conversations.'
+      ),
+      how: bi(
+        'Prima di scrivere verifica fuori dalla chat. Non inviare mai codici, dati di carte o denaro a chi ti ha contattato per primo.',
+        'Verify outside the chat before writing. Never send codes, card details or money to someone who contacted you first.'
+      )
+    },
+    report: {
+      tag: bi('Segnala e blocca', 'Report and block'),
+      where: bi(
+        '«Segnala e blocca» avvisa la piattaforma (o l’operatore) e ti toglie il mittente. Aiuta gli altri, ma non annulla ciò che hai già fatto: se hai cliccato o dato un codice servono altri passi.',
+        '“Report and block” alerts the platform (or the operator) and removes the sender. It helps others but does not undo what you already did: if you clicked or shared a code, further steps are needed.'
+      ),
+      how: bi(
+        'Segnala sempre un messaggio sospetto; per gli SMS inoltralo anche al servizio di segnalazione del tuo operatore. In questa simulazione nulla viene davvero inviato.',
+        'Always report a suspicious message; for SMS also forward it to your operator’s reporting service. In this simulation nothing is really sent.'
+      )
+    },
+    context: {
+      tag: bi('Quello che sai tu', 'What you know'),
+      where: bi(
+        'Nessun telefono può mostrarlo: è ciò che sai già. Hai chiesto tu quel messaggio? Te lo aspettavi? Conosci davvero chi scrive? Spesso è l’indizio più forte.',
+        'No phone can show it: it is what you already know. Did you ask for that message? Were you expecting it? Do you really know who writes? It is often the strongest clue.'
+      ),
+      how: bi(
+        'Verifica da un canale che scegli tu: l’app ufficiale, il sito digitato a mano, una telefonata a un numero già noto.',
+        'Verify through a channel you choose: the official app, a hand-typed site, a call to an already known number.'
+      )
+    }
+  } as Record<ChatPart, { tag: Localized; where: Localized; how: Localized }>
+};
