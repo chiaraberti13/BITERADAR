@@ -74,32 +74,42 @@ test('the analyzer explanation sits above the input, not below the results', asy
   expect(p && i && p.y < i.y).toBe(true);
 });
 
-test('the mail-client mock reveals what is visible, hidden or absent, and counts exploration', async ({ page }) => {
+test('the webmail mock lets you use real controls and answers with a note under each one', async ({ page }) => {
   await page.goto('/#game');
   const mock = page.locator('.mailmock');
-  await expect(mock.getByText('Hai esplorato 0 punti su')).toBeVisible();
-  await expect(mock.locator('.mm-addr')).toHaveCount(0);
-  await mock.getByRole('button', { name: /Mittente/ }).click();
-  await expect(mock.locator('.mm-addr')).toContainText('@biblioteca.example');
-  await mock.getByRole('button', { name: /Link/ }).click();
+  await expect(mock.getByText('Hai esplorato 0 punti su 5.')).toBeVisible();
+  await expect(mock.locator('.mm-card')).toHaveCount(0);
+  await mock.locator('.mm-name').click();
+  await expect(mock.locator('.mm-card .mm-addr')).toContainText('@biblioteca.example');
+  await expect(mock.locator('.mm-coach-from')).toBeVisible();
+  await mock.locator('.mm-cta').hover();
   await expect(mock.locator('.mm-status')).toContainText('https://catalogo.biblioteca.example');
-  await mock.getByRole('button', { name: /Risposta/ }).click();
+  await mock.locator('.mm-cta').click();
+  await expect(mock.locator('.mm-coach-link')).toContainText('Come si controlla');
+  await mock.getByRole('button', { name: /Rispondi/ }).click();
   await expect(mock.locator('.mm-compose')).toContainText('prestiti@biblioteca.example');
-  await mock.getByRole('button', { name: /Sorgente/ }).click();
+  await mock.getByRole('button', { name: /Altro/ }).click();
+  await mock.getByRole('button', { name: 'Mostra originale' }).click();
   await expect(mock.locator('.mm-source')).toContainText('Authentication-Results');
-  await mock.getByRole('button', { name: /Contesto/ }).click();
-  await expect(mock.locator('.mm-detail')).toContainText('ciò che sai tu');
+  await mock.getByRole('button', { name: 'Che cosa so di questo messaggio?' }).click();
+  await expect(mock.locator('.mm-coach-context')).toContainText('ciò che sai tu');
   await expect(mock.getByText('Hai esplorato 5 punti su 5.')).toBeVisible();
+});
+
+test('no numbered markers remain and hints can be switched off', async ({ page }) => {
+  await page.goto('/#game');
+  const mock = page.locator('.mailmock');
+  await expect(mock.locator('.mm-num, .mm-hot')).toHaveCount(0);
+  await expect(mock.locator('.is-hint').first()).toBeVisible();
+  await mock.getByLabel('Evidenzia che cosa si può provare').uncheck();
+  await expect(mock.locator('.is-hint')).toHaveCount(0);
 });
 
 for (const width of [390, 1280]) {
   test(`the mail-client mock is accessible and fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#game');
-    await page
-      .locator('.mailmock')
-      .getByRole('button', { name: /Mittente/ })
-      .click();
+    await page.locator('.mailmock').locator('.mm-name').click();
     const results = await new AxeBuilder({ page })
       .include('.mailmock')
       .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
@@ -123,8 +133,9 @@ for (const [idx, id, expected] of [
     await page.getByRole('button', { name: 'Sfida del giorno' }).click();
     const mock = page.locator('.mailmock');
     await expect(mock.locator('.mm-body')).not.toBeEmpty();
-    if (id === 'BR-25') await expect(mock.getByRole('img', { name: expected })).toBeVisible();
-    await mock.getByRole('button', { name: /Sorgente/ }).click();
+    if (id === 'BR-25') await expect(mock.getByRole('button', { name: expected })).toBeVisible();
+    await mock.getByRole('button', { name: /Altro/ }).click();
+    await mock.getByRole('button', { name: 'Mostra originale' }).click();
     if (id === 'BR-24') await expect(mock.locator('.mm-source')).toContainText('Nessun sorgente disponibile');
     else await expect(mock.locator('.mm-source')).toContainText('Message-ID:');
     if (id === 'BR-02') {

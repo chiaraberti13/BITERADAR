@@ -367,9 +367,25 @@ export type MailPart = 'from' | 'reply' | 'link' | 'attach' | 'source' | 'contex
 export const mailMock = {
   title: bi('Esplora un’email com’è davvero', 'Explore an email as it really looks'),
   intro: bi(
-    'Questa è una webmail simulata, con cartelle, elenco dei messaggi e barra degli strumenti come in un servizio vero (i dati sono inventati). Premi i pulsanti numerati: scopri che cosa si vede subito, che cosa si nasconde dietro un clic e che cosa non si vede affatto.',
-    'This is a simulated webmail, with folders, message list and toolbar as in a real service (the data is made up). Press the numbered buttons: find out what you see straight away, what hides behind a click and what is not visible at all.'
+    'Questa è una webmail simulata, con cartelle, elenco dei messaggi e barra degli strumenti come in un servizio vero (i dati sono inventati). Usala come useresti la tua: clicca il nome del mittente, passa il mouse sul pulsante, premi «Rispondi», apri il menu ⋮. Dove clicchi, compare una nota che spiega che cosa stai vedendo e come controllarlo.',
+    'This is a simulated webmail, with folders, message list and toolbar as in a real service (the data is made up). Use it as you would use your own: click the sender’s name, hover the button, press “Reply”, open the ⋮ menu. Wherever you click, a note appears explaining what you are looking at and how to check it.'
   ),
+  hintsLabel: bi('Evidenzia che cosa si può provare', 'Highlight what you can try'),
+  todoTitle: bi('Da provare nella finestra', 'To try in the window'),
+  todo: {
+    from: bi('Clicca sul nome del mittente', 'Click the sender’s name'),
+    reply: bi('Premi «Rispondi» e guarda a chi andrebbe', 'Press “Reply” and see who it would go to'),
+    link: bi('Passa il mouse sul pulsante (o toccalo)', 'Hover the button (or tap it)'),
+    attach: bi('Clicca sull’allegato', 'Click the attachment'),
+    source: bi('Apri ⋮ Altro → Mostra originale', 'Open ⋮ More → Show original'),
+    context: bi('Chiediti che cosa sai tu di questo messaggio', 'Ask yourself what you know about this message')
+  } as Record<MailPart, Localized>,
+  outsideTitle: bi('Fuori dalla finestra', 'Outside the window'),
+  outsideText: bi(
+    'Un indizio non compare in nessuna webmail: ciò che sai tu. Premi il pulsante per ragionarci.',
+    'One clue appears in no webmail: what you know. Press the button to think it through.'
+  ),
+  outsideButton: bi('Che cosa so di questo messaggio?', 'What do I know about this message?'),
   progress: (n: number, total: number): Localized =>
     bi(`Hai esplorato ${n} ${n === 1 ? 'punto' : 'punti'} su ${total}.`, `You have explored ${n} of ${total} points.`),
   parts: {
