@@ -20,7 +20,7 @@ Use [the bilingual workshop kit](../public/awareness-kit.md). Recruit at least f
 
 ## Community scenarios
 
-Submit fictitious, bilingual cases through a pull request. Use a unique ID, the three-way answer and the observation, explanation, limit and safe action fields used in the trainer editor. Review factual accuracy, invented identities, localization and spoiler-free feedback before adding a case to the curated collection. Leave personal mail and identifiable organizations out of contributions.
+Submit fictitious, bilingual cases through a pull request. Use a unique ID, the three-way answer and the observation, explanation, limit and safe action fields used by the built-in scenarios in `src/content/dailyChallenge.ts`. Review factual accuracy, invented identities, localization and spoiler-free feedback before adding a case to the curated collection. Leave personal mail and identifiable organizations out of contributions.
 
 ## Report and Thunderbird acceptance, 2026-11-27
 

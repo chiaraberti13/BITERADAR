@@ -192,11 +192,11 @@ export const startHere = {
       )
     },
     {
-      href: '#guide/headers',
+      href: '#guide/what-is-phishing',
       label: bi('2 · Leggi la prima guida', '2 · Read the first guide'),
       def: bi(
-        'Come leggere mittente e percorso di consegna: la base per capire tutto il resto.',
-        'How to read the sender and delivery path: the base for understanding everything else.'
+        'Che cos’è il phishing e come si presenta, per email, SMS e chat: la base per capire tutto il resto.',
+        'What phishing is and how it shows up by email, SMS and chat: the base for understanding everything else.'
       )
     },
     {

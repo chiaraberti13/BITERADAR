@@ -32,6 +32,7 @@ export interface Scenario {
 }
 
 type Row = {
+  level?: Level;
   safeActionChoice?: Scenario['safeActionChoice'];
   title: Localized;
   observed: Localized;
@@ -1131,12 +1132,575 @@ const rows: Row[] = [
         'Unrequested call asking for the SMS code; the email repeats the caller’s number.'
       )
     }
+  },
+  {
+    level: 1,
+    title: bi('Conferma d’ordine che hai fatto davvero', 'Order confirmation you really placed'),
+    observed: bi(
+      'Ieri sera hai ordinato un libro su un negozio online. Stamattina arriva la conferma con numero d’ordine e link di tracciamento. Aprendo il negozio dal tuo segnalibro, l’ordine compare nel tuo account.',
+      'Last night you ordered a book from an online shop. This morning the confirmation arrives with an order number and a tracking link. Opening the shop from your bookmark, the order appears in your account.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'L’operazione l’hai avviata tu e il riscontro nell’account ufficiale coincide con il messaggio; mittente e link hanno lo stesso dominio.',
+      'You started the operation yourself and the official account matches the message; sender and link share the same domain.'
+    ),
+    limit: bi(
+      'Un messaggio coerente non dimostra che il negozio sia onesto: dice solo che l’ordine esiste.',
+      'A consistent message does not prove the shop is honest: it only shows the order exists.'
+    ),
+    reassess: bi(
+      'Se il numero d’ordine non comparisse nell’account, tratteresti il messaggio come sospetto.',
+      'If the order number did not appear in the account, you would treat the message as suspicious.'
+    ),
+    action: bi(
+      'Procedi pure; per il tracciamento usa l’app o il sito che apri tu.',
+      'Go ahead; for tracking use the app or the site you open yourself.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    clues: {
+      from: '"Libreria Aurora" <ordini@libreria-aurora.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=libreria-aurora.example)',
+      context: bi(
+        'Ordine fatto ieri; il numero corrisponde a quello nel tuo account.',
+        'Order placed yesterday; the number matches your account.'
+      ),
+      link: 'https://libreria-aurora.example/ordini/55120'
+    }
+  },
+  {
+    level: 1,
+    title: bi('Pacco in giacenza: paga le spese', 'Parcel on hold: pay the fees'),
+    observed: bi(
+      'Non aspetti nessun pacco, ma ricevi un’email: «Pacco in giacenza, paga 1,95 € entro 24 ore». Il pulsante «Verifica spedizione» punta a un dominio che non è quello del corriere e il controllo DMARC fallisce.',
+      'You expect no parcel, yet an email says: “Parcel on hold, pay €1.95 within 24 hours”. The “Check delivery” button points to a domain that is not the courier’s and DMARC fails.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Un piccolo importo e una scadenza breve servono a farti inserire i dati della carta in una pagina falsa; il dominio non appartiene al corriere e l’autenticazione fallisce.',
+      'A small amount and a short deadline get you to type card data into a fake page; the domain does not belong to the courier and authentication fails.'
+    ),
+    limit: bi(
+      'Il dominio errato mostra dove porta il pulsante, non dice se esista davvero un pacco a tuo nome.',
+      'The wrong domain shows where the button leads; it does not say whether a parcel in your name exists.'
+    ),
+    reassess: bi(
+      'Se avessi un ordine in corso e il corriere confermasse la giacenza sul sito digitato a mano, la giacenza potrebbe essere vera, ma non il pagamento da quel link.',
+      'If you had an order in progress and the courier confirmed a hold on the hand-typed site, the hold could be real, but not the payment from that link.'
+    ),
+    action: bi(
+      'Non pagare. Se aspetti un pacco, controlla il tracciamento dal sito ufficiale digitato a mano e segnala l’email.',
+      'Do not pay. If you expect a parcel, check tracking on the official site typed by hand and report the email.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    clues: {
+      from: '"Servizio Consegne" <avvisi@consegne-pacco.example>',
+      auth: 'spf=fail · dkim=none · dmarc=fail (p=REJECT)',
+      context: bi(
+        'Non aspetti pacchi; richiesta di un pagamento con scadenza di 24 ore.',
+        'You expect no parcel; a payment is requested with a 24-hour deadline.'
+      ),
+      replyTo: 'supporto@consegne-pacco-assistenza.example',
+      link: 'Label: Verifica spedizione → Target: hxxps://consegna-pacco-verifica[.]example/p/88213'
+    }
+  },
+  {
+    level: 1,
+    title: bi('Il tuo conto è stato sospeso', 'Your account has been suspended'),
+    observed: bi(
+      'Un’email dice che la tua banca ha «sospeso il conto per sicurezza» e ti chiede di accedere dal link per riattivarlo. L’indirizzo mittente contiene un dominio che non è quello della banca e il Reply-To va altrove.',
+      'An email says your bank has “suspended the account for security” and asks you to log in via the link to reactivate. The sender address uses a domain that is not the bank’s and the Reply-To goes elsewhere.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Il timore di perdere l’accesso al conto è la leva classica; il dominio diverso, il Reply-To estraneo e il link verso una pagina di accesso indicano raccolta di credenziali.',
+      'Fear of losing account access is the classic lever; the different domain, the foreign Reply-To and the link to a login page point to credential harvesting.'
+    ),
+    limit: bi(
+      'Non sappiamo se la banca abbia davvero un problema con il tuo conto: il messaggio dice solo che non viene da lei.',
+      'We cannot tell whether the bank really has a problem with your account: the message only shows it does not come from the bank.'
+    ),
+    reassess: bi(
+      'Se l’app ufficiale mostrasse un avviso identico, tratteresti comunque il link come non attendibile e useresti l’app.',
+      'If the official app showed an identical notice, you would still treat the link as untrustworthy and use the app.'
+    ),
+    action: bi(
+      'Non cliccare. Apri l’app della banca dal telefono o digita l’indirizzo, controlla gli avvisi e segnala l’email.',
+      'Do not click. Open the bank’s app or type the address, check the alerts and report the email.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    clues: {
+      from: '"Banca Riva" <avvisi@bancariva-sicurezza.example>',
+      auth: 'spf=fail · dkim=none · dmarc=fail (p=REJECT)',
+      context: bi(
+        'Non hai ricevuto alcun avviso nell’app; messaggio generico con timore di blocco.',
+        'No notice in the app; generic message playing on fear of a block.'
+      ),
+      replyTo: 'riattiva@conto-verifica.example',
+      link: 'Label: bancariva.example/accesso → Target: hxxps://bancariva-accesso[.]example/riattiva'
+    }
+  },
+  {
+    level: 1,
+    title: bi('Promemoria dell’appuntamento dal dentista', 'Dentist appointment reminder'),
+    observed: bi(
+      'Hai prenotato una visita dal dentista per giovedì. Il giorno prima arriva un promemoria con data e ora giuste, senza link e senza richieste di dati.',
+      'You booked a dentist visit for Thursday. The day before, a reminder arrives with the correct date and time, no link and no data requests.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il messaggio ricorda un evento che conosci, non chiede azioni e proviene da un dominio coerente con lo studio; l’autenticazione è allineata.',
+      'The message recalls an event you know, requests no action and comes from a domain consistent with the clinic; authentication is aligned.'
+    ),
+    limit: bi(
+      'Non si può escludere che un attaccante conosca la tua prenotazione; qui però non c’è nulla da cliccare né da pagare.',
+      'One cannot exclude that an attacker knows your booking; here, however, there is nothing to click or pay.'
+    ),
+    reassess: bi(
+      'Se il promemoria chiedesse di pagare un anticipo da un link, cambierebbe valutazione.',
+      'If the reminder asked for an advance payment from a link, the assessment would change.'
+    ),
+    action: bi(
+      'Nessuna azione; se hai dubbi sull’orario chiama lo studio al numero che già conosci.',
+      'No action needed; if unsure about the time, call the clinic on the number you already know.'
+    ),
+    guideSlug: 'what-is-phishing',
+    clues: {
+      from: '"Studio Dentistico Bianchi" <info@studiobianchi.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=studiobianchi.example)',
+      context: bi(
+        'Visita prenotata da te per giovedì; nessun link e nessuna richiesta di dati.',
+        'Visit booked by you for Thursday; no link and no data request.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('Rimborso fiscale disponibile', 'Tax refund available'),
+    observed: bi(
+      'Un’email annuncia un rimborso fiscale di 412,60 € e invita a compilare un modulo con IBAN e dati della carta. Il dominio non è quello dell’ente e l’indirizzo ha un nome generico.',
+      'An email announces a tax refund of €412.60 and invites you to fill in a form with IBAN and card details. The domain is not the agency’s and the address has a generic name.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Un rimborso atteso da nessuno e un modulo con dati di pagamento sono la combinazione tipica della frode del rimborso; l’ente usa aree riservate, non moduli da link.',
+      'A refund nobody expected plus a form asking for payment data is the typical refund fraud; the agency uses personal areas, not forms from links.'
+    ),
+    limit: bi(
+      'Il messaggio non prova che non ti spetti un rimborso: dice solo che questo canale non è affidabile.',
+      'The message does not prove you are not owed a refund: it only shows this channel is not reliable.'
+    ),
+    reassess: bi(
+      'Se la tua area riservata mostrasse un rimborso in corso, resterebbe vero che il modulo da link non va usato.',
+      'If your personal area showed a refund in progress, it would still be true that the form from the link must not be used.'
+    ),
+    action: bi(
+      'Non compilare il modulo. Accedi all’area riservata dell’ente digitando l’indirizzo e segnala l’email.',
+      'Do not fill in the form. Log in to the agency’s personal area by typing the address and report the email.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    clues: {
+      from: '"Agenzia Rimborsi" <noreply@rimborsi-fiscali.example>',
+      auth: 'spf=fail · dkim=none · dmarc=fail (p=REJECT)',
+      context: bi(
+        'Non hai chiesto alcun rimborso; il modulo richiede IBAN e carta.',
+        'You requested no refund; the form asks for IBAN and card.'
+      ),
+      replyTo: 'pratiche@rimborsi-online.example',
+      link: 'https://rimborsi-fiscali-pratica.example/modulo/412'
+    }
+  },
+  {
+    level: 2,
+    title: bi('Lavoro da casa: 150 € al giorno', 'Work from home: €150 a day'),
+    observed: bi(
+      'Non hai inviato candidature, ma arriva un’offerta: «150 € al giorno, 30 minuti, nessuna esperienza». Il mittente usa un indirizzo di un servizio di posta gratuito e chiede di scrivere su una chat privata.',
+      'You sent no applications, yet an offer arrives: “€150 a day, 30 minutes, no experience”. The sender uses a free mail service address and asks you to write on a private chat.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Offerta non richiesta, guadagno alto e spostamento su una chat privata sono i segnali tipici delle truffe del compito, che poi chiedono denaro per sbloccare i guadagni.',
+      'An unsolicited offer, high earnings and a move to a private chat are the typical signals of task scams, which later ask for money to unlock earnings.'
+    ),
+    limit: bi(
+      'Il messaggio non dimostra che il datore di lavoro non esista; mostra che il metodo di contatto non è affidabile.',
+      'The message does not prove the employer does not exist; it shows the contact method is not reliable.'
+    ),
+    reassess: bi(
+      'Se l’azienda comparisse nei canali ufficiali con la stessa offerta, avresti comunque modo di candidarti da lì.',
+      'If the company appeared in official channels with the same offer, you could still apply from there.'
+    ),
+    action: bi(
+      'Non rispondere e non spostare la conversazione. Segnala l’email; per un lavoro vero usa i portali ufficiali dell’azienda.',
+      'Do not reply or move the conversation. Report the email; for a real job use the company’s official portals.'
+    ),
+    guideSlug: 'job-investment-and-romance-scams',
+    clues: {
+      from: '"Talent Plus HR" <selezione.talent@posta-libera.example>',
+      auth: 'spf=pass · dkim=none · dmarc=none (header.from=posta-libera.example)',
+      context: bi(
+        'Nessuna candidatura inviata; guadagno promesso molto superiore al lavoro richiesto.',
+        'No application sent; promised earnings far above the work required.'
+      ),
+      replyTo: 'lavoro.facile@posta-libera.example',
+      link: 'https://chat-talent.example/candidati'
+    }
+  },
+  {
+    level: 2,
+    title: bi('Un amico ti ha taggato in una foto', 'A friend tagged you in a photo'),
+    observed: bi(
+      'Un’email di notifica dice che un amico ti ha taggato in una foto sulla rete sociale che usi. Manca la firma DKIM e il link porta a un indirizzo che sembra quello della rete, ma non puoi esserne certo.',
+      'A notification email says a friend tagged you in a photo on the social network you use. The DKIM signature is missing and the link goes to an address that looks like the network’s, but you cannot be sure.'
+    ),
+    answer: 'verify-elsewhere',
+    why: bi(
+      'Le notifiche vere esistono, ma l’assenza di firma e un link non verificabile impongono di non fidarsi del messaggio e di controllare dall’app.',
+      'Genuine notifications exist, but a missing signature and an unverifiable link mean you should not trust the message and should check from the app.'
+    ),
+    limit: bi(
+      'I dati non permettono di dire se la notifica sia vera o falsa: dicono solo che il messaggio da solo non basta.',
+      'The data do not say whether the notification is genuine or fake: they only say the message alone is not enough.'
+    ),
+    reassess: bi(
+      'Se l’app mostrasse davvero il tag, la notifica sarebbe attendibile, ma il link resterebbe da non usare.',
+      'If the app really showed the tag, the notification would be reliable, but the link would still not be used.'
+    ),
+    action: bi(
+      'Apri l’app o il sito digitato a mano e controlla le notifiche lì; non usare il link nell’email.',
+      'Open the app or the hand-typed site and check notifications there; do not use the link in the email.'
+    ),
+    guideSlug: 'social-media-and-marketplace-scams',
+    clues: {
+      from: '"Rete Sociale" <notifiche@rete-sociale.example>',
+      auth: 'spf=pass · dkim=none · dmarc=none (header.from=rete-sociale.example)',
+      context: bi(
+        'Usi quella rete, ma non aspettavi un tag; la notifica è generica.',
+        'You use that network but expected no tag; the notification is generic.'
+      ),
+      link: 'https://rete-sociale.example/foto/tag?u=88'
+    }
+  },
+  {
+    level: 2,
+    title: bi('Multa non pagata: paga entro 5 giorni', 'Unpaid fine: pay within 5 days'),
+    observed: bi(
+      'Un’email della «Polizia Locale» segnala una multa non pagata e un aumento dell’importo dopo 5 giorni, con un pulsante di pagamento. Il dominio non è istituzionale e il pulsante porta a una pagina diversa da quella del mittente.',
+      'An email from the “Local Police” reports an unpaid fine with an increase after 5 days and a payment button. The domain is not institutional and the button leads to a page different from the sender’s.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Sanzione generica, minaccia di aumento e pagamento da link sono la formula classica; gli enti veri notificano per canali ufficiali e non chiedono carte da un’email.',
+      'A generic penalty, a threat of increase and payment from a link are the classic formula; real bodies notify through official channels and do not ask for cards from an email.'
+    ),
+    limit: bi(
+      'Non si può sapere se tu abbia davvero una multa: il messaggio non è comunque un canale affidabile per scoprirlo.',
+      'One cannot know whether you really have a fine: the message is not a reliable channel to find out anyway.'
+    ),
+    reassess: bi(
+      'Se il portale ufficiale mostrasse una sanzione, pagheresti da lì e non dal link.',
+      'If the official portal showed a penalty, you would pay from there, not from the link.'
+    ),
+    action: bi(
+      'Non pagare dal link. Verifica sul portale dell’ente digitato a mano o con una telefonata al numero ufficiale, e segnala il messaggio.',
+      'Do not pay from the link. Check on the agency’s hand-typed portal or with a call to the official number, and report the message.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    clues: {
+      from: '"Polizia Locale" <sanzioni@polizialocale-sanzioni.example>',
+      auth: 'spf=fail · dkim=none · dmarc=fail (p=REJECT)',
+      context: bi(
+        'Nessuna multa nota; importo non indicato e aumento dopo 5 giorni.',
+        'No known fine; amount not stated and increase after 5 days.'
+      ),
+      link: 'Label: pagopa.example/sanzione → Target: hxxps://pagopa-sanzione-pagamento[.]example/p/7731'
+    }
+  },
+  {
+    level: 2,
+    title: bi('Codice di accesso: lo hai appena richiesto', 'Login code: you just requested it'),
+    observed: bi(
+      'Stai accedendo al tuo account e un attimo dopo arriva un’email con un codice a sei cifre. Nel messaggio non ci sono link, il mittente ha autenticazione allineata e l’orario coincide con il tuo tentativo.',
+      'You are signing in to your account and a moment later an email arrives with a six-digit code. The message contains no links, the sender has aligned authentication and the time matches your attempt.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il codice è arrivato subito dopo la tua azione, senza link, da un dominio coerente: l’evento nasce da te.',
+      'The code arrived right after your action, without links, from a consistent domain: the event originates from you.'
+    ),
+    limit: bi(
+      'La mail da sola non prova che il sito su cui stai digitando il codice sia quello giusto: controlla l’indirizzo prima di inserirlo.',
+      'The email alone does not prove that the site where you are typing the code is the right one: check the address before entering it.'
+    ),
+    reassess: bi(
+      'Se il codice arrivasse senza che tu stessi accedendo, lo ignoreresti e cambieresti la password.',
+      'If the code arrived when you were not signing in, you would ignore it and change the password.'
+    ),
+    action: bi(
+      'Inserisci il codice solo nella pagina che hai aperto tu e non comunicarlo a nessuno.',
+      'Enter the code only on the page you opened yourself and share it with nobody.'
+    ),
+    guideSlug: 'passwords-and-mfa',
+    clues: {
+      from: '"Accesso Sicuro" <no-reply@accessosicuro.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=accessosicuro.example)',
+      context: bi(
+        'Codice arrivato pochi secondi dopo il tuo tentativo di accesso.',
+        'Code arrived seconds after your sign-in attempt.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi('Ricevuta di pagamento in allegato .html', 'Payment receipt as an .html attachment'),
+    observed: bi(
+      'Un contatto commerciale ti manda «Ricevuta_8841.html» per un pagamento che non hai fatto. L’autenticazione è allineata, ma il corpo del messaggio è generico e l’allegato è una pagina HTML.',
+      'A business contact sends “Receipt_8841.html” for a payment you did not make. Authentication is aligned, but the body is generic and the attachment is an HTML page.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Un allegato HTML apre una finta pagina di accesso in locale; l’autenticazione corretta può dipendere da un account compromesso e non salva dal contenuto.',
+      'An HTML attachment opens a fake login page locally; correct authentication may depend on a compromised account and does not clear the content.'
+    ),
+    limit: bi(
+      'Il mittente reale potrebbe essere vittima di un furto di account: «pass» non dice che sia onesto.',
+      'The real sender may be a victim of account takeover: “pass” does not say they are honest.'
+    ),
+    reassess: bi(
+      'Se il fornitore confermasse per telefono l’invio, il file resterebbe comunque da non aprire e da far controllare.',
+      'If the supplier confirmed the mailing by phone, the file would still not be opened and should be checked.'
+    ),
+    action: bi(
+      'Non aprire l’allegato. Chiama il contatto a un numero noto, segnala l’email e avvisa l’IT.',
+      'Do not open the attachment. Call the contact on a known number, report the email and tell IT.'
+    ),
+    guideSlug: 'attachment-and-container-analysis',
+    clues: {
+      from: '"Contabilità Fornitore" <amministrazione@fornitore-servizi.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=fornitore-servizi.example)',
+      context: bi(
+        'Nessun pagamento effettuato; allegato HTML inatteso.',
+        'No payment made; unexpected HTML attachment.'
+      ),
+      attachment: 'Ricevuta_8841.html'
+    }
+  },
+  {
+    level: 3,
+    title: bi('Un conoscente ti propone un investimento', 'An acquaintance proposes an investment'),
+    observed: bi(
+      'Un nome che conosci ti scrive da un indirizzo gratuito: ha «cambiato vita» con una piattaforma e ti propone di provarla. L’indirizzo non è quello che usa di solito e il Reply-To rimanda a un’altra casella.',
+      'A name you know writes from a free address: they “changed their life” with a platform and suggest you try it. The address is not the one they usually use and the Reply-To points to another mailbox.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Nome conosciuto con indirizzo nuovo, promessa di guadagni e Reply-To diverso indicano un profilo impersonato o un account rubato usato per spingere un investimento.',
+      'A known name with a new address, a promise of earnings and a different Reply-To point to an impersonated profile or a stolen account used to push an investment.'
+    ),
+    limit: bi(
+      'Non sappiamo se l’amico sia stato truffato a sua volta: sappiamo che questo messaggio non è un canale affidabile.',
+      'We do not know whether the friend was scammed in turn: we know this message is not a reliable channel.'
+    ),
+    reassess: bi(
+      'Se l’amico confermasse a voce di aver scritto, dovresti comunque verificare l’intermediario negli elenchi ufficiali.',
+      'If the friend confirmed by voice that they wrote, you would still check the intermediary in the official registers.'
+    ),
+    action: bi(
+      'Non rispondere e non versare nulla. Chiama l’amico al numero che hai già e verifica l’intermediario negli elenchi ufficiali.',
+      'Do not reply or send money. Call the friend on the number you already have and check the intermediary in the official registers.'
+    ),
+    guideSlug: 'job-investment-and-romance-scams',
+    clues: {
+      from: '"Luca Ferretti" <luca.ferretti@posta-libera.example>',
+      auth: 'spf=pass · dkim=none · dmarc=none (header.from=posta-libera.example)',
+      context: bi(
+        'L’amico di solito usa un altro indirizzo; richiesta di provare una piattaforma.',
+        'The friend normally uses another address; request to try a platform.'
+      ),
+      replyTo: 'investi.con.luca@posta-libera.example',
+      link: 'https://piattaforma-trading-pro.example/registrati?ref=luca'
+    }
+  },
+  {
+    level: 3,
+    title: bi('Nuovo numero di recupero aggiunto', 'New recovery number added'),
+    observed: bi(
+      'Un’email del tuo provider, con autenticazione allineata, dice che è stato aggiunto un numero di recupero al tuo account. Non ricordi di averlo fatto, ma potresti averlo fatto mesi fa e il link porta alla pagina ufficiale.',
+      'An email from your provider, with aligned authentication, says a recovery number was added to your account. You do not recall doing it, but you may have done it months ago, and the link leads to the official page.'
+    ),
+    answer: 'verify-elsewhere',
+    why: bi(
+      'Il messaggio è autentico, ma proprio per questo l’evento può essere reale e opera di un attaccante: va controllato nelle impostazioni dell’account.',
+      'The message is authentic, which is exactly why the event may be real and the attacker’s work: it must be checked in the account settings.'
+    ),
+    limit: bi(
+      'L’email prova che il provider ha inviato l’avviso, non che l’aggiunta del numero sia stata legittima.',
+      'The email proves the provider sent the notice, not that the number’s addition was legitimate.'
+    ),
+    reassess: bi(
+      'Se nelle impostazioni trovassi un numero tuo, l’avviso sarebbe chiuso; se ne trovassi uno sconosciuto, dovresti agire come per un account compromesso.',
+      'If you found your own number in the settings, the notice would be closed; if you found an unknown one, you would act as for a compromised account.'
+    ),
+    action: bi(
+      'Apri il provider dal segnalibro, controlla numeri di recupero e accessi recenti, e se vedi qualcosa di strano cambia la password e revoca le sessioni.',
+      'Open the provider from your bookmark, check recovery numbers and recent sign-ins, and if anything looks odd change the password and revoke sessions.'
+    ),
+    guideSlug: 'sim-swap-and-account-takeover',
+    clues: {
+      from: '"Sicurezza Account" <sicurezza@postafacile.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=postafacile.example)',
+      context: bi(
+        'Non ricordi di aver aggiunto il numero; il messaggio è autentico.',
+        'You do not remember adding the number; the message is authentic.'
+      ),
+      link: 'https://account.postafacile.example/sicurezza'
+    }
+  },
+  {
+    level: 3,
+    title: bi('Verifica la tua identità con un selfie', 'Verify your identity with a selfie'),
+    observed: bi(
+      'Un’email richiede un «controllo identità» con selfie e documento entro 24 ore, altrimenti l’account sarà chiuso. Il testo è fluido e preciso, ma il dominio e il link non sono quelli del servizio e DMARC fallisce.',
+      'An email requests an “identity check” with a selfie and document within 24 hours or the account will be closed. The text is fluent and precise, but the domain and link are not the service’s and DMARC fails.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'La qualità del testo non prova nulla: con l’IA i messaggi sono corretti. Contano dominio, fallimento DMARC e la richiesta di documenti da un link.',
+      'Text quality proves nothing: with AI, messages are correct. What matters are the domain, the DMARC failure and the request for documents from a link.'
+    ),
+    limit: bi(
+      'Non sappiamo se il servizio richieda mai una verifica d’identità: sappiamo che questo canale non è il suo.',
+      'We do not know whether the service ever requires identity verification: we know this channel is not theirs.'
+    ),
+    reassess: bi(
+      'Se l’app ufficiale chiedesse la stessa verifica, la faresti da lì, mai dal link.',
+      'If the official app asked for the same verification, you would do it there, never from the link.'
+    ),
+    action: bi(
+      'Non inviare documenti né selfie. Apri l’app o il sito ufficiale, controlla gli avvisi e segnala l’email.',
+      'Do not send documents or selfies. Open the official app or site, check the alerts and report the email.'
+    ),
+    guideSlug: 'ai-generated-phishing-and-deepfakes',
+    clues: {
+      from: '"Verifica Account" <verifica@identita-controllo.example>',
+      auth: 'spf=fail · dkim=none · dmarc=fail (p=REJECT)',
+      context: bi(
+        'Nessun avviso nell’app; richiesta di documento e selfie con scadenza.',
+        'No notice in the app; request for document and selfie with a deadline.'
+      ),
+      link: 'https://identita-controllo.example/kyc/start'
+    }
+  },
+  {
+    level: 3,
+    title: bi('Fattura mensile del tuo operatore', 'Monthly bill from your operator'),
+    observed: bi(
+      'Come ogni mese ricevi la fattura del tuo operatore telefonico, con importo coerente con il piano. Il PDF è allegato, il link porta all’area clienti ufficiale e l’autenticazione è allineata. L’importo coincide con quello nell’app.',
+      'As every month you receive your phone operator’s bill, with an amount consistent with your plan. The PDF is attached, the link leads to the official customer area and authentication is aligned. The amount matches the one in the app.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il messaggio è atteso, proviene dal dominio dell’operatore, e l’importo coincide con quello visibile nell’app ufficiale.',
+      'The message is expected, comes from the operator’s domain and the amount matches the one visible in the official app.'
+    ),
+    limit: bi(
+      'L’allegato non è stato analizzato da noi: la conferma viene dal riscontro nell’app, non dal file.',
+      'We did not analyse the attachment: confirmation comes from the match in the app, not from the file.'
+    ),
+    reassess: bi(
+      'Se l’importo nell’app fosse diverso o il link portasse a un altro dominio, cambieresti valutazione.',
+      'If the amount in the app differed or the link led to another domain, you would change your assessment.'
+    ),
+    action: bi(
+      'Puoi aprire il PDF o consultare la fattura dall’app; non servono altre azioni.',
+      'You can open the PDF or read the bill in the app; no further action is needed.'
+    ),
+    guideSlug: 'delivery-bank-and-authority-messages',
+    clues: {
+      from: '"Telefonia Nova" <fatture@telefonianova.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=telefonianova.example)',
+      context: bi(
+        'Fattura mensile attesa; importo identico a quello nell’app.',
+        'Expected monthly bill; amount identical to the app.'
+      ),
+      link: 'https://clienti.telefonianova.example/fatture/2026-03',
+      attachment: 'Fattura_2026-03.pdf'
+    }
+  },
+  {
+    level: 3,
+    title: bi('«Ciao papà, paga questa bolletta per me»', '“Hi dad, pay this bill for me”'),
+    observed: bi(
+      'Ricevi un’email dalla casella personale di tua figlia (il nome è il suo): ti chiede di pagare una bolletta urgente per lei. L’autenticazione è allineata, ma di solito ti scrive in chat e non ha mai chiesto denaro così.',
+      'You receive an email from your daughter’s personal mailbox (the name is hers): she asks you to pay an urgent bill for her. Authentication is aligned, but she usually writes in chat and has never asked for money this way.'
+    ),
+    answer: 'verify-elsewhere',
+    why: bi(
+      'Il messaggio è tecnicamente coerente, ma un canale insolito con urgenza e denaro richiede una conferma esterna: l’account potrebbe essere stato rubato.',
+      'The message is technically consistent, but an unusual channel with urgency and money requires external confirmation: the account may have been stolen.'
+    ),
+    limit: bi(
+      'I dati non dicono se sia davvero lei: dicono solo che il messaggio proviene dalla sua casella.',
+      'The data do not say whether it is really her: they only say the message comes from her mailbox.'
+    ),
+    reassess: bi(
+      'Se lei confermasse a voce e riconoscessi il beneficiario, potresti procedere con la stessa prudenza usata per altri pagamenti.',
+      'If she confirmed by voice and you recognised the beneficiary, you could proceed with the same caution used for other payments.'
+    ),
+    action: bi(
+      'Non pagare. Chiamala al numero che hai già, o usa la parola in codice di famiglia, e solo dopo decidi.',
+      'Do not pay. Call her on the number you already have, or use the family code word, and only then decide.'
+    ),
+    guideSlug: 'protecting-family-and-colleagues',
+    clues: {
+      from: '"Chiara Rossi" <chiara.rossi@posta-famiglia.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=posta-famiglia.example)',
+      context: bi(
+        'Canale insolito, richiesta di pagare in fretta e di non disturbare la mamma.',
+        'Unusual channel, request to pay quickly and not to bother mum.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi('Il tuo profilo è stato segnalato', 'Your profile has been reported'),
+    observed: bi(
+      'Un’email dice che il tuo profilo social è stato segnalato e sarà chiuso entro 24 ore, a meno di contestare dal link. Il mittente imita l’assistenza della rete, ma il dominio è diverso e DMARC fallisce.',
+      'An email says your social profile was reported and will be closed within 24 hours unless you appeal from the link. The sender imitates the network’s support, but the domain is different and DMARC fails.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'La minaccia di chiusura e il modulo di contestazione che chiede la password sono la formula del furto di profili; il dominio non è quello della rete.',
+      'The threat of closure and an appeal form asking for your password are the profile-theft formula; the domain is not the network’s.'
+    ),
+    limit: bi(
+      'Non sappiamo se il profilo sia stato davvero segnalato: dalla pagina ufficiale lo vedresti.',
+      'We do not know whether the profile was really reported: you would see it on the official page.'
+    ),
+    reassess: bi(
+      'Se nelle impostazioni dell’app trovassi un avviso di segnalazione, contesteresti da lì e non dal link.',
+      'If you found a report notice in the app settings, you would appeal from there and not from the link.'
+    ),
+    action: bi(
+      'Non cliccare. Apri l’app, controlla le notifiche di sicurezza, cambia la password se hai dubbi e segnala l’email.',
+      'Do not click. Open the app, check security notices, change the password if in doubt and report the email.'
+    ),
+    guideSlug: 'social-media-and-marketplace-scams',
+    clues: {
+      from: '"Assistenza Rete" <supporto@rete-sociale-assistenza.example>',
+      auth: 'spf=fail · dkim=none · dmarc=fail (p=REJECT)',
+      context: bi(
+        'Nessun avviso nell’app; minaccia di chiusura entro 24 ore.',
+        'No notice in the app; threat of closure within 24 hours.'
+      ),
+      link: 'Label: rete-sociale.example/contesta → Target: hxxps://rete-sociale-contesta[.]example/appello'
+    }
   }
 ];
 
 export const SCENARIOS: Scenario[] = rows.map((row, i) => ({
   id: 'BR-' + String(i + 1).padStart(2, '0'),
-  level: Math.min(3, 1 + Math.floor(i / 8)) as Level,
+  level: row.level ?? (Math.min(3, 1 + Math.floor(i / 8)) as Level),
   title: row.title,
   observed: row.observed,
   whyItMatters: row.why,

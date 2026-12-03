@@ -610,6 +610,242 @@
         }
       ],
       "relatedGuide": "passwords-and-mfa"
+    },
+    "whatsapp-and-messaging-app-scams": {
+      "scenario": {
+        "it": "Su WhatsApp un contatto salvato ti scrive: «Ti è arrivato un codice per sbaglio? Me lo giri?». Pochi minuti prima hai ricevuto davvero un SMS con un codice di verifica.",
+        "en": "A saved contact writes to you on WhatsApp: “Did you get a code by mistake? Can you forward it?”. A few minutes earlier you really received an SMS with a verification code."
+      },
+      "question": {
+        "it": "Che cosa sta succedendo e che cosa fai?",
+        "en": "What is happening and what do you do?"
+      },
+      "solution": {
+        "it": "Il truffatore ha chiesto a WhatsApp di collegare il tuo numero al suo telefono: quel codice serve a lui. Non girarlo a nessuno, attiva la verifica in due passaggi e avvisa il contatto con una telefonata.",
+        "en": "The scammer asked WhatsApp to link your number to their phone: that code is meant for them. Do not forward it, turn on two-step verification and warn the contact with a phone call."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Messaggio",
+            "en": "Messaggio"
+          },
+          "value": {
+            "it": "Richiesta di rigirare un codice",
+            "en": "Request to forward a code"
+          }
+        },
+        {
+          "label": {
+            "it": "Segnale",
+            "en": "Segnale"
+          },
+          "value": {
+            "it": "Un codice che non va condiviso",
+            "en": "A code that must not be shared"
+          }
+        }
+      ],
+      "relatedGuide": "message-scam-field-guide"
+    },
+    "delivery-bank-and-authority-messages": {
+      "scenario": {
+        "it": "Ricevi un SMS dal mittente «POSTE» nello stesso thread di messaggi veri: «Pacco in giacenza, paga 1,95 € entro 24 ore». Stai aspettando un pacco, ma non sai da chi.",
+        "en": "You get an SMS from sender “POST” inside the same thread as real messages: “Parcel on hold, pay €1.95 within 24 hours”. You are expecting a parcel, but not sure from whom."
+      },
+      "question": {
+        "it": "Perché non basta che sia nel thread giusto e che cosa fai?",
+        "en": "Why is being in the right thread not enough and what do you do?"
+      },
+      "solution": {
+        "it": "Il nome del mittente può essere falsificato e inserito nel thread esistente. Non pagare dal link: apri il sito del corriere digitato a mano o l’app, inserisci il codice di spedizione e verifica se esiste una giacenza.",
+        "en": "The sender name can be forged and inserted in an existing thread. Do not pay from the link: open the courier’s site typed by hand or the app, enter the tracking code and check whether a hold exists."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Mittente",
+            "en": "Mittente"
+          },
+          "value": {
+            "it": "Nome alfanumerico nel thread",
+            "en": "Alphanumeric name in the thread"
+          }
+        },
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Piccolo pagamento con scadenza",
+            "en": "Small payment with a deadline"
+          }
+        }
+      ],
+      "relatedGuide": "message-scam-field-guide"
+    },
+    "i-clicked-what-now": {
+      "scenario": {
+        "it": "Hai inserito la password di posta in una pagina che imitava il webmail, poi ti sei accorto del dominio sbagliato.",
+        "en": "You entered your email password in a page imitating the webmail, then noticed the wrong domain."
+      },
+      "question": {
+        "it": "Che cosa fai nei primi dieci minuti?",
+        "en": "What do you do in the first ten minutes?"
+      },
+      "solution": {
+        "it": "Cambia subito la password dal sito ufficiale, revoca le sessioni, attiva la verifica in due passaggi, controlla le regole di inoltro e cambia la stessa password altrove. Poi segnala.",
+        "en": "Change the password from the official site immediately, revoke sessions, turn on two-step verification, check forwarding rules and change the same password elsewhere. Then report."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Azione svolta",
+            "en": "Azione svolta"
+          },
+          "value": {
+            "it": "Password inserita in pagina falsa",
+            "en": "Password entered on a fake page"
+          }
+        }
+      ],
+      "relatedGuide": "message-scam-field-guide"
+    },
+    "job-investment-and-romance-scams": {
+      "scenario": {
+        "it": "Un’azienda ti propone via chat un lavoro da casa a 150 € al giorno. Dopo tre giorni di compiti pagati ti chiedono di versare 300 USDT per sbloccare il livello PRO.",
+        "en": "A company offers you a work-from-home job via chat at €150 a day. After three days of paid tasks they ask you to deposit 300 USDT to unlock the PRO level."
+      },
+      "question": {
+        "it": "Qual è il segnale decisivo?",
+        "en": "What is the decisive signal?"
+      },
+      "solution": {
+        "it": "Pagare per lavorare. I primi pagamenti sono un’esca. Interrompi, non versare altro, conserva le chat e segnala.",
+        "en": "Paying to work. The first payments are bait. Stop, send nothing more, keep the chats and report."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Versamento in criptovaluta",
+            "en": "Cryptocurrency deposit"
+          }
+        }
+      ],
+      "relatedGuide": "message-scam-field-guide"
+    },
+    "sim-swap-and-account-takeover": {
+      "scenario": {
+        "it": "Il telefono perde la rete senza motivo. Poco dopo ricevi sul computer una email di «password reimpostata» che non hai richiesto.",
+        "en": "The phone loses signal for no reason. Shortly afterwards you receive on your computer a “password reset” email you did not request."
+      },
+      "question": {
+        "it": "Che cosa può essere successo e che cosa fai?",
+        "en": "What may have happened and what do you do?"
+      },
+      "solution": {
+        "it": "Può essere un SIM swap. Chiama l’operatore da un altro telefono e blocca la SIM, poi avvisa la banca, cambia le password dal dispositivo pulito e revoca le sessioni.",
+        "en": "It may be a SIM swap. Call the operator from another phone and block the SIM, then warn the bank, change passwords from a clean device and revoke sessions."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Sequenza",
+            "en": "Sequenza"
+          },
+          "value": {
+            "it": "Rete assente + reimpostazione password",
+            "en": "No signal + password reset"
+          }
+        }
+      ],
+      "relatedGuide": "message-scam-field-guide"
+    },
+    "social-media-and-marketplace-scams": {
+      "scenario": {
+        "it": "Metti in vendita un divano su un portale di annunci. Un acquirente ti manda un link per «ricevere il pagamento» e ti chiede carta e CVV.",
+        "en": "You list a sofa on a classifieds portal. A buyer sends you a link to “receive payment” and asks for your card and CVV."
+      },
+      "question": {
+        "it": "Perché è una truffa e come incassi?",
+        "en": "Why is it a scam and how do you collect payment?"
+      },
+      "solution": {
+        "it": "Per ricevere denaro non servono la carta completa né il CVV. Usa solo i sistemi interni del portale aperti dall’app ufficiale, oppure l’IBAN.",
+        "en": "To receive money you do not need the full card or the CVV. Use only the portal’s internal systems opened from the official app, or an IBAN."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Link",
+            "en": "Link"
+          },
+          "value": {
+            "it": "Fuori dal portale",
+            "en": "Outside the portal"
+          }
+        }
+      ],
+      "relatedGuide": "message-scam-field-guide"
+    },
+    "protecting-family-and-colleagues": {
+      "scenario": {
+        "it": "Tua madre riceve una telefonata da un «operatore della banca» che le dice di spostare i soldi su un conto sicuro. Sentendosi sotto pressione, ti chiama.",
+        "en": "Your mother receives a call from a “bank agent” telling her to move money to a safe account. Feeling pressured, she calls you."
+      },
+      "question": {
+        "it": "Che cosa le dici di fare?",
+        "en": "What do you tell her to do?"
+      },
+      "solution": {
+        "it": "Riattaccare e non spostare nulla. Richiamare la banca dal numero sulla carta, bloccare eventuali operazioni e segnalare. Poi mettete per iscritto le regole e i numeri utili.",
+        "en": "Hang up and move nothing. Call the bank back on the number on the card, block any operations and report. Then write down the rules and useful numbers."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Richiesta",
+            "en": "Richiesta"
+          },
+          "value": {
+            "it": "Spostare denaro su un conto sicuro",
+            "en": "Move money to a safe account"
+          }
+        }
+      ],
+      "relatedGuide": "message-scam-field-guide"
+    },
+    "message-scam-field-guide": {
+      "scenario": {
+        "it": "Ricevi in tre canali lo stesso giorno: una mail con fattura in allegato, un SMS su un pacco, un messaggio chat «ciao mamma». Tutti chiedono un’azione immediata.",
+        "en": "On three channels on the same day you receive: an email with an invoice attached, an SMS about a parcel, a chat “hi mum”. All ask for an immediate action."
+      },
+      "question": {
+        "it": "Quale regola comune applichi?",
+        "en": "Which common rule do you apply?"
+      },
+      "solution": {
+        "it": "Il controllo giusto è fuori dal messaggio: chiedi la fattura al fornitore noto, apri il sito del corriere digitato a mano, chiama il numero salvato. Segnala tutti e tre.",
+        "en": "The right check is outside the message: ask the known supplier for the invoice, open the courier’s site typed by hand, call the saved number. Report all three."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Regola",
+            "en": "Regola"
+          },
+          "value": {
+            "it": "Verifica indipendente",
+            "en": "Independent verification"
+          }
+        }
+      ],
+      "relatedGuide": "what-is-phishing"
     }
   }
 }

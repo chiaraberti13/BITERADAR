@@ -535,6 +535,303 @@ export const MAIL_CONTENT: Record<string, MailContent> = {
       ]
     ],
     ['Servizio Antifrode · Banca Riva', 'Anti-fraud Service · Banca Riva']
+  ),
+  'BR-33': m(
+    'Wed, 4 Mar 2026 08:31:12 +0100',
+    ['Ordine #55120 confermato', 'Order #55120 confirmed'],
+    [
+      [
+        'Grazie per il tuo ordine! Abbiamo ricevuto «Il codice segreto» e lo prepariamo per la spedizione. Consegna prevista entro venerdì 6 marzo.',
+        'Thank you for your order! We received “The Secret Code” and are preparing it for shipping. Expected delivery by Friday 6 March.'
+      ]
+    ],
+    ['Libreria Aurora · Servizio clienti', 'Aurora Books · Customer service'],
+    {
+      cta: { label: ['Segui l’ordine', 'Track order'], href: 'https://libreria-aurora.example/ordini/55120' },
+      footer: [
+        'Hai ricevuto questo messaggio perché hai effettuato un ordine. Non rispondere: usa l’area clienti.',
+        'You received this message because you placed an order. Do not reply: use the customer area.'
+      ]
+    }
+  ),
+  'BR-34': m(
+    'Wed, 4 Mar 2026 07:12:55 +0100',
+    ['Pacco in giacenza: azione richiesta', 'Parcel on hold: action required'],
+    [
+      [
+        'Il tuo pacco non è stato consegnato per mancato pagamento delle spese di dogana (1,95 €).',
+        'Your parcel could not be delivered because customs fees (€1.95) were not paid.'
+      ],
+      [
+        'Paga entro 24 ore, altrimenti il pacco verrà restituito al mittente.',
+        'Pay within 24 hours or the parcel will be returned to the sender.'
+      ]
+    ],
+    ['Servizio Consegne', 'Delivery service'],
+    {
+      cta: {
+        label: ['Verifica spedizione', 'Check delivery'],
+        href: 'https://consegna-pacco-verifica.example/p/88213'
+      },
+      footer: ['Messaggio automatico. Non rispondere.', 'Automatic message. Do not reply.']
+    }
+  ),
+  'BR-35': m(
+    'Wed, 4 Mar 2026 06:48:09 +0100',
+    ['Conto sospeso: riattivalo ora', 'Account suspended: reactivate now'],
+    [
+      [
+        'Gentile cliente, abbiamo rilevato attività insolite e il tuo conto è stato sospeso a scopo precauzionale.',
+        'Dear customer, we detected unusual activity and your account has been suspended as a precaution.'
+      ],
+      [
+        'Per riattivarlo accedi entro 12 ore e conferma i tuoi dati.',
+        'To reactivate it, log in within 12 hours and confirm your details.'
+      ]
+    ],
+    ['Sicurezza clienti · Banca Riva', 'Customer security · Banca Riva'],
+    {
+      cta: {
+        label: ['bancariva.example/accesso', 'bancariva.example/accesso'],
+        href: 'https://bancariva-accesso.example/riattiva'
+      },
+      footer: ['Non rispondere a questa email.', 'Do not reply to this email.']
+    }
+  ),
+  'BR-36': m(
+    'Wed, 4 Mar 2026 09:05:40 +0100',
+    ['Promemoria: visita di giovedì alle 15:30', 'Reminder: Thursday visit at 3:30 pm'],
+    [
+      [
+        'Gentile paziente, le ricordiamo la sua visita di controllo giovedì 5 marzo alle 15:30.',
+        'Dear patient, we remind you of your check-up visit on Thursday 5 March at 3:30 pm.'
+      ],
+      ['Per spostare l’appuntamento ci chiami in segreteria.', 'To reschedule, please call our front desk.']
+    ],
+    ['Segreteria · Studio Dentistico Bianchi', 'Front desk · Bianchi Dental Clinic'],
+    {
+      footer: ['Messaggio automatico.', 'Automatic message.']
+    }
+  ),
+  'BR-37': m(
+    'Tue, 3 Mar 2026 18:20:33 +0100',
+    ['Hai diritto a un rimborso di 412,60 €', 'You are entitled to a refund of €412.60'],
+    [
+      [
+        'Dopo il controllo della tua posizione risulta un credito a tuo favore pari a 412,60 €.',
+        'After reviewing your position, a credit in your favour of €412.60 has emerged.'
+      ],
+      [
+        'Per ricevere l’accredito compila il modulo entro 48 ore con IBAN e dati della carta.',
+        'To receive the credit, fill in the form within 48 hours with IBAN and card details.'
+      ]
+    ],
+    ['Ufficio Rimborsi', 'Refunds office'],
+    {
+      cta: {
+        label: ['Compila il modulo', 'Fill in the form'],
+        href: 'https://rimborsi-fiscali-pratica.example/modulo/412'
+      },
+      footer: ['Questa è una comunicazione ufficiale.', 'This is an official communication.']
+    }
+  ),
+  'BR-38': m(
+    'Wed, 4 Mar 2026 10:14:27 +0100',
+    ['Offerta di lavoro da casa: inizia oggi', 'Work-from-home offer: start today'],
+    [
+      [
+        'Ciao, siamo Talent Plus. Cerchiamo collaboratori da casa: 150 € al giorno per 30 minuti di lavoro, nessuna esperienza richiesta.',
+        'Hi, we are Talent Plus. We are looking for work-from-home collaborators: €150 a day for 30 minutes of work, no experience required.'
+      ],
+      [
+        'Scrivici ora sulla nostra chat per ricevere le istruzioni.',
+        'Write to us now on our chat to get the instructions.'
+      ]
+    ],
+    ['Selezione del personale · Talent Plus', 'Recruitment · Talent Plus'],
+    {
+      cta: { label: ['Scrivici in chat', 'Write to us in chat'], href: 'https://chat-talent.example/candidati' },
+      footer: ['Posti limitati.', 'Limited places.']
+    }
+  ),
+  'BR-39': m(
+    'Wed, 4 Mar 2026 12:02:09 +0100',
+    ['Marco ti ha taggato in una foto', 'Marco tagged you in a photo'],
+    [
+      [
+        'Marco R. ti ha taggato in una foto: «Gita di sabato». Guarda cosa ha scritto.',
+        'Marco R. tagged you in a photo: “Saturday’s trip”. See what he wrote.'
+      ]
+    ],
+    ['Il team di Rete Sociale', 'The Rete Sociale team'],
+    {
+      cta: { label: ['Vedi la foto', 'See the photo'], href: 'https://rete-sociale.example/foto/tag?u=88' },
+      footer: ['Puoi modificare le notifiche dalle impostazioni.', 'You can change notifications in settings.']
+    }
+  ),
+  'BR-40': m(
+    'Mon, 2 Mar 2026 14:40:51 +0100',
+    ['Sanzione non pagata: scadenza 5 giorni', 'Unpaid penalty: 5-day deadline'],
+    [
+      [
+        'Risulta una sanzione amministrativa non pagata a suo carico. Dopo 5 giorni l’importo verrà maggiorato.',
+        'An unpaid administrative penalty is recorded against you. After 5 days the amount will be increased.'
+      ],
+      ['Provveda al pagamento dal pulsante qui sotto.', 'Please pay using the button below.']
+    ],
+    ['Servizio Sanzioni · Polizia Locale', 'Penalties service · Local Police'],
+    {
+      cta: { label: ['Paga con PagoPA', 'Pay with PagoPA'], href: 'https://pagopa-sanzione-pagamento.example/p/7731' },
+      footer: ['Comunicazione automatica.', 'Automatic communication.']
+    }
+  ),
+  'BR-41': m(
+    'Wed, 4 Mar 2026 11:03:16 +0100',
+    ['Il tuo codice di accesso: 482 913', 'Your sign-in code: 482 913'],
+    [
+      [
+        'Usa questo codice per completare l’accesso: 482 913. Scade tra 10 minuti.',
+        'Use this code to finish signing in: 482 913. It expires in 10 minutes.'
+      ],
+      [
+        'Non condividerlo con nessuno. Se non hai richiesto tu l’accesso, ignora questo messaggio e cambia la password.',
+        'Do not share it with anyone. If you did not request the sign-in, ignore this message and change your password.'
+      ]
+    ],
+    ['Accesso Sicuro', 'Accesso Sicuro'],
+    {
+      footer: ['Messaggio automatico.', 'Automatic message.']
+    }
+  ),
+  'BR-42': m(
+    'Wed, 4 Mar 2026 13:27:44 +0100',
+    ['Ricevuta di pagamento n. 8841', 'Payment receipt no. 8841'],
+    [
+      [
+        'Buongiorno, in allegato trova la ricevuta del pagamento effettuato. Apra il file per visualizzarla.',
+        'Hello, attached you will find the receipt for the payment made. Open the file to view it.'
+      ]
+    ],
+    ['Amministrazione · Fornitore Servizi', 'Accounting · Fornitore Servizi'],
+    {
+      attachment: { name: 'Ricevuta_8841.html', size: '12 KB' }
+    }
+  ),
+  'BR-43': m(
+    'Tue, 3 Mar 2026 21:15:03 +0100',
+    ['Ti racconto cosa ho scoperto', 'Let me tell you what I found'],
+    [
+      [
+        'Ciao! Ti scrivo da un nuovo indirizzo. Ho trovato una piattaforma che mi rende il 5% a settimana, senza rischi.',
+        'Hi! I am writing from a new address. I found a platform that pays me 5% a week, with no risk.'
+      ],
+      [
+        'Provala con poco: se non ti convince, ritiri quando vuoi.',
+        'Try it with a little: if you are not convinced, withdraw whenever you want.'
+      ]
+    ],
+    ['Luca', 'Luca'],
+    {
+      cta: {
+        label: ['Registrati qui', 'Sign up here'],
+        href: 'https://piattaforma-trading-pro.example/registrati?ref=luca'
+      },
+      footer: ['Non dire niente ad altri: è un’occasione riservata.', 'Tell no one: it is a reserved opportunity.']
+    }
+  ),
+  'BR-44': m(
+    'Wed, 4 Mar 2026 15:48:02 +0100',
+    ['È stato aggiunto un numero di recupero', 'A recovery number was added'],
+    [
+      [
+        'Al tuo account è stato aggiunto il numero di recupero che termina con •• 41.',
+        'A recovery number ending in •• 41 was added to your account.'
+      ],
+      [
+        'Se sei stato tu, non devi fare nulla. In caso contrario, controlla subito la sicurezza dell’account.',
+        'If it was you, you do not need to do anything. Otherwise, check the account security right away.'
+      ]
+    ],
+    ['Il team Sicurezza', 'The Security team'],
+    {
+      cta: {
+        label: ['Controlla l’account', 'Check your account'],
+        href: 'https://account.postafacile.example/sicurezza'
+      },
+      footer: ['Questa notifica è automatica.', 'This notice is automatic.']
+    }
+  ),
+  'BR-45': m(
+    'Wed, 4 Mar 2026 16:21:30 +0100',
+    ['Controllo identità obbligatorio entro 24 ore', 'Mandatory identity check within 24 hours'],
+    [
+      [
+        'Per rispettare la normativa dobbiamo verificare la tua identità. Carica un selfie e una foto del documento.',
+        'To comply with regulations we must verify your identity. Upload a selfie and a photo of your document.'
+      ],
+      [
+        'Se non completi la verifica entro 24 ore l’account verrà chiuso.',
+        'If you do not complete the verification within 24 hours the account will be closed.'
+      ]
+    ],
+    ['Team Conformità', 'Compliance team'],
+    {
+      cta: { label: ['Avvia la verifica', 'Start verification'], href: 'https://identita-controllo.example/kyc/start' },
+      footer: ['Messaggio obbligatorio.', 'Mandatory message.']
+    }
+  ),
+  'BR-46': m(
+    'Wed, 4 Mar 2026 06:02:11 +0100',
+    ['La tua fattura di marzo è disponibile', 'Your March bill is available'],
+    [
+      [
+        'La tua fattura di marzo (importo 24,90 €) è disponibile. Scadenza addebito: 20 marzo 2026.',
+        'Your March bill (amount €24.90) is available. Direct debit date: 20 March 2026.'
+      ]
+    ],
+    ['Telefonia Nova · Area clienti', 'Telefonia Nova · Customer area'],
+    {
+      cta: {
+        label: ['Vai all’area clienti', 'Go to customer area'],
+        href: 'https://clienti.telefonianova.example/fatture/2026-03'
+      },
+      attachment: { name: 'Fattura_2026-03.pdf', size: '86 KB' },
+      footer: ['Addebito automatico sul conto indicato.', 'Automatic debit on the indicated account.']
+    }
+  ),
+  'BR-47': m(
+    'Wed, 4 Mar 2026 17:44:20 +0100',
+    ['Mi puoi aiutare? È urgente', 'Can you help me? It is urgent'],
+    [
+      [
+        'Ciao papà, sono Chiara. Mi hanno bloccato la carta e devo pagare una bolletta di 380 € entro stasera.',
+        'Hi dad, it is Chiara. They blocked my card and I must pay a €380 bill by tonight.'
+      ],
+      [
+        'Puoi fare tu il bonifico? Ti do l’IBAN. Non dire niente alla mamma, ti spiego domani.',
+        'Can you make the transfer? I will give you the IBAN. Do not tell mum anything, I will explain tomorrow.'
+      ]
+    ],
+    ['Chiara', 'Chiara']
+  ),
+  'BR-48': m(
+    'Wed, 4 Mar 2026 19:08:45 +0100',
+    ['Profilo segnalato: contesta entro 24 ore', 'Profile reported: appeal within 24 hours'],
+    [
+      [
+        'Il tuo profilo è stato segnalato per violazione delle regole e sarà chiuso a breve.',
+        'Your profile was reported for breaking the rules and will be closed shortly.'
+      ],
+      ['Per contestare accedi dal pulsante entro 24 ore.', 'To appeal, sign in using the button within 24 hours.']
+    ],
+    ['Assistenza Rete Sociale', 'Rete Sociale Support'],
+    {
+      cta: {
+        label: ['rete-sociale.example/contesta', 'rete-sociale.example/contesta'],
+        href: 'https://rete-sociale-contesta.example/appello'
+      },
+      footer: ['Messaggio automatico.', 'Automatic message.']
+    }
   )
 };
 

@@ -26,7 +26,7 @@ BiteRadar parses an `.eml`, `.msg` or raw-header message entirely in the browser
 - **Secure handling of hostile content** — parsing isolated in a resource-bounded Web Worker; HTML rendered in a sandboxed `<iframe>` with its own strict CSP and sanitised with DOMPurify (`src/worker`, `src/components/Results.tsx`).
 - **Privacy by design** — no backend, no upload, no telemetry; opt-in DNS-over-HTTPS lookups (SPF, DMARC, and extended MX/MTA-STS/BIMI/DKIM posture checks) are user-triggered and enforced by the app CSP.
 - **Accessibility** — keyboard navigation, live regions and WCAG 2.2 AA design discipline.
-- **Internationalisation** — type-checked IT/EN catalogs with enforced key parity, 12 progressive guides (4 per level) generating 24 static pages, telemetry-driven Spot the Phish scenarios, and a 3-pack Trainer workshop.
+- **Internationalisation** — type-checked IT/EN catalogs with enforced key parity, 28 progressive guides generating 56 static pages, telemetry-driven Spot the Phish scenarios, and a 3-pack Trainer workshop.
 - **Engineering practice** — TypeScript, React 19, Vite, Tailwind; unit (Vitest) and end-to-end (Playwright) tests, an offline/PWA build and a Thunderbird extension package.
 
 ### Verified results
@@ -79,7 +79,7 @@ BiteRadar analizza un messaggio `.eml`, `.msg` o header grezzi interamente nel b
 - **Gestione sicura di contenuti ostili** — analisi isolata in un Web Worker con limiti di risorse; HTML reso in un `<iframe>` sandbox con CSP propria e sanificato con DOMPurify (`src/worker`, `src/components/Results.tsx`).
 - **Privacy by design** — nessun backend, nessun upload, nessuna telemetria; le query DNS-over-HTTPS opzionali (SPF, DMARC e controllo esteso MX/MTA-STS/BIMI/DKIM) partono solo su clic esplicito dell'utente e sono imposte dalla CSP.
 - **Accessibilità** — navigazione da tastiera, regioni live e disciplina WCAG 2.2 AA.
-- **Internazionalizzazione** — cataloghi IT/EN tipizzati con parità delle chiavi garantita, 20 guide progressive (8 base, 8 intermedie, 4 avanzate) con 40 pagine statiche generate, scenari Spot the Phish con telemetria e laboratorio Formatori a 3 pacchetti.
+- **Internazionalizzazione** — cataloghi IT/EN tipizzati con parità delle chiavi garantita, 28 guide progressive (15 base, 9 intermedie, 4 avanzate) con 56 pagine statiche generate, scenari Spot the Phish con telemetria e laboratorio Formatori a 3 pacchetti.
 - **Pratica ingegneristica** — TypeScript, React 19, Vite, Tailwind; test unitari (Vitest) ed end-to-end (Playwright), build offline/PWA ed estensione Thunderbird.
 
 ### Risultati verificati

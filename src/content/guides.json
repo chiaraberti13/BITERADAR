@@ -1,5 +1,1510 @@
 [
   {
+    "slug": "what-is-phishing",
+    "level": "base",
+    "readingTime": {
+      "it": "7 min",
+      "en": "7 min"
+    },
+    "audience": {
+      "it": "Fondamenta · Che cos’è il phishing e come si presenta",
+      "en": "Foundations · What phishing is and how it presents"
+    },
+    "sourceLabel": "MITRE ATT&CK · T1566 Phishing",
+    "source": "https://attack.mitre.org/techniques/T1566/",
+    "title": {
+      "it": "Che cos’è il phishing: esca, gancio e azione",
+      "en": "What phishing is: bait, hook and action"
+    },
+    "goal": {
+      "it": "Capire come è fatto ogni attacco di phishing e distinguere le varianti principali, per sapere che cosa osservare e quando fermarsi.",
+      "en": "Understand how every phishing attack is built and tell the main variants apart, so you know what to observe and when to stop."
+    },
+    "keyTerms": [
+      {
+        "term": "Spear phishing",
+        "def": {
+          "it": "Phishing mirato a una persona o a un piccolo gruppo, costruito con informazioni reali (ruolo, colleghi, progetti). È più credibile e più raro del phishing di massa.",
+          "en": "Phishing aimed at one person or a small group, built with real information (role, colleagues, projects). It is more believable and rarer than mass phishing."
+        }
+      },
+      {
+        "term": "Whaling",
+        "def": {
+          "it": "Spear phishing rivolto ai dirigenti o a chi autorizza pagamenti. Il danno possibile è più alto, quindi l’attaccante investe più tempo.",
+          "en": "Spear phishing aimed at executives or people who authorise payments. The possible damage is higher, so the attacker invests more time."
+        }
+      },
+      {
+        "term": "Clone phishing",
+        "def": {
+          "it": "L’attaccante copia un messaggio vero già ricevuto, sostituisce un link o un allegato e lo rinvia da un indirizzo simile, dicendo “rinvio la versione corretta”.",
+          "en": "The attacker copies a genuine message you already received, swaps a link or attachment and resends it from a similar address saying “here is the corrected version”."
+        }
+      },
+      {
+        "term": "Pharming",
+        "def": {
+          "it": "Reindirizzamento verso un sito falso anche digitando l’indirizzo giusto, per esempio alterando il DNS o il file hosts. Si difende con HTTPS corretto e DNS affidabili.",
+          "en": "Redirection to a fake site even when typing the right address, for example by tampering with DNS or the hosts file. Correct HTTPS and trustworthy DNS defend against it."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Ogni attacco ha tre parti: esca, gancio, azione",
+          "en": "1. Every attack has three parts: bait, hook and action"
+        },
+        "it": "L’esca è il motivo per cui apri il messaggio: una consegna, una fattura, un avviso di sicurezza, un capo che chiede un favore. Il gancio è la leva psicologica che ti fa agire in fretta: autorità, urgenza, paura, curiosità, convenienza. L’azione è ciò che l’attaccante vuole da te: inserire una password, pagare, aprire un file, rispondere con informazioni o telefonare. Riconoscere le tre parti ti aiuta più di cercare “errori di scrittura”, perché oggi i testi sono spesso impeccabili. Chiediti sempre: che cosa mi viene chiesto di fare, e posso farlo partendo da un canale che conosco già?",
+        "en": "The bait is the reason you open the message: a delivery, an invoice, a security alert, a boss asking a favour. The hook is the psychological lever that makes you act fast: authority, urgency, fear, curiosity, convenience. The action is what the attacker wants from you: enter a password, pay, open a file, reply with information or phone. Recognising the three parts helps you more than hunting for “spelling mistakes”, because texts are often flawless today. Always ask: what am I being asked to do, and can I do it starting from a channel I already know?",
+        "example": {
+          "title": {
+            "it": "Esca, gancio e azione in due esempi sintetici",
+            "en": "Bait, hook and action in two synthetic examples"
+          },
+          "code": "ESCA      \"Il tuo pacco è fermo in dogana\"\nGANCIO    paura di perdere il pacco + scadenza \"entro 24 ore\"\nAZIONE    pagare 2,90 EUR tramite un link → i dati della carta vanno all'attaccante\n\nESCA      \"Il Direttore ti scrive: serve un favore riservato\"\nGANCIO    autorità + segretezza\nAZIONE    acquistare buoni regalo e inviarne i codici",
+          "note": {
+            "it": "Cambia il tema, la struttura resta identica. Dove cade l’azione, lì va inserita la verifica: prima di pagare, prima di inserire la password, prima di aprire il file.",
+            "en": "The theme changes, the structure stays the same. Wherever the action falls, that is where the check belongs: before paying, before entering the password, before opening the file."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Le varianti principali e dove si presentano",
+          "en": "2. The main variants and where they appear"
+        },
+        "it": "Il phishing non è solo email. Lo smishing usa gli SMS, il vishing la telefonata, il quishing un codice QR, e altre truffe passano da messaggistica e social. Il phishing di massa invia lo stesso messaggio a molti; lo spear phishing e la whaling sono costruiti su una persona o su un ruolo; il clone phishing riusa un messaggio autentico; la Business Email Compromise (BEC) punta a un pagamento e spesso non contiene né link né allegati. Cambia il canale ma non cambia la regola: l’azione richiesta va verificata partendo da un percorso che hai scelto tu.",
+        "en": "Phishing is not only email. Smishing uses SMS, vishing the phone call, quishing a QR code, and other scams travel through messaging apps and social media. Mass phishing sends the same message to many; spear phishing and whaling are built around a person or role; clone phishing reuses a genuine message; Business Email Compromise (BEC) aims at a payment and often contains neither link nor attachment. The channel changes but the rule does not: the requested action must be verified through a path you chose yourself.",
+        "pro": {
+          "it": "Nota tecnica (Threat Intelligence): MITRE ATT&CK cataloga il phishing via email come T1566 (.001 allegato, .002 link, .003 tramite servizio, .004 voce) e il phishing per raccogliere informazioni come T1598. Usare lo stesso vocabolario rende i tuoi rapporti confrontabili con quelli di altri team.",
+          "en": "Technical note (Threat Intelligence): MITRE ATT&CK catalogues email phishing as T1566 (.001 attachment, .002 link, .003 via service, .004 voice) and phishing for information as T1598. Using the same vocabulary makes your reports comparable with other teams’."
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Che cosa fa davvero la differenza",
+          "en": "3. What really makes the difference"
+        },
+        "it": "Nessun indizio da solo decide. Un messaggio ben scritto può essere falso e un messaggio sgrammaticato può essere vero. Funzionano invece tre abitudini: partire da un canale che conosci (segnalibro, app ufficiale, numero già in tuo possesso), non avere fretta quando qualcuno te la mette, e segnalare anche quando non sei sicuro. Segnalare un messaggio dubbio non è un’accusa: è un dato che permette a chi gestisce la sicurezza di fermare lo stesso messaggio nelle caselle degli altri.",
+        "en": "No single clue decides. A well-written message can be fake and a clumsy one can be genuine. Three habits work instead: start from a channel you know (bookmark, official app, a number you already hold), do not hurry when someone is pushing you, and report even when you are unsure. Reporting a doubtful message is not an accusation: it is data that lets whoever handles security stop the same message in other people’s mailboxes."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Il phishing arriva solo via email.”",
+          "en": "“Phishing arrives only by email.”"
+        },
+        "reality": {
+          "it": "Arriva anche per SMS, telefonata, app di messaggistica, social e codici QR. Il metodo (esca, gancio, azione) è lo stesso.",
+          "en": "It also arrives by SMS, phone call, messaging apps, social media and QR codes. The method (bait, hook, action) is the same."
+        }
+      },
+      {
+        "myth": {
+          "it": "“Se non clicco nessun link sono al sicuro.”",
+          "en": "“If I click no link I am safe.”"
+        },
+        "reality": {
+          "it": "Si può essere truffati anche rispondendo, aprendo un allegato, telefonando a un numero indicato o comunicando un codice. Il clic è solo una delle azioni possibili.",
+          "en": "You can also be scammed by replying, opening an attachment, phoning a number given or reading out a code. A click is only one of the possible actions."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Identifica esca, gancio e azione di ogni messaggio che ti mette fretta.",
+        "Parti sempre da un canale che conosci già per verificare una richiesta.",
+        "Segnala i messaggi dubbi anche se non hai cliccato nulla.",
+        "Ricorda che una richiesta di segretezza è un segnale d’allarme, non una prova di riservatezza."
+      ],
+      "en": [
+        "Identify the bait, hook and action of any message that rushes you.",
+        "Always start from a channel you already know to verify a request.",
+        "Report doubtful messages even if you clicked nothing.",
+        "Remember that a request for secrecy is a warning sign, not proof of confidentiality."
+      ]
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1566 Phishing",
+        "url": "https://attack.mitre.org/techniques/T1566/"
+      },
+      {
+        "label": "MITRE ATT&CK · T1598 Phishing for Information",
+        "url": "https://attack.mitre.org/techniques/T1598/"
+      },
+      {
+        "label": "NIST CSRC Glossary · Phishing",
+        "url": "https://csrc.nist.gov/glossary/term/phishing"
+      }
+    ]
+  },
+  {
+    "slug": "message-scam-field-guide",
+    "level": "base",
+    "readingTime": {
+      "it": "10 min",
+      "en": "10 min"
+    },
+    "audience": {
+      "it": "Tutti · Prontuario rapido di esche per email, SMS e chat",
+      "en": "Everyone · Quick field guide to lures across email, SMS and chat"
+    },
+    "sourceLabel": "NIST · Phishing glossary",
+    "source": "https://csrc.nist.gov/glossary/term/phishing",
+    "title": {
+      "it": "Prontuario dei trucchi: esche tipiche per email, SMS e chat, e il controllo giusto per ciascuna",
+      "en": "Field guide to scams: typical lures for email, SMS and chat, and the right check for each"
+    },
+    "goal": {
+      "it": "Avere sott’occhio le esche più comuni e per ciascuna sapere che cosa osservare e quale azione sicura scegliere.",
+      "en": "Have the most common lures at hand and, for each one, know what to look at and which safe action to choose."
+    },
+    "keyTerms": [
+      {
+        "term": "Esca",
+        "def": {
+          "it": "L’elemento che attira l’attenzione e spinge ad agire: un pacco, un premio, un guaio, un’autorità.",
+          "en": "The element that grabs attention and pushes you to act: a parcel, a prize, trouble, an authority."
+        }
+      },
+      {
+        "term": "Leva emotiva",
+        "def": {
+          "it": "Paura, curiosità, urgenza, fiducia, avidità, senso del dovere: l’emozione su cui punta il messaggio.",
+          "en": "Fear, curiosity, urgency, trust, greed, sense of duty: the emotion the message aims at."
+        }
+      },
+      {
+        "term": "Azione richiesta",
+        "def": {
+          "it": "Ciò che il messaggio vuole che tu faccia: cliccare, scaricare, pagare, rispondere, comunicare un codice.",
+          "en": "What the message wants you to do: click, download, pay, reply, share a code."
+        }
+      },
+      {
+        "term": "Verifica indipendente",
+        "def": {
+          "it": "Controllare per un canale scelto da te, non da chi scrive.",
+          "en": "Checking through a channel you choose, not the one used by the writer."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Come leggere un messaggio in tre domande",
+          "en": "1. Reading any message with three questions"
+        },
+        "it": "Per ogni messaggio chiediti: 1) Che emozione vuole attivare? 2) Che azione mi chiede, e a chi va a vantaggio? 3) Posso verificarla senza passare dal messaggio? Se la risposta alla prima è «paura» o «fretta», alla seconda «cliccare/pagare/dare un codice» e alla terza «sì», fermati e verifica. Questa griglia vale per email, SMS, chat, social e telefonate, e non dipende dalla grammatica o dal logo del messaggio.",
+        "en": "For every message ask: 1) What emotion does it want to trigger? 2) What action does it ask for, and who benefits? 3) Can I verify it without going through the message? If the first answer is “fear” or “hurry”, the second “click/pay/share a code” and the third “yes”, stop and verify. This grid applies to email, SMS, chat, social media and phone calls, and does not depend on grammar or the message’s logo."
+      },
+      {
+        "heading": {
+          "it": "2. Dodici esche ricorrenti, per canale",
+          "en": "2. Twelve recurring lures, by channel"
+        },
+        "it": "Email: fattura o ordine in allegato, password in scadenza, firma di un documento, richiesta del capo, rimborso. SMS: pacco in giacenza, multa, conto bloccato, pedaggio. Chat: «ciao mamma, nuovo numero», codice di verifica inviato per errore, offerta di lavoro, gruppo di investimento. Telefono: finto operatore bancario, finto tecnico, falso agente. Ognuna sfrutta una leva diversa, ma tutte chiedono la stessa cosa: un’azione immediata fuori da un canale che controlli.",
+        "en": "Email: invoice or order attached, password expiring, document to sign, boss request, refund. SMS: parcel on hold, fine, blocked account, toll. Chat: “hi mum, new number”, a verification code sent by mistake, job offer, investment group. Phone: fake bank agent, fake technician, fake officer. Each uses a different lever, but all ask for the same thing: an immediate action outside a channel you control.",
+        "example": {
+          "title": {
+            "it": "Esche, leve e controlli (sintetico)",
+            "en": "Lures, levers and checks (synthetic)"
+          },
+          "code": "Canale  | Esca                    | Leva      | Controllo giusto\nEmail   | Fattura in allegato      | Dovere    | Chiedi la fattura al fornitore noto\nEmail   | Password in scadenza     | Paura     | Apri il portale dal segnalibro\nSMS     | Pacco in giacenza        | Curiosita | Sito del corriere digitato a mano\nSMS     | Conto bloccato           | Paura     | App della banca\nChat    | Ciao mamma, nuovo num.   | Fiducia   | Chiama il numero salvato\nChat    | Codice inviato per sbaglio | Fiducia | Non girarlo MAI\nTelefono| Finto operatore banca    | Paura     | Riattacca e richiama dalla carta",
+          "note": {
+            "it": "La tabella mostra che il controllo giusto è sempre fuori dal messaggio. Cambia il canale, non la regola.",
+            "en": "The table shows that the right check is always outside the message. The channel changes, the rule does not."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. I segnali tecnici (quando li puoi vedere)",
+          "en": "3. Technical signals (when you can see them)"
+        },
+        "it": "Nelle email puoi vedere indirizzo vero, Reply-To, percorso Received, link al passaggio del mouse e risultato di SPF, DKIM e DMARC. Negli SMS e nelle chat questi segnali mancano: pesano di più contesto e comportamento. Un indirizzo con un dominio simile ma diverso, un link che mostra una destinazione diversa dal testo, un allegato inatteso (soprattutto .html, .zip, .iso) o un QR in un’immagine sono segnali pratici. Nessuno basta da solo: contano insieme.",
+        "en": "In email you can see the real address, Reply-To, the Received path, the link on hover and the SPF, DKIM and DMARC results. In SMS and chats these signals are missing: context and behaviour count more. An address with a similar but different domain, a link showing a different destination from its text, an unexpected attachment (especially .html, .zip, .iso) or a QR in an image are practical signals. None is enough alone: they count together."
+      },
+      {
+        "heading": {
+          "it": "4. Le tre decisioni: legittimo, phishing, da verificare",
+          "en": "4. The three decisions: legitimate, phishing, to verify"
+        },
+        "it": "Non tutti i messaggi sono chiari. Se i dati mostrano un problema evidente (dominio diverso, richiesta di codice, autenticazione fallita), è phishing. Se tutto è coerente e puoi confermarlo in modo indipendente, è legittimo. Se mancano elementi, scegli «da verificare» e usa un canale tuo. Allenarsi a distinguere questi tre casi, con la webmail simulata di Spot the Phish, ti abitua a decidere sulla base di prove e non dell’istinto.",
+        "en": "Not every message is clear. If the data shows an obvious problem (different domain, request for a code, failed authentication), it is phishing. If everything is consistent and you can confirm it independently, it is legitimate. If elements are missing, choose “to verify” and use a channel of your own. Practising these three cases with Spot the Phish’s simulated webmail trains you to decide on evidence, not instinct."
+      },
+      {
+        "heading": {
+          "it": "5. Segnalare: dove e come",
+          "en": "5. Reporting: where and how"
+        },
+        "it": "Segnala la mail come phishing dal client, inoltra gli SMS al servizio dell’operatore, usa «Segnala» nelle chat e sui social, e informa l’IT se è un messaggio aziendale. In Italia puoi rivolgerti alla Polizia Postale e al CSIRT Italia. Segnalare non è solo un gesto civico: aiuta a bloccare domini e numeri usati nelle campagne e protegge altre persone.",
+        "en": "Report the email as phishing from your client, forward SMS to your operator’s service, use “Report” in chats and on social media, and inform IT if it is a work message. In Italy you can contact the police cybercrime unit and CSIRT Italia. Reporting is not only civic: it helps block domains and numbers used in campaigns and protects other people."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Basta guardare il logo.",
+          "en": "Looking at the logo is enough."
+        },
+        "reality": {
+          "it": "I loghi si copiano in un secondo: contano indirizzo, dominio, contesto e verifica.",
+          "en": "Logos are copied in a second: address, domain, context and verification count."
+        }
+      },
+      {
+        "myth": {
+          "it": "Il phishing arriva solo per email.",
+          "en": "Phishing only comes by email."
+        },
+        "reality": {
+          "it": "Arriva anche per SMS, chat, social, QR e telefono.",
+          "en": "It also arrives by SMS, chat, social media, QR and phone."
+        }
+      },
+      {
+        "myth": {
+          "it": "Gli antivirus mi proteggono da tutto.",
+          "en": "Antivirus protects me from everything."
+        },
+        "reality": {
+          "it": "Il phishing sfrutta le persone, non solo il software: serve anche il controllo umano.",
+          "en": "Phishing targets people, not just software: human checking is needed too."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Chiediti: emozione, azione richiesta, verifica indipendente.",
+        "Il controllo giusto è fuori dal messaggio.",
+        "Allegati inattesi e QR in immagini sono segnali concreti.",
+        "In dubbio scegli “da verificare” e usa un canale tuo.",
+        "Segnala ogni messaggio sospetto, su qualsiasi canale.",
+        "Allenati con casi sintetici: Spot the Phish."
+      ],
+      "en": [
+        "Ask: emotion, requested action, independent verification.",
+        "The right check is outside the message.",
+        "Unexpected attachments and QR codes in images are concrete signals.",
+        "When in doubt choose “to verify” and use a channel of your own.",
+        "Report every suspicious message, on any channel.",
+        "Practise with synthetic cases: Spot the Phish."
+      ]
+    },
+    "references": [
+      {
+        "label": "NIST CSRC Glossary · Phishing",
+        "url": "https://csrc.nist.gov/glossary/term/phishing"
+      },
+      {
+        "label": "CISA · Recognize and report phishing",
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      },
+      {
+        "label": "ACN · CSIRT Italia",
+        "url": "https://www.acn.gov.it/portale/csirt-italia"
+      },
+      {
+        "label": "ENISA · Threat landscape",
+        "url": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"
+      }
+    ]
+  },
+  {
+    "slug": "sms-voice-and-messaging-scams",
+    "level": "base",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Fondamenta · SMS, telefonate e app di messaggistica",
+      "en": "Foundations · SMS, phone calls and messaging apps"
+    },
+    "sourceLabel": "MITRE ATT&CK · T1566.004 Spearphishing Voice",
+    "source": "https://attack.mitre.org/techniques/T1566/004/",
+    "title": {
+      "it": "SMS, telefonate e messaggi: truffe senza intestazioni da leggere",
+      "en": "SMS, calls and messages: scams with no headers to read"
+    },
+    "goal": {
+      "it": "Riconoscere smishing, vishing e truffe via messaggistica, dove mancano le prove tecniche dell’email e conta ancora di più il canale di verifica.",
+      "en": "Recognise smishing, vishing and messaging-app scams, where the technical evidence of email is missing and the verification channel matters even more."
+    },
+    "keyTerms": [
+      {
+        "term": "Smishing",
+        "def": {
+          "it": "Phishing via SMS. Il messaggio contiene un link o un numero da richiamare, spesso con scadenze (“entro 24 ore”).",
+          "en": "Phishing via SMS. The message holds a link or a number to call back, often with deadlines (“within 24 hours”)."
+        }
+      },
+      {
+        "term": "Vishing",
+        "def": {
+          "it": "Phishing via telefonata. L’interlocutore finge di essere la banca, un corriere o un tecnico e cerca di ottenere codici o un’azione immediata.",
+          "en": "Phishing by phone call. The caller pretends to be the bank, a courier or a technician and tries to obtain codes or immediate action."
+        }
+      },
+      {
+        "term": "Falsificazione dell’identificativo del mittente",
+        "def": {
+          "it": "Un SMS può mostrare un nome alfanumerico (per esempio il nome di una banca) scelto dal mittente e comparire nella stessa conversazione dei messaggi veri. Anche il numero di chi chiama può essere falsificato.",
+          "en": "An SMS can show an alphanumeric name (for example a bank’s name) chosen by the sender and appear in the same conversation as genuine messages. A caller’s number can also be spoofed."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché SMS e telefono sono più difficili da giudicare",
+          "en": "1. Why SMS and phone are harder to judge"
+        },
+        "it": "Nell’email puoi leggere intestazioni e controlli di autenticazione. In un SMS o in una chiamata non esiste nulla di equivalente: il nome del mittente è scelto da chi invia, e un messaggio falso può comparire dentro la conversazione di quelli veri. Ne segue che il mittente visualizzato non prova nulla e che l’unico controllo affidabile è fuori dal messaggio: l’app ufficiale, il sito digitato a mano o un numero preso dalla carta o dal sito ufficiale. Diffida soprattutto di scadenze strette, di richieste di “verificare” un pagamento e di link accorciati.",
+        "en": "In email you can read headers and authentication checks. An SMS or a call has no equivalent: the sender’s name is chosen by whoever sends it, and a fake message can appear inside the conversation of genuine ones. It follows that the displayed sender proves nothing and that the only reliable check lies outside the message: the official app, a site typed by hand or a number taken from the card or the official website. Be especially wary of tight deadlines, requests to “verify” a payment and shortened links.",
+        "example": {
+          "title": {
+            "it": "SMS sintetico e dove verificarlo",
+            "en": "Synthetic SMS and where to verify it"
+          },
+          "code": "SMS (sintetico):\nMittente visualizzato : \"BancaRiva\"   (nome scelto dal mittente, nessuna prova)\nTesto                 : \"Rilevato accesso anomalo. Conferma entro 2 ore: https://banca-riva-verifica[.]example\"\n\nChe cosa controlli          Dove lo controlli\nEsiste un accesso anomalo?  App ufficiale o sito digitato a mano\nChi mi sta scrivendo?       Numero sul retro della carta o sul sito ufficiale",
+          "note": {
+            "it": "Il link porta a un dominio che non è quello della banca e la scadenza serve a impedirti di verificare. Non c’è nessuna intestazione da esaminare: conta il percorso di verifica.",
+            "en": "The link leads to a domain that is not the bank’s and the deadline exists to stop you verifying. There is no header to examine: the verification path is what counts."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. La telefonata del “consulente sicurezza” della banca",
+          "en": "2. The call from the bank’s “security adviser”"
+        },
+        "it": "Lo schema più frequente è questo: qualcuno ti telefona dicendo di essere dell’antifrode, ti informa di un’operazione sospetta e ti guida a “mettere in sicurezza” il conto, per esempio spostando il denaro su un altro IBAN, comunicando un codice ricevuto per SMS o installando un’app di controllo remoto. Una banca non ti chiede di spostare soldi per proteggerli e non ti chiede mai il codice di una conferma di pagamento. Chiudi la telefonata, attendi un po’ e richiama tu, usando il numero sul retro della carta: la linea può restare aperta se a chiamare era un truffatore, perciò usa un altro telefono o verifica il tono di chiamata prima di comporre.",
+        "en": "The most common script is this: someone phones claiming to be from anti-fraud, tells you about a suspicious transaction and guides you to “secure” your account, for example by moving the money to another IBAN, reading out a code received by SMS or installing a remote-control app. A bank never asks you to move money to protect it and never asks for the code of a payment confirmation. Hang up, wait a moment and call back yourself on the number on the back of your card: the line can stay open if a fraudster called, so use another phone or check for a dial tone before dialling.",
+        "pro": {
+          "it": "Nota tecnica (Fraud): è il pretesto classico del “conto sicuro”. Il segnale decisivo non è l’audio ma la richiesta: ogni istruzione che sposta denaro o cede un codice di conferma è, da sola, motivo per interrompere.",
+          "en": "Technical note (Fraud): this is the classic “safe account” pretext. The decisive signal is not the audio but the request: any instruction that moves money or hands over a confirmation code is, on its own, reason to stop."
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Messaggistica: “Ciao mamma” e il codice a sei cifre",
+          "en": "3. Messaging apps: “Hi mum” and the six-digit code"
+        },
+        "it": "Su WhatsApp, Telegram e simili le truffe più comuni sono due. Nella prima un numero sconosciuto scrive “Ciao mamma, ho cambiato telefono” e poi chiede un bonifico urgente. Nella seconda un contatto reale, già compromesso, ti chiede il codice a sei cifre che hai ricevuto “per sbaglio”: quel codice serve a registrare il tuo account su un altro telefono. Non comunicare mai codici di verifica. Per la prima truffa, telefona al numero che conosci; per la seconda, attiva la verifica in due passaggi dell’app e avvisa il contatto per un altro canale.",
+        "en": "On WhatsApp, Telegram and the like, two scams are the most common. In the first, an unknown number writes “Hi mum, I changed phone” and then asks for an urgent transfer. In the second, a real contact, already compromised, asks you for the six-digit code you received “by mistake”: that code registers your account on another phone. Never share verification codes. For the first scam, call the number you know; for the second, enable the app’s two-step verification and warn the contact through another channel."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "“Se il nome del mittente è quello della mia banca, il messaggio è vero.”",
+          "en": "“If the sender name is my bank’s, the message is genuine.”"
+        },
+        "reality": {
+          "it": "Il nome visualizzato in un SMS è scelto da chi lo invia e può comparire nella stessa conversazione dei messaggi veri. Non è una prova.",
+          "en": "The name displayed in an SMS is chosen by whoever sends it and can appear in the same conversation as genuine messages. It is not proof."
+        }
+      },
+      {
+        "myth": {
+          "it": "“Chi mi telefona conosce i miei dati, quindi è davvero la banca.”",
+          "en": "“Whoever phones knows my details, so it really is the bank.”"
+        },
+        "reality": {
+          "it": "Nome, indirizzo e persino ultime operazioni possono provenire da fughe di dati o da altre truffe. Conoscere un dato non dimostra chi sei: ciò che conta è chi chiede, non quanto sa.",
+          "en": "Name, address and even recent transactions can come from data leaks or other scams. Knowing a detail does not prove who is calling: what counts is what is asked, not how much the caller knows."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non comunicare mai a nessuno codici ricevuti per SMS o app, nemmeno “all’operatore”.",
+        "Non spostare denaro per “metterlo al sicuro”: nessuna banca lo chiede.",
+        "Richiama sempre tu, con un numero preso dalla carta o dal sito ufficiale.",
+        "Attiva la verifica in due passaggi sulle app di messaggistica."
+      ],
+      "en": [
+        "Never read out codes received by SMS or app to anyone, not even “to the operator”.",
+        "Do not move money to “keep it safe”: no bank asks for that.",
+        "Always call back yourself, using a number from the card or the official website.",
+        "Enable two-step verification on messaging apps."
+      ]
+    },
+    "references": [
+      {
+        "label": "MITRE ATT&CK · T1566.004 Spearphishing Voice",
+        "url": "https://attack.mitre.org/techniques/T1566/004/"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "CSIRT Italia",
+        "url": "https://www.csirt.gov.it/"
+      }
+    ]
+  },
+  {
+    "slug": "whatsapp-and-messaging-app-scams",
+    "level": "base",
+    "readingTime": {
+      "it": "9 min",
+      "en": "9 min"
+    },
+    "audience": {
+      "it": "Tutti · WhatsApp, Telegram, Messenger e simili",
+      "en": "Everyone · WhatsApp, Telegram, Messenger and similar"
+    },
+    "sourceLabel": "NCSC · Phishing and scam messages",
+    "source": "https://www.ncsc.gov.uk/collection/phishing-scams",
+    "title": {
+      "it": "Truffe su WhatsApp e app di messaggistica: i trucchi più usati e come reagire",
+      "en": "WhatsApp and messaging-app scams: the most common tricks and how to react"
+    },
+    "goal": {
+      "it": "Riconoscere le truffe che arrivano da chat, gruppi e messaggi vocali, e sapere che cosa fare prima di rispondere o di comunicare un codice.",
+      "en": "Recognise scams that arrive through chats, groups and voice notes, and know what to do before replying or sharing a code."
+    },
+    "keyTerms": [
+      {
+        "term": "Codice di verifica a 6 cifre",
+        "def": {
+          "it": "È il codice che WhatsApp invia per collegare il tuo numero a un telefono. Chi lo ottiene può prendere il controllo del tuo account. Non va mai comunicato a nessuno, nemmeno a un amico.",
+          "en": "The 6-digit code WhatsApp sends to link your number to a phone. Whoever gets it can take over your account. Never share it with anyone, not even a friend."
+        }
+      },
+      {
+        "term": "Account takeover",
+        "def": {
+          "it": "Qualcuno prende il controllo del tuo account e scrive ai tuoi contatti fingendosi te per chiedere soldi o altri codici.",
+          "en": "Someone takes control of your account and messages your contacts pretending to be you, asking for money or more codes."
+        }
+      },
+      {
+        "term": "Dispositivi collegati",
+        "def": {
+          "it": "La funzione che permette di usare la chat su un computer scansionando un QR. Un QR mostrato da un truffatore collega il TUO account al SUO dispositivo.",
+          "en": "The feature that lets you use chats on a computer by scanning a QR. A QR shown by a scammer links YOUR account to THEIR device."
+        }
+      },
+      {
+        "term": "Falso numero sbagliato",
+        "def": {
+          "it": "Un “messaggio sbagliato” innocuo (“Ciao, sei Marco?”) che serve solo ad avviare una conversazione e conquistare fiducia.",
+          "en": "An innocent “wrong number” message (“Hi, are you Marco?”) used only to start a conversation and build trust."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché le chat sono il terreno preferito dei truffatori",
+          "en": "1. Why chats are scammers’ favourite ground"
+        },
+        "it": "In una chat tutto sembra personale: c’è la foto del profilo, il tono è informale, il messaggio arriva sullo stesso schermo di quelli di amici e familiari. Non esistono intestazioni da leggere né controlli di autenticazione visibili come nella posta: il numero di telefono è l’unica identità, e può essere rubato, clonato o preso con un SIM swap. Per questo il segnale più affidabile non è “sembra lui”, ma “mi sta chiedendo qualcosa di insolito, in fretta, e di non dirlo a nessuno?”.",
+        "en": "In a chat everything feels personal: there is a profile photo, the tone is casual, and the message lands on the same screen as friends and family. There are no headers to read and no visible authentication checks as in email: the phone number is the only identity, and it can be stolen, cloned or hijacked with a SIM swap. So the most reliable signal is not “it looks like them” but “are they asking something unusual, urgently, and asking me to tell no one?”."
+      },
+      {
+        "heading": {
+          "it": "2. «Ciao mamma, ho cambiato numero»",
+          "en": "2. “Hi mum, I changed my number”"
+        },
+        "it": "È la truffa del falso figlio o falsa figlia: un numero sconosciuto scrive «Ciao mamma, ho rotto il telefono, questo è il mio nuovo numero». Dopo poche battute arriva la richiesta urgente: un bonifico per una fattura, perché «la banca non funziona dal nuovo telefono». La difesa è semplice e non dipende dalla tecnologia: chiama il numero che hai già salvato, oppure fai una domanda che solo la persona vera sa. Concordate in famiglia una parola in codice e non rispondete a richieste di denaro via chat senza una telefonata.",
+        "en": "This is the fake-child scam: an unknown number writes “Hi mum, I broke my phone, this is my new number”. After a few lines comes the urgent request: a transfer for an invoice because “the bank does not work from the new phone”. The defence is simple and does not depend on technology: call the number you already have saved, or ask a question only the real person can answer. Agree a family code word and never answer money requests in chat without a phone call.",
+        "example": {
+          "title": {
+            "it": "Un copione tipico (sintetico)",
+            "en": "A typical script (synthetic)"
+          },
+          "code": "Nuovo numero sconosciuto (sintetico)\n[10:02] Ciao mamma, ho rotto il telefono. Questo e' il mio nuovo numero.\n[10:03] Puoi salvarlo? Domani ti spiego.\n[10:09] Mi serve un favore urgente: devo pagare una fattura e\n        la banca non funziona dal nuovo telefono. Mi fai un bonifico?\n[10:10] Non dire niente a papa', e' una sorpresa.\n\nSegnali: numero nuovo + urgenza + denaro + segreto.",
+          "note": {
+            "it": "Il quarto messaggio mette insieme i quattro segnali: un canale diverso dal solito, la fretta, una richiesta di denaro e l’invito a non parlarne. Basta uno solo per fermarsi e telefonare al numero vecchio.",
+            "en": "The fourth message combines four signals: an unusual channel, urgency, a money request and an invitation to keep it secret. One alone is enough to stop and call the old number."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Il codice a sei cifre e il furto dell’account",
+          "en": "3. The six-digit code and account theft"
+        },
+        "it": "Un contatto che conosci ti scrive: «Ti ho mandato per sbaglio un codice, me lo rigiri?». In realtà il truffatore ha appena chiesto a WhatsApp di collegare il TUO numero al suo telefono: il codice che hai ricevuto serve a lui. Quando lo giri, perdi l’account. Il contatto che ti scrive è spesso un account già rubato. Difese: non dare mai codici; attiva la verifica in due passaggi dell’app (un PIN che solo tu conosci); se hai già perso l’accesso, reinstalla l’app, richiedi un nuovo codice e avvisa subito i contatti con un altro canale.",
+        "en": "A contact you know writes: “I sent you a code by mistake, can you forward it?”. In reality the scammer has just asked WhatsApp to link YOUR number to their phone: the code you received is meant for them. When you forward it, you lose the account. The contact writing to you is often an already stolen account. Defences: never share codes; enable the app’s two-step verification (a PIN only you know); if you already lost access, reinstall the app, request a new code and warn your contacts through another channel.",
+        "example": {
+          "title": {
+            "it": "Il codice che non va girato (sintetico)",
+            "en": "The code you must not forward (synthetic)"
+          },
+          "code": "SMS ricevuto da te (sintetico)\n\"Il tuo codice WhatsApp e' 123-456. Non condividerlo con nessuno.\"\n\nMessaggio del \"contatto\" (sintetico)\n\"Scusa, ti e' arrivato un codice per sbaglio? Me lo giri? Grazie!!\"\n\nRegola: il codice e' tuo e solo tuo. Chi lo chiede lo sta usando contro di te.",
+          "note": {
+            "it": "Il testo dell’SMS lo dice già: «non condividerlo con nessuno». Nessun amico vero ha bisogno di quel codice.",
+            "en": "The SMS text already says it: “do not share it with anyone”. No real friend ever needs that code."
+          }
+        },
+        "pro": {
+          "it": "Anche la funzione “Dispositivi collegati” può essere abusata: se qualcuno ti chiede di scansionare un QR per “verificare” o “ricevere un premio”, ti sta chiedendo di collegare il tuo account al suo dispositivo.",
+          "en": "The “Linked devices” feature can be abused too: if someone asks you to scan a QR to “verify” or “claim a prize”, they are asking you to link your account to their device."
+        }
+      },
+      {
+        "heading": {
+          "it": "4. Gruppi, offerte di lavoro, investimenti e falso supporto",
+          "en": "4. Groups, job offers, investments and fake support"
+        },
+        "it": "Molte truffe iniziano con un invito: un gruppo di “investitori” con screenshot di guadagni, un’offerta di lavoro da casa (“guadagna 150 € al giorno mettendo like”), un supporto tecnico che ti scrive per primo. In tutti i casi la mossa è la stessa: ti allontanano da un canale controllato, ti mostrano finti risultati e poi chiedono un primo piccolo versamento, seguito da altri. Regola pratica: un’azienda seria non ti contatta per prima su una chat privata per offrirti lavoro o guadagni facili, e un supporto vero non ti chiede codici né di installare app di controllo remoto.",
+        "en": "Many scams start with an invitation: a group of “investors” with screenshots of profits, a work-from-home job (“earn €150 a day by liking posts”), a tech support agent who writes to you first. In every case the move is the same: they pull you away from a controlled channel, show fake results and then ask for a small first payment, followed by others. Rule of thumb: a serious company does not message you first on a private chat to offer jobs or easy money, and real support never asks for codes or for you to install remote-control apps."
+      },
+      {
+        "heading": {
+          "it": "5. Che cosa fare, in ordine",
+          "en": "5. What to do, in order"
+        },
+        "it": "Primo: non rispondere e non cliccare. Secondo: verifica con un canale che scegli tu (telefonata al numero salvato, app ufficiale). Terzo: segnala la chat dall’app (Blocca e segnala) e conserva gli screenshot. Se hai inviato denaro, contatta subito la banca per tentare di bloccare l’operazione e sporgi denuncia alla Polizia Postale. Se hai comunicato un codice, segui la procedura di recupero dell’account e imposta la verifica in due passaggi. Non vergognarti: capita a persone di ogni età, e segnalare presto limita il danno anche agli altri.",
+        "en": "First: do not reply and do not click. Second: verify through a channel you choose (a call to a saved number, the official app). Third: report the chat from the app (Block and report) and keep screenshots. If you sent money, contact your bank immediately to try to stop the operation and file a report with the police. If you shared a code, follow the account recovery procedure and set up two-step verification. Do not feel ashamed: it happens to people of every age, and reporting early limits harm to others too."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Se il messaggio arriva da un mio contatto è sicuro.",
+          "en": "If the message comes from one of my contacts it is safe."
+        },
+        "reality": {
+          "it": "Il contatto potrebbe avere l’account rubato: conta ciò che chiede, non chi sembra scrivere.",
+          "en": "The contact may have a stolen account: what they ask matters, not who seems to write."
+        }
+      },
+      {
+        "myth": {
+          "it": "I truffatori scrivono male e si riconoscono subito.",
+          "en": "Scammers write badly and are easy to spot."
+        },
+        "reality": {
+          "it": "Con traduttori e IA i testi sono spesso corretti; il segnale è la richiesta, non la grammatica.",
+          "en": "With translators and AI the texts are often correct; the signal is the request, not the grammar."
+        }
+      },
+      {
+        "myth": {
+          "it": "Posso dare il codice, tanto lo conosco.",
+          "en": "I can share the code, I know them."
+        },
+        "reality": {
+          "it": "Il codice serve a prendere il tuo account: non va dato a nessuno, mai.",
+          "en": "The code is used to take over your account: it must never be given to anyone."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non comunicare mai codici di verifica, nemmeno a persone note.",
+        "Attiva la verifica in due passaggi e imposta un PIN nell’app.",
+        "Davanti a una richiesta di denaro, telefona al numero che hai già salvato.",
+        "Concorda una parola in codice con i familiari.",
+        "Non scansionare QR e non installare app su richiesta di sconosciuti.",
+        "Blocca, segnala e conserva gli screenshot."
+      ],
+      "en": [
+        "Never share verification codes, not even with people you know.",
+        "Turn on two-step verification and set a PIN in the app.",
+        "For any money request, call the number you already have saved.",
+        "Agree a code word with family members.",
+        "Do not scan QR codes or install apps at the request of strangers.",
+        "Block, report and keep screenshots."
+      ]
+    },
+    "references": [
+      {
+        "label": "NCSC · Phishing and scam messages",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
+      },
+      {
+        "label": "FTC · How to recognize and avoid phishing scams",
+        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "CISA · Recognize and report phishing",
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      }
+    ]
+  },
+  {
+    "slug": "delivery-bank-and-authority-messages",
+    "level": "base",
+    "readingTime": {
+      "it": "9 min",
+      "en": "9 min"
+    },
+    "audience": {
+      "it": "Tutti · SMS, email e chiamate «da corriere, banca o ente pubblico»",
+      "en": "Everyone · SMS, email and calls “from a courier, bank or public body”"
+    },
+    "sourceLabel": "ACN · CSIRT Italia",
+    "source": "https://www.acn.gov.it/portale/csirt-italia",
+    "title": {
+      "it": "Pacco, banca, multa, rimborso: le false comunicazioni di corrieri, banche ed enti",
+      "en": "Parcel, bank, fine, refund: fake notices from couriers, banks and public bodies"
+    },
+    "goal": {
+      "it": "Capire perché questi messaggi funzionano, riconoscere la formula ricorrente (timore o ricompensa + scadenza + link) e verificare senza passare dal messaggio.",
+      "en": "Understand why these messages work, recognise the recurring formula (fear or reward + deadline + link) and verify without going through the message."
+    },
+    "keyTerms": [
+      {
+        "term": "Smishing",
+        "def": {
+          "it": "Phishing via SMS. Il mittente può essere un nome alfanumerico (“POSTE”) che compare nella stessa conversazione dei messaggi veri.",
+          "en": "Phishing via SMS. The sender can be an alphanumeric name (“POST”) that appears inside the same thread as genuine messages."
+        }
+      },
+      {
+        "term": "Vishing",
+        "def": {
+          "it": "Phishing via telefonata: finto operatore della banca, finto tecnico, finto agente. Il numero mostrato può essere falsificato (spoofing).",
+          "en": "Phishing by phone call: a fake bank agent, technician or officer. The displayed number can be forged (spoofing)."
+        }
+      },
+      {
+        "term": "Pretesto",
+        "def": {
+          "it": "La storia che giustifica la richiesta: un pacco bloccato, un addebito sospetto, una multa, un rimborso. Cambia sempre, la struttura no.",
+          "en": "The story that justifies the request: a blocked parcel, a suspicious charge, a fine, a refund. It always changes, the structure does not."
+        }
+      },
+      {
+        "term": "Canale indipendente",
+        "def": {
+          "it": "Un modo di verificare scelto da te, non dal messaggio: app ufficiale, sito digitato a mano, numero preso dalla carta o dal sito.",
+          "en": "A way of verifying chosen by you, not by the message: the official app, a hand-typed site, a number from your card or the official site."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. La formula che si ripete",
+          "en": "1. The formula that repeats"
+        },
+        "it": "Quasi tutti i messaggi di questo tipo contengono la stessa struttura: una situazione che ti preoccupa (pacco in giacenza, conto bloccato, multa, accesso anomalo) o che ti attrae (rimborso, premio), una scadenza breve («entro 24 ore») e un’unica azione consentita: cliccare un link o richiamare un numero. Riconoscere la struttura serve più che imparare i singoli casi, perché i dettagli cambiano ogni settimana. Chiediti: sto davvero aspettando un pacco da quel corriere? Ho davvero un conto con quella banca? Un ente pubblico di solito non chiede pagamenti o dati da un link in un SMS.",
+        "en": "Nearly all messages of this kind share the same structure: a situation that worries you (a parcel on hold, a blocked account, a fine, an unusual login) or attracts you (a refund, a prize), a short deadline (“within 24 hours”) and a single allowed action: click a link or call a number. Recognising the structure matters more than memorising cases, because details change every week. Ask yourself: am I really expecting a parcel from that courier? Do I really have an account with that bank? A public body does not usually ask for payments or data through a link in an SMS.",
+        "example": {
+          "title": {
+            "it": "Un SMS sul pacco (sintetico)",
+            "en": "A parcel SMS (synthetic)"
+          },
+          "code": "SMS (sintetico)\n\"POSTE: il tuo pacco e' in giacenza. Paga 1,95 EUR di spese entro 24h:\n https://consegna-pacco-verifica.example/p/88213\"\n\nChe cosa c'e' dentro\n  pretesto  : pacco in giacenza\n  fretta    : \"entro 24h\"\n  azione    : pagare da un link\n  indirizzo : consegna-pacco-verifica.example (non e' il sito del corriere)",
+          "note": {
+            "it": "Il piccolo importo serve a farti inserire i dati della carta. Il dominio non appartiene al corriere: il nome reale compare solo nell’ultima parte prima di “.example”.",
+            "en": "The small amount is there to make you type card details. The domain does not belong to the courier: the real name is the last part before “.example”."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Banca: «il tuo conto è stato compromesso»",
+          "en": "2. Bank: “your account has been compromised”"
+        },
+        "it": "Due varianti sono frequenti. La prima è un SMS che sembra della banca, spesso nello stesso thread dei messaggi veri, con un link per «sbloccare» l’accesso. La seconda è una telefonata di un finto operatore che ti dice che c’è un bonifico sospetto e ti guida a «annullarlo» o a «spostare i soldi su un conto sicuro»: in realtà ti fa autorizzare il bonifico verso un conto del truffatore. Regola d’oro: la banca non ti chiede mai codici, PIN o conferme push per «annullare» un’operazione, e non ti chiede di spostare denaro. Riaggancia, e richiama dal numero stampato sulla carta o sul sito.",
+        "en": "Two variants are common. The first is an SMS that looks like the bank’s, often in the same thread as genuine messages, with a link to “unlock” access. The second is a call from a fake agent who says there is a suspicious transfer and guides you to “cancel” it or to “move your money to a safe account”: in reality they get you to authorise a transfer to the scammer’s account. Golden rule: your bank never asks for codes, PINs or push confirmations to “cancel” an operation, and never asks you to move money. Hang up and call back using the number printed on your card or on the official website."
+      },
+      {
+        "heading": {
+          "it": "3. Enti pubblici, multe e rimborsi",
+          "en": "3. Public bodies, fines and refunds"
+        },
+        "it": "Agenzia delle Entrate, INPS, comuni, pedaggi, targhe: i nomi più noti sono i pretesti preferiti. Il messaggio annuncia un rimborso da incassare o una sanzione da pagare «subito per evitare maggiorazioni». I canali ufficiali comunicano di norma tramite area riservata, PEC o raccomandata, e i pagamenti avvengono con PagoPA da portali che apri tu. Se arriva un SMS o una mail con un link di pagamento, non pagare: accedi all’area personale digitando l’indirizzo, e controlla se la pratica esiste. Quando il messaggio contiene dati veri (nome, targa) ricorda che possono provenire da elenchi o violazioni di dati: non provano il mittente.",
+        "en": "Tax agency, social security, municipalities, tolls, number plates: the best-known names are favourite pretexts. The message announces a refund to collect or a penalty to pay “immediately to avoid surcharges”. Official channels normally communicate through a personal area, certified mail or registered letter, and payments go through payment portals you open yourself. If an SMS or email arrives with a payment link, do not pay: log in to your personal area by typing the address and check whether the matter exists. When the message contains true data (name, plate) remember it can come from lists or data breaches: it does not prove the sender."
+      },
+      {
+        "heading": {
+          "it": "4. Il telefono: spoofing e urgenza",
+          "en": "4. The phone: spoofing and urgency"
+        },
+        "it": "Il numero che vedi sul display può essere falsificato: una chiamata “dalla tua banca” può mostrare il numero vero dell’istituto. Per questo il numero mostrato non prova niente. Un finto operatore cerca di tenerti in linea, di non farti riflettere e di non farti richiamare. Una frase utile: «Richiamo io, dal numero ufficiale». Chiudi la chiamata, attendi qualche istante (per evitare che la linea resti aperta) e chiama tu il numero che hai sulla carta, oppure usa l’app. Non installare mai app di controllo remoto su richiesta di qualcuno al telefono.",
+        "en": "The number you see on the display can be forged: a call “from your bank” can show the institution’s real number. So the displayed number proves nothing. A fake agent tries to keep you on the line, stop you from thinking and stop you from calling back. A useful phrase: “I will call you back on the official number”. End the call, wait a few moments (so the line is not left open) and dial the number on your card yourself, or use the app. Never install remote-control apps at the request of someone on the phone."
+      },
+      {
+        "heading": {
+          "it": "5. Verifica in tre mosse",
+          "en": "5. Verify in three moves"
+        },
+        "it": "1) Fermati: la fretta è un’arma, non una prova. 2) Esci dal messaggio: apri l’app ufficiale o digita tu l’indirizzo del sito, senza usare il link e senza richiamare il numero indicato. 3) Segnala: inoltra l’SMS al servizio di segnalazione dell’operatore, segnala la mail come phishing e, se hai ceduto dati o denaro, avvisa subito la banca e sporgi denuncia. Se hai fornito i dati della carta, blocca la carta; se hai inserito una password, cambiala dal sito ufficiale e attiva la verifica in due passaggi.",
+        "en": "1) Stop: urgency is a weapon, not evidence. 2) Leave the message: open the official app or type the website address yourself, without using the link and without calling the number given. 3) Report: forward the SMS to your operator’s reporting service, report the email as phishing and, if you gave up data or money, tell your bank immediately and file a police report. If you gave card details, block the card; if you entered a password, change it from the official site and turn on two-step verification."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Se il messaggio è nello stesso thread dei messaggi veri, è vero.",
+          "en": "If the message sits in the same thread as genuine ones, it is genuine."
+        },
+        "reality": {
+          "it": "Il nome del mittente di un SMS può essere falsificato e inserito nel thread esistente.",
+          "en": "An SMS sender name can be forged and slipped into an existing thread."
+        }
+      },
+      {
+        "myth": {
+          "it": "Se conoscono il mio nome e il mio indirizzo, devono essere ufficiali.",
+          "en": "If they know my name and address, they must be official."
+        },
+        "reality": {
+          "it": "Questi dati circolano in elenchi e violazioni: non provano chi scrive.",
+          "en": "These details circulate in lists and breaches: they do not prove who writes."
+        }
+      },
+      {
+        "myth": {
+          "it": "Basta richiamare il numero nel messaggio per essere sicuri.",
+          "en": "Calling the number in the message is enough to be sure."
+        },
+        "reality": {
+          "it": "Il numero può portare ai truffatori. Usa il numero sulla carta o sul sito che hai digitato.",
+          "en": "The number can lead to the scammers. Use the number on your card or on a site you typed yourself."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non cliccare link di pagamento ricevuti per SMS o email.",
+        "Apri l’app ufficiale o digita l’indirizzo per verificare.",
+        "La banca non chiede mai codici o di spostare denaro.",
+        "Un numero sul display non prova chi chiama: richiama tu.",
+        "Segnala l’SMS o la mail e conserva una copia.",
+        "Se hai ceduto dati: blocca la carta e cambia le password."
+      ],
+      "en": [
+        "Do not click payment links received by SMS or email.",
+        "Open the official app or type the address to verify.",
+        "Your bank never asks for codes or to move money.",
+        "A displayed number does not prove who is calling: call back yourself.",
+        "Report the SMS or email and keep a copy.",
+        "If you gave data: block the card and change passwords."
+      ]
+    },
+    "references": [
+      {
+        "label": "ACN · CSIRT Italia",
+        "url": "https://www.acn.gov.it/portale/csirt-italia"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "FTC · How to recognize and avoid phishing scams",
+        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+      },
+      {
+        "label": "NCSC · Phishing and scam messages",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
+      }
+    ]
+  },
+  {
+    "slug": "i-clicked-what-now",
+    "level": "base",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Tutti · Dopo un clic, una password inserita o un pagamento",
+      "en": "Everyone · After a click, an entered password or a payment"
+    },
+    "sourceLabel": "NCSC · Suspicious email actions",
+    "source": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions",
+    "title": {
+      "it": "Ho cliccato: che cosa faccio, minuto per minuto?",
+      "en": "I clicked: what do I do, minute by minute?"
+    },
+    "goal": {
+      "it": "Sapere reagire con calma e nell’ordine giusto, in base a ciò che è stato fatto (solo clic, password, carta, app installata, codice condiviso).",
+      "en": "Know how to react calmly and in the right order, depending on what was done (click only, password, card, app installed, code shared)."
+    },
+    "keyTerms": [
+      {
+        "term": "Contenimento",
+        "def": {
+          "it": "Fermare subito ciò che può continuare a fare danno: staccare la rete, cambiare password, bloccare la carta.",
+          "en": "Stopping straight away what could keep causing harm: disconnecting, changing passwords, blocking the card."
+        }
+      },
+      {
+        "term": "Credenziali",
+        "def": {
+          "it": "Nome utente e password (e codici) con cui accedi a un servizio. Se le hai inserite in una pagina falsa vanno considerate rubate.",
+          "en": "Username and password (and codes) used to access a service. If you typed them into a fake page, treat them as stolen."
+        }
+      },
+      {
+        "term": "Revoca sessioni",
+        "def": {
+          "it": "Chiudere tutti gli accessi aperti a un account, per far uscire chi vi è entrato.",
+          "en": "Closing every open session of an account to push out whoever got in."
+        }
+      },
+      {
+        "term": "Segnalazione",
+        "def": {
+          "it": "Avvisare chi può agire: la banca, l’IT aziendale, la Polizia Postale, l’operatore. Prima è, meno danno c’è.",
+          "en": "Telling those who can act: the bank, company IT, the police, the operator. The sooner, the less damage."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Prima di tutto: niente colpa, ma rapidità",
+          "en": "1. First of all: no blame, but speed"
+        },
+        "it": "Se hai cliccato un link sospetto, ti è successo ciò che capita a professionisti di ogni livello. Il tempo conta più della vergogna: i primi minuti sono quelli in cui si può ancora bloccare un accesso o un pagamento. Respira, non rispondere ad altri messaggi e segui l’ordine di queste sezioni. Se sei in un’azienda, avvisa subito l’IT o il responsabile sicurezza: segnalare in fretta è un comportamento da premiare, non da punire.",
+        "en": "If you clicked a suspicious link, it happened to professionals at every level. Time matters more than embarrassment: the first minutes are when an access or a payment can still be stopped. Breathe, do not answer any other messages and follow the order of these sections. If you are in a company, tell IT or the security lead immediately: reporting quickly is a behaviour to reward, not punish."
+      },
+      {
+        "heading": {
+          "it": "2. Solo clic, nessun dato inserito",
+          "en": "2. Click only, no data entered"
+        },
+        "it": "Se hai solo aperto la pagina e non hai scritto nulla né scaricato nulla, il rischio è basso ma non nullo (alcune pagine tentano download automatici o sfruttano vulnerabilità del browser). Chiudi la scheda, aggiorna browser e sistema, esegui una scansione con l’antivirus e non riaprire il link. Segnala il messaggio. Se compare una richiesta di installare un’estensione, un certificato o un’app, non accettare.",
+        "en": "If you only opened the page and typed or downloaded nothing, the risk is low but not zero (some pages attempt automatic downloads or exploit browser flaws). Close the tab, update browser and system, run an antivirus scan and do not reopen the link. Report the message. If a request to install an extension, certificate or app appears, do not accept."
+      },
+      {
+        "heading": {
+          "it": "3. Ho inserito la password o i dati della carta",
+          "en": "3. I entered my password or card details"
+        },
+        "it": "Considera le credenziali rubate. Dal sito ufficiale (digitato a mano o app) cambia la password, poi esci da tutti i dispositivi e attiva la verifica in due passaggi. Se usavi la stessa password altrove, cambiala anche lì: gli attaccanti provano subito le credenziali su altri servizi. Se hai inserito i dati della carta, chiama la banca per bloccarla e contestare eventuali addebiti. Controlla regole di inoltro nascoste nella posta e app collegate all’account.",
+        "en": "Treat the credentials as stolen. From the official site (typed by hand or app) change the password, then sign out of all devices and turn on two-step verification. If you reused the password elsewhere, change it there too: attackers immediately try credentials on other services. If you entered card details, call your bank to block the card and dispute any charges. Check for hidden forwarding rules in the mailbox and apps connected to the account.",
+        "example": {
+          "title": {
+            "it": "La checklist dei primi 15 minuti",
+            "en": "The first-15-minutes checklist"
+          },
+          "code": "Lista rapida (sintetico)\n[ ] 1. Cambia la password dal sito ufficiale\n[ ] 2. Esci da tutti i dispositivi / revoca sessioni\n[ ] 3. Attiva la verifica in due passaggi\n[ ] 4. Controlla regole di inoltro e app collegate\n[ ] 5. Cambia la stessa password sugli altri servizi\n[ ] 6. Blocca la carta se hai inserito i dati\n[ ] 7. Segnala (banca / IT / Polizia Postale)",
+          "note": {
+            "it": "L’ordine conta: prima chiudi l’accesso all’attaccante (1-3), poi cerca ciò che ha lasciato (4), poi limita la diffusione del danno (5-6) e infine segnala (7).",
+            "en": "Order matters: first close the attacker’s access (1-3), then look for what they left behind (4), then limit the spread of damage (5-6) and finally report (7)."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "4. Ho installato un’app o un file",
+          "en": "4. I installed an app or a file"
+        },
+        "it": "Disconnetti subito il dispositivo dalla rete (modalità aereo, cavo staccato). Non accedere a banca o posta da quel dispositivo finché non è ripulito. Disinstalla l’app, esegui una scansione e, se in dubbio, ripristina il dispositivo da una copia pulita: è l’unico modo certo. Da un altro dispositivo pulito cambia le password dei servizi importanti. Se è un computer aziendale, spegni la rete e consegna il computer all’IT senza spegnerlo del tutto, se richiesto, per non perdere prove.",
+        "en": "Disconnect the device from the network immediately (airplane mode, unplug the cable). Do not log in to bank or email from that device until it is cleaned. Uninstall the app, run a scan and, if in doubt, restore the device from a clean backup: it is the only sure way. From another clean device change the passwords of important services. On a company computer, cut the network and hand it to IT without fully powering it off if asked, so evidence is not lost."
+      },
+      {
+        "heading": {
+          "it": "5. Ho dato un codice, o pagato",
+          "en": "5. I shared a code, or paid"
+        },
+        "it": "Se hai comunicato un codice di verifica, recupera subito l’account (reinstalla l’app, richiedi un nuovo codice) e avvisa i contatti con un altro canale. Se hai fatto un bonifico, chiama la banca immediatamente: entro poche ore si può ancora tentare il richiamo dell’operazione. Poi sporgi denuncia alla Polizia Postale, portando messaggi, importi, IBAN del beneficiario e orari. Conserva tutto: schermate, numeri, ricevute. Anche se il denaro non torna, la denuncia aiuta a bloccare i conti usati nelle truffe.",
+        "en": "If you shared a verification code, recover the account right away (reinstall the app, request a new code) and warn contacts through another channel. If you made a transfer, call your bank immediately: within a few hours a recall can still be attempted. Then file a police report, bringing messages, amounts, the beneficiary’s IBAN and times. Keep everything: screenshots, numbers, receipts. Even if the money does not come back, the report helps block the accounts used in scams."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Se non ho inserito nulla non devo fare niente.",
+          "en": "If I entered nothing I need not do anything."
+        },
+        "reality": {
+          "it": "Almeno segnala il messaggio e aggiorna il sistema: altri potrebbero cadere nella stessa trappola.",
+          "en": "At least report the message and update the system: others could fall into the same trap."
+        }
+      },
+      {
+        "myth": {
+          "it": "Basta cambiare la password.",
+          "en": "Changing the password is enough."
+        },
+        "reality": {
+          "it": "Se l’attaccante ha una sessione aperta o una regola di inoltro, resta dentro: revoca sessioni e controlla le regole.",
+          "en": "If the attacker has an open session or a forwarding rule they stay in: revoke sessions and check rules."
+        }
+      },
+      {
+        "myth": {
+          "it": "È meglio aspettare di capire se è successo davvero qualcosa.",
+          "en": "It is better to wait and see if something really happened."
+        },
+        "reality": {
+          "it": "Aspettare riduce le possibilità di fermare un pagamento o un accesso.",
+          "en": "Waiting reduces the chances of stopping a payment or an access."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non provare vergogna: segnala subito.",
+        "Cambia la password dal sito ufficiale e revoca le sessioni.",
+        "Attiva la verifica in due passaggi.",
+        "Blocca la carta e chiama la banca se hai dato dati o pagato.",
+        "Disconnetti il dispositivo se hai installato qualcosa.",
+        "Conserva schermate e orari per la denuncia."
+      ],
+      "en": [
+        "No shame: report straight away.",
+        "Change the password from the official site and revoke sessions.",
+        "Turn on two-step verification.",
+        "Block the card and call the bank if you gave data or paid.",
+        "Disconnect the device if you installed something.",
+        "Keep screenshots and times for the report."
+      ]
+    },
+    "references": [
+      {
+        "label": "NCSC · What to do if you’ve already clicked",
+        "url": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions"
+      },
+      {
+        "label": "CISA · Recognize and report phishing",
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "Have I Been Pwned",
+        "url": "https://haveibeenpwned.com/"
+      }
+    ]
+  },
+  {
+    "slug": "social-media-and-marketplace-scams",
+    "level": "base",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Chi compra, vende o chatta online",
+      "en": "Anyone buying, selling or chatting online"
+    },
+    "sourceLabel": "NCSC · Phishing and scam messages",
+    "source": "https://www.ncsc.gov.uk/collection/phishing-scams",
+    "title": {
+      "it": "Social, messaggi privati e annunci: acquisti finti, profili clonati e premi che non esistono",
+      "en": "Social media, DMs and classifieds: fake purchases, cloned profiles and prizes that do not exist"
+    },
+    "goal": {
+      "it": "Riconoscere le truffe nei messaggi privati dei social e nei portali di annunci, e proteggere acquisti e vendite.",
+      "en": "Recognise scams in social media DMs and classified portals, and protect purchases and sales."
+    },
+    "keyTerms": [
+      {
+        "term": "Profilo clonato",
+        "def": {
+          "it": "Un profilo falso che copia nome e foto di una persona reale per scrivere ai suoi contatti.",
+          "en": "A fake profile copying a real person’s name and photo to write to their contacts."
+        }
+      },
+      {
+        "term": "Pagamento sicuro (falso)",
+        "def": {
+          "it": "Un link che imita il sistema di pagamento di un portale per rubare i dati della carta o convincerti a “sbloccare” un incasso.",
+          "en": "A link imitating a portal’s payment system to steal card data or to make you “unlock” a payout."
+        }
+      },
+      {
+        "term": "Concorso falso",
+        "def": {
+          "it": "Un “premio” che richiede dati, un pagamento di spedizione o l’inoltro del messaggio ad altri.",
+          "en": "A “prize” requiring data, a shipping payment or forwarding the message to others."
+        }
+      },
+      {
+        "term": "Fuori piattaforma",
+        "def": {
+          "it": "Il tentativo di spostare la trattativa su WhatsApp o email per togliere le protezioni del portale.",
+          "en": "The attempt to move the deal to WhatsApp or email to remove the portal’s protections."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Chi ti scrive, e dove?",
+          "en": "1. Who is writing, and where?"
+        },
+        "it": "Nei social e nei portali gli attaccanti usano profili credibili o account di amici rubati. Una richiesta strana da un amico (“guarda questo video”, “mi voti per un concorso?”) può nascondere un link per rubarti l’accesso. Controlla se ti ha scritto davvero: chiamalo. Per i profili sconosciuti diffida di inviti con foto perfette, di nuovi “fan” entusiasti e di chi propone subito di spostare la chat altrove.",
+        "en": "On social media and classified portals attackers use credible profiles or stolen friend accounts. A strange request from a friend (“watch this video”, “vote for me in a contest?”) can hide a link to steal your access. Check whether they really wrote: call them. For unknown profiles distrust invitations with perfect photos, enthusiastic new “fans” and anyone who quickly suggests moving the chat elsewhere."
+      },
+      {
+        "heading": {
+          "it": "2. Vendere online: il finto acquirente",
+          "en": "2. Selling online: the fake buyer"
+        },
+        "it": "Un acquirente scrive subito: «Lo prendo, pago con spedizione sicura, ti mando il link». Il link imita il portale e ti chiede i dati della carta per «ricevere» il pagamento. Il denaro, invece, esce. Regola: per ricevere un pagamento non serve inserire il numero completo della carta né il codice di sicurezza. Usa solo i sistemi interni del portale, aperti dal sito o dall’app ufficiale, mai da un link ricevuto in chat.",
+        "en": "A buyer writes straight away: “I will take it, I pay with safe shipping, I will send you the link”. The link imitates the portal and asks for your card details to “receive” the payment. In fact the money goes out. Rule: to receive a payment you never need to enter the full card number or security code. Use only the portal’s internal systems, opened from the official site or app, never from a link received in a chat.",
+        "example": {
+          "title": {
+            "it": "Il link per “ricevere” il pagamento (sintetico)",
+            "en": "The link to “receive” payment (synthetic)"
+          },
+          "code": "Chat annuncio (sintetica)\nAcquirente: Ciao, lo voglio! Pago con SPEDIZIONE SICURA.\nAcquirente: Ti mando il link per ricevere i soldi.\n            https://pagamento-sicuro-annunci.example/ricevi/9921\nAcquirente: Inserisci carta e CVV per \"attivare\" l'incasso.\n\nSegnali: link fuori portale + dati carta per RICEVERE soldi + fretta.",
+          "note": {
+            "it": "Per incassare servono solo l’IBAN o i sistemi interni del portale: mai dati completi della carta o il CVV.",
+            "en": "To receive money you only need an IBAN or the portal’s internal tools: never full card data or the CVV."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Comprare online: prezzi troppo bassi e venditori fantasma",
+          "en": "3. Buying online: too-low prices and ghost sellers"
+        },
+        "it": "Un telefono nuovo a metà prezzo, un affitto bellissimo a canone basso, un biglietto esaurito: sono esche. Il venditore ha fretta, preferisce bonifico o ricarica, e non vuole incontrarti. Controlla l’anzianità e le recensioni del profilo, paga con sistemi che offrono tutela, diffida di pagamenti anticipati per ritirare un bene e chiedi una prova semplice (foto con data scritta a mano).",
+        "en": "A brand-new phone at half price, a gorgeous rental at a low rate, a sold-out ticket: these are bait. The seller is in a hurry, prefers bank transfer or top-ups, and refuses to meet you. Check the profile’s age and reviews, pay with systems that offer protection, distrust advance payments to collect an item and ask for a simple proof (a photo with a handwritten date)."
+      },
+      {
+        "heading": {
+          "it": "4. Premi, sondaggi e “guarda chi ti ha visitato”",
+          "en": "4. Prizes, surveys and “see who visited you”"
+        },
+        "it": "Messaggi che promettono premi, buoni regalo o la possibilità di vedere chi visita il tuo profilo ti portano su pagine che chiedono accesso o dati. Non esistono “spioni” ufficiali del profilo e nessun concorso serio ti chiede di condividere il messaggio con dieci amici. Se hai già inserito le credenziali, cambia la password, esci da tutte le sessioni e controlla le app collegate.",
+        "en": "Messages promising prizes, gift cards or the chance to see who visits your profile lead to pages asking for access or data. There are no official profile “spies” and no serious contest asks you to share the message with ten friends. If you already entered credentials, change the password, sign out of all sessions and check connected apps."
+      },
+      {
+        "heading": {
+          "it": "5. Proteggere profilo e privacy",
+          "en": "5. Protect your profile and privacy"
+        },
+        "it": "Imposta l’account su privato, riduci le informazioni pubbliche (data di nascita, luogo di lavoro, nomi di familiari), attiva la verifica in due passaggi e controlla periodicamente accessi e app collegate. Più informazioni pubblichi, più credibili saranno i messaggi costruiti su di te. Se un profilo clona il tuo, segnalalo alla piattaforma e avvisa i contatti.",
+        "en": "Set the account to private, reduce public information (birth date, workplace, family names), turn on two-step verification and periodically check logins and connected apps. The more you publish, the more credible messages built on you become. If a profile clones yours, report it to the platform and warn your contacts."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Se la piattaforma è nota, l’acquirente è sicuro.",
+          "en": "If the platform is well known, the buyer is safe."
+        },
+        "reality": {
+          "it": "Il truffatore sposta la trattativa fuori dalla piattaforma, dove le tutele non valgono.",
+          "en": "The scammer moves the deal off-platform, where protections do not apply."
+        }
+      },
+      {
+        "myth": {
+          "it": "Un profilo con tanti follower è affidabile.",
+          "en": "A profile with many followers is trustworthy."
+        },
+        "reality": {
+          "it": "Follower e recensioni si possono comprare o clonare.",
+          "en": "Followers and reviews can be bought or cloned."
+        }
+      },
+      {
+        "myth": {
+          "it": "Il link “sicuro” del portale è sempre quello giusto.",
+          "en": "The portal’s “secure” link is always the right one."
+        },
+        "reality": {
+          "it": "Controlla il dominio: i link ricevuti in chat non vanno usati per pagare o incassare.",
+          "en": "Check the domain: links received in chat must not be used to pay or collect."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Resta sulla piattaforma: non spostare la trattativa su WhatsApp.",
+        "Per incassare non servono i dati completi della carta.",
+        "Un prezzo troppo basso è un segnale, non un’occasione.",
+        "Paga con metodi che offrono protezione.",
+        "Rendi privato il profilo e riduci i dati pubblici.",
+        "Se un amico scrive qualcosa di strano, chiamalo."
+      ],
+      "en": [
+        "Stay on the platform: do not move the deal to WhatsApp.",
+        "To collect money you do not need full card data.",
+        "A price that is too low is a signal, not an opportunity.",
+        "Pay with methods that offer protection.",
+        "Make the profile private and reduce public data.",
+        "If a friend writes something strange, call them."
+      ]
+    },
+    "references": [
+      {
+        "label": "NCSC · Phishing and scam messages",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
+      },
+      {
+        "label": "FTC · How to recognize and avoid phishing scams",
+        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "Garante Privacy · Data breach",
+        "url": "https://www.garanteprivacy.it/temi/databreach"
+      }
+    ]
+  },
+  {
+    "slug": "job-investment-and-romance-scams",
+    "level": "base",
+    "readingTime": {
+      "it": "9 min",
+      "en": "9 min"
+    },
+    "audience": {
+      "it": "Tutti · Offerte di lavoro, investimenti e relazioni online",
+      "en": "Everyone · Job offers, investments and online relationships"
+    },
+    "sourceLabel": "FTC · Consumer scams",
+    "source": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+    "title": {
+      "it": "Lavoro facile, investimenti miracolosi e finte relazioni: le truffe che costruiscono fiducia",
+      "en": "Easy jobs, miracle investments and fake relationships: scams that build trust"
+    },
+    "goal": {
+      "it": "Riconoscere le truffe lente, che usano settimane di conversazione prima di chiedere denaro, e sapere dove fermarsi.",
+      "en": "Recognise slow scams that use weeks of conversation before asking for money, and know where to stop."
+    },
+    "keyTerms": [
+      {
+        "term": "Truffa del compito",
+        "def": {
+          "it": "Ti pagano piccole somme per “compiti” semplici (like, recensioni) e poi ti chiedono di anticipare denaro per sbloccare i guadagni.",
+          "en": "They pay small sums for simple “tasks” (likes, reviews) and then ask you to advance money to unlock earnings."
+        }
+      },
+      {
+        "term": "Pig butchering",
+        "def": {
+          "it": "Truffa di investimento in cui il truffatore costruisce fiducia per settimane, mostra falsi profitti su una piattaforma finta e fa versare somme sempre più alte.",
+          "en": "An investment scam where the fraudster builds trust for weeks, shows fake profits on a fake platform and gets ever larger deposits."
+        }
+      },
+      {
+        "term": "Truffa romantica",
+        "def": {
+          "it": "Un finto profilo costruisce un legame affettivo a distanza e poi inventa un’emergenza che richiede denaro.",
+          "en": "A fake profile builds a long-distance emotional bond and then invents an emergency requiring money."
+        }
+      },
+      {
+        "term": "Anticipo di commissione",
+        "def": {
+          "it": "Ti chiedono di pagare prima (tasse, spese, assicurazione) per ricevere un guadagno, un premio o un prestito che non arriverà.",
+          "en": "You are asked to pay first (taxes, fees, insurance) to receive earnings, a prize or a loan that never arrives."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché funzionano: tempo, fiducia, piccoli passi",
+          "en": "1. Why they work: time, trust, small steps"
+        },
+        "it": "Queste truffe non sembrano truffe, perché non chiedono nulla all’inizio. Un contatto ti scrive con un pretesto gentile, sposta la conversazione su un’app privata, ti fa sentire speciale o ti mostra piccoli guadagni reali. Quando arriva la richiesta di denaro hai già investito tempo ed emozioni, e il rifiuto sembra uno spreco. Il segnale distintivo non è nel messaggio ma nell’andamento: un estraneo che costruisce intimità rapida, ti allontana da canali sorvegliati e introduce, prima o poi, denaro.",
+        "en": "These scams do not look like scams because they ask for nothing at first. A contact writes with a friendly pretext, moves the conversation to a private app, makes you feel special or shows small real earnings. By the time money is requested you have already invested time and emotion, and refusing feels like waste. The distinctive signal is not in a single message but in the pattern: a stranger building quick intimacy, pulling you off monitored channels and, sooner or later, introducing money."
+      },
+      {
+        "heading": {
+          "it": "2. Lavoro da casa e “compiti” pagati",
+          "en": "2. Work-from-home and paid “tasks”"
+        },
+        "it": "Un’offerta arriva per WhatsApp o SMS senza che tu abbia candidato: «150 € al giorno, 30 minuti, nessuna esperienza». I primi compiti vengono pagati davvero, poi ti propongono “pacchetti” da acquistare in criptovaluta per aumentare i guadagni. La regola è netta: un datore di lavoro non ti chiede mai di pagare per lavorare. Controlla l’azienda sul sito ufficiale, cerca il nome della persona che ti ha scritto, chiedi un contratto e verifica l’indirizzo aziendale. Diffida di colloqui solo via chat e di richieste di documenti d’identità prima di un contratto.",
+        "en": "An offer arrives on WhatsApp or SMS without you applying: “€150 a day, 30 minutes, no experience”. The first tasks are actually paid, then you are offered “packages” to buy in cryptocurrency to increase earnings. The rule is clear: an employer never asks you to pay to work. Check the company on its official site, search the name of the person who wrote, ask for a contract and verify the corporate address. Be wary of chat-only interviews and of requests for ID documents before a contract.",
+        "example": {
+          "title": {
+            "it": "Dal complimento al pagamento (sintetico)",
+            "en": "From compliment to payment (synthetic)"
+          },
+          "code": "Messaggio ricevuto (sintetico)\n\"Ciao! Siamo Talent-Plus. Cerchiamo collaboratori da casa: 150 EUR/giorno,\n 30 minuti, nessuna esperienza. Rispondi SI' per i dettagli.\"\n\nDopo 3 giorni\n\"Per sbloccare il livello PRO versa 300 USDT. Ti verranno restituiti con\n il bonus entro 24 ore.\"\n\nSegnali: contatto non richiesto + guadagno alto + pagamento anticipato.",
+          "note": {
+            "it": "Il primo messaggio è innocuo: il segnale arriva dopo, con la richiesta di versare denaro in criptovaluta per «sbloccare» guadagni.",
+            "en": "The first message is harmless: the signal arrives later, with the request to pay in cryptocurrency to “unlock” earnings."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Investimenti e piattaforme finte",
+          "en": "3. Investments and fake platforms"
+        },
+        "it": "Un contatto «che ha cambiato vita con il trading» ti introduce a una piattaforma con grafici convincenti. Il saldo cresce, ma è un numero su uno schermo che il truffatore controlla. Prelevare è sempre un problema: ti chiedono tasse, commissioni o altri versamenti. Prima di versare denaro verifica che l’intermediario sia autorizzato (in Italia, gli elenchi CONSOB e Banca d’Italia), diffida di rendimenti garantiti e di chi ti spinge a decidere in fretta o a non parlarne con la famiglia. Fai un piccolo test di prelievo prima di versare ancora: se è impossibile, ti fermi lì.",
+        "en": "A contact who “changed their life with trading” introduces you to a platform with convincing charts. The balance grows, but it is a number on a screen the scammer controls. Withdrawing is always a problem: they ask for taxes, fees or further deposits. Before sending money check that the intermediary is authorised (in Italy, the CONSOB and Bank of Italy registers), distrust guaranteed returns and anyone pressing you to decide fast or not to tell your family. Test a small withdrawal before depositing more: if it is impossible, stop there."
+      },
+      {
+        "heading": {
+          "it": "4. Relazioni online e richieste di aiuto",
+          "en": "4. Online relationships and requests for help"
+        },
+        "it": "Un profilo attraente e un po’ lontano (militare all’estero, medico in missione, imprenditore in viaggio) ti scrive con costanza. Non si può mai incontrare di persona né fare videochiamate, ma l’intimità cresce. Poi arriva l’emergenza: un biglietto, una cauzione, una spesa medica. Controlla le foto con una ricerca per immagini, chiedi una videochiamata, parla con una persona di fiducia. Un legame vero non nasce da una richiesta di denaro e non ti impone il silenzio.",
+        "en": "An attractive and somewhat distant profile (a soldier abroad, a doctor on mission, a travelling businessperson) writes to you steadily. You can never meet in person or video call, yet intimacy grows. Then comes the emergency: a ticket, bail, a medical bill. Check the photos with a reverse image search, ask for a video call, talk to someone you trust. A genuine bond does not begin with a money request and does not demand silence."
+      },
+      {
+        "heading": {
+          "it": "5. Come uscirne e dove segnalare",
+          "en": "5. How to get out and where to report"
+        },
+        "it": "Smetti di pagare, anche se hai già versato molto: i costi sommersi non si recuperano pagando ancora. Interrompi il contatto, conserva chat, indirizzi di portafogli e ricevute, e denuncia alla Polizia Postale. Se hai pagato con carta o bonifico avvisa subito la banca. Diffida di chi ti promette di recuperare i soldi dietro compenso: sono truffe di recupero. Parlane con qualcuno: il silenzio è l’alleato del truffatore.",
+        "en": "Stop paying, even if you have already paid a lot: sunk costs are not recovered by paying more. Cut contact, keep chats, wallet addresses and receipts, and file a police report. If you paid by card or bank transfer, warn your bank immediately. Distrust anyone who promises to recover your money for a fee: these are recovery scams. Talk to someone: silence is the scammer’s ally."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Le vittime sono ingenue.",
+          "en": "Victims are naive."
+        },
+        "reality": {
+          "it": "Ci cadono persone istruite e prudenti: le truffe sfruttano emozioni e abitudini, non ingenuità.",
+          "en": "Educated, careful people fall for them: scams exploit emotions and habits, not naivety."
+        }
+      },
+      {
+        "myth": {
+          "it": "Se mi hanno già pagato qualcosa, è reale.",
+          "en": "If they already paid me something, it is real."
+        },
+        "reality": {
+          "it": "I primi pagamenti sono un’esca per darti fiducia.",
+          "en": "The first payments are bait to make you trust them."
+        }
+      },
+      {
+        "myth": {
+          "it": "Chi mi scrive da tanto tempo non può essere un truffatore.",
+          "en": "Someone writing for a long time cannot be a scammer."
+        },
+        "reality": {
+          "it": "La durata è parte della tecnica: serve a creare intimità.",
+          "en": "Duration is part of the technique: it builds intimacy."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Un datore di lavoro non ti chiede di pagare per lavorare.",
+        "Rendimenti garantiti e alti = segnale di truffa.",
+        "Verifica l’intermediario negli elenchi ufficiali.",
+        "Chi non può mai fare una videochiamata non è chi dice di essere.",
+        "Parla con una persona di fiducia prima di inviare denaro.",
+        "Dopo il primo versamento, fermati: non ne seguirà uno restituito."
+      ],
+      "en": [
+        "An employer never asks you to pay to work.",
+        "Guaranteed, high returns = scam signal.",
+        "Check the intermediary in the official registers.",
+        "Someone who can never video call is not who they say they are.",
+        "Talk to someone you trust before sending money.",
+        "After the first deposit, stop: no further one will be returned."
+      ]
+    },
+    "references": [
+      {
+        "label": "FTC · How to recognize and avoid phishing scams",
+        "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+      },
+      {
+        "label": "CONSOB · Investor alerts",
+        "url": "https://www.consob.it/web/investor-education/"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "IC3 · Business email compromise",
+        "url": "https://www.ic3.gov/CrimeInfo/BEC"
+      }
+    ]
+  },
+  {
+    "slug": "protecting-family-and-colleagues",
+    "level": "base",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Genitori, figli, anziani, colleghi, piccoli team",
+      "en": "Parents, children, older relatives, colleagues, small teams"
+    },
+    "sourceLabel": "CISA · Secure Our World",
+    "source": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "title": {
+      "it": "Proteggere chi ti sta vicino: famiglia, anziani, figli e colleghi",
+      "en": "Protecting those close to you: family, older relatives, children and colleagues"
+    },
+    "goal": {
+      "it": "Parlare di phishing senza colpevolizzare, creare regole condivise e accorgersi presto di chi è in difficoltà.",
+      "en": "Talk about phishing without blaming, set shared rules and notice early who is in trouble."
+    },
+    "keyTerms": [
+      {
+        "term": "Parola in codice",
+        "def": {
+          "it": "Una parola concordata in famiglia o in squadra per confermare l’identità in una richiesta urgente.",
+          "en": "A word agreed within the family or team to confirm identity in an urgent request."
+        }
+      },
+      {
+        "term": "Cultura della segnalazione",
+        "def": {
+          "it": "Un ambiente in cui chi segnala un errore viene ringraziato e non punito.",
+          "en": "An environment where those who report a mistake are thanked, not punished."
+        }
+      },
+      {
+        "term": "Voce clonata",
+        "def": {
+          "it": "Un audio generato con IA a partire da pochi secondi di voce reale, usato per fingersi un familiare.",
+          "en": "AI-generated audio created from a few seconds of real voice, used to pose as a relative."
+        }
+      },
+      {
+        "term": "Regola dei due canali",
+        "def": {
+          "it": "Ogni richiesta di denaro o dati ricevuta su un canale si conferma su un altro canale già noto.",
+          "en": "Any money or data request received on one channel is confirmed on another, already known channel."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché serve parlarne prima",
+          "en": "1. Why talk about it beforehand"
+        },
+        "it": "Chi viene truffato si sente in colpa e spesso tace: ma ogni ora di ritardo riduce le possibilità di recupero. Parlare prima, con esempi concreti e senza giudizio, rende più facile chiedere aiuto dopo. Un breve scambio periodico («ti è arrivato qualcosa di strano?») vale più di una lezione lunga. Il tono deve essere quello di una scelta condivisa, non di un divieto.",
+        "en": "People who get scammed feel guilty and often stay silent: but each hour of delay reduces the chance of recovery. Talking beforehand, with concrete examples and without judgement, makes asking for help easier later. A short regular chat (“did anything odd arrive?”) is worth more than a long lesson. The tone should be a shared choice, not a prohibition."
+      },
+      {
+        "heading": {
+          "it": "2. Anziani e familiari meno esperti",
+          "en": "2. Older and less experienced relatives"
+        },
+        "it": "Le truffe più frequenti contro gli anziani sono la finta banca al telefono, il falso nipote in difficoltà e il falso tecnico. Aiutali con regole semplici e scritte: «la banca non ti chiede mai codici», «prima di dare soldi richiamo un familiare», «se qualcuno ha fretta, riattacco». Tieni a portata di mano i numeri utili (banca, familiari, 112). Imposta limiti sui bonifici online, attiva avvisi sui movimenti e proponi di fare insieme i controlli.",
+        "en": "The most common scams against older people are the fake bank on the phone, the fake grandchild in trouble and the fake technician. Help them with simple, written rules: “the bank never asks for codes”, “before giving money I call a relative”, “if someone is in a hurry, I hang up”. Keep useful numbers at hand (bank, relatives, emergency). Set limits on online transfers, turn on movement alerts and offer to do the checks together.",
+        "example": {
+          "title": {
+            "it": "Un promemoria per chi è meno esperto (sintetico)",
+            "en": "A reminder for the less experienced (synthetic)"
+          },
+          "code": "Cartoncino sul frigo (sintetico)\n1. La banca non chiede MAI codici, PIN o di spostare soldi.\n2. Se hanno fretta: riattacco e richiamo io.\n3. Prima di dare soldi chiamo [Marco / Anna].\n4. Parola in codice di famiglia: ______\nNumeri utili: banca ____  Marco ____  112",
+          "note": {
+            "it": "Un promemoria scritto, visibile e con numeri veri vale più di una spiegazione ripetuta: nel momento critico non serve ricordare, serve leggere.",
+            "en": "A written, visible reminder with real numbers is worth more than a repeated explanation: in the critical moment you do not need to remember, you need to read."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Bambini e ragazzi",
+          "en": "3. Children and teenagers"
+        },
+        "it": "I più giovani sono bersaglio di truffe su giochi, regali virtuali, falsi influencer e richieste di foto private. Non basta vietare: spiega che nessuno serio chiede password o foto, che i regali gratis richiedono sempre dati, e che possono sempre dirti «mi è successa una cosa strana» senza essere puniti. Imposta privacy e controlli parentali in modo trasparente e rivedili man mano che crescono.",
+        "en": "Younger people are targets for scams about games, virtual gifts, fake influencers and requests for private photos. Banning is not enough: explain that no one serious asks for passwords or photos, that free gifts always ask for data, and that they can always tell you “something odd happened” without being punished. Set privacy and parental controls transparently and review them as they grow."
+      },
+      {
+        "heading": {
+          "it": "4. Colleghi e piccole squadre",
+          "en": "4. Colleagues and small teams"
+        },
+        "it": "In una piccola azienda un solo clic può bloccare l’attività. Concordate poche regole: chi decide i pagamenti, come si verifica una nuova coordinata bancaria (sempre per telefono a un numero noto), dove si segnala un messaggio sospetto. Fate una breve simulazione ogni tanto con esempi sintetici, ringraziate chi segnala e non pubblicate nomi di chi sbaglia. Un canale di segnalazione semplice funziona meglio di un lungo regolamento.",
+        "en": "In a small company a single click can stop operations. Agree a few rules: who approves payments, how a new bank detail is verified (always by phone to a known number), where a suspicious message is reported. Run a short simulation now and then with synthetic examples, thank those who report and do not publish the names of those who slip. A simple reporting channel works better than a long policy."
+      },
+      {
+        "heading": {
+          "it": "5. Voci clonate e video falsi",
+          "en": "5. Cloned voices and fake videos"
+        },
+        "it": "Una telefonata che imita la voce di un familiare o di un capo può essere creata con strumenti di IA. Non fidarti solo del timbro: chiedi una parola in codice, riaggancia e richiama il numero noto, oppure usa un secondo canale. Per le richieste di denaro applica sempre la regola dei due canali. Spiegare questa possibilità in famiglia o in squadra non spaventa: toglie al truffatore l’effetto sorpresa.",
+        "en": "A phone call imitating a relative’s or boss’s voice can be produced with AI tools. Do not trust the timbre alone: ask for the code word, hang up and call back a known number, or use a second channel. For money requests always apply the two-channel rule. Explaining this possibility within the family or team does not frighten: it removes the scammer’s surprise."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Gli anziani sono gli unici a rischio.",
+          "en": "Only older people are at risk."
+        },
+        "reality": {
+          "it": "I più giovani e le persone molto impegnate cadono spesso in truffe su pagamenti e account.",
+          "en": "Younger and very busy people often fall for payment and account scams."
+        }
+      },
+      {
+        "myth": {
+          "it": "Basta un corso una volta all’anno.",
+          "en": "One course a year is enough."
+        },
+        "reality": {
+          "it": "Brevi promemoria frequenti funzionano meglio delle lezioni lunghe e rare.",
+          "en": "Short, frequent reminders work better than long, rare lessons."
+        }
+      },
+      {
+        "myth": {
+          "it": "Punire chi sbaglia fa imparare.",
+          "en": "Punishing mistakes teaches."
+        },
+        "reality": {
+          "it": "Se segnalare è rischioso, la gente tace e il danno cresce.",
+          "en": "If reporting is risky, people stay silent and damage grows."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Concorda una parola in codice con i familiari.",
+        "Scrivi un promemoria con le regole e i numeri utili.",
+        "Applica la regola dei due canali per denaro e dati.",
+        "Ringrazia chi segnala, non punire.",
+        "Imposta limiti e avvisi sui conti dei familiari più fragili.",
+        "Parla con i ragazzi di ciò che vedono online, senza giudicare."
+      ],
+      "en": [
+        "Agree a code word with family.",
+        "Write a reminder with rules and useful numbers.",
+        "Apply the two-channel rule for money and data.",
+        "Thank those who report; do not punish.",
+        "Set limits and alerts on the accounts of more vulnerable relatives.",
+        "Talk with teenagers about what they see online, without judging."
+      ]
+    },
+    "references": [
+      {
+        "label": "CISA · Recognize and report phishing",
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      },
+      {
+        "label": "NCSC · Phishing and scam messages",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di P.S. online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "ENISA · Threat landscape",
+        "url": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"
+      }
+    ]
+  },
+  {
     "slug": "headers",
     "level": "base",
     "readingTime": {
@@ -2099,285 +3604,6 @@
     ]
   },
   {
-    "slug": "what-is-phishing",
-    "level": "base",
-    "readingTime": {
-      "it": "7 min",
-      "en": "7 min"
-    },
-    "audience": {
-      "it": "Fondamenta · Che cos’è il phishing e come si presenta",
-      "en": "Foundations · What phishing is and how it presents"
-    },
-    "sourceLabel": "MITRE ATT&CK · T1566 Phishing",
-    "source": "https://attack.mitre.org/techniques/T1566/",
-    "title": {
-      "it": "Che cos’è il phishing: esca, gancio e azione",
-      "en": "What phishing is: bait, hook and action"
-    },
-    "goal": {
-      "it": "Capire come è fatto ogni attacco di phishing e distinguere le varianti principali, per sapere che cosa osservare e quando fermarsi.",
-      "en": "Understand how every phishing attack is built and tell the main variants apart, so you know what to observe and when to stop."
-    },
-    "keyTerms": [
-      {
-        "term": "Spear phishing",
-        "def": {
-          "it": "Phishing mirato a una persona o a un piccolo gruppo, costruito con informazioni reali (ruolo, colleghi, progetti). È più credibile e più raro del phishing di massa.",
-          "en": "Phishing aimed at one person or a small group, built with real information (role, colleagues, projects). It is more believable and rarer than mass phishing."
-        }
-      },
-      {
-        "term": "Whaling",
-        "def": {
-          "it": "Spear phishing rivolto ai dirigenti o a chi autorizza pagamenti. Il danno possibile è più alto, quindi l’attaccante investe più tempo.",
-          "en": "Spear phishing aimed at executives or people who authorise payments. The possible damage is higher, so the attacker invests more time."
-        }
-      },
-      {
-        "term": "Clone phishing",
-        "def": {
-          "it": "L’attaccante copia un messaggio vero già ricevuto, sostituisce un link o un allegato e lo rinvia da un indirizzo simile, dicendo “rinvio la versione corretta”.",
-          "en": "The attacker copies a genuine message you already received, swaps a link or attachment and resends it from a similar address saying “here is the corrected version”."
-        }
-      },
-      {
-        "term": "Pharming",
-        "def": {
-          "it": "Reindirizzamento verso un sito falso anche digitando l’indirizzo giusto, per esempio alterando il DNS o il file hosts. Si difende con HTTPS corretto e DNS affidabili.",
-          "en": "Redirection to a fake site even when typing the right address, for example by tampering with DNS or the hosts file. Correct HTTPS and trustworthy DNS defend against it."
-        }
-      }
-    ],
-    "sections": [
-      {
-        "heading": {
-          "it": "1. Ogni attacco ha tre parti: esca, gancio, azione",
-          "en": "1. Every attack has three parts: bait, hook and action"
-        },
-        "it": "L’esca è il motivo per cui apri il messaggio: una consegna, una fattura, un avviso di sicurezza, un capo che chiede un favore. Il gancio è la leva psicologica che ti fa agire in fretta: autorità, urgenza, paura, curiosità, convenienza. L’azione è ciò che l’attaccante vuole da te: inserire una password, pagare, aprire un file, rispondere con informazioni o telefonare. Riconoscere le tre parti ti aiuta più di cercare “errori di scrittura”, perché oggi i testi sono spesso impeccabili. Chiediti sempre: che cosa mi viene chiesto di fare, e posso farlo partendo da un canale che conosco già?",
-        "en": "The bait is the reason you open the message: a delivery, an invoice, a security alert, a boss asking a favour. The hook is the psychological lever that makes you act fast: authority, urgency, fear, curiosity, convenience. The action is what the attacker wants from you: enter a password, pay, open a file, reply with information or phone. Recognising the three parts helps you more than hunting for “spelling mistakes”, because texts are often flawless today. Always ask: what am I being asked to do, and can I do it starting from a channel I already know?",
-        "example": {
-          "title": {
-            "it": "Esca, gancio e azione in due esempi sintetici",
-            "en": "Bait, hook and action in two synthetic examples"
-          },
-          "code": "ESCA      \"Il tuo pacco è fermo in dogana\"\nGANCIO    paura di perdere il pacco + scadenza \"entro 24 ore\"\nAZIONE    pagare 2,90 EUR tramite un link → i dati della carta vanno all'attaccante\n\nESCA      \"Il Direttore ti scrive: serve un favore riservato\"\nGANCIO    autorità + segretezza\nAZIONE    acquistare buoni regalo e inviarne i codici",
-          "note": {
-            "it": "Cambia il tema, la struttura resta identica. Dove cade l’azione, lì va inserita la verifica: prima di pagare, prima di inserire la password, prima di aprire il file.",
-            "en": "The theme changes, the structure stays the same. Wherever the action falls, that is where the check belongs: before paying, before entering the password, before opening the file."
-          }
-        }
-      },
-      {
-        "heading": {
-          "it": "2. Le varianti principali e dove si presentano",
-          "en": "2. The main variants and where they appear"
-        },
-        "it": "Il phishing non è solo email. Lo smishing usa gli SMS, il vishing la telefonata, il quishing un codice QR, e altre truffe passano da messaggistica e social. Il phishing di massa invia lo stesso messaggio a molti; lo spear phishing e la whaling sono costruiti su una persona o su un ruolo; il clone phishing riusa un messaggio autentico; la Business Email Compromise (BEC) punta a un pagamento e spesso non contiene né link né allegati. Cambia il canale ma non cambia la regola: l’azione richiesta va verificata partendo da un percorso che hai scelto tu.",
-        "en": "Phishing is not only email. Smishing uses SMS, vishing the phone call, quishing a QR code, and other scams travel through messaging apps and social media. Mass phishing sends the same message to many; spear phishing and whaling are built around a person or role; clone phishing reuses a genuine message; Business Email Compromise (BEC) aims at a payment and often contains neither link nor attachment. The channel changes but the rule does not: the requested action must be verified through a path you chose yourself.",
-        "pro": {
-          "it": "Nota tecnica (Threat Intelligence): MITRE ATT&CK cataloga il phishing via email come T1566 (.001 allegato, .002 link, .003 tramite servizio, .004 voce) e il phishing per raccogliere informazioni come T1598. Usare lo stesso vocabolario rende i tuoi rapporti confrontabili con quelli di altri team.",
-          "en": "Technical note (Threat Intelligence): MITRE ATT&CK catalogues email phishing as T1566 (.001 attachment, .002 link, .003 via service, .004 voice) and phishing for information as T1598. Using the same vocabulary makes your reports comparable with other teams’."
-        }
-      },
-      {
-        "heading": {
-          "it": "3. Che cosa fa davvero la differenza",
-          "en": "3. What really makes the difference"
-        },
-        "it": "Nessun indizio da solo decide. Un messaggio ben scritto può essere falso e un messaggio sgrammaticato può essere vero. Funzionano invece tre abitudini: partire da un canale che conosci (segnalibro, app ufficiale, numero già in tuo possesso), non avere fretta quando qualcuno te la mette, e segnalare anche quando non sei sicuro. Segnalare un messaggio dubbio non è un’accusa: è un dato che permette a chi gestisce la sicurezza di fermare lo stesso messaggio nelle caselle degli altri.",
-        "en": "No single clue decides. A well-written message can be fake and a clumsy one can be genuine. Three habits work instead: start from a channel you know (bookmark, official app, a number you already hold), do not hurry when someone is pushing you, and report even when you are unsure. Reporting a doubtful message is not an accusation: it is data that lets whoever handles security stop the same message in other people’s mailboxes."
-      }
-    ],
-    "myths": [
-      {
-        "myth": {
-          "it": "“Il phishing arriva solo via email.”",
-          "en": "“Phishing arrives only by email.”"
-        },
-        "reality": {
-          "it": "Arriva anche per SMS, telefonata, app di messaggistica, social e codici QR. Il metodo (esca, gancio, azione) è lo stesso.",
-          "en": "It also arrives by SMS, phone call, messaging apps, social media and QR codes. The method (bait, hook, action) is the same."
-        }
-      },
-      {
-        "myth": {
-          "it": "“Se non clicco nessun link sono al sicuro.”",
-          "en": "“If I click no link I am safe.”"
-        },
-        "reality": {
-          "it": "Si può essere truffati anche rispondendo, aprendo un allegato, telefonando a un numero indicato o comunicando un codice. Il clic è solo una delle azioni possibili.",
-          "en": "You can also be scammed by replying, opening an attachment, phoning a number given or reading out a code. A click is only one of the possible actions."
-        }
-      }
-    ],
-    "checklist": {
-      "it": [
-        "Identifica esca, gancio e azione di ogni messaggio che ti mette fretta.",
-        "Parti sempre da un canale che conosci già per verificare una richiesta.",
-        "Segnala i messaggi dubbi anche se non hai cliccato nulla.",
-        "Ricorda che una richiesta di segretezza è un segnale d’allarme, non una prova di riservatezza."
-      ],
-      "en": [
-        "Identify the bait, hook and action of any message that rushes you.",
-        "Always start from a channel you already know to verify a request.",
-        "Report doubtful messages even if you clicked nothing.",
-        "Remember that a request for secrecy is a warning sign, not proof of confidentiality."
-      ]
-    },
-    "references": [
-      {
-        "label": "MITRE ATT&CK · T1566 Phishing",
-        "url": "https://attack.mitre.org/techniques/T1566/"
-      },
-      {
-        "label": "MITRE ATT&CK · T1598 Phishing for Information",
-        "url": "https://attack.mitre.org/techniques/T1598/"
-      },
-      {
-        "label": "NIST CSRC Glossary · Phishing",
-        "url": "https://csrc.nist.gov/glossary/term/phishing"
-      }
-    ]
-  },
-  {
-    "slug": "sms-voice-and-messaging-scams",
-    "level": "base",
-    "readingTime": {
-      "it": "8 min",
-      "en": "8 min"
-    },
-    "audience": {
-      "it": "Fondamenta · SMS, telefonate e app di messaggistica",
-      "en": "Foundations · SMS, phone calls and messaging apps"
-    },
-    "sourceLabel": "MITRE ATT&CK · T1566.004 Spearphishing Voice",
-    "source": "https://attack.mitre.org/techniques/T1566/004/",
-    "title": {
-      "it": "SMS, telefonate e messaggi: truffe senza intestazioni da leggere",
-      "en": "SMS, calls and messages: scams with no headers to read"
-    },
-    "goal": {
-      "it": "Riconoscere smishing, vishing e truffe via messaggistica, dove mancano le prove tecniche dell’email e conta ancora di più il canale di verifica.",
-      "en": "Recognise smishing, vishing and messaging-app scams, where the technical evidence of email is missing and the verification channel matters even more."
-    },
-    "keyTerms": [
-      {
-        "term": "Smishing",
-        "def": {
-          "it": "Phishing via SMS. Il messaggio contiene un link o un numero da richiamare, spesso con scadenze (“entro 24 ore”).",
-          "en": "Phishing via SMS. The message holds a link or a number to call back, often with deadlines (“within 24 hours”)."
-        }
-      },
-      {
-        "term": "Vishing",
-        "def": {
-          "it": "Phishing via telefonata. L’interlocutore finge di essere la banca, un corriere o un tecnico e cerca di ottenere codici o un’azione immediata.",
-          "en": "Phishing by phone call. The caller pretends to be the bank, a courier or a technician and tries to obtain codes or immediate action."
-        }
-      },
-      {
-        "term": "Falsificazione dell’identificativo del mittente",
-        "def": {
-          "it": "Un SMS può mostrare un nome alfanumerico (per esempio il nome di una banca) scelto dal mittente e comparire nella stessa conversazione dei messaggi veri. Anche il numero di chi chiama può essere falsificato.",
-          "en": "An SMS can show an alphanumeric name (for example a bank’s name) chosen by the sender and appear in the same conversation as genuine messages. A caller’s number can also be spoofed."
-        }
-      }
-    ],
-    "sections": [
-      {
-        "heading": {
-          "it": "1. Perché SMS e telefono sono più difficili da giudicare",
-          "en": "1. Why SMS and phone are harder to judge"
-        },
-        "it": "Nell’email puoi leggere intestazioni e controlli di autenticazione. In un SMS o in una chiamata non esiste nulla di equivalente: il nome del mittente è scelto da chi invia, e un messaggio falso può comparire dentro la conversazione di quelli veri. Ne segue che il mittente visualizzato non prova nulla e che l’unico controllo affidabile è fuori dal messaggio: l’app ufficiale, il sito digitato a mano o un numero preso dalla carta o dal sito ufficiale. Diffida soprattutto di scadenze strette, di richieste di “verificare” un pagamento e di link accorciati.",
-        "en": "In email you can read headers and authentication checks. An SMS or a call has no equivalent: the sender’s name is chosen by whoever sends it, and a fake message can appear inside the conversation of genuine ones. It follows that the displayed sender proves nothing and that the only reliable check lies outside the message: the official app, a site typed by hand or a number taken from the card or the official website. Be especially wary of tight deadlines, requests to “verify” a payment and shortened links.",
-        "example": {
-          "title": {
-            "it": "SMS sintetico e dove verificarlo",
-            "en": "Synthetic SMS and where to verify it"
-          },
-          "code": "SMS (sintetico):\nMittente visualizzato : \"BancaRiva\"   (nome scelto dal mittente, nessuna prova)\nTesto                 : \"Rilevato accesso anomalo. Conferma entro 2 ore: https://banca-riva-verifica[.]example\"\n\nChe cosa controlli          Dove lo controlli\nEsiste un accesso anomalo?  App ufficiale o sito digitato a mano\nChi mi sta scrivendo?       Numero sul retro della carta o sul sito ufficiale",
-          "note": {
-            "it": "Il link porta a un dominio che non è quello della banca e la scadenza serve a impedirti di verificare. Non c’è nessuna intestazione da esaminare: conta il percorso di verifica.",
-            "en": "The link leads to a domain that is not the bank’s and the deadline exists to stop you verifying. There is no header to examine: the verification path is what counts."
-          }
-        }
-      },
-      {
-        "heading": {
-          "it": "2. La telefonata del “consulente sicurezza” della banca",
-          "en": "2. The call from the bank’s “security adviser”"
-        },
-        "it": "Lo schema più frequente è questo: qualcuno ti telefona dicendo di essere dell’antifrode, ti informa di un’operazione sospetta e ti guida a “mettere in sicurezza” il conto, per esempio spostando il denaro su un altro IBAN, comunicando un codice ricevuto per SMS o installando un’app di controllo remoto. Una banca non ti chiede di spostare soldi per proteggerli e non ti chiede mai il codice di una conferma di pagamento. Chiudi la telefonata, attendi un po’ e richiama tu, usando il numero sul retro della carta: la linea può restare aperta se a chiamare era un truffatore, perciò usa un altro telefono o verifica il tono di chiamata prima di comporre.",
-        "en": "The most common script is this: someone phones claiming to be from anti-fraud, tells you about a suspicious transaction and guides you to “secure” your account, for example by moving the money to another IBAN, reading out a code received by SMS or installing a remote-control app. A bank never asks you to move money to protect it and never asks for the code of a payment confirmation. Hang up, wait a moment and call back yourself on the number on the back of your card: the line can stay open if a fraudster called, so use another phone or check for a dial tone before dialling.",
-        "pro": {
-          "it": "Nota tecnica (Fraud): è il pretesto classico del “conto sicuro”. Il segnale decisivo non è l’audio ma la richiesta: ogni istruzione che sposta denaro o cede un codice di conferma è, da sola, motivo per interrompere.",
-          "en": "Technical note (Fraud): this is the classic “safe account” pretext. The decisive signal is not the audio but the request: any instruction that moves money or hands over a confirmation code is, on its own, reason to stop."
-        }
-      },
-      {
-        "heading": {
-          "it": "3. Messaggistica: “Ciao mamma” e il codice a sei cifre",
-          "en": "3. Messaging apps: “Hi mum” and the six-digit code"
-        },
-        "it": "Su WhatsApp, Telegram e simili le truffe più comuni sono due. Nella prima un numero sconosciuto scrive “Ciao mamma, ho cambiato telefono” e poi chiede un bonifico urgente. Nella seconda un contatto reale, già compromesso, ti chiede il codice a sei cifre che hai ricevuto “per sbaglio”: quel codice serve a registrare il tuo account su un altro telefono. Non comunicare mai codici di verifica. Per la prima truffa, telefona al numero che conosci; per la seconda, attiva la verifica in due passaggi dell’app e avvisa il contatto per un altro canale.",
-        "en": "On WhatsApp, Telegram and the like, two scams are the most common. In the first, an unknown number writes “Hi mum, I changed phone” and then asks for an urgent transfer. In the second, a real contact, already compromised, asks you for the six-digit code you received “by mistake”: that code registers your account on another phone. Never share verification codes. For the first scam, call the number you know; for the second, enable the app’s two-step verification and warn the contact through another channel."
-      }
-    ],
-    "myths": [
-      {
-        "myth": {
-          "it": "“Se il nome del mittente è quello della mia banca, il messaggio è vero.”",
-          "en": "“If the sender name is my bank’s, the message is genuine.”"
-        },
-        "reality": {
-          "it": "Il nome visualizzato in un SMS è scelto da chi lo invia e può comparire nella stessa conversazione dei messaggi veri. Non è una prova.",
-          "en": "The name displayed in an SMS is chosen by whoever sends it and can appear in the same conversation as genuine messages. It is not proof."
-        }
-      },
-      {
-        "myth": {
-          "it": "“Chi mi telefona conosce i miei dati, quindi è davvero la banca.”",
-          "en": "“Whoever phones knows my details, so it really is the bank.”"
-        },
-        "reality": {
-          "it": "Nome, indirizzo e persino ultime operazioni possono provenire da fughe di dati o da altre truffe. Conoscere un dato non dimostra chi sei: ciò che conta è chi chiede, non quanto sa.",
-          "en": "Name, address and even recent transactions can come from data leaks or other scams. Knowing a detail does not prove who is calling: what counts is what is asked, not how much the caller knows."
-        }
-      }
-    ],
-    "checklist": {
-      "it": [
-        "Non comunicare mai a nessuno codici ricevuti per SMS o app, nemmeno “all’operatore”.",
-        "Non spostare denaro per “metterlo al sicuro”: nessuna banca lo chiede.",
-        "Richiama sempre tu, con un numero preso dalla carta o dal sito ufficiale.",
-        "Attiva la verifica in due passaggi sulle app di messaggistica."
-      ],
-      "en": [
-        "Never read out codes received by SMS or app to anyone, not even “to the operator”.",
-        "Do not move money to “keep it safe”: no bank asks for that.",
-        "Always call back yourself, using a number from the card or the official website.",
-        "Enable two-step verification on messaging apps."
-      ]
-    },
-    "references": [
-      {
-        "label": "MITRE ATT&CK · T1566.004 Spearphishing Voice",
-        "url": "https://attack.mitre.org/techniques/T1566/004/"
-      },
-      {
-        "label": "Polizia Postale · Commissariato di P.S. online",
-        "url": "https://www.commissariatodips.it/"
-      },
-      {
-        "label": "CSIRT Italia",
-        "url": "https://www.csirt.gov.it/"
-      }
-    ]
-  },
-  {
     "slug": "html-email-tracking-and-hidden-content",
     "level": "intermediate",
     "readingTime": {
@@ -3118,6 +4344,179 @@
       {
         "label": "Have I Been Pwned",
         "url": "https://haveibeenpwned.com/"
+      }
+    ]
+  },
+  {
+    "slug": "sim-swap-and-account-takeover",
+    "level": "intermediate",
+    "readingTime": {
+      "it": "9 min",
+      "en": "9 min"
+    },
+    "audience": {
+      "it": "Chi usa app bancarie, email e profili social",
+      "en": "Anyone using banking apps, email and social profiles"
+    },
+    "sourceLabel": "NIST SP 800-63B",
+    "source": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+    "title": {
+      "it": "SIM swap e furto di account: come ti tolgono il numero, il codice e l’accesso",
+      "en": "SIM swap and account takeover: how your number, code and access are taken"
+    },
+    "goal": {
+      "it": "Capire come un attaccante prende il controllo di un account (password, codice via SMS, sessione, SIM) e come rendere questi passaggi inutili.",
+      "en": "Understand how an attacker takes over an account (password, SMS code, session, SIM) and how to make these steps useless."
+    },
+    "keyTerms": [
+      {
+        "term": "SIM swap",
+        "def": {
+          "it": "L’attaccante convince l’operatore a trasferire il tuo numero su una SIM che controlla, e riceve così SMS e chiamate al posto tuo.",
+          "en": "The attacker persuades the operator to move your number to a SIM they control, and receives your SMS and calls."
+        }
+      },
+      {
+        "term": "Passkey",
+        "def": {
+          "it": "Credenziale legata al dispositivo e al sito, basata su chiavi crittografiche: non si può “consegnare” a una pagina falsa.",
+          "en": "A device- and site-bound credential built on cryptographic keys: it cannot be “handed” to a fake page."
+        }
+      },
+      {
+        "term": "Cookie di sessione",
+        "def": {
+          "it": "Il “gettone” che il sito ti dà dopo l’accesso. Rubarlo equivale ad avere l’account aperto, anche senza password.",
+          "en": "The “token” the site gives you after login. Stealing it is like having the account open, even without the password."
+        }
+      },
+      {
+        "term": "Recupero account",
+        "def": {
+          "it": "Il percorso “password dimenticata”: se l’email o il numero di recupero sono compromessi, lo sono anche tutti gli account collegati.",
+          "en": "The “forgot password” path: if the recovery email or number is compromised, so are all linked accounts."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. La catena: un solo anello debole",
+          "en": "1. The chain: one weak link"
+        },
+        "it": "Il furto di un account raramente è un unico colpo. È una catena: il truffatore ottiene la password (phishing, data breach, riuso), poi il codice (SMS, richiesta diretta, SIM swap), poi cambia email e numero di recupero per tenerti fuori. Ogni anello può essere rinforzato: password uniche, un secondo fattore che non passa dall’SMS, recupero protetto, avvisi di accesso. Non serve essere esperti: serve togliere gli anelli più deboli, a partire dalla posta elettronica, che è la chiave di tutti gli altri account.",
+        "en": "Taking over an account is rarely a single blow. It is a chain: the scammer gets the password (phishing, data breach, reuse), then the code (SMS, a direct request, SIM swap), then changes the recovery email and number to keep you out. Each link can be strengthened: unique passwords, a second factor that does not go through SMS, protected recovery, login alerts. You do not have to be an expert: just remove the weakest links, starting with email, which is the key to all other accounts."
+      },
+      {
+        "heading": {
+          "it": "2. SIM swap: segnali e difese",
+          "en": "2. SIM swap: signs and defences"
+        },
+        "it": "Il segnale classico è improvviso: il telefono perde il segnale senza motivo, seguito da avvisi di accesso o operazioni che non hai fatto. L’attaccante spesso ha raccolto i tuoi dati con phishing o da violazioni. Difese: imposta un PIN o una parola d’ordine presso l’operatore, evita l’SMS come unico secondo fattore dove possibile, scegli app di autenticazione o chiavi di sicurezza, e se perdi il segnale senza ragione chiama subito l’operatore da un altro telefono.",
+        "en": "The classic sign is sudden: the phone loses signal for no reason, followed by login alerts or operations you did not make. The attacker has often collected your data through phishing or breaches. Defences: set a PIN or passphrase with your operator, avoid SMS as your only second factor where possible, choose authenticator apps or security keys, and if you lose signal with no reason call the operator immediately from another phone.",
+        "example": {
+          "title": {
+            "it": "Quando il telefono “perde il segnale” (sintetico)",
+            "en": "When the phone “loses signal” (synthetic)"
+          },
+          "code": "Sequenza tipica (sintetica)\n09:14  Telefono senza rete\n09:20  Email: \"Nuovo accesso al tuo conto da un dispositivo sconosciuto\"\n09:21  Email: \"Password reimpostata\"\n09:23  SMS (che non ricevi): codici di conferma\n\nAzione: da un altro telefono, chiama l'operatore e blocca la SIM; poi la banca.",
+          "note": {
+            "it": "La sequenza mostra perché il segnale assente è un allarme: dietro c’è spesso una SIM duplicata che riceve i codici al posto tuo.",
+            "en": "The sequence shows why a missing signal is an alarm: behind it there is often a duplicated SIM receiving the codes in your place."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Adversary-in-the-middle: la pagina che inoltra tutto",
+          "en": "3. Adversary-in-the-middle: the page that relays everything"
+        },
+        "it": "Esistono pagine false che fanno da “ponte”: mostrano il vero sito, ti fanno inserire password e codice, e li inoltrano all’istante. L’attaccante ottiene anche la sessione, quindi il secondo fattore non basta. Le difese efficaci sono due: controllare sempre il dominio prima di inserire dati, e usare passkey o chiavi di sicurezza, che si legano al sito autentico e non funzionano su un dominio simile.",
+        "en": "Fake pages exist that act as a “bridge”: they show the real site, make you enter password and code, and relay both instantly. The attacker gets the session too, so the second factor is not enough. Two defences work: always check the domain before entering data, and use passkeys or security keys, which bind to the genuine site and do not work on a lookalike domain."
+      },
+      {
+        "heading": {
+          "it": "4. Proteggi il recupero e la posta",
+          "en": "4. Protect recovery and email"
+        },
+        "it": "Se un attaccante prende la tua email, usa «Password dimenticata» su tutti gli altri servizi. Per questo la posta merita la protezione massima: password lunga e unica, secondo fattore forte, controllo periodico di regole di inoltro e dispositivi collegati. Controlla anche i contatti e numeri di recupero: spesso sono vecchi o non più tuoi. Un gestore di password aiuta a usare credenziali diverse ovunque.",
+        "en": "If an attacker gets your email, they use “Forgot password” on every other service. For this reason email deserves maximum protection: a long unique password, a strong second factor, periodic checks of forwarding rules and connected devices. Check your recovery contacts and numbers too: they are often old or no longer yours. A password manager helps to use different credentials everywhere."
+      },
+      {
+        "heading": {
+          "it": "5. Se è già successo",
+          "en": "5. If it has already happened"
+        },
+        "it": "Cambia le password da un dispositivo pulito, revoca tutte le sessioni e i dispositivi collegati, recupera la posta, poi i servizi finanziari. Avvisa la banca, blocca la SIM con l’operatore, e verifica operazioni e iscrizioni create dall’attaccante. Segnala alla Polizia Postale. Controlla le email già inviate dal tuo account: potresti dover avvisare chi le ha ricevute.",
+        "en": "Change passwords from a clean device, revoke all sessions and connected devices, recover email, then financial services. Warn your bank, block the SIM with the operator, and check operations and registrations created by the attacker. Report to the police. Check emails already sent from your account: you may need to warn the recipients."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Il codice via SMS mi rende inattaccabile.",
+          "en": "The SMS code makes me unbreakable."
+        },
+        "reality": {
+          "it": "Può essere intercettato con SIM swap o girato a un truffatore; è meglio di niente, non il massimo.",
+          "en": "It can be intercepted with a SIM swap or handed to a scammer; it is better than nothing, not the best."
+        }
+      },
+      {
+        "myth": {
+          "it": "Se ho la verifica in due passaggi non serve controllare il sito.",
+          "en": "With two-step verification I need not check the site."
+        },
+        "reality": {
+          "it": "Le pagine “ponte” aggirano il secondo fattore; il controllo del dominio resta essenziale.",
+          "en": "Relay pages bypass the second factor; checking the domain remains essential."
+        }
+      },
+      {
+        "myth": {
+          "it": "La mia email non ha dati interessanti.",
+          "en": "My email holds nothing interesting."
+        },
+        "reality": {
+          "it": "Contiene la chiave per recuperare tutti gli altri account.",
+          "en": "It holds the key to recover all your other accounts."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Usa passkey o app di autenticazione al posto dell’SMS dove puoi.",
+        "Imposta un PIN presso l’operatore telefonico.",
+        "Proteggi al massimo la posta elettronica.",
+        "Usa un gestore di password: una password diversa per ogni servizio.",
+        "Se il telefono perde la rete senza motivo, chiama l’operatore subito.",
+        "Controlla regole di inoltro e dispositivi collegati."
+      ],
+      "en": [
+        "Use passkeys or authenticator apps instead of SMS where you can.",
+        "Set a PIN with your phone operator.",
+        "Protect your email to the maximum.",
+        "Use a password manager: a different password for every service.",
+        "If the phone loses signal for no reason, call the operator immediately.",
+        "Check forwarding rules and connected devices."
+      ]
+    },
+    "references": [
+      {
+        "label": "NIST SP 800-63B · Authentication",
+        "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+      },
+      {
+        "label": "W3C · WebAuthn Level 2",
+        "url": "https://www.w3.org/TR/webauthn-2/"
+      },
+      {
+        "label": "FIDO Alliance · Passkeys",
+        "url": "https://fidoalliance.org/passkeys/"
+      },
+      {
+        "label": "MITRE ATT&CK · T1557 Adversary-in-the-Middle",
+        "url": "https://attack.mitre.org/techniques/T1557/"
       }
     ]
   }

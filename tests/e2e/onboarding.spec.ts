@@ -121,7 +121,7 @@ for (const [idx, id, expected] of [
 ] as const) {
   test(`${id}: the mock renders a realistic message and its own source`, async ({ page }) => {
     let day = 20000;
-    while (day % 32 !== idx) day++;
+    while (day % 48 !== idx) day++;
     await page.clock.install({ time: day * 86400000 + 3600000 });
     await page.goto('/#game');
     await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -150,7 +150,7 @@ test('the mock is a webmail with a toolbar whose decorative buttons say they do 
 
 test('Reply explains in plain words when the answer would go to a different domain', async ({ page }) => {
   let day = 20000;
-  while (day % 32 !== 9) day++;
+  while (day % 48 !== 9) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await page.getByRole('button', { name: 'Sfida del giorno' }).click();
