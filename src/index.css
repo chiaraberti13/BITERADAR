@@ -2475,8 +2475,8 @@ input[type='checkbox'] {
 /* ---- BR-61: the webmail is a separate "stage" ---- */
 .mailmock {
   position: relative;
-  margin: 2.2rem 0 1.6rem;
-  padding: 1.6rem 1.2rem 1.2rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 1.1rem 1.2rem 1.2rem;
   border: 1px solid #c7d2e6;
   border-radius: 16px;
   background: linear-gradient(180deg, #e8eefb 0%, #dde6f6 100%);
@@ -2484,17 +2484,17 @@ input[type='checkbox'] {
 }
 
 .mm-ribbon {
-  position: absolute;
-  top: -0.8rem;
-  left: 1.2rem;
-  margin: 0;
-  padding: 0.2rem 0.8rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.8125rem;
+  position: static;
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -2565,7 +2565,7 @@ input[type='checkbox'] {
 
 @media (max-width: 560px) {
   .mailmock {
-    padding: 1.4rem 0.6rem 0.8rem;
+    padding: 1.1rem 0.6rem 0.8rem;
     margin-inline: -0.4rem;
     border-radius: 12px;
   }

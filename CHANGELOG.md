@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- "Simulation" label is now a flat tag inside the box (no longer a pill overlapping the border).
 - Practice mode: new "QR codes only" filter (all levels). One button shape everywhere (8px rounded rectangle, including guide contents, phone controls and webmail pills); Telegram header contrast fixed.
 - Simulations: notes opened in the webmail or phone now close when you click outside the window or press Escape. Ten new email cases (78 scenarios in total) so every scam type in the guides has a case: QR codes (fake parking fine, genuine event ticket, fake EV-charging reactivation), tracking pixels, lookalike domains, fake browser updates, data-breach lures, follow-up scams after a click, fake court notices outside PEC and a genuine report confirmation.
 - Gmail-style webmail simulation (top bar with search, Compose, icon folders, Primary/Promotions/Social tabs, starred rows with preview, icon toolbar, sender details with reply-to/mailed-by/signed-by, pill Reply/Forward) and two new phone channels, Messenger and Telegram, with eight new Spot the Phish cases (68 in total) and matching practice filters.
