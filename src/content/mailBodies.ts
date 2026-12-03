@@ -832,6 +832,131 @@ export const MAIL_CONTENT: Record<string, MailContent> = {
       },
       footer: ['Messaggio automatico.', 'Automatic message.']
     }
+  ),
+  'BR-69': m(
+    'Thu, 5 Mar 2026 08:04:12 +0100',
+    ['Sanzione non pagata: paga entro 24 ore', 'Unpaid fine: pay within 24 hours'],
+    [
+      [
+        'Gentile cittadino, risulta una sanzione amministrativa di 42,00 € non ancora saldata. Per evitare la maggiorazione inquadra il codice QR con il tuo telefono entro 24 ore.',
+        'Dear citizen, an administrative fine of €42.00 is recorded as unpaid. To avoid the surcharge scan the QR code with your phone within 24 hours.'
+      ]
+    ],
+    ['Comando Polizia Locale · Ufficio Sanzioni', 'Local Police Command · Fines Office'],
+    { qr: true }
+  ),
+  'BR-70': m(
+    'Thu, 5 Mar 2026 10:21:40 +0100',
+    ['Il tuo biglietto per Convegno Sicurezza 2026', 'Your ticket for Security Conference 2026'],
+    [
+      [
+        'Grazie per l’acquisto. Questo è il tuo biglietto: mostra il codice QR all’ingresso il 14 maggio. Non serve stamparlo.',
+        'Thank you for your purchase. This is your ticket: show the QR code at the entrance on 14 May. No need to print it.'
+      ]
+    ],
+    ['Segreteria organizzativa', 'Organising secretariat'],
+    { qr: true }
+  ),
+  'BR-71': m(
+    'Thu, 5 Mar 2026 07:30:00 +0100',
+    ['Le novità di marzo in libreria', 'March news at the bookshop'],
+    [
+      [
+        'Ciao! Questo mese in libreria: tre gialli ambientati al mare, un saggio sulla memoria e il nostro incontro con l’autrice, sabato alle 17.',
+        'Hi! This month at the bookshop: three seaside mysteries, an essay on memory and our meeting with the author on Saturday at 5 pm.'
+      ]
+    ],
+    ['La Libreria Aurora', 'Libreria Aurora'],
+    {
+      cta: { label: ['Scopri le novità', 'See what is new'], href: 'https://libreria-aurora.example/novita/marzo' },
+      footer: [
+        'Ricevi questa email perché ti sei iscritto alla newsletter. Disiscriviti dal nostro sito.',
+        'You receive this email because you subscribed to the newsletter. Unsubscribe from our site.'
+      ]
+    }
+  ),
+  'BR-72': m(
+    'Thu, 5 Mar 2026 09:15:00 +0100',
+    ['Addebito anomalo sul tuo conto: verifica ora', 'Unusual charge on your account: check now'],
+    [
+      [
+        'Abbiamo rilevato un addebito di 389,00 € non abituale. Se non lo riconosci, verificalo subito dall’area riservata per evitare il blocco della carta.',
+        'We detected an unusual charge of €389.00. If you do not recognise it, check it now from your personal area to avoid the card being blocked.'
+      ]
+    ],
+    ['BancaRiva · Assistenza clienti', 'BancaRiva · Customer care'],
+    { cta: { label: ['Verifica l’addebito', 'Check the charge'], href: 'https://accesso.bancarlva.example/verifica' } }
+  ),
+  'BR-73': m(
+    'Thu, 5 Mar 2026 08:44:00 +0100',
+    ['Browser obsoleto: aggiornamento obbligatorio', 'Outdated browser: mandatory update'],
+    [
+      [
+        'Il tuo browser non è più supportato. Esegui il file allegato entro oggi per mantenere l’accesso alla posta ed evitare la sospensione.',
+        'Your browser is no longer supported. Run the attached file today to keep access to your mail and avoid suspension.'
+      ]
+    ],
+    ['Supporto Tecnico', 'Technical Support'],
+    { attachment: { name: 'aggiornamento-browser.zip', size: '2.4 MB' } }
+  ),
+  'BR-74': m(
+    'Thu, 5 Mar 2026 11:05:00 +0100',
+    ['Allerta: la tua password è in un elenco di dati violati', 'Alert: your password is in a leaked-data list'],
+    [
+      [
+        'Abbiamo trovato la tua email in un elenco di credenziali violate. Inserisci qui email e password attuali per verificare se sei esposto.',
+        'We found your email in a list of breached credentials. Enter your current email and password here to check whether you are exposed.'
+      ]
+    ],
+    ['Team Sicurezza Account', 'Account Security Team'],
+    { cta: { label: ['Verifica ora', 'Check now'], href: 'https://verifica-violazione.example/controlla' } }
+  ),
+  'BR-75': m(
+    'Fri, 6 Mar 2026 09:00:00 +0100',
+    ['Il tuo computer è compromesso: azione immediata', 'Your computer is compromised: immediate action'],
+    [
+      [
+        'Abbiamo rilevato attività sospetta dal tuo dispositivo dopo un clic su un link. Scarica subito lo strumento di pulizia oppure chiama il numero verde per assistenza.',
+        'We detected suspicious activity from your device after a click on a link. Download the cleaning tool right away or call the toll-free number for help.'
+      ]
+    ],
+    ['Assistenza Sicurezza', 'Security Support'],
+    { cta: { label: ['Scarica lo strumento', 'Download the tool'], href: 'https://strumento-pulizia.example/scarica' } }
+  ),
+  'BR-76': m(
+    'Fri, 6 Mar 2026 08:10:00 +0100',
+    ['Notifica atto giudiziario — apertura entro 48 ore', 'Notice of court document — open within 48 hours'],
+    [
+      [
+        'Si notifica l’atto allegato. L’apertura entro 48 ore è condizione per evitare il procedimento esecutivo.',
+        'The attached document is hereby served. Opening it within 48 hours is a condition to avoid enforcement proceedings.'
+      ]
+    ],
+    ['Cancelleria', 'Court Registry'],
+    { attachment: { name: 'atto.html', size: '38 KB' } }
+  ),
+  'BR-77': m(
+    'Fri, 6 Mar 2026 09:42:00 +0100',
+    ['Segnalazione ricevuta · SEC-20417', 'Report received · SEC-20417'],
+    [
+      [
+        'Abbiamo ricevuto la tua segnalazione e l’abbiamo presa in carico. Non aprire né rispondere al messaggio originale: ti scriveremo se servono altre informazioni.',
+        'We received your report and have taken charge of it. Do not open or reply to the original message: we will write to you if we need more information.'
+      ]
+    ],
+    ['Team Sicurezza Informatica', 'IT Security Team']
+  ),
+  'BR-78': m(
+    'Fri, 6 Mar 2026 10:30:00 +0100',
+    ['Account sospeso: riattivalo con il codice QR', 'Account suspended: reactivate it with the QR code'],
+    [
+      [
+        'Il tuo account di ricarica sarà sospeso tra 24 ore per un pagamento non riuscito. Inquadra il codice QR nel PDF allegato e reinserisci la carta per riattivarlo.',
+        'Your charging account will be suspended in 24 hours because of a failed payment. Scan the QR code in the attached PDF and re-enter your card to reactivate it.'
+      ]
+    ],
+    ['Ricarica Elettrica · Servizio clienti', 'Ricarica Elettrica · Customer service'],
+    { attachment: { name: 'riattiva-account.pdf', size: '112 KB' } }
   )
 };
 

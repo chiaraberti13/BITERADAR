@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { chatMock, type ChatPart } from '../content/onboarding';
 import type { Scenario } from '../content/dailyChallenge';
 import type { Language } from '../types';
@@ -27,6 +27,28 @@ export function ChatMock({ scenario, lang }: Props) {
   const [played, setPlayed] = useState(false);
   const [hints, setHints] = useState(true);
   const [toast, setToast] = useState('');
+  useEffect(() => {
+    const close = () => {
+      setActive(null);
+      setMenuOpen(false);
+      setShowInfo(false);
+      setShowDraft(false);
+      setHoverLink('');
+      setToast('');
+    };
+    const onDown = (e: Event) => {
+      if (!(e.target as Element | null)?.closest?.('.phone, .mm-coach, .mm-outside, .mm-hints')) close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
   if (!chat) return null;
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const link = chat.messages.find((m) => m.link)?.link;

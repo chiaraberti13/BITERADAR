@@ -121,7 +121,7 @@ for (const [idx, id, expected] of [
 ] as const) {
   test(`${id}: the mock renders a realistic message and its own source`, async ({ page }) => {
     let day = 20000;
-    while (day % 68 !== idx) day++;
+    while (day % 78 !== idx) day++;
     await page.clock.install({ time: day * 86400000 + 3600000 });
     await page.goto('/#game');
     await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -150,7 +150,7 @@ test('the mock is a webmail with a toolbar whose decorative buttons say they do 
 
 test('Reply explains in plain words when the answer would go to a different domain', async ({ page }) => {
   let day = 20000;
-  while (day % 68 !== 9) day++;
+  while (day % 78 !== 9) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -172,7 +172,7 @@ test('guide article has an in-page contents nav that moves to the section', asyn
 
 async function openDaily(page: import('@playwright/test').Page, idx: number) {
   let day = 20000;
-  while (day % 68 !== idx) day++;
+  while (day % 78 !== idx) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await page.getByRole('button', { name: 'Sfida del giorno' }).click();
@@ -255,3 +255,20 @@ for (const [idx, label] of [
       expect(results.violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     });
+
+test('clicking outside the webmail or phone closes the open notes, and so does Escape', async ({ page }) => {
+  await openDaily(page, 9);
+  const mock = page.locator('.mailmock');
+  await mock.locator('.mm-name').click();
+  await expect(mock.locator('.mm-coach')).toBeVisible();
+  await page.locator('h1, h2').first().click();
+  await expect(mock.locator('.mm-coach')).toHaveCount(0);
+  await mock.locator('.mm-name').click();
+  await page.keyboard.press('Escape');
+  await expect(mock.locator('.mm-coach')).toHaveCount(0);
+  await openDaily(page, 48);
+  await page.locator('.phone .ph-who').click();
+  await expect(page.locator('.mm-coach')).toBeVisible();
+  await page.locator('h1, h2').first().click();
+  await expect(page.locator('.mm-coach')).toHaveCount(0);
+});

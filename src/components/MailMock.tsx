@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { mailMock, type MailPart } from '../content/onboarding';
 import { DEFAULT_DATE, FOLDERS, INBOX_FILLER, resolveMail } from '../content/mailBodies';
 import type { Scenario } from '../content/dailyChallenge';
@@ -32,6 +32,30 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
   const [hoverLink, setHoverLink] = useState(false);
   const [hints, setHints] = useState(true);
   const [toast, setToast] = useState('');
+  useEffect(() => {
+    const close = () => {
+      setActive(null);
+      setMenuOpen(false);
+      setShowSource(false);
+      setShowReply(false);
+      setShowCard(false);
+      setShowDetails(false);
+      setHoverLink(false);
+      setToast('');
+    };
+    const onDown = (e: Event) => {
+      if (!(e.target as Element | null)?.closest?.('.mm-window, .mm-coach, .mm-outside, .mm-hints')) close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
   if (!clues) return null;
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const senderLine = content.sender ?? clues.from;

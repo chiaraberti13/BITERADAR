@@ -99,7 +99,7 @@ npm run typecheck # TypeScript type-check
 npm run lint      # ESLint
 ```
 
-**Stable release v1.0.0** (current `main` includes unreleased v1.2.0 forensic engine, 28-guide hub and the new webmail simulation). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 68 scenarios (48 email, 20 SMS, WhatsApp, Messenger and Telegram-style chats), the UTC challenge and offline mode are available. Build the Thunderbird package with `npm run package:thunderbird`.
+**Stable release v1.0.0** (current `main` includes unreleased v1.2.0 forensic engine, 28-guide hub and the new webmail simulation). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 78 scenarios (58 email, 20 SMS, WhatsApp, Messenger and Telegram-style chats), the UTC challenge and offline mode are available. Build the Thunderbird package with `npm run package:thunderbird`.
 
 ## Ethics & safe use
 

@@ -3034,6 +3034,358 @@ const rows: Row[] = [
         'You had no interview; to “work” you are asked to pay.'
       )
     }
+  },
+  {
+    level: 2,
+    title: bi('Multa di parcheggio con QR da inquadrare', 'Parking fine with a QR code to scan'),
+    observed: bi(
+      'Un’email da «Polizia Locale» dice che hai una sanzione di 42 € non pagata e che inquadrando il QR con il telefono puoi pagare «senza maggiorazioni» entro 24 ore. Nel testo non c’è nessun numero di verbale né targa; il QR è l’unico modo indicato per pagare.',
+      'An email from “Local Police” says you have an unpaid €42 fine and that scanning the QR with your phone lets you pay “with no surcharge” within 24 hours. The text has no report number or plate; the QR is the only payment method shown.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Un QR nasconde l’indirizzo e sposta l’azione dal computer (dove l’antivirus e il filtro vedono il link) al telefono personale. Una sanzione vera riporta numero di verbale, targa e data, e si paga dai canali ufficiali.',
+      'A QR hides the address and moves the action from the computer (where antivirus and filters see the link) to your personal phone. A real fine shows a report number, plate and date, and is paid through official channels.'
+    ),
+    limit: bi(
+      'Non si può decodificare il QR da qui: non sappiamo dove porti, ma sappiamo che il messaggio non fornisce nulla per riconoscere la sanzione.',
+      'The QR cannot be decoded from here: we do not know where it leads, but we know the message gives nothing to recognise the fine.'
+    ),
+    reassess: bi(
+      'Se l’app o il sito del Comune, aperto da te, mostrasse una sanzione con lo stesso verbale, il pagamento sarebbe reale ma da fare lì.',
+      'If the municipality’s app or site, opened by you, showed a fine with the same report number, the payment would be real but to be made there.'
+    ),
+    action: bi(
+      'Non inquadrare il QR. Controlla eventuali sanzioni dal sito ufficiale digitato a mano e segnala l’email.',
+      'Do not scan the QR. Check any fines on the official site typed by hand and report the email.'
+    ),
+    guideSlug: 'qr-codes-and-quishing',
+    clues: {
+      from: '"Polizia Locale" <sanzioni@polizia-locale-pagamenti.example>',
+      auth: 'spf=pass · dkim=none · dmarc=fail (header.from=polizia-locale-pagamenti.example)',
+      context: bi(
+        'Nessun verbale nella tua posta e nessuna sosta recente; scadenza di 24 ore.',
+        'No report in your mail and no recent parking; 24-hour deadline.'
+      )
+    }
+  },
+  {
+    level: 1,
+    title: bi('Biglietto evento con QR per l’ingresso', 'Event ticket with an entry QR code'),
+    observed: bi(
+      'Hai acquistato un biglietto per un convegno dal sito dell’organizzatore e ricevi subito una conferma con il QR del biglietto, da mostrare all’ingresso. L’email non chiede di inquadrarlo, né di pagare o inserire dati.',
+      'You bought a conference ticket from the organiser’s site and immediately receive a confirmation with the ticket QR, to show at the entrance. The email does not ask you to scan it, pay or enter data.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il QR è un biglietto che mostri tu a chi controlla: non porta a una pagina dove inserire dati. L’email arriva subito dopo il tuo acquisto, con autenticazione valida.',
+      'The QR is a ticket you show to the person checking: it does not lead to a page where you enter data. The email arrives right after your purchase, with valid authentication.'
+    ),
+    limit: bi(
+      'L’autenticazione valida non dice che l’evento sia bello o ben organizzato: dice solo che il messaggio è coerente col tuo acquisto.',
+      'Valid authentication does not say the event is good or well organised: it only says the message fits your purchase.'
+    ),
+    reassess: bi(
+      'Se l’email ti chiedesse di inquadrare il QR per «confermare» o pagare un supplemento, cambieresti giudizio.',
+      'If the email asked you to scan the QR to “confirm” or pay a surcharge, you would change your judgement.'
+    ),
+    action: bi(
+      'Conserva il biglietto e mostralo all’ingresso. Per modifiche usa solo il sito da cui hai acquistato.',
+      'Keep the ticket and show it at the entrance. For changes use only the site you bought from.'
+    ),
+    guideSlug: 'qr-codes-and-quishing',
+    clues: {
+      from: '"Convegno Sicurezza 2026" <biglietti@convegno-sicurezza.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=convegno-sicurezza.example)',
+      context: bi(
+        'Hai acquistato il biglietto pochi minuti fa dal sito dell’organizzatore.',
+        'You bought the ticket a few minutes ago from the organiser’s site.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('Newsletter con pixel di tracciamento', 'Newsletter with a tracking pixel'),
+    observed: bi(
+      'Sei iscritto alla newsletter di una libreria. Nell’HTML c’è un’immagine 1×1 pixel che segnala quando apri il messaggio e un testo di anteprima nascosto. Il mittente è lo stesso di sempre, l’autenticazione è valida e non c’è nessuna richiesta di dati.',
+      'You subscribed to a bookshop’s newsletter. The HTML has a 1×1 pixel image that reports when you open the message and a hidden preview text. The sender is the usual one, authentication is valid and nothing asks for data.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'Il pixel e il testo nascosto sono tecniche di marketing comuni: dicono all’azienda che hai aperto il messaggio, ma non rubano nulla. Il messaggio è atteso e coerente con la tua iscrizione.',
+      'The pixel and hidden text are common marketing techniques: they tell the company you opened the message, but steal nothing. The message is expected and fits your subscription.'
+    ),
+    limit: bi(
+      'Il tracciamento è comunque una raccolta di informazioni su di te (quando apri, da dove, con che dispositivo): legittimo non significa privo di impatto sulla privacy.',
+      'Tracking is still collection of information about you (when you open, from where, on which device): legitimate does not mean without privacy impact.'
+    ),
+    reassess: bi(
+      'Se lo stesso tipo di pixel comparisse in un messaggio inatteso con richiesta di dati, sarebbe un indizio in più di invio massivo non richiesto.',
+      'If the same kind of pixel appeared in an unexpected message asking for data, it would be one more clue of unsolicited mass mailing.'
+    ),
+    action: bi(
+      'Puoi leggerla. Per ridurre il tracciamento disattiva il caricamento automatico delle immagini nel client di posta.',
+      'You can read it. To reduce tracking, turn off automatic image loading in your mail client.'
+    ),
+    guideSlug: 'html-email-tracking-and-hidden-content',
+    clues: {
+      from: '"Libreria Aurora" <news@libreria-aurora.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=libreria-aurora.example)',
+      link: 'https://libreria-aurora.example/novita/marzo',
+      context: bi(
+        'Newsletter a cui sei iscritto; il link di disiscrizione è in fondo.',
+        'A newsletter you subscribed to; the unsubscribe link is at the bottom.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('Banca: dominio che sembra giusto', 'Bank: a domain that looks right'),
+    observed: bi(
+      'Un’email da «BancaRiva» segnala un addebito anomalo e chiede di verificarlo. Il mittente è assistenza@bancarlva.example (con una «l» al posto della «i»); SPF, DKIM e DMARC passano. Il pulsante porta allo stesso dominio.',
+      'An email from “BancaRiva” flags an unusual charge and asks you to check it. The sender is assistenza@bancarlva.example (with an “l” in place of the “i”); SPF, DKIM and DMARC pass. The button goes to the same domain.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'L’autenticazione passa perché l’attaccante ha registrato proprio quel dominio e lo configura correttamente. Una sola lettera diversa basta a rendere falso l’indirizzo.',
+      'Authentication passes because the attacker registered exactly that domain and configured it correctly. A single different letter is enough to make the address fake.'
+    ),
+    limit: bi(
+      'Non sappiamo se l’addebito esista: sappiamo solo che il messaggio non viene dal dominio vero della banca.',
+      'We do not know whether the charge exists: we only know the message does not come from the bank’s real domain.'
+    ),
+    reassess: bi(
+      'Se l’app della banca, aperta da te, mostrasse lo stesso addebito, sarebbe reale ma da gestire lì e non da questo link.',
+      'If the bank app, opened by you, showed the same charge, it would be real but to be handled there and not from this link.'
+    ),
+    action: bi(
+      'Non cliccare. Confronta il dominio lettera per lettera con quello ufficiale, apri la banca dall’app e segnala l’email.',
+      'Do not click. Compare the domain letter by letter with the official one, open the bank from its app and report the email.'
+    ),
+    guideSlug: 'lookalike-domains-and-brand-impersonation',
+    clues: {
+      from: '"BancaRiva Assistenza" <assistenza@bancarlva.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=bancarlva.example)',
+      link: 'https://accesso.bancarlva.example/verifica',
+      context: bi(
+        'Nessun avviso nell’app della banca; il dominio ha una lettera diversa dal sito ufficiale.',
+        'No alert in the bank app; the domain has one letter different from the official site.'
+      )
+    }
+  },
+  {
+    level: 1,
+    title: bi('«Aggiornamento del browser richiesto»', '“Browser update required”'),
+    observed: bi(
+      'Un’email dice che il tuo browser è obsoleto e allega un file «aggiornamento-browser.zip» da eseguire entro la giornata per non perdere l’accesso alla posta. Il mittente è un indirizzo generico «supporto».',
+      'An email says your browser is outdated and attaches a file “browser-update.zip” to run today so you do not lose access to your mail. The sender is a generic “support” address.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'I browser si aggiornano da soli o dalle loro impostazioni, mai tramite un allegato inviato per email. Un archivio compresso da eseguire è il modo tipico di far installare malware.',
+      'Browsers update themselves or from their own settings, never through an emailed attachment. A compressed archive to run is the typical way to get malware installed.'
+    ),
+    limit: bi(
+      'Non apriamo l’archivio, quindi non sappiamo cosa contenga: sappiamo che il metodo di consegna non è legittimo.',
+      'We do not open the archive, so we do not know what it contains: we know the delivery method is not legitimate.'
+    ),
+    reassess: bi(
+      'Se il tuo reparto IT avesse annunciato per canali interni un aggiornamento da una pagina aziendale, lo faresti da lì.',
+      'If your IT department had announced an update through internal channels from a company page, you would do it from there.'
+    ),
+    action: bi(
+      'Non aprire l’allegato. Aggiorna il browser dalle sue impostazioni e segnala l’email all’assistenza interna.',
+      'Do not open the attachment. Update the browser from its own settings and report the email to internal support.'
+    ),
+    guideSlug: 'fake-updates-and-malicious-downloads',
+    clues: {
+      from: '"Supporto Tecnico" <supporto@aggiornamenti-sistema.example>',
+      replyTo: 'help@update-center.example',
+      auth: 'spf=softfail · dkim=none · dmarc=fail (header.from=aggiornamenti-sistema.example)',
+      attachment: 'aggiornamento-browser.zip',
+      context: bi(
+        'Nessun annuncio dell’IT; il browser mostra di essere aggiornato.',
+        'No announcement from IT; the browser shows it is up to date.'
+      )
+    }
+  },
+  {
+    level: 2,
+    title: bi('«La tua password è stata violata»', '“Your password was breached”'),
+    observed: bi(
+      'Un’email avverte che la tua password è comparsa in una violazione di dati e ti chiede di «verificare subito» inserendo email e password attuali in una pagina. Il servizio da cui sarebbe partita la violazione non è citato.',
+      'An email warns that your password appeared in a data breach and asks you to “check immediately” by entering your current email and password on a page. The service the breach supposedly came from is not named.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Sfrutta una paura reale per farti consegnare proprio la password. Chi ti avvisa di una violazione non ti chiede mai la password per verificarla.',
+      'It exploits a real fear to make you hand over the very password. Whoever warns you of a breach never asks for your password to check it.'
+    ),
+    limit: bi(
+      'Non sappiamo se la tua password sia davvero in una violazione: il messaggio non lo prova e non è il modo di scoprirlo.',
+      'We do not know whether your password is really in a breach: the message does not prove it and is not the way to find out.'
+    ),
+    reassess: bi(
+      'Se un servizio che usi davvero ti avvisasse dalla sua area riservata aperta da te, cambieresti la password lì.',
+      'If a service you really use warned you from its personal area, opened by you, you would change the password there.'
+    ),
+    action: bi(
+      'Non inserire la password. Se vuoi controllare, usa un servizio di verifica noto digitando l’indirizzo e cambia le password importanti dai siti ufficiali, attivando la verifica in due passaggi.',
+      'Do not enter the password. If you want to check, use a known checking service by typing its address and change important passwords from official sites, turning on two-step verification.'
+    ),
+    guideSlug: 'data-breaches-and-privacy',
+    clues: {
+      from: '"Sicurezza Account" <avviso@sicurezza-dati-account.example>',
+      auth: 'spf=pass · dkim=none · dmarc=fail (header.from=sicurezza-dati-account.example)',
+      link: 'https://verifica-violazione.example/controlla',
+      context: bi(
+        'Non è citato il servizio violato; ti chiede la password per «verificare».',
+        'The breached service is not named; it asks for your password to “check”.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi(
+      'Dopo il clic: «sei stato compromesso, scarica lo strumento»',
+      'After the click: “you were compromised, download the tool”'
+    ),
+    observed: bi(
+      'Ieri hai cliccato un link sospetto. Oggi un’email, che sembra dall’«Assistenza Sicurezza», dice che il tuo computer è compromesso e che per ripulirlo devi scaricare uno «strumento di pulizia» o chiamare un numero. L’indirizzo mittente non è dell’IT aziendale.',
+      'Yesterday you clicked a suspicious link. Today an email, seemingly from “Security Support”, says your computer is compromised and that to clean it you must download a “cleaning tool” or call a number. The sender address is not your company IT’s.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Chi ti ha ingannato ritenta quando sai di essere vulnerabile: la «soluzione» proposta è un secondo attacco. Dopo un clic sbagliato si segnala al vero team di sicurezza e non si scarica nulla da email.',
+      'Whoever deceived you tries again when you know you are vulnerable: the proposed “fix” is a second attack. After a wrong click you report to the real security team and download nothing from email.'
+    ),
+    limit: bi(
+      'Il computer potrebbe davvero essere compromesso: l’email non lo dimostra e non è lo strumento giusto per rimediare.',
+      'The computer may really be compromised: the email does not prove it and is not the right tool for fixing it.'
+    ),
+    reassess: bi(
+      'Se il team di sicurezza vero ti contattasse tramite i canali interni indicati nella procedura, seguiresti le sue istruzioni.',
+      'If the real security team contacted you through the internal channels listed in the procedure, you would follow its instructions.'
+    ),
+    action: bi(
+      'Non scaricare e non chiamare. Scollega il dispositivo dalla rete, contatta il team di sicurezza dai riferimenti interni, cambia le password da un altro dispositivo e conserva i messaggi.',
+      'Do not download or call. Disconnect the device from the network, contact the security team through internal references, change passwords from another device and keep the messages.'
+    ),
+    guideSlug: 'i-clicked-what-now',
+    clues: {
+      from: '"Assistenza Sicurezza" <risposta@assistenza-sicurezza-it.example>',
+      replyTo: 'numero-verde@assistenza-sicurezza-it.example',
+      auth: 'spf=pass · dkim=none · dmarc=fail (header.from=assistenza-sicurezza-it.example)',
+      link: 'https://strumento-pulizia.example/scarica',
+      context: bi(
+        'Hai cliccato ieri; il mittente non è nell’elenco ufficiale dell’IT.',
+        'You clicked yesterday; the sender is not in IT’s official list.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi(
+      '«Notifica di atto giudiziario» da una casella non PEC',
+      '“Notice of a court document” from a non-PEC mailbox'
+    ),
+    observed: bi(
+      'Un’email dice di essere una notifica di atto giudiziario e allega un file HTML «atto.html» da aprire entro 48 ore. Il mittente è una normale casella di posta gratuita, non un indirizzo PEC, e non ci sono ricevute di accettazione e consegna.',
+      'An email claims to be notice of a court document and attaches an HTML file “document.html” to open within 48 hours. The sender is an ordinary free mailbox, not a certified (PEC) address, and there are no acceptance and delivery receipts.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Le notifiche legali valide viaggiano su PEC con ricevute, non da caselle gratuite con allegati HTML. La minaccia di conseguenze e la scadenza servono a farti agire senza controllare.',
+      'Valid legal notices travel through PEC with receipts, not from free mailboxes with HTML attachments. The threat of consequences and the deadline are meant to make you act without checking.'
+    ),
+    limit: bi(
+      'Non si può escludere che esista un procedimento vero: l’email però non è il canale con cui verrebbe notificato.',
+      'A real proceeding cannot be excluded: the email is however not the channel through which it would be notified.'
+    ),
+    reassess: bi(
+      'Se la tua PEC o il tuo avvocato mostrassero la stessa notifica con ricevute valide, il procedimento sarebbe reale.',
+      'If your PEC or your lawyer showed the same notification with valid receipts, the proceeding would be real.'
+    ),
+    action: bi(
+      'Non aprire l’allegato. Controlla la tua PEC e, se hai dubbi, chiedi al tuo legale o all’ufficio competente usando i riferimenti ufficiali; segnala l’email.',
+      'Do not open the attachment. Check your PEC and, if in doubt, ask your lawyer or the competent office using official references; report the email.'
+    ),
+    guideSlug: 'pec-and-legal-notices',
+    clues: {
+      from: '"Tribunale — Cancelleria" <notifiche.tribunale@mailgratuita.example>',
+      auth: 'spf=pass · dkim=none · dmarc=none (header.from=mailgratuita.example)',
+      attachment: 'atto.html',
+      context: bi('Non hai procedimenti noti; nessuna ricevuta PEC.', 'You know of no proceedings; no PEC receipts.')
+    }
+  },
+  {
+    level: 1,
+    title: bi('Conferma di una segnalazione di phishing', 'Confirmation of a phishing report'),
+    observed: bi(
+      'Hai inoltrato un’email sospetta al team di sicurezza usando la procedura interna. Dopo pochi minuti arriva una risposta automatica dal sistema di ticket: numero di segnalazione, conferma di ricezione e promemoria di non aprire l’originale. Nessun link né richiesta di dati.',
+      'You forwarded a suspicious email to the security team through the internal procedure. A few minutes later an automatic reply arrives from the ticket system: report number, confirmation of receipt and a reminder not to open the original. No link and no request for data.'
+    ),
+    answer: 'legitimate',
+    why: bi(
+      'La risposta arriva subito dopo un’azione tua, dall’indirizzo interno che hai usato, con autenticazione valida, e chiede solo di non fare qualcosa di rischioso.',
+      'The reply arrives right after your own action, from the internal address you used, with valid authentication, and only asks you not to do something risky.'
+    ),
+    limit: bi(
+      'La conferma automatica dice che la segnalazione è stata ricevuta, non che l’email originale fosse davvero phishing: quello lo valuta il team.',
+      'The automatic confirmation says the report was received, not that the original email really was phishing: the team assesses that.'
+    ),
+    reassess: bi(
+      'Se la risposta chiedesse di cliccare un link o inserire la password per «completare la segnalazione», sarebbe un sospetto.',
+      'If the reply asked you to click a link or enter your password to “complete the report”, it would be suspicious.'
+    ),
+    action: bi(
+      'Conserva il numero di segnalazione e non aprire l’email originale. Attendi le istruzioni del team di sicurezza.',
+      'Keep the report number and do not open the original email. Wait for the security team’s instructions.'
+    ),
+    guideSlug: 'incident-reporting',
+    clues: {
+      from: '"Security Desk" <segnalazioni@azienda.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=azienda.example)',
+      context: bi(
+        'Hai appena inoltrato tu la segnalazione all’indirizzo interno ufficiale.',
+        'You just forwarded the report yourself to the official internal address.'
+      )
+    }
+  },
+  {
+    level: 3,
+    title: bi('QR per «riattivare» la ricarica dell’auto elettrica', 'QR to “reactivate” your EV charging account'),
+    observed: bi(
+      'Un’email dal gestore di colonnine di ricarica dice che il tuo account sarà sospeso e che per riattivarlo devi inquadrare un QR e inserire la carta. Il mittente usa un dominio nuovo e simile al gestore; il PDF allegato contiene soltanto il QR.',
+      'An email from a charging-point operator says your account will be suspended and that to reactivate it you must scan a QR and enter your card. The sender uses a new, similar-looking domain; the attached PDF contains only the QR.'
+    ),
+    answer: 'phishing',
+    why: bi(
+      'Il QR dentro un PDF aggira i filtri sui link e porta a una pagina di pagamento falsa. Un gestore vero non sospende l’account chiedendo la carta tramite QR.',
+      'A QR inside a PDF bypasses link filters and leads to a fake payment page. A real operator does not suspend your account asking for your card through a QR.'
+    ),
+    limit: bi(
+      'Non possiamo dire dove porti il QR senza decodificarlo in un ambiente isolato; sappiamo che la richiesta non è un canale ufficiale.',
+      'We cannot say where the QR leads without decoding it in an isolated environment; we know the request is not an official channel.'
+    ),
+    reassess: bi(
+      'Se l’app del gestore, aperta da te, mostrasse un problema di pagamento, lo risolveresti lì.',
+      'If the operator’s app, opened by you, showed a payment problem, you would solve it there.'
+    ),
+    action: bi(
+      'Non inquadrare il QR. Apri l’app o il sito del gestore e verifica lo stato dell’account; segnala l’email.',
+      'Do not scan the QR. Open the operator’s app or site and check the account status; report the email.'
+    ),
+    guideSlug: 'qr-codes-and-quishing',
+    clues: {
+      from: '"Ricarica Elettrica" <account@ricarica-elettrica-servizi.example>',
+      auth: 'spf=pass · dkim=pass · dmarc=pass (header.from=ricarica-elettrica-servizi.example)',
+      attachment: 'riattiva-account.pdf',
+      context: bi(
+        'Nessuna notifica nell’app del gestore; il dominio è diverso da quello del tuo contratto.',
+        'No notification in the operator’s app; the domain differs from the one on your contract.'
+      )
+    }
   }
 ];
 
