@@ -91,7 +91,7 @@ button {
   border: 1px solid var(--line);
   background: var(--panel);
   padding: 0.5rem 0.95rem;
-  border-radius: 7px;
+  border-radius: 8px;
   font-weight: 500;
   font-size: 0.9rem;
   color: var(--ink);
@@ -332,7 +332,7 @@ p {
   place-items: center;
   width: 2.35rem;
   height: 2.35rem;
-  border-radius: 9px;
+  border-radius: 8px;
   color: var(--accent);
   background: var(--field);
   border: 1px solid var(--line);
@@ -408,7 +408,7 @@ p {
   column-gap: 0.7rem;
   align-items: center;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 0.72rem 0.9rem;
   background: var(--field);
 }
@@ -543,7 +543,7 @@ p {
   gap: 0.45rem;
   min-height: 184px;
   border: 1px dashed var(--line);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--field);
   text-align: center;
   overflow-wrap: anywhere;
@@ -592,7 +592,7 @@ small {
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--accent);
   background: var(--panel);
   border: 1px solid var(--line);
@@ -649,7 +649,7 @@ select {
   width: 100%;
   background: var(--field);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 0.65rem 0.75rem;
   margin-top: 0.4rem;
   color: var(--ink);
@@ -715,7 +715,7 @@ blockquote {
   padding: 0.95rem 1rem;
   background: var(--field);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
 }
 
 dl > div {
@@ -758,7 +758,7 @@ iframe {
   min-height: 200px;
   background: white;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   margin-top: 0.7rem;
 }
 
@@ -924,7 +924,7 @@ footer {
   padding: 0.7rem 0.8rem;
   background: var(--field);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   color: var(--ink);
   font-size: 0.86rem;
   line-height: 1.5;
@@ -1075,7 +1075,7 @@ footer {
   align-items: center;
   gap: 0.45rem;
   padding: 0.5rem 0.95rem;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   text-decoration: none;
   font-weight: 500;
@@ -1213,7 +1213,7 @@ footer {
   margin-top: 0.65rem !important;
   padding: 0.7rem 0.9rem;
   border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--field);
   color: var(--ink) !important;
   font-size: 0.88rem !important;
@@ -1248,7 +1248,7 @@ footer {
   margin-block: 1rem;
   padding: 0.8rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--field);
 }
 
@@ -1454,7 +1454,7 @@ details.card.onboarding-panel > section {
 .arc-context-note {
   padding: 0.6rem 0.85rem;
   border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--field);
   font-size: 0.88rem !important;
   color: var(--ink) !important;
@@ -1521,7 +1521,7 @@ details.card.onboarding-panel > section {
   gap: 0.5rem 0.85rem;
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--field);
   font-size: 0.88rem;
 }
@@ -1556,7 +1556,7 @@ details.card.onboarding-panel > section {
   gap: 0.55rem 0.8rem;
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--field);
   font-size: 0.86rem;
 }
@@ -1635,7 +1635,7 @@ details.card.onboarding-panel > section {
 .help-example {
   padding: 0.7rem 0.9rem;
   border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--field);
 }
 
@@ -1656,7 +1656,7 @@ details.card.onboarding-panel > section {
   display: block;
   padding: 0.65rem 0.85rem;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--field);
 }
 
@@ -1711,7 +1711,7 @@ h4 + ol li {
 }
 .mm-window {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--panel);
   overflow: hidden;
 }
@@ -2323,7 +2323,7 @@ input[type='checkbox'] {
   min-height: 3.2rem;
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--panel);
   text-decoration: none;
   line-height: 1.35;
@@ -2368,7 +2368,7 @@ input[type='checkbox'] {
   margin: 0 0 1rem;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--panel);
 }
 
@@ -3300,4 +3300,13 @@ button,
   .gm-side .mm-folder {
     border-radius: var(--radius-btn);
   }
+}
+
+/* ---- BR-67: radius scale — 6px tags, 8px controls and inner panels, 12px cards/windows, 16px stage ---- */
+.skip {
+  border-radius: 8px;
+}
+
+.guide-back {
+  margin-top: 1.4rem;
 }
