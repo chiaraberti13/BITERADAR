@@ -30,13 +30,15 @@ function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
   return 'auth';
 }
 
+const isQr = (s: Scenario) => s.guideSlug === 'qr-codes-and-quishing' || !!resolveMail(s).qr;
+
 export function Game({ lang }: { lang: Language }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const game = uiMessages(lang).game;
   const [helpOpen, setHelpOpen] = useState(false);
   const [mode, setMode] = useState('practice'),
     [level, setLevel] = useState(1),
-    [channel, setChannel] = useState<'all' | 'email' | 'sms' | 'whatsapp' | 'messenger' | 'telegram'>('all'),
+    [channel, setChannel] = useState<'all' | 'email' | 'sms' | 'whatsapp' | 'messenger' | 'telegram' | 'qr'>('all'),
     [index, setIndex] = useState(0),
     [picks, setPicks] = useState<Pick[]>([]),
     [day, setDay] = useState(() => new Date()),
@@ -60,8 +62,10 @@ export function Game({ lang }: { lang: Language }) {
         ? [...SCENARIOS.slice(0, 3), ...SCENARIOS.slice(8, 11), ...SCENARIOS.slice(18, 21)]
         : mode === 'retry'
           ? retryCases
-          : SCENARIOS.filter(
-              (s) => s.level === level && (channel === 'all' || (s.chat?.channel ?? 'email') === channel)
+          : SCENARIOS.filter((s) =>
+              channel === 'qr'
+                ? isQr(s)
+                : s.level === level && (channel === 'all' || (s.chat?.channel ?? 'email') === channel)
             );
 
   const s = pool[index],
@@ -271,6 +275,7 @@ export function Game({ lang }: { lang: Language }) {
                 <option value="sms">{t('Solo SMS (telefono)', 'SMS only (phone)')}</option>
                 <option value="whatsapp">{t('Solo WhatsApp (telefono)', 'WhatsApp only (phone)')}</option>
                 <option value="messenger">{t('Solo Messenger (telefono)', 'Messenger only (phone)')}</option>
+                <option value="qr">{t('Solo QR code (tutti i livelli)', 'QR codes only (all levels)')}</option>
                 <option value="telegram">{t('Solo Telegram (telefono)', 'Telegram only (phone)')}</option>
               </select>
             </label>

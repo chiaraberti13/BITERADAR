@@ -3257,9 +3257,9 @@ input[type='checkbox'] {
   color: #dbeafe;
 }
 .phone-telegram .ph-head {
-  background: #517da2;
+  background: #3d6a91;
   color: #fff;
-  border-bottom-color: #517da2;
+  border-bottom-color: #3d6a91;
 }
 .phone-telegram .ph-body {
   background: #c9dfc4;
@@ -3270,4 +3270,34 @@ input[type='checkbox'] {
 }
 .phone-telegram .ph-msg.ph-me {
   background: #eeffde;
+}
+
+/* ---- BR-66: one button shape everywhere (rounded rectangle, avatars and dots stay round) ---- */
+:root {
+  --radius-btn: 8px;
+}
+button,
+.guide-cta,
+.guide-toc button,
+.mm-btn,
+.mm-cta,
+.mm-file,
+.mm-menu button,
+.ph-link,
+.ph-voice,
+.ph-field,
+.ph-send,
+.gm-icon,
+.gm-pill,
+.gm-compose-btn,
+.gm .mm-cta,
+.gm .mm-file,
+.gm-side .mm-folder {
+  border-radius: var(--radius-btn);
+}
+@container (max-width: 860px) {
+  .gm-compose-btn,
+  .gm-side .mm-folder {
+    border-radius: var(--radius-btn);
+  }
 }

@@ -272,3 +272,16 @@ test('clicking outside the webmail or phone closes the open notes, and so does E
   await page.locator('h1, h2').first().click();
   await expect(page.locator('.mm-coach')).toHaveCount(0);
 });
+
+test('practice mode has a QR code filter and all buttons share one corner radius', async ({ page }) => {
+  await page.goto('/#game');
+  await page.getByLabel('Tipo di messaggio').selectOption('qr');
+  await expect(page.locator('.mm-window')).toBeVisible();
+  await expect(page.locator('.mm-qrbtn').first()).toBeVisible();
+  const radii = await page.evaluate(() => [
+    ...new Set(
+      [...document.querySelectorAll('main button, .mm-window button')].map((b) => getComputedStyle(b).borderRadius)
+    )
+  ]);
+  expect(radii).toEqual(['8px']);
+});
