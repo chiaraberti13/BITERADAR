@@ -9,14 +9,28 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
   const messages = uiMessages(lang).report;
   const [fields, setFields] = useState(DEFAULT_FIELDS),
     [redact, setRedact] = useState(true);
-  const [manual, setManual] = useState<{ text: string; language: Language } | null>(null);
+  const [manual, setManual] = useState<{ text: string; language: Language } | null>(null),
+    [jsonOpen, setJsonOpen] = useState(false),
+    [jsonManual, setJsonManual] = useState<string | null>(null);
   const area = useRef<HTMLTextAreaElement>(null);
+  const jsonArea = useRef<HTMLTextAreaElement>(null);
   if (!active) return null;
   const redactionOpts = redact
     ? DEFAULT_REDACTION
     : { redactRecipients: false, redactPrivateIps: false, redactUrlQueryParams: false };
   const text = manual?.text ?? reportText(result, lang, fields, redactionOpts);
   const reportLanguage = manual?.language ?? lang;
+  const locked = manual !== null || jsonManual !== null;
+  const jsonText = jsonOpen ? (jsonManual ?? iocJson(result, redactionOpts, fields)) : '';
+  let validJson = false;
+  if (jsonOpen) {
+    try {
+      const parsed: unknown = JSON.parse(jsonText);
+      validJson = !!parsed && typeof parsed === 'object' && !Array.isArray(parsed);
+    } catch {
+      // Do not export malformed JSON after manual editing.
+    }
+  }
   return (
     <section className="card">
       <h2>{t('Anteprima del report', 'Report preview')}</h2>
@@ -26,7 +40,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
           'Check names, addresses and case IDs. Automatic redaction can leave personal details.'
         )}
       </p>
-      <fieldset disabled={manual !== null}>
+      <fieldset disabled={locked}>
         <legend>{t('Campi inclusi', 'Included fields')}</legend>
         {(Object.keys(fields) as (keyof typeof fields)[]).map((k, i) => (
           <label key={k}>
@@ -51,7 +65,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
         <input
           type="checkbox"
           checked={redact}
-          disabled={manual !== null}
+          disabled={locked}
           onChange={(e) => {
             setRedact(e.target.checked);
           }}
@@ -106,15 +120,60 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
         >
           HTML ↓
         </button>
-        <button
-          onClick={() =>
-            download(new Blob([iocJson(result, redactionOpts)], { type: 'application/json' }), 'biteradar-ioc.json')
-          }
-        >
-          IOC JSON ↓
+        <button type="button" aria-expanded={jsonOpen} onClick={() => setJsonOpen(!jsonOpen)}>
+          {jsonOpen ? messages.hideIoc : messages.previewIoc}
         </button>
         <button onClick={() => window.print()}>{t('Stampa / PDF', 'Print / PDF')}</button>
       </div>
+      {jsonManual !== null && !jsonOpen && <p role="status">{messages.jsonDraftProtected}</p>}
+      {jsonOpen && (
+        <section>
+          <h3>{messages.previewIoc}</h3>
+          <p>{messages.iocReview}</p>
+          {jsonManual !== null && (
+            <div className="report-draft">
+              <p role="status">{messages.jsonDraftProtected}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setJsonManual(null);
+                  jsonArea.current?.focus();
+                }}
+              >
+                {messages.resetIoc}
+              </button>
+            </div>
+          )}
+          <textarea
+            aria-label={messages.editableIoc}
+            ref={jsonArea}
+            value={jsonText}
+            onChange={(e) => setJsonManual(e.target.value)}
+            rows={12}
+            spellCheck={false}
+          />
+          <div className="actions">
+            <button
+              type="button"
+              onClick={() => {
+                const a = jsonArea.current;
+                if (a && a.selectionEnd > a.selectionStart)
+                  setJsonManual(jsonText.slice(0, a.selectionStart) + '[REDACTED]' + jsonText.slice(a.selectionEnd));
+              }}
+            >
+              {messages.redactIocSelection}
+            </button>
+            <button
+              type="button"
+              disabled={!validJson}
+              onClick={() => download(new Blob([jsonText], { type: 'application/json' }), 'biteradar-ioc.json')}
+            >
+              {messages.downloadIoc}
+            </button>
+          </div>
+          {!validJson && <p role="alert">{messages.invalidIoc}</p>}
+        </section>
+      )}
       <pre className="print-report" lang={reportLanguage}>
         {text}
       </pre>

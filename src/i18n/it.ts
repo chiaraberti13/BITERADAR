@@ -53,6 +53,16 @@ export const it = {
     ],
     answerRecorded: 'Risposta registrata.'
   },
+  samples: {
+    title: 'Esempio dalla guida',
+    description: 'Il messaggio è sintetico. Avvia l’analisi locale per confrontare le evidenze.',
+    replaceWarning:
+      'Hai già un messaggio o un’analisi aperti. Avvia l’esempio solo se vuoi sostituirli, comprese eventuali modifiche al report.',
+    replace: 'Sostituisci il messaggio e analizza l’esempio',
+    analyze: 'Analizza l’esempio',
+    keep: 'Mantieni il mio messaggio',
+    cancel: 'Annulla'
+  },
   analysisErrors: {
     input: 'Usa testo non vuoto o un file entro il limite di 5 MiB.',
     unreadable: 'Impossibile leggere il messaggio. Prova a incollare solo le intestazioni.',
@@ -66,6 +76,17 @@ export const it = {
     timeout: 'La consultazione DNS ha superato il limite di tempo. Riprova.'
   },
   report: {
+    previewIoc: 'Anteprima IOC JSON',
+    hideIoc: 'Nascondi anteprima IOC JSON',
+    iocReview:
+      'L’anteprima JSON è separata dal report testuale. Controlla e oscura qui i dati prima del download, anche se hai già modificato il report testuale.',
+    editableIoc: 'Anteprima IOC JSON modificabile',
+    downloadIoc: 'Scarica IOC JSON',
+    redactIocSelection: 'Oscura selezione JSON',
+    resetIoc: 'Ripristina JSON e scarta modifiche manuali',
+    jsonDraftProtected:
+      'Le modifiche manuali al JSON sono conservate. Ripristina il JSON prima di cambiare i campi inclusi o l’oscuramento automatico.',
+    invalidIoc: 'Il JSON deve essere un oggetto valido per poterlo scaricare.',
     draftProtected:
       'Le modifiche manuali sono conservate. Per cambiare i campi inclusi o l’oscuramento automatico, ripristina l’anteprima.',
     originalLanguage: 'Il report modificato conserva la lingua originale.',

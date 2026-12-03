@@ -288,3 +288,29 @@ it('attachment metadata and modern smuggling/container flags', async () => {
   expect(svgSmug.signature).toBe('SVG');
   expect(svgSmug.flags).toContain('HTML/SVG smuggling');
 });
+
+it('applies automatic report redaction and included fields to structured IOC export', async () => {
+  const result = await run(
+    message(
+      pass,
+      trace,
+      from,
+      'To: learner@lab.example',
+      '',
+      'https://private-user:private-pass@192.168.1.9/path?token=secret'
+    )
+  );
+  result.email.attachments.push({
+    name: 'learner@lab.example-192.168.1.2.pdf',
+    signature: 'pdf',
+    type: 'application/pdf',
+    size: 12,
+    sha256: 'a'.repeat(64),
+    flags: []
+  });
+  const exported = iocJson(result);
+  expect(exported).not.toMatch(/private-user|private-pass|token=secret|learner@lab|192(?:\[\.\]|\.)168/);
+  expect(JSON.parse(exported).attachments[0].name).toContain('[REDACTED]');
+  const omitted = JSON.parse(iocJson(result, undefined, { identity: false, trace: false, indicators: false }));
+  expect(omitted).toMatchObject({ boundary: null, fromDomain: null, replyToDomain: null, links: [], attachments: [] });
+});

@@ -12,6 +12,7 @@ type Practice = {
   evidence?: { label: Localized; value: Localized }[];
   relatedGuide?: string;
   options?: Localized[];
+  analyzerExample?: { id: string; prompt: Localized };
 };
 const practiceCases: Partial<Record<string, Practice>> = guidePractice.cases;
 
@@ -33,8 +34,8 @@ function PrivacyPage({ it }: { it: boolean }) {
         <h2>{it ? 'Dati e richieste di rete' : 'Data and network requests'}</h2>
         <p>
           {it
-            ? 'All’apertura il servizio di hosting riceve la normale richiesta web, incluso l’IP. Il messaggio, gli allegati e il report rimangono in memoria sul dispositivo. La cancellazione rimuove l’analisi corrente. I file esportati restano nella cartella di download.'
-            : 'At startup the hosting service receives the normal web request, including your IP. The message, attachments and report remain in device memory. Clearing removes the current analysis. Exported files remain in your downloads.'}
+            ? 'All’apertura il servizio di hosting riceve la normale richiesta web, incluso l’IP. Il messaggio, gli allegati e il report rimangono in memoria sul dispositivo. L’analisi rimane aperta in memoria anche quando consulti altre sezioni. La cancellazione o il ricaricamento della pagina rimuovono l’analisi corrente. I file esportati restano nella cartella di download.'
+            : 'At startup the hosting service receives the normal web request, including your IP. The message, attachments and report remain in device memory. Your analysis stays open in memory when you visit other sections. Clearing or reloading removes the current analysis. Exported files remain in your downloads.'}
         </p>
         <p>
           {it
@@ -146,6 +147,22 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
               <p>{practice.solution[lang]}</p>
               {related && <a href={'#guide/' + related.slug}>{related.title[lang]}</a>}
             </details>
+            {practice.analyzerExample && (
+              <div className="guide-meta">
+                <p>{practice.analyzerExample.prompt[lang]}</p>
+                <a
+                  className="guide-cta"
+                  href={'#analyzer/sample/' + practice.analyzerExample.id}
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    document.getElementById('content')?.focus();
+                  }}
+                >
+                  <SearchIcon className="icon" />
+                  {guidePractice.labels.analyzerExample[lang]}
+                </a>
+              </div>
+            )}
           </section>
         )}
 

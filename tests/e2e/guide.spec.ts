@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test('guide practice reveals the local solution on demand in both languages', async ({ page }) => {
   await page.goto('/#guide');
@@ -54,5 +55,57 @@ test('forensic exercise separates delivery evidence from today’s DNS in both g
   await expect(page.getByRole('link', { name: 'SPF, DKIM, DMARC, alignment and the role of ARC' })).toHaveAttribute(
     'href',
     '/learn/en/authentication/'
+  );
+});
+
+test('a guide opens its own synthetic example only after explicit replacement of the current report', async ({
+  page
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
+  await page.getByRole('button', { name: 'Report', exact: true }).click();
+  const preview = page.getByRole('textbox', { name: 'Anteprima modificabile' });
+  await preview.fill('Bozza di prova da conservare');
+  await page.getByRole('link', { name: 'Guida', exact: true }).click();
+  await expect(preview).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.print-report')).toBeHidden();
+  await page.emulateMedia({ media: 'screen' });
+  await page.getByRole('link', { name: /Verificare un cambio di IBAN/ }).click();
+  const exampleLink = page.getByRole('link', { name: 'Apri l’esempio sintetico nell’analizzatore' });
+  await expect(exampleLink).toHaveAttribute('href', '#analyzer/sample/finance-request');
+  await exampleLink.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Esempio dalla guida · Richiesta amministrativa' })).toBeVisible();
+  await expect(preview).toHaveValue('Bozza di prova da conservare');
+  await page.getByRole('button', { name: 'Mantieni il mio messaggio' }).click();
+  await expect(page).toHaveURL(/#analyzer$/);
+  await expect(preview).toHaveValue('Bozza di prova da conservare');
+
+  await page.goto('/#analyzer/sample/finance-request');
+  await expect(preview).toHaveValue('Bozza di prova da conservare');
+  await page.getByRole('button', { name: 'Sostituisci il messaggio e analizza l’esempio' }).click();
+  await expect(page.getByRole('heading', { name: /Elementi sospetti da verificare/ })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Email grezza o header originali' })).toHaveValue(
+    /Richiesta amministrativa/
+  );
+  await page.getByRole('button', { name: 'Report', exact: true }).click();
+  await expect(preview).not.toHaveValue('Bozza di prova da conservare');
+});
+
+test('a static guide deep-links to the right sample and permits English analysis', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('/learn/en/authentication/');
+  await page.getByRole('link', { name: 'Open the synthetic example in the analyzer' }).click();
+  await expect(page).toHaveURL(/#analyzer\/sample\/newsletter$/);
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await expect(page.getByRole('heading', { name: 'Example from the guide · Newsletter' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+  await page.getByRole('button', { name: 'Analyze the example' }).click();
+  await expect(page.getByRole('heading', { name: /No obvious signal detected/ })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Raw email or original headers' })).toHaveValue(
+    /This week’s programme/
   );
 });

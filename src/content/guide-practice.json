@@ -11,6 +11,10 @@
     "evidence": {
       "it": "Dati da confrontare",
       "en": "Evidence to compare"
+    },
+    "analyzerExample": {
+      "it": "Apri l’esempio sintetico nell’analizzatore",
+      "en": "Open the synthetic example in the analyzer"
     }
   },
   "cases": {
@@ -49,7 +53,14 @@
           }
         }
       ],
-      "relatedGuide": "authentication"
+      "relatedGuide": "authentication",
+      "analyzerExample": {
+        "id": "sender-mismatch",
+        "prompt": {
+          "it": "Nel caso “Mittente discordante”, confronta From e Reply-To. Individua poi quali salti Received sono attribuiti al ricevente e quali richiedono cautela.",
+          "en": "In “Sender mismatch”, compare From and Reply-To. Then identify which Received entries belong to the recipient and which require caution."
+        }
+      }
     },
     "social-engineering": {
       "scenario": {
@@ -105,6 +116,13 @@
       "solution": {
         "it": "La differenza tra etichetta e dominio di destinazione è osservabile. L’intento resta da verificare. Apri il servizio dal sito noto e mantieni il link disattivato nel report.",
         "en": "The mismatch between label and destination is observable. Intent still needs verification. Open the service through its known website and keep the link defanged in your report."
+      },
+      "analyzerExample": {
+        "id": "sender-mismatch",
+        "prompt": {
+          "it": "Nel caso “Mittente discordante”, confronta la destinazione reale del collegamento con il testo mostrato. Apri la scheda IOC / DNS per leggere l’indicatore disattivato.",
+          "en": "In “Sender mismatch”, compare the link destination with its displayed text. Open IOC / DNS to review the defanged indicator."
+        }
       }
     },
     "payments": {
@@ -151,7 +169,14 @@
             "en": "Previously verified phone number"
           }
         }
-      ]
+      ],
+      "analyzerExample": {
+        "id": "finance-request",
+        "prompt": {
+          "it": "Nel caso “Richiesta amministrativa”, confronta l’autenticazione riportata con il recapito e l’urgenza del pagamento. Spiega quale controllo rimane necessario.",
+          "en": "In “Finance request”, compare the reported authentication with the sender address and payment urgency. Explain which independent check is still needed."
+        }
+      }
     },
     "pec-and-legal-notices": {
       "scenario": {
@@ -226,7 +251,14 @@
           }
         }
       ],
-      "relatedGuide": "forensic-triage"
+      "relatedGuide": "forensic-triage",
+      "analyzerExample": {
+        "id": "newsletter",
+        "prompt": {
+          "it": "Nel caso “Newsletter”, confronta il dominio di Return-Path con From e con il dominio di firma DKIM. Spiega perché la differenza da sola non determina l’esito.",
+          "en": "In “Newsletter”, compare the Return-Path domain with From and the DKIM signing domain. Explain why the difference alone cannot determine the outcome."
+        }
+      }
     },
     "forensic-triage": {
       "scenario": {

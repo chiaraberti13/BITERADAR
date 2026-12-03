@@ -18,7 +18,7 @@ import {
 const Results = lazy(() => import('./Results').then((m) => ({ default: m.Results })));
 const max = 5 * 1024 * 1024;
 type AnalysisError = keyof ReturnType<typeof uiMessages>['analysisErrors'];
-export function Analyzer({ lang }: { lang: Language }) {
+export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const [raw, setRaw] = useState(''),
     [file, setFile] = useState<File | null>(null),
@@ -76,7 +76,25 @@ export function Analyzer({ lang }: { lang: Language }) {
       live = false;
     };
   }, []);
-  async function run(source: string | File) {
+  const sample = examples.find((example) => example.id === sampleId);
+  const sampleMessages = uiMessages(lang).samples;
+  const hasPreviousInput = Boolean(raw || file || receiver || result || status === 'busy');
+
+  function finishSampleNavigation() {
+    location.hash = 'analyzer';
+    document.getElementById('content')?.focus();
+  }
+
+  async function loadSample(example: (typeof examples)[number]) {
+    const input = example.message(lang);
+    setFile(null);
+    setRaw(input);
+    setReceiver('');
+    setMode('paste');
+    await run(input, '');
+  }
+
+  async function run(source: string | File, receivingHost = receiver) {
     reset();
     const id = generation.current;
     setStatus('busy');
@@ -110,7 +128,7 @@ export function Analyzer({ lang }: { lang: Language }) {
       w.postMessage(
         {
           input,
-          receiver,
+          receiver: receivingHost,
           kind: typeof source !== 'string' && /\.msg$/i.test(source.name) ? 'msg' : 'auto'
         } satisfies ParseRequest,
         typeof input === 'string' ? [] : [input]
@@ -143,6 +161,30 @@ export function Analyzer({ lang }: { lang: Language }) {
           <li>{t('Nessun semaforo verde', 'No green light')}</li>
         </ul>
       </header>
+      {sample && (
+        <section className="card" aria-labelledby="guide-sample">
+          <h2 id="guide-sample">
+            {sampleMessages.title} · {sample.title[lang]}
+          </h2>
+          <p>{sample.summary[lang]}</p>
+          <p>{sampleMessages.description}</p>
+          {hasPreviousInput && <p>{sampleMessages.replaceWarning}</p>}
+          <div className="actions">
+            <button
+              className="primary"
+              onClick={() => {
+                finishSampleNavigation();
+                void loadSample(sample);
+              }}
+            >
+              {hasPreviousInput ? sampleMessages.replace : sampleMessages.analyze}
+            </button>
+            <button onClick={finishSampleNavigation}>
+              {hasPreviousInput ? sampleMessages.keep : sampleMessages.cancel}
+            </button>
+          </div>
+        </section>
+      )}
       <div className="workspace">
         <section className="card input-card">
           <h2>{t('Messaggio da esaminare', 'Message to inspect')}</h2>
@@ -267,11 +309,7 @@ export function Analyzer({ lang }: { lang: Language }) {
             <div className="example-item" key={i}>
               <button
                 onClick={() => {
-                  const input = ex.message(lang);
-                  setFile(null);
-                  setRaw(input);
-                  setMode('paste');
-                  void run(input);
+                  void loadSample(ex);
                 }}
               >
                 <span>{ex.title[lang]}</span>

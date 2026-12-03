@@ -1,6 +1,7 @@
 import type { Language } from '../types';
 
 export interface ExampleCase {
+  id: string;
   title: { it: string; en: string };
   summary: { it: string; en: string };
   message: (lang: Language) => string;
@@ -8,6 +9,7 @@ export interface ExampleCase {
 
 const specimens = [
   {
+    id: 'library',
     title: { it: 'Conferma biblioteca', en: 'Library receipt' },
     summary: {
       it: 'Caso legittimo: SPF, DKIM e DMARC allineati al dominio From, catena Received coerente e link sullo stesso dominio.',
@@ -33,6 +35,7 @@ const specimens = [
       ].join('\r\n')
   },
   {
+    id: 'sender-mismatch',
     title: { it: 'Mittente discordante', en: 'Sender mismatch' },
     summary: {
       it: 'Phishing classico: DMARC fallito su policy Reject, Reply-To esterno, assenza DKIM e link HTML mascherato verso IP.',
@@ -62,6 +65,7 @@ const specimens = [
       ].join('\r\n')
   },
   {
+    id: 'finance-request',
     title: { it: 'Richiesta amministrativa', en: 'Finance request' },
     summary: {
       it: 'BEC / Frode del CEO: autenticazione tecnica valida su casella gratuita, ma abuso di ruolo nel nome e urgenza sul pagamento.',
@@ -89,6 +93,7 @@ const specimens = [
       ].join('\r\n')
   },
   {
+    id: 'newsletter',
     title: { it: 'Newsletter', en: 'Newsletter' },
     summary: {
       it: 'Falso positivo comune: Return-Path di un fornitore ESP esterno, ma List-Id, ARC e DKIM allineata confermano il flusso.',
@@ -118,6 +123,7 @@ const specimens = [
       ].join('\r\n')
   },
   {
+    id: 'incomplete',
     title: { it: 'Estratto incompleto', en: 'Incomplete extract' },
     summary: {
       it: 'Messaggio privo di header originali: dimostra perché senza intestazioni complete non è possibile esprimere un esito affidabile.',
@@ -128,6 +134,7 @@ const specimens = [
 ];
 
 export const examples: ExampleCase[] = specimens.map((s) => ({
+  id: s.id,
   title: s.title,
   summary: s.summary,
   message: s.build

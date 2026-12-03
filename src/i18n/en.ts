@@ -51,6 +51,16 @@ export const en: UiMessages = {
     ],
     answerRecorded: 'Answer recorded.'
   },
+  samples: {
+    title: 'Example from the guide',
+    description: 'This is a synthetic message. Start the local analysis to compare evidence.',
+    replaceWarning:
+      'You already have an open message or analysis. Start the example only if you want to replace it, including any report edits.',
+    replace: 'Replace the message and analyze the example',
+    analyze: 'Analyze the example',
+    keep: 'Keep my message',
+    cancel: 'Cancel'
+  },
   analysisErrors: {
     input: 'Use non-empty text or a file within the 5 MiB limit.',
     unreadable: 'The message could not be read. Try pasting only the headers.',
@@ -64,6 +74,17 @@ export const en: UiMessages = {
     timeout: 'DNS lookup timed out. Try again.'
   },
   report: {
+    previewIoc: 'Preview IOC JSON',
+    hideIoc: 'Hide IOC JSON preview',
+    iocReview:
+      'The JSON preview is separate from the text report. Review and redact data here before downloading, even if you have already edited the text report.',
+    editableIoc: 'Editable IOC JSON preview',
+    downloadIoc: 'Download IOC JSON',
+    redactIocSelection: 'Redact JSON selection',
+    resetIoc: 'Reset JSON and discard manual edits',
+    jsonDraftProtected:
+      'Manual JSON edits are preserved. Reset the JSON before changing included fields or automatic redaction.',
+    invalidIoc: 'JSON must be a valid object before downloading.',
     draftProtected:
       'Manual edits are preserved. To change the included fields or automatic redaction, reset the preview.',
     originalLanguage: 'The edited report keeps its original language.',

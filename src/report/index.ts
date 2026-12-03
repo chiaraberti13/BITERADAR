@@ -1,5 +1,6 @@
 import { outcomes, type AnalysisResult, type Language } from '../types';
 import { defang } from '../lib/indicators';
+import { domainOf } from '../lib/trustModel';
 import { escapeHtml } from '../worker/html';
 
 export interface RedactionOptions {
@@ -18,6 +19,34 @@ export interface Fields {
   indicators: boolean;
 }
 export const DEFAULT_FIELDS: Fields = { identity: false, trace: false, indicators: true };
+function recipientHeaders(result: AnalysisResult) {
+  return result.email.headers.filter((h) => ['to', 'cc', 'bcc', 'delivered-to', 'x-original-to'].includes(h.key));
+}
+
+function redactText(
+  value: string,
+  recipients: ReturnType<typeof recipientHeaders>,
+  options: RedactionOptions,
+  mask: string
+) {
+  // eslint-disable-next-line no-control-regex -- remove control and bidi formatting characters
+  let text = value.replace(/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '');
+  if (options.redactRecipients) {
+    for (const h of recipients) {
+      for (const token of [h.value, ...(h.value.match(/[^\s<>,;"]+@[^\s<>,;"]+/g) ?? [])]) {
+        if (token.trim()) text = text.replaceAll(token, mask);
+      }
+    }
+  }
+  if (options.redactPrivateIps)
+    text = text.replace(/\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b/g, mask);
+  if (options.redactUrlQueryParams) {
+    text = text.replace(/(https?:\/\/)[^\s/?#<>@]+@/gi, '$1' + mask + '@');
+    text = text.replace(/(https?:\/\/[^\s?#<>]*)(?:[?#][^\s<>]*)/gi, '$1' + mask);
+  }
+  return text;
+}
+
 export function reportText(
   result: AnalysisResult,
   lang: Language,
@@ -27,7 +56,7 @@ export function reportText(
   const t = (it: string, en: string) => (lang === 'it' ? it : en),
     mask = t('[OSCURATO]', '[REDACTED]');
   const { email, coverage } = result;
-  const recipients = email.headers.filter((h) => ['to', 'cc', 'bcc', 'delivered-to', 'x-original-to'].includes(h.key));
+  const recipients = recipientHeaders(result);
   const parts = [
     'BiteRadar · ' + result.engineVersion,
     outcomes[result.outcome][lang],
@@ -65,16 +94,7 @@ export function reportText(
     );
   if (fields.indicators)
     parts.push(...email.links.map((l) => l.target), ...email.attachments.map((a) => a.name + ' SHA-256 ' + a.sha256));
-  // eslint-disable-next-line no-control-regex -- remove control characters from exported text
-  let report = parts.join('\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '');
-  if (options.redactRecipients)
-    for (const h of recipients) {
-      for (const token of [h.value, ...(h.value.match(/[^\s<>,;"]+@[^\s<>,;"]+/g) ?? [])])
-        if (token.trim()) report = report.replaceAll(token, mask);
-    }
-  if (options.redactPrivateIps)
-    report = report.replace(/\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b/g, mask);
-  if (options.redactUrlQueryParams) report = report.replace(/(https?:\/\/[^\s?#<>]*)(?:[?#][^\s<>]*)/gi, '$1' + mask);
+  const report = redactText(parts.join('\n'), recipients, options, mask);
   return report.replace(/https?:\/\/[^\s<>]+/gi, (s) => defang(s));
 }
 // A literal block protects every line, including attacker-controlled Markdown punctuation.
@@ -101,38 +121,43 @@ export function asHtml(text: string, lang: Language) {
   );
 }
 
-export function iocJson(result: AnalysisResult, options = DEFAULT_REDACTION) {
+export function iocJson(result: AnalysisResult, options = DEFAULT_REDACTION, fields = DEFAULT_FIELDS) {
   const { email } = result;
-  const links = email.links.map((l) => {
-    const cleanTarget = options.redactUrlQueryParams ? l.target.replace(/([?#]).*$/, '$1[REDACTED]') : l.target;
-    return {
-      host: defang(l.host),
-      ...(l.nestedHost ? { nestedHost: defang(l.nestedHost) } : {}),
-      target: defang(cleanTarget),
-      mismatch: l.mismatch
-    };
-  });
+  const recipients = recipientHeaders(result);
+  const clean = (value: string) => redactText(value, recipients, options, '[REDACTED]');
+  const indicator = (value: string) => defang(clean(value));
+  const replyToDomain = domainOf(email.replyTo);
+  const links = fields.indicators
+    ? email.links.map((l) => ({
+        host: indicator(l.host),
+        ...(l.nestedHost ? { nestedHost: indicator(l.nestedHost) } : {}),
+        target: indicator(l.target),
+        mismatch: l.mismatch
+      }))
+    : [];
   return JSON.stringify(
     {
       tool: 'BiteRadar',
       engineVersion: result.engineVersion,
       outcome: result.outcome,
-      boundary: result.boundary,
-      fromDomain: email.fromDomain ? defang(email.fromDomain) : null,
-      replyToDomain: email.replyTo ? defang(email.replyTo.split('@').pop() ?? '') : null,
+      boundary: fields.trace && result.boundary ? indicator(result.boundary) : null,
+      fromDomain: fields.indicators && email.fromDomain ? indicator(email.fromDomain) : null,
+      replyToDomain: fields.indicators && replyToDomain ? indicator(replyToDomain) : null,
       signals: result.signals.map((s) => ({
         id: s.rule.id,
         severity: s.rule.severity,
         quality: s.evidenceQuality
       })),
       links,
-      attachments: email.attachments.map((a) => ({
-        name: a.name,
-        signature: a.signature,
-        size: a.size,
-        sha256: a.sha256,
-        flags: a.flags
-      }))
+      attachments: fields.indicators
+        ? email.attachments.map((a) => ({
+            name: clean(a.name),
+            signature: clean(a.signature),
+            size: a.size,
+            sha256: a.sha256,
+            flags: a.flags.map(clean)
+          }))
+        : []
     },
     null,
     2

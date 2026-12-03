@@ -82,6 +82,15 @@ for (const guide of guides)
     const relatedLink = related
       ? '<a href="/learn/' + lang + '/' + escape(related.slug) + '/">' + escape(related.title[lang]) + '</a>'
       : '';
+    const analyzerExample = practice.analyzerExample
+      ? '<p>' +
+        escape(practice.analyzerExample.prompt[lang]) +
+        '</p><a href="/#analyzer/sample/' +
+        escape(practice.analyzerExample.id) +
+        '">' +
+        escape(practiceLabels.analyzerExample[lang]) +
+        '</a>'
+      : '';
     const exercise =
       '<section><h2>' +
       escape(practiceLabels.title[lang]) +
@@ -99,7 +108,9 @@ for (const guide of guides)
       escape(practice.solution[lang]) +
       '</p>' +
       relatedLink +
-      '</details></section>';
+      '</details>' +
+      analyzerExample +
+      '</section>';
     const checklist =
       guide.checklist && guide.checklist[lang]?.length
         ? '<ul class="guide-checklist">' +

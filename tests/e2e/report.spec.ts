@@ -58,3 +58,53 @@ test('HTML and printed PDF preserve the redacted preview', async ({ page }, info
   await expect(editedPreview).toHaveAttribute('lang', 'en');
   await expect(page.getByLabel('Delivery trace')).toBeEnabled();
 });
+
+test('IOC JSON has its own editable preview and downloads only reviewed bytes', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Incolla testo' }).click();
+  await page
+    .getByLabel('Email grezza o header originali')
+    .fill(
+      [
+        'Authentication-Results: in1-smtp.messagingengine.com; dmarc=pass header.from=riva.example',
+        'Received: from relay.example by in1-smtp.messagingengine.com',
+        'From: sender@riva.example',
+        'To: private@lab.example',
+        'Subject: test IOC',
+        '',
+        'https://news.example/CASE-PRIVATE?secret=123'
+      ].join('\r\n')
+    );
+  await page.getByRole('button', { name: 'Analizza messaggio' }).click();
+  await page.getByRole('button', { name: 'Report', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Scarica IOC JSON' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Anteprima IOC JSON' }).click();
+  const preview = page.getByRole('textbox', { name: 'Anteprima IOC JSON modificabile' });
+  expect(await preview.inputValue()).not.toContain('secret=123');
+  await preview.evaluate((node: HTMLTextAreaElement) => {
+    const start = node.value.indexOf('CASE-PRIVATE');
+    node.focus();
+    node.setSelectionRange(start, start + 'CASE-PRIVATE'.length);
+  });
+  await page.getByRole('button', { name: 'Oscura selezione JSON' }).click();
+  const reviewed = await preview.inputValue();
+  expect(reviewed).not.toContain('CASE-PRIVATE');
+  expect(JSON.parse(reviewed).links[0].target).toContain('[REDACTED]');
+  await expect(page.getByRole('checkbox', { name: 'Indicatori' })).toBeDisabled();
+
+  await page.getByRole('button', { name: 'Messaggio', exact: true }).click();
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: 'Report', exact: true }).click();
+  const translatedPreview = page.getByRole('textbox', { name: 'Editable IOC JSON preview' });
+  await expect(translatedPreview).toHaveValue(reviewed);
+  await translatedPreview.fill('{invalid');
+  await expect(page.getByRole('button', { name: 'Download IOC JSON' })).toBeDisabled();
+  await translatedPreview.fill(reviewed);
+
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download IOC JSON' }).click();
+  expect(await readFile((await (await pending).path())!, 'utf8')).toBe(reviewed);
+  await page.getByRole('button', { name: 'Reset JSON and discard manual edits' }).click();
+  await page.getByRole('checkbox', { name: 'Indicators' }).uncheck();
+  expect(JSON.parse(await translatedPreview.inputValue()).links).toEqual([]);
+});

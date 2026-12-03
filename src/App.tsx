@@ -10,13 +10,16 @@ import type { Scenario } from './content/dailyChallenge';
 export default function App() {
   const { language: lang, theme, setTheme, setLanguage } = useStore();
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'analyzer');
+  const [analyzerVisited, setAnalyzerVisited] = useState(() => !/^(game|guide|trainer|privacy)(\/|$)/.test(route));
   const [custom, setCustom] = useState<Scenario[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const content = useRef<HTMLElement>(null);
   useEffect(() => {
     const onHash = () => {
-      setRoute(location.hash.slice(1) || 'analyzer');
+      const next = location.hash.slice(1) || 'analyzer';
+      setRoute(next);
+      if (!/^(game|guide|trainer|privacy)(\/|$)/.test(next)) setAnalyzerVisited(true);
       setMenuOpen(false);
     };
     window.addEventListener('hashchange', onHash);
@@ -113,9 +116,12 @@ export default function App() {
       </header>
       <main id="content" tabIndex={-1} ref={content}>
         <Suspense fallback={<p role="status">{it ? 'Caricamento…' : 'Loading…'}</p>}>
-          {current === 'analyzer' ? (
-            <Analyzer lang={lang} />
-          ) : current === 'game' ? (
+          {(current === 'analyzer' || analyzerVisited) && (
+            <div hidden={current !== 'analyzer'} inert={current !== 'analyzer'}>
+              <Analyzer lang={lang} sampleId={route.startsWith('analyzer/sample/') ? route.slice(16) : undefined} />
+            </div>
+          )}
+          {current === 'analyzer' ? null : current === 'game' ? (
             <Game lang={lang} custom={custom} />
           ) : current === 'trainer' ? (
             <Trainer lang={lang} custom={custom} onSave={setCustom} />
