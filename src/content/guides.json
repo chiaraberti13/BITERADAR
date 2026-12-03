@@ -626,8 +626,8 @@
         "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
       },
       {
-        "label": "FTC · Scams and how to avoid them",
-        "url": "https://consumer.ftc.gov/scams"
+        "label": "ENISA · Threat landscape",
+        "url": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"
       },
       {
         "label": "Polizia Postale · Commissariato di P.S. online",
@@ -803,8 +803,8 @@
         "url": "https://www.commissariatodips.it/"
       },
       {
-        "label": "FTC · Scams and how to avoid them",
-        "url": "https://consumer.ftc.gov/scams"
+        "label": "CISA · Recognize and report phishing",
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
       },
       {
         "label": "NCSC · Phishing and scam messages",
@@ -1145,8 +1145,8 @@
         "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
       },
       {
-        "label": "FTC · Scams and how to avoid them",
-        "url": "https://consumer.ftc.gov/scams"
+        "label": "CISA · Recognize and report phishing",
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
       },
       {
         "label": "Polizia Postale · Commissariato di P.S. online",
@@ -1314,8 +1314,8 @@
     },
     "references": [
       {
-        "label": "FTC · Scams and how to avoid them",
-        "url": "https://consumer.ftc.gov/scams"
+        "label": "CISA · Recognize and report phishing",
+        "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
       },
       {
         "label": "CONSOB · Investor alerts",
