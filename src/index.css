@@ -1890,11 +1890,11 @@ h4 + ol li {
 }
 .mm-qr {
   display: block;
-  width: 7.5rem;
-  height: 7.5rem;
-  margin: 0.5rem 0.8rem;
-  border: 4px solid #fff;
-  image-rendering: pixelated;
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
 }
 
 /* Webmail layout */

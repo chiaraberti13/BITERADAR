@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import { mailMock, type MailPart } from '../content/onboarding';
 import { DEFAULT_DATE, FOLDERS, INBOX_FILLER, resolveMail } from '../content/mailBodies';
 import type { Scenario } from '../content/dailyChallenge';
+import { QrArt } from './QrArt';
 import type { Language } from '../types';
 
 const bareAddress = (from: string) => /<([^>]+)>/.exec(from)?.[1] ?? from;
@@ -425,18 +426,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                   aria-label={t('Codice QR simulato, non scansionabile', 'Simulated QR code, not scannable')}
                   onClick={() => pick('link')}
                 >
-                  <svg className="mm-qr" viewBox="0 0 21 21" aria-hidden="true">
-                    <rect width="21" height="21" fill="#fff" />
-                    {Array.from({ length: 21 * 21 }, (_, k) => {
-                      const x = k % 21,
-                        y = Math.floor(k / 21);
-                      const finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
-                      const on = finder
-                        ? x % 6 === 0 || y % 6 === 0 || (x % 14 > 1 && x % 14 < 5 && y % 14 > 1 && y % 14 < 5)
-                        : (x * 7 + y * 13 + x * y) % 5 < 2;
-                      return on ? <rect key={k} x={x} y={y} width="1" height="1" fill="#111" /> : null;
-                    })}
-                  </svg>
+                  <QrArt className="mm-qr" />
                 </button>
               )}
               {content.cta && (

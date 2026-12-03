@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- QR placeholder redrawn as a realistic version-2 layout (finder, alignment and timing patterns, quiet zone); still encodes nothing and cannot be scanned.
 - Radius scale unified across the app (6px tags, 8px controls and inner panels, 12px cards and windows, 16px stage); more space above the guide back link.
 - "Simulation" label is now a flat tag inside the box (no longer a pill overlapping the border).
 - Practice mode: new "QR codes only" filter (all levels). One button shape everywhere (8px rounded rectangle, including guide contents, phone controls and webmail pills); Telegram header contrast fixed.
