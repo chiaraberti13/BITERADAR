@@ -111,6 +111,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           ].map((entry) =>
             entry ? (
               <button
+                className="ds-btn ds-btn--sm"
                 key={entry[0]}
                 type="button"
                 onClick={() => {
@@ -341,7 +342,12 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
               ['advanced', `${levelLabel.advanced[lang]} (${counts.advanced})`]
             ] as const
           ).map(([key, label]) => (
-            <button key={key} aria-pressed={levelFilter === key} onClick={() => setLevelFilter(key)}>
+            <button
+              className="ds-btn ds-btn--sm"
+              key={key}
+              aria-pressed={levelFilter === key}
+              onClick={() => setLevelFilter(key)}
+            >
               {label}
             </button>
           ))}

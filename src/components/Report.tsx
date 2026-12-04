@@ -79,6 +79,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
             {messages.draftProtected} {reportLanguage !== lang && messages.originalLanguage}
           </p>
           <button
+            className="ds-btn"
             type="button"
             onClick={() => {
               setManual(null);
@@ -99,6 +100,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
       />
       <div className="actions">
         <button
+          className="ds-btn"
           onClick={() => {
             const a = area.current;
             if (a && a.selectionEnd > a.selectionStart)
@@ -113,18 +115,24 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
         >
           {t('Oscura selezione', 'Redact selection')}
         </button>
-        <button onClick={() => download(new Blob([asMarkdown(text)], { type: 'text/markdown' }), 'biteradar.md')}>
+        <button
+          className="ds-btn"
+          onClick={() => download(new Blob([asMarkdown(text)], { type: 'text/markdown' }), 'biteradar.md')}
+        >
           Markdown <DownloadIcon className="icon" />
         </button>
         <button
+          className="ds-btn"
           onClick={() => download(new Blob([asHtml(text, reportLanguage)], { type: 'text/html' }), 'biteradar.html')}
         >
           HTML <DownloadIcon className="icon" />
         </button>
-        <button type="button" aria-expanded={jsonOpen} onClick={() => setJsonOpen(!jsonOpen)}>
+        <button className="ds-btn" type="button" aria-expanded={jsonOpen} onClick={() => setJsonOpen(!jsonOpen)}>
           {jsonOpen ? messages.hideIoc : messages.previewIoc}
         </button>
-        <button onClick={() => window.print()}>{t('Stampa / PDF', 'Print / PDF')}</button>
+        <button className="ds-btn" onClick={() => window.print()}>
+          {t('Stampa / PDF', 'Print / PDF')}
+        </button>
       </div>
       {jsonManual !== null && !jsonOpen && <p role="status">{messages.jsonDraftProtected}</p>}
       {jsonOpen && (
@@ -135,6 +143,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
             <div className="report-draft">
               <p role="status">{messages.jsonDraftProtected}</p>
               <button
+                className="ds-btn"
                 type="button"
                 onClick={() => {
                   setJsonManual(null);
@@ -155,6 +164,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
           />
           <div className="actions">
             <button
+              className="ds-btn"
               type="button"
               onClick={() => {
                 const a = jsonArea.current;
@@ -165,6 +175,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
               {messages.redactIocSelection}
             </button>
             <button
+              className="ds-btn"
               type="button"
               disabled={!validJson}
               onClick={() => download(new Blob([jsonText], { type: 'application/json' }), 'biteradar-ioc.json')}

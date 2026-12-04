@@ -225,8 +225,8 @@ export function Game({ lang }: { lang: Language }) {
           )}
         </p>
         <button
+          className="ds-btn ds-btn-primary help-toggle"
           type="button"
-          className="primary help-toggle"
           aria-expanded={helpOpen}
           aria-controls="game-help"
           onClick={() => setHelpOpen(!helpOpen)}
@@ -252,7 +252,7 @@ export function Game({ lang }: { lang: Language }) {
             ['campaign', t('Campagna awareness', 'Awareness campaign')]
           ].map(([k, v]) => (
             <button
-              className="choice"
+              className="ds-btn ds-btn--block choice"
               key={k}
               aria-pressed={mode === k || (k === 'practice' && mode === 'retry')}
               onClick={() => restart(k)}
@@ -387,7 +387,7 @@ export function Game({ lang }: { lang: Language }) {
               <div className="actions">
                 {(mode === 'practice' || mode === 'retry') && missed.length > 0 && (
                   <button
-                    className="primary"
+                    className="ds-btn ds-btn-primary"
                     onClick={() => {
                       setRetryCases(missed);
                       restart('retry');
@@ -396,9 +396,11 @@ export function Game({ lang }: { lang: Language }) {
                     {game.retryMissed} ({missed.length})
                   </button>
                 )}
-                <button onClick={() => restart(mode)}>{t('Ricomincia', 'Restart')}</button>
+                <button className="ds-btn" onClick={() => restart(mode)}>
+                  {t('Ricomincia', 'Restart')}
+                </button>
                 {mode === 'practice' && level < 3 && (
-                  <button className="primary" onClick={() => restart('practice', level + 1)}>
+                  <button className="ds-btn ds-btn-primary" onClick={() => restart('practice', level + 1)}>
                     {t('Passa al livello ', 'Advance to level ') + (level + 1)} <ArrowRightIcon className="icon" />
                   </button>
                 )}
@@ -537,8 +539,8 @@ export function Game({ lang }: { lang: Language }) {
                       </div>
                     </dl>
                     <button
+                      className="ds-btn raw-header-toggle"
                       type="button"
-                      className="raw-header-toggle"
                       aria-expanded={showRawHeaders}
                       onClick={() => setRawHeaderCaseId((id) => (id === s.id ? null : s.id))}
                     >
@@ -558,7 +560,7 @@ export function Game({ lang }: { lang: Language }) {
               <h3>{game.judgmentQuestion}</h3>
               {answers.map((a, i) => (
                 <button
-                  className="choice"
+                  className="ds-btn ds-btn--block choice"
                   key={a}
                   disabled={!!picked}
                   aria-pressed={picked?.answer === a}
@@ -596,7 +598,7 @@ export function Game({ lang }: { lang: Language }) {
                   )}
                   {actions.map((action, i) => (
                     <button
-                      className="choice"
+                      className="ds-btn ds-btn--block choice"
                       key={action}
                       disabled={!!picked.action}
                       aria-pressed={picked.action === action}
@@ -666,7 +668,7 @@ export function Game({ lang }: { lang: Language }) {
                     </div>
                   )}
                   <button
-                    className="primary"
+                    className="ds-btn ds-btn-primary"
                     onClick={() => {
                       advancing.current = true;
                       setIndex(index + 1);
@@ -692,6 +694,7 @@ export function Game({ lang }: { lang: Language }) {
               <pre>{share}</pre>
               <div className="actions">
                 <button
+                  className="ds-btn"
                   onClick={async () => {
                     try {
                       await navigator.clipboard.writeText(share);
@@ -703,7 +706,7 @@ export function Game({ lang }: { lang: Language }) {
                 >
                   {t('Copia risultato', 'Copy result')}
                 </button>
-                <button onClick={() => void card()}>
+                <button className="ds-btn" onClick={() => void card()}>
                   PNG <DownloadIcon className="icon" />
                 </button>
               </div>

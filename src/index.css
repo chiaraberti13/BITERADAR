@@ -50,6 +50,34 @@
 
   font-family: var(--font-body);
   font-size: 15px;
+  /* This app sets a 15px root; rescale the kit's rem tokens by 16/15 so every
+     control renders at the same pixel size as in the other Studio apps. */
+  --ds-text-xs: 0.8rem;
+  --ds-text-sm: 0.9333rem;
+  --ds-text-base: 1.0667rem;
+  --ds-text-lg: 1.2rem;
+  --ds-text-xl: 1.3333rem;
+  --ds-text-2xl: 1.6rem;
+  --ds-text-3xl: 2rem;
+  --ds-space-1: 0.2667rem;
+  --ds-space-2: 0.5333rem;
+  --ds-space-3: 0.8rem;
+  --ds-space-4: 1.0667rem;
+  --ds-space-5: 1.3333rem;
+  --ds-space-6: 1.6rem;
+  --ds-space-8: 2.1333rem;
+  --ds-space-12: 3.2rem;
+  --ds-radius-control: 0.5333rem;
+  --ds-radius-card: 0.8rem;
+  --ds-radius-group: 0.8rem;
+  --ds-radius-modal: 1.0667rem;
+  --ds-control-min: 2.9333rem;
+  --ds-control-sm: 2.1333rem;
+  --ds-icon-sm: 1.0667rem;
+  --ds-icon-md: 1.3333rem;
+  --ds-icon-lg: 1.6rem;
+  --ds-header-h: 3.7333rem;
+  --ds-drawer-w: 21.3333rem;
   font-weight: 400;
   background: var(--bg);
   color: var(--ink);
@@ -139,19 +167,6 @@ h2 {
     cursor: default;
     opacity: 0.55;
   }
-}
-
-button.primary {
-  background: var(--primary);
-  color: var(--on-accent);
-  border-color: color-mix(in srgb, var(--ds-accent) 35%, transparent);
-  font-weight: 700;
-}
-
-button.primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: color-mix(in srgb, var(--ds-accent) 55%, transparent);
-  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -472,10 +487,6 @@ p {
   margin: 0.75rem 0 1.15rem;
 }
 
-.tabs button {
-  font-size: 0.87rem;
-}
-
 .drop {
   display: grid;
   justify-items: center;
@@ -543,18 +554,14 @@ small {
   height: 1.45rem;
 }
 
-.examples button,
+.examples .ds-btn,
 .choice {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  width: 100%;
   text-align: left;
   margin-top: 0.5rem;
-  padding: 0.7rem 0.9rem;
 }
 
-.examples button span:last-child {
+.examples .ds-btn span:last-child {
   color: var(--accent);
 }
 
@@ -1217,16 +1224,6 @@ footer {
   margin-top: 1.1rem;
 }
 
-.guide-filters button {
-  font-size: 0.86rem;
-}
-
-.guide-filters button[aria-pressed='true'] {
-  background: var(--deep);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 .guide-terms {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1359,8 +1356,6 @@ details.card.onboarding-panel > section {
 
 .raw-header-toggle {
   margin: 0 0 0.75rem;
-  font-size: 0.84rem;
-  min-height: 36px;
 }
 
 .game-raw-headers {
@@ -2242,13 +2237,6 @@ input[type='checkbox'] {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-right: 0.3rem;
-}
-
-.guide-toc button {
-  min-height: 36px;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.875rem;
 }
 
 @media (min-width: 1100px) {
@@ -3146,7 +3134,6 @@ input[type='checkbox'] {
 }
 button,
 .guide-cta,
-.guide-toc button,
 .mm-btn,
 .mm-cta,
 .mm-file,

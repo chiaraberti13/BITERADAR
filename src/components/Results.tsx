@@ -137,7 +137,7 @@ export function Results({
       </section>
       <nav className="tabs" aria-label={t('Dettagli dell’analisi', 'Analysis details')}>
         {tabs.map(([key, label]) => (
-          <button aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>
+          <button className="ds-btn" aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>
             {label}
           </button>
         ))}
@@ -263,7 +263,7 @@ export function Results({
             ))}
           </dl>
           {e.safeHtml && (
-            <button aria-pressed={html} onClick={() => setHtml(!html)}>
+            <button className="ds-btn ds-btn--sm" aria-pressed={html} onClick={() => setHtml(!html)}>
               {html ? t('Vista testo', 'Text view') : t('Vista HTML isolata', 'Isolated HTML view')}
             </button>
           )}
@@ -312,6 +312,7 @@ export function Results({
           <h2>{t('Indicatori osservati', 'Observed indicators')}</h2>
           <pre>{indicators.join('\n') || '—'}</pre>
           <button
+            className="ds-btn"
             disabled={!indicators.length}
             onClick={async () => {
               try {
@@ -353,7 +354,11 @@ export function Results({
                 <code>{a.sha256}</code>
               </p>
               {a.nestedEmail && onInspectNested && (
-                <button type="button" onClick={() => onInspectNested(a.nestedEmail!, a.name || 'nested.eml')}>
+                <button
+                  className="ds-btn"
+                  type="button"
+                  onClick={() => onInspectNested(a.nestedEmail!, a.name || 'nested.eml')}
+                >
                   {
                     <>
                       {t('Analizza messaggio annidato', 'Inspect nested message')} <ArrowRightIcon className="icon" />
@@ -372,6 +377,7 @@ export function Results({
           </p>
           <div className="actions">
             <button
+              className="ds-btn"
               disabled={!e.fromDomain || dns.status === 'loading'}
               onClick={async () => {
                 abort.current?.abort();
@@ -395,6 +401,7 @@ export function Results({
               {t('Consulta DNS per ', 'Look up DNS for ') + defang(e.fromDomain)}
             </button>
             <button
+              className="ds-btn"
               disabled={!e.fromDomain || posture.status === 'loading'}
               onClick={async () => {
                 postureAbort.current?.abort();

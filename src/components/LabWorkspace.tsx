@@ -48,10 +48,10 @@ function LinkInput({ input, lang }: { input: string; lang: Lang }) {
   return (
     <div>
       <div role="group" className="lab-tracks" aria-label={t.inputLinks}>
-        <button aria-pressed={!raw} onClick={() => setRaw(false)}>
+        <button className="ds-btn ds-btn--sm" aria-pressed={!raw} onClick={() => setRaw(false)}>
           {t.preview}
         </button>
-        <button aria-pressed={raw} onClick={() => setRaw(true)}>
+        <button className="ds-btn ds-btn--sm" aria-pressed={raw} onClick={() => setRaw(true)}>
           {t.source}
         </button>
       </div>
@@ -148,6 +148,7 @@ function Simulator({ lab, lang }: { lab: Lab; lang: Lang }) {
         <div className="lab-card">
           <p role="status">{t.empty}</p>
           <button
+            className="ds-btn"
             onClick={() => {
               invalidate();
               setLevel('');
@@ -209,8 +210,8 @@ function Simulator({ lab, lang }: { lab: Lab; lang: Lang }) {
               </select>
             </label>
             <button
+              className="ds-btn ds-btn-primary"
               type="button"
-              className="primary"
               disabled={phase === 'pending'}
               onClick={() => {
                 invalidate();
@@ -282,10 +283,10 @@ function Study({ lab, lang }: { lab: Lab; lang: Lang }) {
       <h3>{t.goal}</h3>
       <p>{guide.goal[lang]}</p>
       <div className="lab-tracks" role="group" aria-label={t.track}>
-        <button aria-pressed={!advanced} onClick={() => setAdvanced(false)}>
+        <button className="ds-btn ds-btn--sm" aria-pressed={!advanced} onClick={() => setAdvanced(false)}>
           {t.basic}
         </button>
-        <button aria-pressed={advanced} onClick={() => setAdvanced(true)}>
+        <button className="ds-btn ds-btn--sm" aria-pressed={advanced} onClick={() => setAdvanced(true)}>
           {t.advanced}
         </button>
       </div>
@@ -300,7 +301,13 @@ function Study({ lab, lang }: { lab: Lab; lang: Lang }) {
         ))}
       </ol>
       <div ref={glossary}>
-        <button ref={trigger} aria-expanded={open} aria-controls="lab-glossary" onClick={() => setOpen(!open)}>
+        <button
+          className="ds-btn"
+          ref={trigger}
+          aria-expanded={open}
+          aria-controls="lab-glossary"
+          onClick={() => setOpen(!open)}
+        >
           {t.glossary}
         </button>
         {open && (
@@ -314,6 +321,7 @@ function Study({ lab, lang }: { lab: Lab; lang: Lang }) {
               ))}
             </dl>
             <button
+              className="ds-btn"
               onClick={() => {
                 setOpen(false);
                 trigger.current?.focus();

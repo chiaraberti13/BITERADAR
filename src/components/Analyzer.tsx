@@ -285,7 +285,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
           {hasPreviousInput && <p>{sampleMessages.replaceWarning}</p>}
           <div className="actions">
             <button
-              className="primary"
+              className="ds-btn ds-btn-primary"
               onClick={() => {
                 finishSampleNavigation();
                 void loadSample(sample);
@@ -293,7 +293,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
             >
               {hasPreviousInput ? sampleMessages.replace : sampleMessages.analyze}
             </button>
-            <button onClick={finishSampleNavigation}>
+            <button className="ds-btn" onClick={finishSampleNavigation}>
               {hasPreviousInput ? sampleMessages.keep : sampleMessages.cancel}
             </button>
           </div>
@@ -308,6 +308,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
               ['paste', t('Incolla testo', 'Paste text')]
             ].map(([k, v]) => (
               <button
+                className="ds-btn"
                 key={k}
                 aria-pressed={mode === k}
                 onClick={() => {
@@ -338,7 +339,9 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
               </span>
               <strong>{file?.name ?? t('Trascina qui il messaggio', 'Drop your message here')}</strong>
               <small>.EML / .MSG · 5 MiB max</small>
-              <button onClick={() => picker.current?.click()}>{t('Scegli file', 'Choose file')}</button>
+              <button className="ds-btn" onClick={() => picker.current?.click()}>
+                {t('Scegli file', 'Choose file')}
+              </button>
               <input
                 hidden
                 ref={picker}
@@ -392,7 +395,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
           </details>
           <div className="actions">
             <button
-              className="primary"
+              className="ds-btn ds-btn-primary"
               disabled={status === 'busy' || !(mode === 'file' ? file : raw.trim())}
               onClick={() => void run(mode === 'file' ? file! : raw)}
             >
@@ -400,6 +403,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
               <ArrowRightIcon className="icon" />
             </button>
             <button
+              className="ds-btn"
               onClick={() => {
                 reset();
                 setRaw('');
@@ -423,6 +427,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
           {examples.map((ex, i) => (
             <div className="example-item" key={i}>
               <button
+                className="ds-btn ds-btn--block"
                 onClick={() => {
                   void loadSample(ex);
                 }}
