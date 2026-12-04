@@ -1,58 +1,36 @@
 @import 'tailwindcss';
+@import './design-system.css';
 
 :root,
 .mm-window,
 .phone {
-  color-scheme: light;
-  /* BiteRadar design tokens. Slate-navy neutrals (low saturation), one electric-azure accent.
-     Semantic risk/warning hues are reserved for forensic outcomes and are never paired with a
-     reassuring green. Every text/background pair is checked against WCAG 2.2 AA (4.5:1) in both
-     themes by the E2E suite. The simulated webmail and phone re-declare the light set so they
-     look like the real app they imitate, whatever theme the page uses. */
-  --bg: #f5f7fa;
-  --field: #edf1f6;
-  --panel: #ffffff;
-  --deep: #e3eaf4;
-  --line: #d5dce7;
-  --ink: #0b1220;
-  --muted: #455468;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --on-accent: #ffffff;
-  --gold: #9a4306;
-  --risk: #b91c1c;
-  --warn: #9a4306;
-  --neutral: #5b6b80;
-  --stage-a: #e8eefb;
-  --stage-b: #dde6f6;
-  --stage-line: #c7d2e6;
-  --stage-card: rgb(255 255 255 / 0.75);
-  --grid: rgb(15 23 42 / 0.045);
-  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.08);
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0b1220;
-  --field: #121b2e;
-  --panel: #0f1829;
-  --deep: #1a2640;
-  --line: #27344d;
-  --ink: #e8eef8;
-  --muted: #a3b2c8;
-  --accent: #7aa7ff;
-  --accent-hover: #a3c2ff;
-  --on-accent: #0b1220;
-  --gold: #ffc247;
-  --risk: #ff8f8f;
-  --warn: #f6a85e;
-  --neutral: #98a7bd;
-  --stage-a: #101a30;
-  --stage-b: #0d1526;
-  --stage-line: #27344d;
-  --stage-card: rgb(18 27 46 / 0.8);
-  --grid: rgb(148 163 184 / 0.06);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  /* BiteRadar legacy token names, now aliases of the shared Studio design system
+     (src/design-system.css). Semantic risk/warning hues stay reserved for forensic
+     outcomes and are never paired with a reassuring green. The simulated webmail and
+     phone carry `.ds-theme-day` so they look like the real app they imitate, whatever
+     theme the page uses; the aliases are re-declared here so they re-resolve there. */
+  --bg: var(--ds-canvas);
+  --field: var(--ds-surface-subtle);
+  --panel: var(--ds-surface);
+  --deep: var(--ds-surface-raised);
+  --line: var(--ds-stroke);
+  --line-strong: var(--ds-stroke-strong);
+  --ink: var(--ds-ink);
+  --muted: var(--ds-ink-muted);
+  --accent: var(--ds-accent);
+  --accent-hover: var(--ds-primary-hover);
+  --primary: var(--ds-primary);
+  --on-accent: var(--ds-on-primary);
+  --gold: var(--ds-warning);
+  --risk: var(--ds-danger);
+  --warn: var(--ds-warning);
+  --neutral: var(--ds-ink-muted);
+  --stage-a: var(--ds-surface-subtle);
+  --stage-b: var(--ds-canvas);
+  --stage-line: var(--ds-stroke);
+  --stage-card: color-mix(in srgb, var(--ds-surface) 80%, transparent);
+  --grid: color-mix(in srgb, var(--ds-ink-muted) 7%, transparent);
+  --shadow: var(--ds-shadow-card);
 }
 
 :root {
@@ -65,9 +43,9 @@
   --fs-xl: 1.5rem;
   --fs-2xl: clamp(1.9rem, 3.8vw, 2.75rem);
 
-  --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--ds-font-sans);
+  --font-body: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
 
   font-family: var(--font-body);
   font-size: 15px;
@@ -132,7 +110,7 @@ select {
 }
 
 button {
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: var(--panel);
   padding: 0.5rem 0.95rem;
   border-radius: 8px;
@@ -159,21 +137,21 @@ button:disabled {
 }
 
 button.primary {
-  background: var(--accent);
+  background: var(--primary);
   color: var(--on-accent);
-  border-color: var(--accent);
-  font-weight: 500;
+  border-color: color-mix(in srgb, var(--ds-accent) 35%, transparent);
+  font-weight: 700;
 }
 
 button.primary:hover:not(:disabled) {
   background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  border-color: color-mix(in srgb, var(--ds-accent) 55%, transparent);
   color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--gold);
-  outline-offset: 2.5px;
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
 }
 
 .mast {
@@ -181,8 +159,8 @@ button.primary:hover:not(:disabled) {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 @supports not (backdrop-filter: blur(10px)) {
@@ -206,55 +184,42 @@ footer {
   min-height: 64px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  text-decoration: none;
-  color: var(--ink);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.brand img {
-  margin-right: 0.55rem;
-  width: 30px;
-  height: 30px;
-}
-
-.brand span {
-  color: var(--accent);
-}
-
 .bar nav {
   display: flex;
-  gap: 1.4rem;
-  align-self: stretch;
-  align-items: stretch;
+  gap: 0.25rem;
+  align-items: center;
+  padding: 0.25rem;
+  border-radius: var(--ds-radius-group);
+  background: var(--ds-surface-subtle);
 }
 
 .bar nav a {
   display: flex;
   align-items: center;
-  border-bottom: 2px solid transparent;
+  justify-content: center;
+  min-height: var(--ds-control-min);
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--ds-radius-control);
   text-decoration: none;
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 500;
+  color: var(--ds-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
+  transition:
+    color var(--ds-ease),
+    background-color var(--ds-ease);
 }
 
 .bar nav a:hover {
-  color: var(--ink);
+  background: var(--ds-surface-raised);
+  color: var(--ds-ink);
 }
 
 .bar nav a[aria-current] {
-  border-color: var(--accent);
-  color: var(--ink);
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
 }
 
 .prefs {
@@ -263,51 +228,6 @@ footer {
   align-items: center;
   gap: 0.6rem;
   flex-shrink: 0;
-}
-
-/* Segmented control: IT | EN and sun | moon share one shape and one pressed state. */
-.seg {
-  display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--field);
-}
-
-.seg button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 38px;
-  min-height: 32px;
-  padding: 0 0.55rem;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.seg button svg {
-  width: 18px;
-  height: 18px;
-}
-
-.seg button:hover:not(:disabled) {
-  background: var(--deep);
-  border: 0;
-  color: var(--ink);
-}
-
-.seg button[aria-pressed='true'],
-.seg button[aria-pressed='true']:hover:not(:disabled) {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: var(--shadow);
 }
 
 .skip {
@@ -883,13 +803,8 @@ footer {
   .bar nav {
     order: 3;
     flex: 1 0 100%;
-    gap: 0.4rem 1.1rem;
     /* Wrap onto new lines instead of a blind horizontal scroll. */
     flex-wrap: wrap;
-  }
-  .bar nav a {
-    min-height: 44px;
-    padding-bottom: 0.4rem;
   }
   .workspace,
   .game-layout {
@@ -912,9 +827,6 @@ footer {
     gap: 0.6rem;
     min-height: 0;
     padding-block: 0.6rem;
-  }
-  .brand {
-    font-size: 1.18rem;
   }
   /* Sender fields: stack label above value instead of a cramped two-column row. */
   dl > div {
@@ -1046,8 +958,10 @@ footer {
     left: 0;
     right: 0;
     flex-direction: column;
-    gap: 0;
-    padding: 0.35rem clamp(16px, 4vw, 48px) 0.8rem;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.5rem clamp(16px, 4vw, 48px) 0.8rem;
+    border-radius: 0;
     background: var(--field);
     border-bottom: 1px solid var(--line);
     box-shadow: 0 18px 28px -20px rgba(0, 0, 0, 0.75);
@@ -1058,18 +972,9 @@ footer {
   .bar nav.primary-nav a {
     width: 100%;
     min-height: 48px;
-    border-bottom: 0;
-    border-left: 2px solid transparent;
+    justify-content: flex-start;
     padding: 0 0.7rem;
     font-size: 0.98rem;
-    color: var(--ink);
-  }
-  .bar nav.primary-nav a + a {
-    border-top: 1px solid var(--line);
-  }
-  .bar nav.primary-nav a[aria-current] {
-    border-left-color: var(--accent);
-    color: var(--accent);
   }
 }
 
@@ -1171,8 +1076,8 @@ footer {
 }
 
 .guide-cta {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--primary);
+  border-color: var(--primary);
   color: var(--on-accent);
 }
 
@@ -1272,7 +1177,7 @@ footer {
   margin: 0;
   padding: 0.85rem 0.9rem;
   overflow-x: auto;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.6;
   color: var(--ink);
@@ -1858,7 +1763,7 @@ h4 + ol li {
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--primary);
   color: var(--on-accent);
   font-weight: 700;
 }
@@ -1890,7 +1795,7 @@ h4 + ol li {
   padding: 0.5rem 1rem;
   border: 0;
   border-radius: 6px;
-  background: var(--accent);
+  background: var(--primary);
   color: var(--on-accent);
   font-weight: 600;
 }
@@ -2918,7 +2823,7 @@ input[type='checkbox'] {
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--primary);
   color: #fff;
 }
 
@@ -3459,7 +3364,7 @@ h4 {
   .prefs {
     gap: 0.35rem;
   }
-  .seg button {
+  .ds-seg button {
     min-width: 32px;
     padding: 0 0.4rem;
   }

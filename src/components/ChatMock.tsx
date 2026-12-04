@@ -150,7 +150,7 @@ export function ChatMock({ scenario, lang }: Props) {
         <p className="mm-progress">{chatMock.progress(seen.size, parts.length)[lang]}</p>
       </div>
       <div
-        className={'phone phone-' + chat.channel}
+        className={'phone ds-theme-day phone-' + chat.channel}
         role="group"
         aria-label={t('Telefono simulato', 'Simulated phone')}
       >

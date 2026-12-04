@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { applyTheme, useEffectiveTheme } from './lib/theme';
-import { MoonIcon, SunIcon } from './components/icons';
+import { MoonIcon, RadarIcon, SunIcon } from './components/icons';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
@@ -66,9 +66,14 @@ export default function App() {
       </a>
       <header className="mast">
         <div className="bar">
-          <a className="brand" href="#analyzer" onClick={() => setMenuOpen(false)}>
-            <img src="/favicon.svg" alt="" width="30" height="30" />
-            Bite<span>Radar</span>
+          <a className="ds-brand" href="#analyzer" onClick={() => setMenuOpen(false)}>
+            <span className="ds-brand-mark" aria-hidden="true">
+              <RadarIcon />
+            </span>
+            <span className="ds-brand-text">
+              <span className="ds-brand-title block">BiteRadar</span>
+              <span className="ds-brand-sub">{it ? 'Forense email nel browser' : 'In-browser email forensics'}</span>
+            </span>
           </a>
           <button
             ref={menuToggle}
@@ -102,7 +107,7 @@ export default function App() {
             ))}
           </nav>
           <div className="prefs">
-            <div className="seg" role="group" aria-label={it ? 'Lingua' : 'Language'}>
+            <div className="ds-seg" role="group" aria-label={it ? 'Lingua' : 'Language'}>
               <button
                 type="button"
                 lang="it"
@@ -122,7 +127,7 @@ export default function App() {
                 EN
               </button>
             </div>
-            <div className="seg" role="group" aria-label={it ? 'Tema' : 'Theme'}>
+            <div className="ds-seg" role="group" aria-label={it ? 'Tema' : 'Theme'}>
               <button
                 type="button"
                 aria-pressed={theme === 'light'}

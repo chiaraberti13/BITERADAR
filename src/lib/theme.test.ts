@@ -36,9 +36,9 @@ it('sets document and browser colours at initial render, including without media
   vi.stubGlobal('matchMedia', undefined);
   applyInitialTheme();
   expect(document.documentElement.dataset.theme).toBe('light');
-  expect(meta.content).toBe('#f5f7fa');
+  expect(meta.content).toBe('#f8fafc');
   useStore.setState({ theme: 'dark' });
   applyInitialTheme();
   expect(document.documentElement.style.colorScheme).toBe('dark');
-  expect(meta.content).toBe('#0b1220');
+  expect(meta.content).toBe('#020617');
 });

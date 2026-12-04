@@ -195,7 +195,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
         </ul>
         <p className="mm-progress">{mailMock.progress(seen.size, parts.length)[lang]}</p>
       </div>
-      <div className="mm-window gm" role="group" aria-label={t('Webmail simulata', 'Simulated webmail')}>
+      <div className="mm-window gm ds-theme-day" role="group" aria-label={t('Webmail simulata', 'Simulated webmail')}>
         <div className="mm-bar">
           <span className="mm-dots" aria-hidden="true">
             <i />
