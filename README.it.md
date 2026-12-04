@@ -19,6 +19,10 @@
 
 ## 🇮🇹 Italiano
 
+## Laboratori e guida allo studio
+
+Apri i **Laboratori** per esaminare intestazioni sintetiche, confrontare un link con la destinazione, interpretare una risposta DNS registrata o preparare un rapporto. Ogni strumento propone tre casi. Cambia un parametro e confronta i risultati prima di decidere quale evidenza cercare. Il modulo di **studio** collegato offre percorso base, approfondimento avanzato, checklist e glossario. Gli esercizi usano dati preparati ed elaborati localmente.
+
 ## Panoramica
 
 **BiteRadar** è un **assistente all'analisi** forense delle email, non un motore di verdetti. Incolli un'email grezza (`.eml`, `.msg` o i soli header) e BiteRadar mostra le evidenze, dichiara cosa non ha potuto verificare e suggerisce l'azione sicura — tutto deterministico e **100% lato client**. L'email contiene dati personali e **non lascia mai il browser**: nessun backend, nessun upload, nessuna AI.

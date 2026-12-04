@@ -19,6 +19,10 @@
 
 ## 🇬🇧 English
 
+## Guided practice and study
+
+Open **Labs** to inspect synthetic email headers, compare a displayed link with its destination, interpret a DNS snapshot, or prepare a report. Each tool offers three cases. Change a parameter and compare the results before deciding what evidence you would need next. The linked **Study** module provides a basic track, advanced interpretation, a checklist and a glossary. The exercises run locally with prepared data.
+
 ## Overview
 
 **BiteRadar** is an email-forensics **analysis assistant**, not a verdict engine. You paste a raw email (`.eml`, `.msg` or just the headers) and BiteRadar shows the evidence, states what it could not verify, and suggests the safe action — everything deterministic and **100% client-side**. The email carries personal data and **never leaves the browser**: there is no backend, no upload and no AI involved.

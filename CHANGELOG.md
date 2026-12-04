@@ -4,6 +4,8 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Added four bilingual tool simulations with twelve synthetic cases and four linked study modules, each with basic and advanced tracks.
+
 - Design refresh: night mode is back as an explicit choice (sun | moon segmented control, follows the operating system until you pick one, stored with the language in the allowlisted preference; store version 3). Language switch is now a visible IT | EN control. New token-based light and dark palettes (slate-navy neutrals, electric-azure accent, AA contrast checked in both themes), type scale, monospace technical labels, subtle grid backdrop and header hairline. The simulated webmail and phone keep their light look in both themes.
 - QR placeholder redrawn as a realistic version-2 layout (finder, alignment and timing patterns, quiet zone); still encodes nothing and cannot be scanned.
 - Radius scale unified across the app (6px tags, 8px controls and inner panels, 12px cards and windows, 16px stage); more space above the guide back link.

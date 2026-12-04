@@ -118,8 +118,8 @@ export const labs: Lab[] = [
         'Treating a familiar name or the word pass as proof of personal identity.'
       ),
       advanced: b(
-        'identifyTrustBoundary parte dal primo Received, segue i passaggi contigui del ricevente e cerca il suo ingresso da un altro host. In modalità esplicita confronta il nome host esatto e attribuisce solo i risultati sovrastanti con authserv-id corrispondente. Non ricalcola firme.',
-        'identifyTrustBoundary starts at the top Received, follows contiguous receiver hops and locates ingress from another host. Explicit selection uses exact host matching and attributes only records above ingress with a matching authserv-id. It does not recompute signatures.'
+        'identifyTrustBoundary parte dal primo Received, segue i passaggi contigui del ricevente e cerca il suo ingresso da un altro host. In modalità esplicita confronta il nome host esatto e attribuisce solo i risultati sovrastanti con authserv-id corrispondente. Non ricalcola firme. RFC 8601 descrive Authentication-Results e il suo ambito di fiducia.',
+        'identifyTrustBoundary starts at the top Received, follows contiguous receiver hops and locates ingress from another host. Explicit selection uses exact host matching and attributes only records above ingress with a matching authserv-id. It does not recompute signatures. RFC 8601 describes Authentication-Results and its trust boundary.'
       ),
       edge: b(
         'Con una traccia troncata o un ricevente errato, anche un risultato genuino può restare senza attribuzione.',
@@ -346,8 +346,8 @@ export const labs: Lab[] = [
         'Confusing a domain configuration with the authentication result of one message.'
       ),
       advanced: b(
-        'lookupDomain consulta TXT al dominio per SPF e al nome con prefisso _dmarc per DMARC. Filtra i valori pertinenti e distingue found, empty, nxdomain e unavailable. Il pannello riproduce questa struttura in memoria senza usare il resolver reale.',
-        'lookupDomain queries TXT at the domain for SPF and at the _dmarc-prefixed name for DMARC. It filters relevant values and distinguishes found, empty, nxdomain and unavailable. This panel models that structure in memory without using the real resolver.'
+        'lookupDomain consulta TXT al dominio per SPF e al nome con prefisso _dmarc per DMARC. Filtra i valori pertinenti e distingue found, empty, nxdomain e unavailable. Il pannello riproduce questa struttura in memoria senza usare il resolver reale. RFC 7208 descrive il controllo SPF e i qualificatori come +all e -all.',
+        'lookupDomain queries TXT at the domain for SPF and at the _dmarc-prefixed name for DMARC. It filters relevant values and distinguishes found, empty, nxdomain and unavailable. This panel models that structure in memory without using the real resolver. RFC 7208 describes the SPF check and qualifiers such as +all and -all.'
       ),
       edge: b(
         'La configurazione osservata dopo la consegna può essere successiva al messaggio. Neppure una risposta positiva ricostruisce la decisione storica del ricevente.',
@@ -511,6 +511,7 @@ export function runLab(lab: Lab, item: LabCase, option: number, lang: Lang) {
     return {
       output: JSON.stringify(
         {
+          selectedReceiver: lab.options[option].en,
           trustedAuthServId: result.trustedAuthServId,
           records: result.records.map(({ service, trusted, methods }) => ({ service, trusted, methods }))
         },

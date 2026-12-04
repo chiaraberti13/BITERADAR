@@ -7,11 +7,13 @@ import { Analyzer } from './components/Analyzer';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
 
+const LabWorkspace = lazy(() => import('./components/LabWorkspace'));
+
 export default function App() {
   const { language: lang, setLanguage, setTheme } = useStore();
   const theme = useEffectiveTheme();
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'analyzer');
-  const [analyzerVisited, setAnalyzerVisited] = useState(() => !/^(game|guide|privacy)(\/|$)/.test(route));
+  const [analyzerVisited, setAnalyzerVisited] = useState(() => !/^(game|guide|privacy|labs|study)(\/|$)/.test(route));
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const content = useRef<HTMLElement>(null);
@@ -19,7 +21,7 @@ export default function App() {
     const onHash = () => {
       const next = location.hash.slice(1) || 'analyzer';
       setRoute(next);
-      if (!/^(game|guide|privacy)(\/|$)/.test(next)) setAnalyzerVisited(true);
+      if (!/^(game|guide|privacy|labs|study)(\/|$)/.test(next)) setAnalyzerVisited(true);
       setMenuOpen(false);
     };
     window.addEventListener('hashchange', onHash);
@@ -44,7 +46,9 @@ export default function App() {
   const routes = [
     ['analyzer', t.nav.analyzer],
     ['game', 'Spot the Phish'],
-    ['guide', it ? 'Guida' : 'Guide']
+    ['guide', it ? 'Guida' : 'Guide'],
+    ['labs', t.nav.labs],
+    ['study', t.nav.study]
   ];
   const baseRoute = route.split('/')[0];
   const current = routes.some(([r]) => r === baseRoute) || baseRoute === 'privacy' ? baseRoute : 'analyzer';
@@ -103,7 +107,7 @@ export default function App() {
                 type="button"
                 lang="it"
                 aria-pressed={it}
-                aria-label="Passa all’italiano"
+                aria-label="IT · Passa all’italiano"
                 onClick={() => setLanguage('it')}
               >
                 IT
@@ -112,7 +116,7 @@ export default function App() {
                 type="button"
                 lang="en"
                 aria-pressed={!it}
-                aria-label="Switch to English"
+                aria-label="EN · Switch to English"
                 onClick={() => setLanguage('en')}
               >
                 EN
@@ -150,6 +154,8 @@ export default function App() {
           )}
           {current === 'analyzer' ? null : current === 'game' ? (
             <Game lang={lang} />
+          ) : current === 'labs' || current === 'study' ? (
+            <LabWorkspace lang={lang} section={current} id={route.split('/')[1]} />
           ) : (
             <Guide lang={lang} privacy={current === 'privacy'} path={route} />
           )}
