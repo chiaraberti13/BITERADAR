@@ -285,3 +285,63 @@ test('practice mode has a QR code filter and all buttons share one corner radius
   ]);
   expect(radii).toEqual(['8px']);
 });
+
+test('IT | EN and sun | moon controls switch language and theme and remember the choice', async ({ page }) => {
+  await page.goto('/#analyzer');
+  const html = page.locator('html');
+  await page.getByRole('button', { name: 'Modalità notte' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'Modalità notte' })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Modalità chiara' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await expect(page.getByRole('button', { name: 'Night mode' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Switch to English' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the theme follows the operating system until you choose one', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.goto('/#analyzer');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await ctx.close();
+});
+
+for (const route of ['#analyzer', '#game', '#guide', '#guide/qr-codes-and-quishing'])
+  for (const width of [390, 1280])
+    test(`dark theme passes axe and fits at ${width}px on ${route}`, async ({ browser }) => {
+      const ctx = await browser.newContext({ colorScheme: 'dark', viewport: { width, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto('/' + route);
+      await page.waitForSelector('main h1, main h2');
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+      expect(results.violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+      await ctx.close();
+    });
+
+test('dark theme keeps the simulated webmail and phone readable', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark', viewport: { width: 1280, height: 900 } });
+  for (const idx of [9, 48, 66]) {
+    const page = await ctx.newPage();
+    await page.clock.install({
+      time: (() => {
+        let d = 20000;
+        while (d % 78 !== idx) d++;
+        return d * 86400000 + 3600000;
+      })()
+    });
+    await page.goto('/#game');
+    await page.getByRole('button', { name: /Sfida del giorno/ }).click();
+    await page.locator('.mm-name, .ph-who').first().click();
+    await page.waitForTimeout(400); // let colour transitions settle before measuring contrast
+    const results = await new AxeBuilder({ page })
+      .include('.mailmock')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  }
+  await ctx.close();
+});

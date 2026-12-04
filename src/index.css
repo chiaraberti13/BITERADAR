@@ -1,25 +1,69 @@
 @import 'tailwindcss';
 
-:root {
+:root,
+.mm-window,
+.phone {
   color-scheme: light;
-  /* Authoritative obsidian-slate & steel-azure forensics palette.
-     Neutrals stay below 5% saturation; semantic risk/warning hues are reserved
-     strictly for forensic outcomes and never paired with a reassuring green.
-     All foreground/background pairs verified >= 4.5:1 (WCAG AA). */
-  --bg: #f6f7f9;
-  --field: #eef1f5;
+  /* BiteRadar design tokens. Slate-navy neutrals (low saturation), one electric-azure accent.
+     Semantic risk/warning hues are reserved for forensic outcomes and are never paired with a
+     reassuring green. Every text/background pair is checked against WCAG 2.2 AA (4.5:1) in both
+     themes by the E2E suite. The simulated webmail and phone re-declare the light set so they
+     look like the real app they imitate, whatever theme the page uses. */
+  --bg: #f5f7fa;
+  --field: #edf1f6;
   --panel: #ffffff;
-  --deep: #e8edf5;
-  --line: #d8dee8;
-  --ink: #111827;
-  --muted: #4b5563;
+  --deep: #e3eaf4;
+  --line: #d5dce7;
+  --ink: #0b1220;
+  --muted: #455468;
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
   --on-accent: #ffffff;
   --gold: #9a4306;
   --risk: #b91c1c;
   --warn: #9a4306;
-  --neutral: #64748b;
+  --neutral: #5b6b80;
+  --stage-a: #e8eefb;
+  --stage-b: #dde6f6;
+  --stage-line: #c7d2e6;
+  --stage-card: rgb(255 255 255 / 0.75);
+  --grid: rgb(15 23 42 / 0.045);
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.08);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --field: #121b2e;
+  --panel: #0f1829;
+  --deep: #1a2640;
+  --line: #27344d;
+  --ink: #e8eef8;
+  --muted: #a3b2c8;
+  --accent: #7aa7ff;
+  --accent-hover: #a3c2ff;
+  --on-accent: #0b1220;
+  --gold: #ffc247;
+  --risk: #ff8f8f;
+  --warn: #f6a85e;
+  --neutral: #98a7bd;
+  --stage-a: #101a30;
+  --stage-b: #0d1526;
+  --stage-line: #27344d;
+  --stage-card: rgb(18 27 46 / 0.8);
+  --grid: rgb(148 163 184 / 0.06);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+:root {
+  /* Type scale (1.2 ratio on a 15px base) and rhythm */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.9rem, 3.8vw, 2.75rem);
 
   --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
@@ -216,14 +260,54 @@ footer {
 .prefs {
   margin-left: auto;
   display: flex;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.6rem;
   flex-shrink: 0;
 }
 
-.prefs button {
-  padding: 0.35rem 0.65rem;
-  font-size: 0.85rem;
-  min-height: 36px;
+/* Segmented control: IT | EN and sun | moon share one shape and one pressed state. */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+}
+
+.seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 32px;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.seg button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.seg button:hover:not(:disabled) {
+  background: var(--deep);
+  border: 0;
+  color: var(--ink);
+}
+
+.seg button[aria-pressed='true'],
+.seg button[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow);
 }
 
 .skip {
@@ -1112,9 +1196,10 @@ footer {
 .level-badge {
   display: inline-block;
   margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -2285,7 +2370,7 @@ input[type='checkbox'] {
   width: 1.15rem;
   height: 1.15rem;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 12%, white);
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
   color: var(--accent);
   font-size: 0.72rem;
   font-weight: 700;
@@ -2477,10 +2562,9 @@ input[type='checkbox'] {
   position: relative;
   margin: 1.2rem 0 1.6rem;
   padding: 1.1rem 1.2rem 1.2rem;
-  border: 1px solid #c7d2e6;
+  border: 1px solid var(--stage-line);
   border-radius: 16px;
-  background: linear-gradient(180deg, #e8eefb 0%, #dde6f6 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  background: linear-gradient(180deg, var(--stage-a) 0%, var(--stage-b) 100%);
 }
 
 .mm-ribbon {
@@ -2492,9 +2576,10 @@ input[type='checkbox'] {
   background: transparent;
   color: var(--accent);
   border: 1px solid var(--accent);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -2504,7 +2589,12 @@ input[type='checkbox'] {
 
 .mailmock .mm-detail,
 .mailmock .mm-outside {
-  background: rgb(255 255 255 / 0.75);
+  background: var(--stage-card);
+}
+
+.mm-window,
+.phone {
+  color: var(--ink);
 }
 
 .mm-window {
@@ -3309,4 +3399,85 @@ button,
 
 .guide-back {
   margin-top: 1.4rem;
+}
+
+/* ---- BR-68: professional / technical finish ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+}
+
+.mast::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+h4 {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.card {
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 420px) {
+  .bar {
+    gap: 0.5rem;
+  }
+  .prefs {
+    gap: 0.35rem;
+  }
+  .seg button {
+    min-width: 32px;
+    padding: 0 0.4rem;
+  }
+}
+
+@media print {
+  body::before,
+  .mast::after {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .menu-toggle {
+    order: 3;
+  }
+}
+.intro > button,
+.intro .help-toggle {
+  margin-top: 1rem;
 }

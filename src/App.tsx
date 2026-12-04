@@ -1,12 +1,15 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
+import { applyTheme, useEffectiveTheme } from './lib/theme';
+import { MoonIcon, SunIcon } from './components/icons';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
 
 export default function App() {
-  const { language: lang, setLanguage } = useStore();
+  const { language: lang, setLanguage, setTheme } = useStore();
+  const theme = useEffectiveTheme();
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'analyzer');
   const [analyzerVisited, setAnalyzerVisited] = useState(() => !/^(game|guide|privacy)(\/|$)/.test(route));
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,6 +38,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  useEffect(() => applyTheme(theme), [theme]);
   const it = lang === 'it',
     t = uiMessages(lang);
   const routes = [
@@ -94,12 +98,46 @@ export default function App() {
             ))}
           </nav>
           <div className="prefs">
-            <button
-              onClick={() => setLanguage(it ? 'en' : 'it')}
-              aria-label={it ? 'Switch to English' : 'Passa all’italiano'}
-            >
-              {it ? 'EN' : 'IT'}
-            </button>
+            <div className="seg" role="group" aria-label={it ? 'Lingua' : 'Language'}>
+              <button
+                type="button"
+                lang="it"
+                aria-pressed={it}
+                aria-label="Passa all’italiano"
+                onClick={() => setLanguage('it')}
+              >
+                IT
+              </button>
+              <button
+                type="button"
+                lang="en"
+                aria-pressed={!it}
+                aria-label="Switch to English"
+                onClick={() => setLanguage('en')}
+              >
+                EN
+              </button>
+            </div>
+            <div className="seg" role="group" aria-label={it ? 'Tema' : 'Theme'}>
+              <button
+                type="button"
+                aria-pressed={theme === 'light'}
+                aria-label={it ? 'Modalità chiara' : 'Light mode'}
+                title={it ? 'Modalità chiara' : 'Light mode'}
+                onClick={() => setTheme('light')}
+              >
+                <SunIcon />
+              </button>
+              <button
+                type="button"
+                aria-pressed={theme === 'dark'}
+                aria-label={it ? 'Modalità notte' : 'Night mode'}
+                title={it ? 'Modalità notte' : 'Night mode'}
+                onClick={() => setTheme('dark')}
+              >
+                <MoonIcon />
+              </button>
+            </div>
           </div>
         </div>
       </header>
