@@ -405,3 +405,16 @@ Riscontro: la nota sotto «Rispondi» non si capiva («che significa?»).
 | BR-67 | FEATURE_DONE | P0 · BR-66 · L | Su richiesta (team UX/UI al completo: Art Director, Visual/UI/UX Designer, Design System, Accessibility, Frontend, Localization, QA): **modalità notte/chiara** con controllo sole \| luna, **IT \| EN** visibile in intestazione, palette a token per i due temi (contrasto AA verificato con axe), scala tipografica, etichette tecniche monospazio, sfondo a griglia tenue, scala dei raggi (BR-66) e forma unica dei pulsanti. Webmail e telefono simulati restano chiari nei due temi (replicano l'app reale). Preferenza `theme` nello store (versione 3, allowlist; `null` = segue il sistema). Test: 72 unitari, 70 E2E (nuovi: cambio e persistenza tema/lingua, segue il sistema, axe in tema scuro su 4 pagine × 2 larghezze, simulazioni in tema scuro), render dei 78 casi a 390 px in tema scuro senza overflow. Limiti: nessun test con utenti reali né revisione di un designer umano; stampa sempre in tema chiaro non verificata. |
 
 Avanzamento: 62 su 67 ID almeno funzionalmente completati (92,5%, denominatore BR-01–BR-67); aperti BR-05, BR-06, BR-15.
+
+## 4 dicembre · Assessment dei laboratori operativi
+
+Base a038c55. La SPA React usa rotte hash, temi e token in index.css, cataloghi bilingui e caricamento per sezione. I moduli seguenti hanno interfacce operative distinte. Gli script di build, packaging e collaudo servono alla manutenzione e restano fuori dai controlli didattici.
+
+| ID/Priorità | Operatore, strumento e interazione reale | Input → output | Prerequisito, trappola e approfondimento |
+| --- | --- | --- | --- |
+| BR-39 P1 | Triage, parser e trustModel: ispezione di intestazioni e ricevente | Intestazioni, host ricevente → attribuzione Authentication-Results | Base: confrontare domini. Avanzato: posizione rispetto al primo ingresso attendibile; una riga copiata può ingannare. |
+| BR-40 P1 | Analista, ispettore link di readContent: confronto etichetta e destinazione | Link sintetico → testo, host, eventuale discordanza | Base: leggere la destinazione. Avanzato: reindirizzamenti e limiti dell’analisi statica; discordanza possibile anche in comunicazioni legittime. |
+| BR-41 P1 | Analista, pannello DNS lookupDomain/lookupSecurityPosture | Nome e tipo di interrogazione → osservazione puntuale o assenza/errore | Base: distinguere risposta vuota e fallimento. Avanzato: provenienza e momento della misura, senza inferenza storica. |
+| BR-42 P1 | Referente incidente, report e iocJson: selezione campi e anteprima | Identità, indicatori, oscuramento → estratto condivisibile | Base: minimizzare i dati. Avanzato: controllare gli identificatori residui, distinguere mascheratura e anonimato. |
+
+Dipendenza comune: moduli operativi già presenti. Accettazione per ciascun ID: tre fixture sintetiche (legittima, pericolosa, ambigua), parametro modificabile, output e quattro spiegazioni, modulo base/avanzato raggiungibile nei due sensi, nessun accesso a servizi o file dai mockup. Collaudo: integrità cataloghi IT/EN, prova di esecuzione e filtri, tastiera, contrasto automatico e overflow nei due temi a 390/1280 px.
