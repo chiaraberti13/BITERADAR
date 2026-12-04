@@ -1,5 +1,6 @@
 @import 'tailwindcss';
-@import './design-system.css';
+@import './ds/tokens.css';
+@import './ds/components.css' layer(components);
 
 :root,
 .mm-window,
@@ -90,50 +91,54 @@ h2 {
   text-wrap: balance;
 }
 
-a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* Element defaults live in the base layer so the shared design-system components
+   (layer `components`) always win over them; product classes below stay unlayered. */
+@layer base {
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 
-button,
-select {
-  cursor: pointer;
-}
+  button,
+  select {
+    cursor: pointer;
+  }
 
-button {
-  border: 1px solid var(--line-strong);
-  background: var(--panel);
-  padding: 0.5rem 0.95rem;
-  border-radius: 8px;
-  font-weight: 500;
-  font-size: 0.9rem;
-  color: var(--ink);
-  min-height: 40px;
-  transition:
-    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
+  button {
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--ink);
+    min-height: 40px;
+    transition:
+      background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-button:hover:not(:disabled),
-button[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--deep);
-  color: var(--accent);
-}
+  button:hover:not(:disabled),
+  button[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--deep);
+    color: var(--accent);
+  }
 
-button:disabled {
-  cursor: default;
-  opacity: 0.55;
+  button:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
 }
 
 button.primary {
@@ -154,80 +159,11 @@ button.primary:hover:not(:disabled) {
   outline-offset: 2px;
 }
 
-.mast {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 95%, transparent);
-  backdrop-filter: blur(8px);
-}
-
-@supports not (backdrop-filter: blur(10px)) {
-  .mast {
-    background: var(--bg);
-  }
-}
-
-.bar,
 main,
 footer {
   max-width: 1160px;
   margin: auto;
   padding-inline: clamp(16px, 4vw, 48px);
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  min-height: 64px;
-}
-
-.bar nav {
-  display: flex;
-  gap: 0.25rem;
-  align-items: center;
-  padding: 0.25rem;
-  border-radius: var(--ds-radius-group);
-  background: var(--ds-surface-subtle);
-}
-
-.bar nav a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ds-control-min);
-  padding: 0.375rem 0.875rem;
-  border-radius: var(--ds-radius-control);
-  text-decoration: none;
-  color: var(--ds-ink-2);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition:
-    color var(--ds-ease),
-    background-color var(--ds-ease);
-}
-
-.bar nav a:hover {
-  background: var(--ds-surface-raised);
-  color: var(--ds-ink);
-}
-
-.bar nav a[aria-current] {
-  background: var(--ds-primary);
-  color: var(--ds-on-primary);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-}
-
-.prefs {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-shrink: 0;
 }
 
 .skip {
@@ -795,17 +731,6 @@ footer {
 }
 
 @media (max-width: 850px) {
-  .bar {
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-top: 0.65rem;
-  }
-  .bar nav {
-    order: 3;
-    flex: 1 0 100%;
-    /* Wrap onto new lines instead of a blind horizontal scroll. */
-    flex-wrap: wrap;
-  }
   .workspace,
   .game-layout {
     grid-template-columns: 1fr;
@@ -823,11 +748,6 @@ footer {
 }
 
 @media (max-width: 560px) {
-  .bar {
-    gap: 0.6rem;
-    min-height: 0;
-    padding-block: 0.6rem;
-  }
   /* Sender fields: stack label above value instead of a cramped two-column row. */
   dl > div {
     flex-direction: column;
@@ -870,7 +790,7 @@ footer {
     white-space: pre-wrap;
     font: 11pt/1.5 monospace;
   }
-  .mast,
+  .ds-header,
   footer,
   .intro,
   .workspace,
@@ -929,53 +849,6 @@ footer {
 .term:hover [role='tooltip'],
 .term:focus-within [role='tooltip'] {
   display: block;
-}
-
-/* ---- Mobile navigation: hamburger menu ---- */
-.menu-toggle {
-  display: none;
-}
-
-@media (max-width: 900px) {
-  .bar {
-    position: relative;
-  }
-  .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 0.55rem;
-    font-size: 1.2rem;
-    line-height: 1;
-  }
-  /* The inline nav collapses into a dropdown panel anchored to the sticky header. */
-  .bar nav.primary-nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-    padding: 0.5rem clamp(16px, 4vw, 48px) 0.8rem;
-    border-radius: 0;
-    background: var(--field);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 18px 28px -20px rgba(0, 0, 0, 0.75);
-  }
-  .bar nav.primary-nav.open {
-    display: flex;
-  }
-  .bar nav.primary-nav a {
-    width: 100%;
-    min-height: 48px;
-    justify-content: flex-start;
-    padding: 0 0.7rem;
-    font-size: 0.98rem;
-  }
 }
 
 .guide-list {
@@ -3319,16 +3192,6 @@ body::before {
   mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
 }
 
-.mast::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.4;
-  pointer-events: none;
-}
-
 h1 {
   font-size: var(--fs-2xl);
   font-weight: 600;
@@ -3357,31 +3220,12 @@ h4 {
   box-shadow: var(--shadow);
 }
 
-@media (max-width: 420px) {
-  .bar {
-    gap: 0.5rem;
-  }
-  .prefs {
-    gap: 0.35rem;
-  }
-  .ds-seg button {
-    min-width: 32px;
-    padding: 0 0.4rem;
-  }
-}
-
 @media print {
-  body::before,
-  .mast::after {
+  body::before {
     display: none;
   }
 }
 
-@media (max-width: 900px) {
-  .menu-toggle {
-    order: 3;
-  }
-}
 .intro > button,
 .intro .help-toggle {
   margin-top: 1rem;

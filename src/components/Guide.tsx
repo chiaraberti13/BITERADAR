@@ -3,7 +3,7 @@ import type { Language } from '../types';
 import guideData from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
 import { startHere } from '../content/onboarding';
-import { ArrowLeftIcon, ExternalIcon, SearchIcon } from './icons';
+import { ArrowLeftIcon, ArrowRightIcon, ExternalIcon, SearchIcon } from './icons';
 
 type Localized = Record<Language, string>;
 type Practice = {
@@ -269,17 +269,23 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
               {it ? 'Apri l’analizzatore' : 'Open the analyzer'}
             </a>
             <a className="guide-cta" href="#game">
-              {it ? 'Allenati in Spot the Phish →' : 'Practice in Spot the Phish →'}
+              {it ? 'Allenati in Spot the Phish' : 'Practice in Spot the Phish'} <ArrowRightIcon className="icon" />
             </a>
           </p>
           {(prevGuide || nextGuide) && (
             <nav className="guide-pager" aria-label={it ? 'Percorso tra le guide' : 'Guide navigation'}>
               {prevGuide ? (
-                <a href={'#guide/' + prevGuide.slug}>← {prevGuide.title[lang]}</a>
+                <a href={'#guide/' + prevGuide.slug}>
+                  <ArrowLeftIcon className="icon" /> {prevGuide.title[lang]}
+                </a>
               ) : (
                 <span aria-hidden="true" />
               )}
-              {nextGuide && <a href={'#guide/' + nextGuide.slug}>{nextGuide.title[lang]} →</a>}
+              {nextGuide && (
+                <a href={'#guide/' + nextGuide.slug}>
+                  {nextGuide.title[lang]} <ArrowRightIcon className="icon" />
+                </a>
+              )}
             </nav>
           )}
         </section>

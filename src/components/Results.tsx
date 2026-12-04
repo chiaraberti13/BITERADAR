@@ -9,6 +9,16 @@ import { domainOf } from '../lib/trustModel';
 import { ruleGuideSlug } from '../rules';
 import { Glossary } from './Glossary';
 import { Report } from './Report';
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  CircleIcon,
+  DiamondIcon,
+  EyeIcon,
+  MinusIcon,
+  TriangleIcon,
+  UnknownIcon
+} from './icons';
 
 export function Results({
   result: r,
@@ -84,7 +94,14 @@ export function Results({
     <section className="result" aria-label={t('Risultato', 'Result')}>
       <div className={'verdict ' + r.outcome}>
         <h2>
-          {{ 'strong-risk': '▲', suspicious: '◇', 'no-signal': '○', 'insufficient-data': '?' }[r.outcome]}{' '}
+          {
+            {
+              'strong-risk': <TriangleIcon className="icon" />,
+              suspicious: <DiamondIcon className="icon" />,
+              'no-signal': <CircleIcon className="icon" />,
+              'insufficient-data': <UnknownIcon className="icon" />
+            }[r.outcome]
+          }{' '}
           {outcomes[r.outcome][lang]}
         </h2>
         <p>{action}</p>
@@ -112,7 +129,7 @@ export function Results({
             ]
           ].map(([ok, label]) => (
             <li key={String(label)}>
-              {ok ? '✔' : '—'} {label}
+              {ok ? <CheckIcon className="icon" /> : <MinusIcon className="icon" />} {label}
             </li>
           ))}
         </ul>
@@ -138,15 +155,28 @@ export function Results({
               <code>{defang(s.detail)}</code>
               <p>
                 {s.evidenceQuality === 'verified'
-                  ? t('✔ Riportato dal ricevente identificato', '✔ Reported by the identified receiver')
-                  : t('◌ Osservato nel messaggio', '◌ Observed in the message')}
+                  ? [
+                      <CheckIcon key="i" className="icon" />,
+                      ' ',
+                      t('Riportato dal ricevente identificato', 'Reported by the identified receiver')
+                    ]
+                  : [
+                      <EyeIcon key="i" className="icon" />,
+                      ' ',
+                      t('Osservato nel messaggio', 'Observed in the message')
+                    ]}
               </p>
               <p>
                 {s.rule.limits[lang]} {s.rule.legitimateExplanations[lang].join(' ')}
               </p>
               <p className="rule-guide-link">
                 <a href={'#guide/' + ruleGuideSlug(s.rule.id)}>
-                  {t('Approfondisci nella guida tecnica →', 'Deep dive in the technical guide →')}
+                  {
+                    <>
+                      {t('Approfondisci nella guida tecnica', 'Deep dive in the technical guide')}{' '}
+                      <ArrowRightIcon className="icon" />
+                    </>
+                  }
                 </a>
               </p>
             </details>
@@ -324,7 +354,11 @@ export function Results({
               </p>
               {a.nestedEmail && onInspectNested && (
                 <button type="button" onClick={() => onInspectNested(a.nestedEmail!, a.name || 'nested.eml')}>
-                  {t('Analizza messaggio annidato →', 'Inspect nested message →')}
+                  {
+                    <>
+                      {t('Analizza messaggio annidato', 'Inspect nested message')} <ArrowRightIcon className="icon" />
+                    </>
+                  }
                 </button>
               )}
             </div>

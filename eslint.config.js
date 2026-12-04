@@ -64,7 +64,7 @@ const restrictedPersistenceSyntax = [
 ];
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
+  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results', 'public/ds-theme-init.js'] },
   js.configs.recommended,
   { files: ['scripts/**/*.mjs'], languageOptions: { globals: globals.node } },
   ...tseslint.configs.recommended,
@@ -86,7 +86,7 @@ export default tseslint.config(
   },
   {
     // The preference store is the single allowed owner of localStorage.
-    files: ['src/store.ts'],
+    files: ['src/store.ts', 'src/ds/theme.ts'],
     rules: {
       'no-restricted-syntax': ['error', ...unsafeFrontendSyntax]
     }

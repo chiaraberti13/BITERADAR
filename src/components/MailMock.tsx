@@ -4,6 +4,28 @@ import { DEFAULT_DATE, FOLDERS, INBOX_FILLER, resolveMail } from '../content/mai
 import type { Scenario } from '../content/dailyChallenge';
 import { QrArt } from './QrArt';
 import type { Language } from '../types';
+import {
+  ArchiveIcon,
+  ArrowLeftIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CircleIcon,
+  ClockIcon,
+  FlagIcon,
+  ForwardIcon,
+  LockIcon,
+  MailIcon,
+  MenuIcon,
+  PaperclipIcon,
+  PencilIcon,
+  ReplyIcon,
+  SearchIcon,
+  SquareIcon,
+  StarIcon,
+  TagIcon,
+  TrashIcon,
+  UsersIcon
+} from './icons';
 
 const bareAddress = (from: string) => /<([^>]+)>/.exec(from)?.[1] ?? from;
 const displayName = (from: string) => /^\s*"?([^"<]*?)"?\s*</.exec(from)?.[1]?.trim() || bareAddress(from);
@@ -188,7 +210,10 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
         <ul className="mm-todo">
           {parts.map((p) => (
             <li key={p} className={seen.has(p) ? 'is-done' : ''}>
-              <span aria-hidden="true">{seen.has(p) ? '✓' : '○'}</span> {mailMock.todo[p][lang]}
+              <span aria-hidden="true">
+                {seen.has(p) ? <CheckIcon className="icon" /> : <CircleIcon className="icon" />}
+              </span>{' '}
+              {mailMock.todo[p][lang]}
               <span className="mm-sr">{seen.has(p) ? t(' (fatto)', ' (done)') : ''}</span>
             </li>
           ))}
@@ -203,22 +228,29 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
             <i />
           </span>
           <span className="mm-url" aria-hidden="true">
-            🔒 webmail.example/inbox
+            <LockIcon className="icon" /> webmail.example/inbox
           </span>
         </div>
         <div className="gm-top" aria-hidden="true">
-          <span className="gm-burger">☰</span>
+          <span className="gm-burger">
+            <MenuIcon className="icon" />
+          </span>
           <span className="gm-logo">
-            <span className="gm-logo-mark">✉</span> {t('Webmail', 'Webmail')}
+            <span className="gm-logo-mark">
+              <MailIcon className="icon" />
+            </span>{' '}
+            {t('Webmail', 'Webmail')}
           </span>
           <span className="gm-search">
-            <span>🔍</span> {t('Cerca nella posta', 'Search mail')}
+            <SearchIcon className="icon" /> {t('Cerca nella posta', 'Search mail')}
           </span>
           <span className="gm-me">M</span>
         </div>
         <div className="mm-app gm-app">
           <nav className="mm-folders gm-side" aria-hidden="true">
-            <span className="gm-compose-btn">✎ {t('Scrivi', 'Compose')}</span>
+            <span className="gm-compose-btn">
+              <PencilIcon className="icon" /> {t('Scrivi', 'Compose')}
+            </span>
             {FOLDERS.map((f, i) => (
               <span key={i} className={'mm-folder' + (i === 0 ? ' is-on' : '')}>
                 <span className="gm-ico">{f.icon}</span>
@@ -229,14 +261,24 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
           </nav>
           <div className="mm-list gm-main" aria-hidden="true">
             <div className="gm-tabs">
-              <span className="is-on">✉ {t('Principale', 'Primary')}</span>
-              <span>🏷 {t('Promozioni', 'Promotions')}</span>
-              <span>👥 {t('Social', 'Social')}</span>
+              <span className="is-on">
+                <MailIcon className="icon" /> {t('Principale', 'Primary')}
+              </span>
+              <span>
+                <TagIcon className="icon" /> {t('Promozioni', 'Promotions')}
+              </span>
+              <span>
+                <UsersIcon className="icon" /> {t('Social', 'Social')}
+              </span>
             </div>
             <ul className="gm-rows">
               <li className="is-on is-unread">
-                <span className="gm-chk">☐</span>
-                <span className="gm-star">☆</span>
+                <span className="gm-chk">
+                  <SquareIcon className="icon" />
+                </span>
+                <span className="gm-star">
+                  <StarIcon className="icon" />
+                </span>
                 <b>{displayName(senderLine)}</b>
                 <span className="gm-snip">
                   <strong>{content.subject[lang]}</strong> – {snippet}
@@ -245,8 +287,12 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
               </li>
               {INBOX_FILLER.map((r, i) => (
                 <li key={i}>
-                  <span className="gm-chk">☐</span>
-                  <span className="gm-star">☆</span>
+                  <span className="gm-chk">
+                    <SquareIcon className="icon" />
+                  </span>
+                  <span className="gm-star">
+                    <StarIcon className="icon" />
+                  </span>
                   <b>{r.from[lang]}</b>
                   <span className="gm-snip">
                     <strong>{r.subject[lang]}</strong> – {r.snippet[lang]}
@@ -259,7 +305,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
           <article className="mm-pane gm-pane">
             <div className="gm-tools mm-toolbar">
               <span className="gm-tool-ico" aria-hidden="true">
-                ←
+                <ArrowLeftIcon className="icon" />
               </span>
               <button
                 type="button"
@@ -268,7 +314,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                 title={t('Archivia', 'Archive')}
                 onClick={decor('Archivia', 'Archive')}
               >
-                🗄
+                <ArchiveIcon className="icon" />
               </button>
               <button
                 type="button"
@@ -277,7 +323,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                 title={t('Segnala phishing', 'Report phishing')}
                 onClick={decor('Segnala phishing', 'Report phishing')}
               >
-                ⚑
+                <FlagIcon className="icon" />
               </button>
               <button
                 type="button"
@@ -286,7 +332,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                 title={t('Elimina', 'Delete')}
                 onClick={decor('Elimina', 'Delete')}
               >
-                🗑
+                <TrashIcon className="icon" />
               </button>
               <span className="gm-sep" aria-hidden="true" />
               <button
@@ -296,7 +342,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                 title={t('Segna come non letto', 'Mark as unread')}
                 onClick={decor('Segna come non letto', 'Mark as unread')}
               >
-                ✉
+                <MailIcon className="icon" />
               </button>
               <button
                 type="button"
@@ -305,7 +351,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                 title={t('Posticipa', 'Snooze')}
                 onClick={decor('Posticipa', 'Snooze')}
               >
-                🕒
+                <ClockIcon className="icon" />
               </button>
             </div>
             {toast && (
@@ -341,7 +387,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                     aria-label={t('Mostra dettagli', 'Show details')}
                     onClick={() => setShowDetails(!showDetails)}
                   >
-                    ▾
+                    <ChevronDownIcon className="icon" />
                   </button>
                 </span>
               </span>
@@ -457,7 +503,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
               {attachment && (
                 <div className="mm-row">
                   <button type="button" className={'mm-file' + hint('attach')} onClick={() => pick('attach')}>
-                    <span aria-hidden="true">📎</span> {attachment.name}
+                    <PaperclipIcon className="icon" /> {attachment.name}
                     {attachment.size && <span className="mm-size"> · {attachment.size}</span>}
                   </button>
                 </div>
@@ -467,10 +513,10 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
             </div>
             <div className="gm-replybar">
               <button type="button" className={'gm-pill' + hint('reply')} onClick={() => pick('reply')}>
-                ↩ {t('Rispondi', 'Reply')}
+                <ReplyIcon className="icon" /> {t('Rispondi', 'Reply')}
               </button>
               <button type="button" className="gm-pill" onClick={decor('Inoltra', 'Forward')}>
-                ↪ {t('Inoltra', 'Forward')}
+                <ForwardIcon className="icon" /> {t('Inoltra', 'Forward')}
               </button>
             </div>
             {note('reply')}

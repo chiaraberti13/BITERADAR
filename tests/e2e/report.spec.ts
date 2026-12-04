@@ -34,13 +34,13 @@ test('HTML and printed PDF preserve the redacted preview', async ({ page }, info
   await expect(page.getByLabel('Traccia di consegna')).toBeDisabled();
   await page.getByRole('button', { name: 'Messaggio', exact: true }).click();
   await expect(preview).toBeHidden();
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   await page.getByRole('button', { name: 'Report', exact: true }).click();
   const editedPreview = page.getByLabel('Editable preview');
   await expect(editedPreview).toHaveValue(expected);
   await expect(editedPreview).toHaveAttribute('lang', 'it');
   const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'HTML ↓' }).click();
+  await page.getByRole('button', { name: 'HTML' }).click();
   const html = await readFile((await (await pending).path())!, 'utf8');
   const exported = await page.evaluate(
     (source) => new DOMParser().parseFromString(source, 'text/html').querySelector('pre')?.textContent,
@@ -93,7 +93,7 @@ test('IOC JSON has its own editable preview and downloads only reviewed bytes', 
   await expect(page.getByRole('checkbox', { name: 'Indicatori' })).toBeDisabled();
 
   await page.getByRole('button', { name: 'Messaggio', exact: true }).click();
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   await page.getByRole('button', { name: 'Report', exact: true }).click();
   const translatedPreview = page.getByRole('textbox', { name: 'Editable IOC JSON preview' });
   await expect(translatedPreview).toHaveValue(reviewed);

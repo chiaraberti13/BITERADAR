@@ -13,7 +13,9 @@ import {
   SuspiciousIcon,
   NeutralIcon,
   UnknownIcon,
-  MailIcon
+  MailIcon,
+  ArrowRightIcon,
+  ExternalIcon
 } from './icons';
 const Results = lazy(() => import('./Results').then((m) => ({ default: m.Results })));
 const max = 5 * 1024 * 1024;
@@ -394,7 +396,8 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
               disabled={status === 'busy' || !(mode === 'file' ? file : raw.trim())}
               onClick={() => void run(mode === 'file' ? file! : raw)}
             >
-              {status === 'busy' ? t('Analisi in corso…', 'Analyzing…') : t('Analizza messaggio', 'Analyze message')} →
+              {status === 'busy' ? t('Analisi in corso…', 'Analyzing…') : t('Analizza messaggio', 'Analyze message')}{' '}
+              <ArrowRightIcon className="icon" />
             </button>
             <button
               onClick={() => {
@@ -425,7 +428,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
                 }}
               >
                 <span>{ex.title[lang]}</span>
-                <span aria-hidden="true">↗</span>
+                <ExternalIcon className="icon" />
               </button>
               <p className="example-summary">{ex.summary[lang]}</p>
             </div>

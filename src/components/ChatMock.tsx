@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import { chatMock, type ChatPart } from '../content/onboarding';
 import type { Scenario } from '../content/dailyChallenge';
 import type { Language } from '../types';
+import { CheckIcon, CircleIcon, PauseIcon, PlayIcon, SendIcon } from './icons';
 
 const hostOf = (href: string) => /^https?:\/\/([^/]+)/.exec(href)?.[1] ?? href;
 
@@ -142,7 +143,10 @@ export function ChatMock({ scenario, lang }: Props) {
         <ul className="mm-todo">
           {parts.map((p) => (
             <li key={p} className={seen.has(p) ? 'is-done' : ''}>
-              <span aria-hidden="true">{seen.has(p) ? '✓' : '○'}</span> {chatMock.todo[p][lang]}
+              <span aria-hidden="true">
+                {seen.has(p) ? <CheckIcon className="icon" /> : <CircleIcon className="icon" />}
+              </span>{' '}
+              {chatMock.todo[p][lang]}
               <span className="mm-sr">{seen.has(p) ? t(' (fatto)', ' (done)') : ''}</span>
             </li>
           ))}
@@ -246,7 +250,7 @@ export function ChatMock({ scenario, lang }: Props) {
                       pick('voice');
                     }}
                   >
-                    <span aria-hidden="true">{played ? '❚❚' : '▶'}</span>{' '}
+                    {played ? <PauseIcon className="icon" /> : <PlayIcon className="icon" />}{' '}
                     {played ? t('Nascondi', 'Hide') : t('Ascolta', 'Play')} · {m.voice.length}
                   </button>
                   {played && <span className="ph-transcript">{m.voice.transcript[lang]}</span>}
@@ -298,7 +302,7 @@ export function ChatMock({ scenario, lang }: Props) {
               : t('Scrivi un messaggio', 'Type a message')}
           </button>
           <span className="ph-send" aria-hidden="true">
-            ➤
+            <SendIcon className="icon" />
           </span>
         </div>
         {toast && (

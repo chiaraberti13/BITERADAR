@@ -13,7 +13,7 @@ test('guide practice reveals the local solution on demand in both languages', as
   await expect(beginnerSolution).toBeVisible();
 
   await page.goto('/#guide/authentication');
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   const advanced = page.getByRole('region', { name: 'Practice case' });
   const advancedSolution = advanced.getByText(/^No\. DMARC requires/);
   await expect(advancedSolution).toBeHidden();
@@ -98,7 +98,7 @@ test('a static guide deep-links to the right sample and permits English analysis
   await page.goto('/learn/en/authentication/');
   await page.getByRole('link', { name: 'Open the synthetic example in the analyzer' }).click();
   await expect(page).toHaveURL(/#analyzer\/sample\/newsletter$/);
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   await expect(page.getByRole('heading', { name: 'Example from the guide · Newsletter' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
@@ -114,9 +114,9 @@ test('guides carry worked examples and technical references that stay readable a
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/#guide/authentication');
-    await page.getByRole('button', { name: /Switch to English|Cambia in italiano/ }).first();
-    if (await page.getByRole('button', { name: 'Switch to English' }).count())
-      await page.getByRole('button', { name: 'Switch to English' }).click();
+    await page.getByRole('button', { name: /EN · English|IT · Italiano/ }).first();
+    if (await page.getByRole('button', { name: /EN · English/ }).count())
+      await page.getByRole('button', { name: /EN · English/ }).click();
     const example = page.locator('.guide-example').first();
     await expect(example.getByText('Authentication-Results: mx.provider.example;')).toBeVisible();
     await example.locator('pre').focus();

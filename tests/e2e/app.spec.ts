@@ -18,7 +18,7 @@ test('local analysis, isolated body, redacted report and clearing', async ({ pag
   ].join('\r\n');
   await page.getByLabel('Email grezza o header originali').fill(message);
   await page.getByRole('button', { name: 'Analizza messaggio' }).click();
-  await expect(page.getByRole('heading', { name: '▲ Segnali forti di rischio' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Segnali forti di rischio' })).toBeVisible();
   await page.getByRole('button', { name: 'Messaggio', exact: true }).click();
   await page.getByRole('button', { name: 'Vista HTML isolata' }).click();
   await expect(page.frameLocator('iframe').locator('body')).toContainText('Documento');
@@ -36,7 +36,7 @@ test('local analysis, isolated body, redacted report and clearing', async ({ pag
 });
 test('daily result, bilingual controls and PNG', async ({ page }) => {
   await page.goto('/#game');
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   await page.getByRole('button', { name: 'Daily challenge' }).click();
   await page.getByRole('button', { name: 'Insufficient evidence' }).click();
   await page.getByRole('button', { name: 'Pause and verify through a separate channel' }).click();
@@ -71,7 +71,7 @@ test('offline reload can analyse an Outlook message without storing it', async (
   await page.reload();
   await page.locator('input[type=file]').setInputFiles('tests/corpus/receipt.msg');
   await page.getByRole('button', { name: 'Analizza messaggio' }).click();
-  await expect(page.getByRole('heading', { name: '○ Nessun segnale evidente rilevato' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nessun segnale evidente rilevato' })).toBeVisible();
   await page.getByRole('button', { name: 'IOC / DNS' }).click();
   await expect(page.getByText(/note\.txt/)).toBeVisible();
   const urls = await page.evaluate(async () => {
@@ -88,7 +88,7 @@ test('offline reload can analyse an Outlook message without storing it', async (
 test('results, report and game expose accessible controls', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Conferma biblioteca/ }).click();
-  const verdict = page.getByRole('heading', { name: '○ Nessun segnale evidente rilevato' });
+  const verdict = page.getByRole('heading', { name: 'Nessun segnale evidente rilevato' });
   await expect(verdict).toBeVisible();
   const check = async () =>
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual(
@@ -127,11 +127,14 @@ test('mobile navigation follows the keyboard and returns focus when dismissed', 
   const menu = page.getByRole('button', { name: 'Apri il menu' });
   await menu.focus();
   await page.keyboard.press('Enter');
+  // The drawer moves focus to its first control (close) once it has opened.
+  await expect(page.getByRole('dialog').getByRole('button').first()).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Analizzatore' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
   await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog').getByRole('button').first()).toBeFocused();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Spot the Phish' })).toBeFocused();
@@ -226,7 +229,7 @@ test('DNS evidence distinguishes a missing name from a failed lookup and retains
   await expect(page.getByText(/Il nome interrogato non esiste/)).toBeVisible();
   await expect(page.getByText(/Consultazione non riuscita/)).toBeVisible();
   const stamp = await page.locator('time').last().getAttribute('datetime');
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   await expect(page.getByText(/Queried name does not exist/)).toBeVisible();
   await expect(page.locator('time').last()).toHaveAttribute('datetime', stamp!);
 });

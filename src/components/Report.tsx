@@ -4,6 +4,7 @@ import type { AnalysisResult, Language } from '../types';
 import { reportText, asMarkdown, asHtml, iocJson, DEFAULT_FIELDS, DEFAULT_REDACTION } from '../report';
 
 import { download } from '../report/download';
+import { DownloadIcon } from './icons';
 export function Report({ result, lang, active }: { result: AnalysisResult; lang: Language; active: boolean }) {
   const t = (it: string, en: string) => (lang === 'it' ? it : en);
   const messages = uiMessages(lang).report;
@@ -113,12 +114,12 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
           {t('Oscura selezione', 'Redact selection')}
         </button>
         <button onClick={() => download(new Blob([asMarkdown(text)], { type: 'text/markdown' }), 'biteradar.md')}>
-          Markdown ↓
+          Markdown <DownloadIcon className="icon" />
         </button>
         <button
           onClick={() => download(new Blob([asHtml(text, reportLanguage)], { type: 'text/html' }), 'biteradar.html')}
         >
-          HTML ↓
+          HTML <DownloadIcon className="icon" />
         </button>
         <button type="button" aria-expanded={jsonOpen} onClick={() => setJsonOpen(!jsonOpen)}>
           {jsonOpen ? messages.hideIoc : messages.previewIoc}

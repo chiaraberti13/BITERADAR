@@ -1,129 +1,94 @@
 /**
- * Small, consistent line-icon set (24px grid, 1.7 stroke, round joins).
- * All icons are decorative: meaning is always carried by adjacent text,
- * so every icon is aria-hidden and focus-inert.
+ * Product icons: thin wrappers over the single icon family of the design system
+ * (Lucide — see src/ds/icons.ts). All icons are decorative: meaning is always carried
+ * by adjacent text, so every icon is aria-hidden and focus-inert. Domain icons that are
+ * not part of the shared ICONS map (radar, verdict marks, mail) live here so call sites
+ * keep one import and every glyph keeps the shared 24px grid and 1.75 stroke.
  */
+import {
+  Archive,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Circle,
+  CornerUpLeft,
+  CornerUpRight,
+  Diamond,
+  Download,
+  Eye,
+  Flag,
+  Lock,
+  Menu,
+  Minus,
+  Paperclip,
+  Pause,
+  Pencil,
+  Play,
+  Send,
+  Square,
+  Star,
+  Tag,
+  Trash2,
+  Triangle,
+  Users,
+  Clock,
+  ChevronDown,
+  CircleAlert,
+  CircleHelp,
+  CircleMinus,
+  ExternalLink,
+  Mail,
+  Radar,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  Upload,
+  type LucideIcon
+} from 'lucide-react';
+import { ICON_STROKE } from '../ds';
+
 type IconProps = { className?: string };
-const base = {
-  viewBox: '0 0 24 24',
-  width: 24,
-  height: 24,
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.7,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  'aria-hidden': true,
-  focusable: false
-};
 
-export function RadarIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 3a9 9 0 1 0 9 9" />
-      <path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5" opacity="0.6" />
-      <path d="M12 12 20 6" />
-      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
-    </svg>
+const make =
+  (Glyph: LucideIcon) =>
+  ({ className }: IconProps) => (
+    <Glyph aria-hidden="true" focusable="false" strokeWidth={ICON_STROKE} size={24} className={className} />
   );
-}
-export function UploadIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 15V4" />
-      <path d="m8 8 4-4 4 4" />
-      <path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
-    </svg>
-  );
-}
-export function SearchIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m20 20-3.8-3.8" />
-    </svg>
-  );
-}
-export function ShieldCheckIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 3.5 5 6v5.5c0 4 2.8 6.8 7 8.5 4.2-1.7 7-4.5 7-8.5V6l-7-2.5Z" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
-  );
-}
-export function RiskIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 4 2.5 20h19L12 4Z" />
-      <path d="M12 10v4.5" />
-      <circle cx="12" cy="17.6" r="0.5" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-export function SuspiciousIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 3.2 20.8 12 12 20.8 3.2 12 12 3.2Z" />
-      <path d="M12 8v4.5" />
-      <circle cx="12" cy="15.6" r="0.5" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-export function NeutralIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <circle cx="12" cy="12" r="8.4" />
-    </svg>
-  );
-}
-export function UnknownIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <circle cx="12" cy="12" r="8.4" />
-      <path d="M9.6 9.4a2.4 2.4 0 0 1 4.6.9c0 1.6-2.2 1.9-2.2 3.3" />
-      <circle cx="12" cy="16.6" r="0.5" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-export function MailIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <rect x="3" y="5.5" width="18" height="13" rx="2" />
-      <path d="m3.5 7 8.5 6 8.5-6" />
-    </svg>
-  );
-}
-export function ArrowLeftIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M19 12H5" />
-      <path d="m11 6-6 6 6 6" />
-    </svg>
-  );
-}
-export function ExternalIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M14 5h5v5" />
-      <path d="M19 5 11 13" />
-      <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
-    </svg>
-  );
-}
 
-export function SunIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
-    </svg>
-  );
-}
-export function MoonIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" />
-    </svg>
-  );
-}
+export const RadarIcon = make(Radar);
+export const UploadIcon = make(Upload);
+export const SearchIcon = make(Search);
+export const ShieldCheckIcon = make(ShieldCheck);
+export const RiskIcon = make(ShieldAlert);
+export const SuspiciousIcon = make(CircleAlert);
+export const NeutralIcon = make(CircleMinus);
+export const UnknownIcon = make(CircleHelp);
+export const MailIcon = make(Mail);
+export const ArrowLeftIcon = make(ArrowLeft);
+export const ExternalIcon = make(ExternalLink);
+export const ArrowRightIcon = make(ArrowRight);
+export const CheckIcon = make(Check);
+export const CircleIcon = make(Circle);
+export const DiamondIcon = make(Diamond);
+export const MinusIcon = make(Minus);
+export const TriangleIcon = make(Triangle);
+export const EyeIcon = make(Eye);
+export const DownloadIcon = make(Download);
+export const LockIcon = make(Lock);
+export const MenuIcon = make(Menu);
+export const PencilIcon = make(Pencil);
+export const TagIcon = make(Tag);
+export const UsersIcon = make(Users);
+export const SquareIcon = make(Square);
+export const StarIcon = make(Star);
+export const ArchiveIcon = make(Archive);
+export const FlagIcon = make(Flag);
+export const TrashIcon = make(Trash2);
+export const ClockIcon = make(Clock);
+export const PaperclipIcon = make(Paperclip);
+export const ReplyIcon = make(CornerUpLeft);
+export const ForwardIcon = make(CornerUpRight);
+export const ChevronDownIcon = make(ChevronDown);
+export const PlayIcon = make(Play);
+export const PauseIcon = make(Pause);
+export const SendIcon = make(Send);

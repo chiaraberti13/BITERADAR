@@ -4,6 +4,8 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Re-aligned the interface to the ecosystem design system v2.0.0 (single header with right-hand hamburger drawer, shared IT|EN and sun|moon selectors, `ds-theme` storage key with migration of the previous preference); content, logic and security mechanisms unchanged.
+
 - Added four bilingual tool simulations with twelve synthetic cases and four linked study modules, each with basic and advanced tracks.
 
 - Design refresh: night mode is back as an explicit choice (sun | moon segmented control, follows the operating system until you pick one, stored with the language in the allowlisted preference; store version 3). Language switch is now a visible IT | EN control. New token-based light and dark palettes (slate-navy neutrals, electric-azure accent, AA contrast checked in both themes), type scale, monospace technical labels, subtle grid backdrop and header hairline. The simulated webmail and phone keep their light look in both themes.

@@ -71,9 +71,9 @@ test('filters, parameters, keyboard glossary, language and theme operate in the 
   await glossary.click();
   await page.getByRole('button', { name: 'Avanzato', exact: true }).click();
   await expect(glossary).toHaveAttribute('aria-expanded', 'false');
-  await page.getByRole('button', { name: 'Modalità notte' }).click();
+  await page.getByRole('button', { name: 'Modalità scura' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: /Switch to English/ }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   await page.getByRole('link', { name: 'Open the simulation' }).click();
   await page.getByRole('button', { name: 'Run simulation' }).click();
   await expect(page.getByText('What you CANNOT conclude', { exact: true })).toBeVisible();

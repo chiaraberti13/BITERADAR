@@ -9,6 +9,7 @@ import { ChatMock } from './ChatMock';
 import { buildSource } from '../lib/mailSource';
 import { resolveMail } from '../content/mailBodies';
 import type { Language } from '../types';
+import { ArrowRightIcon, CheckIcon, DiamondIcon, DownloadIcon } from './icons';
 
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
 const actions = ['proceed', 'report', 'verify'] as const;
@@ -320,7 +321,11 @@ export function Game({ lang }: { lang: Language }) {
                       <strong>
                         {b.correct}/{b.total}
                       </strong>
-                      {b.correct < b.total && <a href={'#guide/' + b.slug}>{t('Ripassa →', 'Review →')}</a>}
+                      {b.correct < b.total && (
+                        <a href={'#guide/' + b.slug}>
+                          {t('Ripassa', 'Review')} <ArrowRightIcon className="icon" />
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -333,7 +338,7 @@ export function Game({ lang }: { lang: Language }) {
                     return (
                       <li key={item.id}>
                         <span className="review-mark" aria-hidden="true">
-                          {ok ? '✓' : '◇'}
+                          {ok ? <CheckIcon className="icon" /> : <DiamondIcon className="icon" />}
                         </span>
                         <div className="review-body">
                           <strong>{item.title[lang]}</strong>
@@ -369,7 +374,11 @@ export function Game({ lang }: { lang: Language }) {
                             </p>
                           )}
                         </div>
-                        {!ok && item.guideSlug && <a href={'#guide/' + item.guideSlug}>{t('Guida →', 'Guide →')}</a>}
+                        {!ok && item.guideSlug && (
+                          <a href={'#guide/' + item.guideSlug}>
+                            {t('Guida', 'Guide')} <ArrowRightIcon className="icon" />
+                          </a>
+                        )}
                       </li>
                     );
                   })}
@@ -390,7 +399,7 @@ export function Game({ lang }: { lang: Language }) {
                 <button onClick={() => restart(mode)}>{t('Ricomincia', 'Restart')}</button>
                 {mode === 'practice' && level < 3 && (
                   <button className="primary" onClick={() => restart('practice', level + 1)}>
-                    {t('Passa al livello ', 'Advance to level ') + (level + 1)} →
+                    {t('Passa al livello ', 'Advance to level ') + (level + 1)} <ArrowRightIcon className="icon" />
                   </button>
                 )}
               </div>
@@ -602,10 +611,8 @@ export function Game({ lang }: { lang: Language }) {
                 {picked?.action &&
                   (showFeedback ? (
                     <h3>
-                      {picked.answer === s.answer
-                        ? t('✓ Risposta motivata', '✓ Reasoned answer')
-                        : t('◇ Risposta motivata', '◇ Reasoned answer')}{' '}
-                      · {labels[answers.indexOf(s.answer)]}
+                      {picked.answer === s.answer ? <CheckIcon className="icon" /> : <DiamondIcon className="icon" />}{' '}
+                      {t('Risposta motivata', 'Reasoned answer')}· {labels[answers.indexOf(s.answer)]}
                     </h3>
                   ) : (
                     <span className="sr-only">{game.answerRecorded}</span>
@@ -665,12 +672,14 @@ export function Game({ lang }: { lang: Language }) {
                       setIndex(index + 1);
                     }}
                   >
-                    {index + 1 === pool.length ? t('Vedi risultato', 'View result') : t('Prossimo caso', 'Next case')} →
+                    {index + 1 === pool.length ? t('Vedi risultato', 'View result') : t('Prossimo caso', 'Next case')}{' '}
+                    <ArrowRightIcon className="icon" />
                   </button>
                   {showFeedback && s.guideSlug && (
                     <p className="game-guide-link">
                       <a href={'#guide/' + s.guideSlug}>
-                        {t('Approfondisci nella guida tecnica →', 'Deep dive in the technical guide →')}
+                        {t('Approfondisci nella guida tecnica', 'Deep dive in the technical guide')}{' '}
+                        <ArrowRightIcon className="icon" />
                       </a>
                     </p>
                   )}
@@ -694,7 +703,9 @@ export function Game({ lang }: { lang: Language }) {
                 >
                   {t('Copia risultato', 'Copy result')}
                 </button>
-                <button onClick={() => void card()}>PNG ↓</button>
+                <button onClick={() => void card()}>
+                  PNG <DownloadIcon className="icon" />
+                </button>
               </div>
               <p role="status">{notice}</p>
             </>

@@ -17,7 +17,7 @@ test('Spot the Phish explains itself, its clue fields and its answers to a first
   await page.getByRole('button', { name: 'Legittima', exact: true }).click();
   await page.getByText('Che cosa significano questi passi?').click();
   await expect(page.getByText(/Fermati e controlla con un altro canale/)).toBeVisible();
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: /EN · English/ }).click();
   await expect(page.locator('summary', { hasText: 'What do these fields mean?' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Close the explanation' })).toHaveAttribute('aria-expanded', 'true');
 });
@@ -289,24 +289,31 @@ test('practice mode has a QR code filter and all buttons share one corner radius
 test('IT | EN and sun | moon controls switch language and theme and remember the choice', async ({ page }) => {
   await page.goto('/#analyzer');
   const html = page.locator('html');
-  await page.getByRole('button', { name: 'Modalità notte' }).click();
+  await page.getByRole('button', { name: 'Modalità scura' }).click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('button', { name: 'Modalità notte' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Modalità scura' })).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'Modalità chiara' }).click();
   await expect(html).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Switch to English' }).click();
-  await expect(page.getByRole('button', { name: 'Night mode' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Switch to English' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: /EN · English/ }).click();
+  await expect(page.getByRole('button', { name: 'Dark mode' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /EN · English/ })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('the theme follows the operating system until you choose one', async ({ browser }) => {
+test('the theme follows the operating system until you choose one (dark by default, light only when the OS asks)', async ({
+  browser
+}) => {
   const ctx = await browser.newContext({ colorScheme: 'dark' });
   const page = await ctx.newPage();
   await page.goto('/#analyzer');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await ctx.close();
+  const lightCtx = await browser.newContext({ colorScheme: 'light' });
+  const lightPage = await lightCtx.newPage();
+  await lightPage.goto('/#analyzer');
+  await expect(lightPage.locator('html')).toHaveAttribute('data-theme', 'light');
+  await lightCtx.close();
 });
 
 for (const route of ['#analyzer', '#game', '#guide', '#guide/qr-codes-and-quishing'])
