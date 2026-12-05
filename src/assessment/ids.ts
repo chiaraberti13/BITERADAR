@@ -12,6 +12,9 @@ export const EXERCISE_IDS = [
   'bec-no-signals',
   'punycode-link',
   'display-name',
-  'qr-code'
+  'qr-code',
+  'dmarc-enforcement',
+  'mta-sts-scope',
+  'soc-correlation'
 ] as const;
 export type ExerciseId = (typeof EXERCISE_IDS)[number];
