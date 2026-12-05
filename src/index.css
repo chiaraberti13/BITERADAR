@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './ds/tokens.css';
 @import './ds/components.css' layer(components);
+@import './ds/content.css';
 
 :root,
 .mm-window,
@@ -35,13 +36,13 @@
 }
 
 :root {
-  /* Type scale (1.2 ratio on a 15px base) and rhythm */
-  --fs-xs: 0.8125rem;
-  --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-md: 1.0625rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: 1.5rem;
+  /* Type scale: the shared Studio scale (12/14/16/18/20/24 px) */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-md: 18px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
   --fs-2xl: clamp(1.9rem, 3.8vw, 2.75rem);
 
   --font-display: var(--ds-font-sans);
@@ -49,35 +50,7 @@
   --font-mono: var(--ds-font-mono);
 
   font-family: var(--font-body);
-  font-size: 15px;
-  /* This app sets a 15px root; rescale the kit's rem tokens by 16/15 so every
-     control renders at the same pixel size as in the other Studio apps. */
-  --ds-text-xs: 0.8rem;
-  --ds-text-sm: 0.9333rem;
-  --ds-text-base: 1.0667rem;
-  --ds-text-lg: 1.2rem;
-  --ds-text-xl: 1.3333rem;
-  --ds-text-2xl: 1.6rem;
-  --ds-text-3xl: 2rem;
-  --ds-space-1: 0.2667rem;
-  --ds-space-2: 0.5333rem;
-  --ds-space-3: 0.8rem;
-  --ds-space-4: 1.0667rem;
-  --ds-space-5: 1.3333rem;
-  --ds-space-6: 1.6rem;
-  --ds-space-8: 2.1333rem;
-  --ds-space-12: 3.2rem;
-  --ds-radius-control: 0.5333rem;
-  --ds-radius-card: 0.8rem;
-  --ds-radius-group: 0.8rem;
-  --ds-radius-modal: 1.0667rem;
-  --ds-control-min: 2.9333rem;
-  --ds-control-sm: 2.1333rem;
-  --ds-icon-sm: 1.0667rem;
-  --ds-icon-md: 1.3333rem;
-  --ds-icon-lg: 1.6rem;
-  --ds-header-h: 3.7333rem;
-  --ds-drawer-w: 21.3333rem;
+  font-size: 16px;
   font-weight: 400;
   background: var(--bg);
   color: var(--ink);
@@ -147,7 +120,7 @@ h2 {
     padding: 0.5rem 0.95rem;
     border-radius: 8px;
     font-weight: 500;
-    font-size: 0.9rem;
+    font-size: 14px;
     color: var(--ink);
     min-height: 40px;
     transition:
@@ -207,8 +180,8 @@ main {
 }
 
 .intro h1 {
-  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
-  font-weight: 600;
+  font-size: clamp(24px, 3.2vw, 30px);
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.025em;
   margin: 0 0 0.75rem;
@@ -221,14 +194,14 @@ p {
 }
 
 .intro p {
-  font-size: 1.05rem;
+  font-size: 16px;
   max-width: 44rem;
   margin: 0;
 }
 
 .lead {
   color: var(--muted);
-  font-size: clamp(1rem, 1.8vw, 1.12rem);
+  font-size: 16px;
   max-width: 46rem;
 }
 
@@ -241,7 +214,7 @@ p {
   gap: 0.35rem 0.65rem;
   padding: 0;
   margin: 1rem 0 0;
-  font-size: 0.84rem;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -310,7 +283,7 @@ p {
   border: 1px solid var(--line);
   color: var(--accent);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -320,7 +293,7 @@ p {
   gap: 0.45rem;
   margin-bottom: 0.2rem;
   font-weight: 600;
-  font-size: 0.96rem;
+  font-size: 16px;
   color: var(--ink);
 }
 
@@ -332,7 +305,7 @@ p {
   border-radius: 50%;
   background: var(--deep);
   color: var(--accent);
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -341,11 +314,11 @@ p {
   margin: 0;
   color: var(--muted);
   line-height: 1.55;
-  font-size: 0.93rem;
+  font-size: 14px;
 }
 
 .steps-stack p {
-  font-size: 0.98rem;
+  font-size: 16px;
 }
 
 .outcome-legend {
@@ -381,14 +354,14 @@ p {
 
 .outcome-legend .lbl {
   font-weight: 500;
-  font-size: 0.93rem;
+  font-size: 14px;
   color: var(--ink);
 }
 
 .outcome-legend .mean {
   grid-column: 2;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.45;
   margin-top: 0.1rem;
 }
@@ -444,35 +417,30 @@ p {
 .verdict {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: clamp(18px, 2.8vw, 28px);
+  border-radius: var(--ds-radius-card);
+  padding: var(--ds-card-pad);
   margin-bottom: 1rem;
   min-width: 0;
 }
 
-.card,
-.verdict {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
 .card h2,
 .verdict h2 {
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   letter-spacing: -0.015em;
   margin: 0 0 0.75rem;
 }
 
 .card h3 {
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: -0.01em;
   margin: 1.25rem 0 0.6rem;
 }
 
 .card p {
   margin: 0.5rem 0 0.95rem;
-  font-size: 0.94rem;
+  font-size: 14px;
 }
 
 .tabs,
@@ -518,7 +486,7 @@ dt {
 }
 
 small {
-  font-size: 0.82rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -572,7 +540,7 @@ small {
 .example-item .example-summary {
   margin: 0.35rem 0 0;
   padding-inline: 0.15rem;
-  font-size: 0.82rem;
+  font-size: 14px;
   line-height: 1.48;
   color: var(--muted);
 }
@@ -585,7 +553,7 @@ label {
   display: block;
   margin: 0.7rem 0;
   color: var(--ink);
-  font-size: 0.92rem;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -595,8 +563,8 @@ select {
   display: block;
   width: 100%;
   background: var(--field);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--ds-stroke-strong);
+  border-radius: var(--ds-radius-control);
   padding: 0.65rem 0.75rem;
   margin-top: 0.4rem;
   color: var(--ink);
@@ -618,7 +586,7 @@ textarea,
 code,
 pre {
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -641,7 +609,7 @@ details {
 summary {
   cursor: pointer;
   font-weight: 500;
-  font-size: 0.94rem;
+  font-size: 14px;
   color: var(--ink);
 }
 
@@ -673,7 +641,7 @@ dl > div {
 
 dt {
   min-width: 7rem;
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 .coverage {
@@ -682,7 +650,7 @@ dt {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -716,7 +684,7 @@ footer {
   border-top: 1px solid var(--line);
   padding-block: 1.25rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 .print-report {
@@ -747,10 +715,6 @@ footer {
   }
   .examples {
     margin-top: 0;
-  }
-  /* Comfortable tap targets for every control on touch layouts. */
-  button {
-    min-height: 44px;
   }
 }
 
@@ -828,7 +792,7 @@ footer {
 }
 
 .term button {
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 500;
   padding: 0.25rem 0.5rem;
   min-height: 32px;
@@ -849,7 +813,7 @@ footer {
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -886,7 +850,7 @@ footer {
 
 .guide-card-title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.015em;
   margin-bottom: 0.35rem;
@@ -904,7 +868,7 @@ footer {
   margin-top: 0.8rem;
   color: var(--accent);
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 .guide-article {
@@ -918,7 +882,7 @@ footer {
   color: var(--muted);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 14px;
 }
 
 .guide-back:hover {
@@ -948,7 +912,7 @@ footer {
   border: 1px solid var(--line);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 14px;
   transition:
     background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -982,7 +946,7 @@ footer {
   display: inline-block;
   margin: 0 0 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1004,13 +968,13 @@ footer {
 .guide-card .guide-goal {
   color: var(--muted);
   font-weight: 400;
-  font-size: 0.94rem;
+  font-size: 14px;
   line-height: 1.55;
   margin: 0 0 0.4rem;
 }
 
 .guide-audience {
-  font-size: 0.82rem;
+  font-size: 14px;
   color: var(--muted);
   margin: 0 0 0.35rem;
 }
@@ -1025,7 +989,7 @@ footer {
 
 .guide-step-title {
   margin: 0 0 0.35rem;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -1041,7 +1005,7 @@ footer {
 .guide-example figcaption {
   padding: 0.5rem 0.9rem;
   border-bottom: 1px solid var(--line);
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1058,7 +1022,7 @@ footer {
   padding: 0.85rem 0.9rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ink);
   white-space: pre !important;
@@ -1070,7 +1034,7 @@ footer {
   margin: 0;
   padding: 0.65rem 0.9rem;
   border-top: 1px solid var(--line);
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ink) !important;
 }
@@ -1086,7 +1050,7 @@ footer {
   border-radius: 8px;
   background: var(--field);
   color: var(--ink) !important;
-  font-size: 0.88rem !important;
+  font-size: 14px !important;
   line-height: 1.55;
 }
 
@@ -1105,12 +1069,12 @@ footer {
 
 .arch-item h3 {
   margin: 0 0 0.35rem;
-  font-size: 0.95rem;
+  font-size: 14px;
 }
 
 .arch-item p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1129,7 +1093,7 @@ footer {
 /* ---- Spot the Phish: telemetry & structured feedback ---- */
 .mode-note {
   margin: 0.8rem 0 0.25rem !important;
-  font-size: 0.84rem !important;
+  font-size: 14px !important;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1147,7 +1111,7 @@ footer {
   padding: 0.38rem 0;
   gap: 0.75rem;
   align-items: baseline;
-  font-size: 0.88rem;
+  font-size: 14px;
 }
 
 .game-telemetry > div + div {
@@ -1156,7 +1120,7 @@ footer {
 
 .game-telemetry dt {
   min-width: 6.4rem;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -1172,7 +1136,7 @@ footer {
 }
 
 .game-telemetry code {
-  font-size: 0.82rem;
+  font-size: 14px;
   color: var(--ink);
 }
 
@@ -1186,7 +1150,7 @@ footer {
 
 .game-feedback p {
   margin: 0.45rem 0;
-  font-size: 0.91rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1204,7 +1168,7 @@ footer {
 
 .game-guide-link {
   margin: 0.85rem 0 0 !important;
-  font-size: 0.88rem !important;
+  font-size: 14px !important;
 }
 
 .game-guide-link a {
@@ -1245,14 +1209,14 @@ footer {
 .guide-term-card dt {
   min-width: 0;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 14px;
   font-weight: 600;
   color: var(--accent);
 }
 
 .guide-term-card dd {
   margin: 0;
-  font-size: 0.89rem;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -1272,13 +1236,13 @@ footer {
 .myth-claim {
   margin: 0 0 0.35rem !important;
   font-weight: 600;
-  font-size: 0.91rem !important;
+  font-size: 14px !important;
   color: var(--warn);
 }
 
 .myth-reality {
   margin: 0 !important;
-  font-size: 0.9rem !important;
+  font-size: 14px !important;
   line-height: 1.55;
   color: var(--ink);
 }
@@ -1288,7 +1252,7 @@ footer {
   padding-left: 1.25rem;
   display: grid;
   gap: 0.45rem;
-  font-size: 0.92rem;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ink);
 }
@@ -1308,7 +1272,7 @@ details.card.onboarding-panel > section {
 
 .rule-guide-link {
   margin: 0.5rem 0 0 !important;
-  font-size: 0.86rem !important;
+  font-size: 14px !important;
 }
 
 .arc-context-note {
@@ -1316,7 +1280,7 @@ details.card.onboarding-panel > section {
   border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
   border-radius: 8px;
   background: var(--field);
-  font-size: 0.88rem !important;
+  font-size: 14px !important;
   color: var(--ink) !important;
 }
 
@@ -1333,13 +1297,13 @@ details.card.onboarding-panel > section {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem 0.75rem;
-  font-size: 0.86rem;
+  font-size: 14px;
 }
 
 .hop-time,
 .hop-delta {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1360,7 +1324,7 @@ details.card.onboarding-panel > section {
 
 .game-raw-headers {
   margin: 0 0 0.85rem;
-  font-size: 0.8rem;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1381,7 +1345,7 @@ details.card.onboarding-panel > section {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--field);
-  font-size: 0.88rem;
+  font-size: 14px;
 }
 
 .game-breakdown li strong {
@@ -1391,7 +1355,7 @@ details.card.onboarding-panel > section {
 
 .shortcut-hint {
   margin: 0.65rem 0 0 !important;
-  font-size: 0.8rem !important;
+  font-size: 12px !important;
   color: var(--muted) !important;
 }
 
@@ -1416,7 +1380,7 @@ details.card.onboarding-panel > section {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--field);
-  font-size: 0.86rem;
+  font-size: 14px;
 }
 
 .review-mark {
@@ -1431,7 +1395,7 @@ details.card.onboarding-panel > section {
 }
 
 .review-body span {
-  font-size: 0.8rem;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -1443,7 +1407,7 @@ details.card.onboarding-panel > section {
   margin-top: 1.15rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -1526,7 +1490,7 @@ details.card.onboarding-panel > section {
 .help-list dd {
   margin: 0.2rem 0 0;
   line-height: 1.55;
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 .start-steps {
@@ -1558,7 +1522,7 @@ h4 + ol li {
 .game-telemetry .where {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.85rem;
+  font-size: 14px;
   color: var(--muted, inherit);
 }
 
@@ -1580,7 +1544,7 @@ h4 + ol li {
   padding: 0.4rem 0.7rem;
   background: var(--deep);
   border-bottom: 1px solid var(--line);
-  font-size: 0.8rem;
+  font-size: 12px;
   color: var(--muted);
 }
 .mm-dots i {
@@ -1604,7 +1568,7 @@ h4 + ol li {
 }
 .mm-fake {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 .mm-btn,
 .mm-cta,
@@ -1650,7 +1614,7 @@ h4 + ol li {
 .mm-addr {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 .mm-body {
   padding: 0.3rem 0 0.5rem;
@@ -1679,7 +1643,7 @@ h4 + ol li {
 .mm-status {
   padding: 0.4rem 0.8rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 .mm-compose {
@@ -1699,7 +1663,7 @@ h4 + ol li {
   background: var(--field);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 .mm-detail {
   margin-top: 0.6rem;
@@ -1717,11 +1681,11 @@ h4 + ol li {
 }
 .mm-progress {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 .mm-date {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 .mm-para {
   margin: 0.5rem 0.8rem;
@@ -1741,7 +1705,7 @@ h4 + ol li {
   padding-top: 0.5rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 12px;
 }
 .mm-size {
   color: var(--muted);
@@ -1762,7 +1726,7 @@ h4 + ol li {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--field);
-  font-size: 0.78rem;
+  font-size: 12px;
 }
 .mm-app {
   display: grid;
@@ -1776,7 +1740,7 @@ h4 + ol li {
   padding: 0.6rem 0.4rem;
   border-right: 1px solid var(--line);
   background: var(--deep);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 .mm-folder {
   display: flex;
@@ -1802,7 +1766,7 @@ h4 + ol li {
   gap: 0.1rem;
   padding: 0.5rem 0.7rem;
   border-bottom: 1px solid var(--line);
-  font-size: 0.8rem;
+  font-size: 12px;
   color: var(--muted);
   overflow: hidden;
 }
@@ -1825,14 +1789,14 @@ h4 + ol li {
 .mm-tome {
   margin-left: 0.5rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 .mm-toast {
   margin: 0;
   padding: 0.4rem 0.8rem;
   background: var(--field);
   border-bottom: 1px solid var(--line);
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 @container (max-width: 860px) {
   .mm-app {
@@ -1863,7 +1827,7 @@ h4 + ol li {
 .mm-hints {
   display: inline-block;
   margin: 0.2rem 0 0.5rem;
-  font-size: 0.85rem;
+  font-size: 14px;
   color: var(--muted);
 }
 .is-hint {
@@ -1919,14 +1883,14 @@ h4 + ol li {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--field);
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 .mm-label-chip {
   padding: 0.05rem 0.5rem;
   border-radius: 4px;
   background: var(--deep);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 .mm-qrbtn {
   display: block;
@@ -1943,7 +1907,7 @@ h4 + ol li {
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: var(--field);
-  font-size: 0.88rem;
+  font-size: 14px;
 }
 .mm-coach::before {
   content: '';
@@ -2095,7 +2059,7 @@ input[type='checkbox'] {
 .mm-search,
 .mm-label-chip,
 .game-telemetry dt {
-  font-size: 0.8125rem;
+  font-size: 14px;
 }
 
 /* Guide hub: two columns on wide screens */
@@ -2116,7 +2080,7 @@ input[type='checkbox'] {
 /* Guide article: readable body copy */
 .guide-article .steps-stack p,
 .guide-article .guide-step-body p {
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--ink);
 }
@@ -2125,7 +2089,7 @@ input[type='checkbox'] {
   list-style: none;
   padding-left: 0;
   gap: 0.6rem;
-  font-size: 0.97rem;
+  font-size: 16px;
 }
 
 .guide-article .guide-checklist:not(.list-decimal) > li {
@@ -2145,7 +2109,7 @@ input[type='checkbox'] {
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 14%, var(--panel));
   color: var(--accent);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -2231,7 +2195,7 @@ input[type='checkbox'] {
 }
 
 .guide-toc-title {
-  font-size: 0.8125rem;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   text-transform: uppercase;
@@ -2320,7 +2284,7 @@ input[type='checkbox'] {
 .game-telemetry dt,
 .game-telemetry code,
 .card > small {
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 /* ---- BR-61: the webmail is a separate "stage" ---- */
@@ -2343,7 +2307,7 @@ input[type='checkbox'] {
   color: var(--accent);
   border: 1px solid var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2383,7 +2347,7 @@ input[type='checkbox'] {
   border-radius: 999px;
   background: #fff;
   border: 1px solid var(--line);
-  font-size: 0.8125rem;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2437,7 +2401,7 @@ input[type='checkbox'] {
   background: #fff;
   overflow: hidden;
   box-shadow: 0 16px 40px rgb(15 23 42 / 0.25);
-  font-size: 0.95rem;
+  font-size: 14px;
 }
 
 .ph-status {
@@ -2446,7 +2410,7 @@ input[type='checkbox'] {
   padding: 0.35rem 1rem;
   background: #1f2937;
   color: #e5e7eb;
-  font-size: 0.8125rem;
+  font-size: 14px;
 }
 
 .ph-head {
@@ -2464,7 +2428,7 @@ input[type='checkbox'] {
 }
 
 .ph-back {
-  font-size: 1.5rem;
+  font-size: 24px;
   line-height: 1;
 }
 
@@ -2507,7 +2471,7 @@ input[type='checkbox'] {
 }
 
 .ph-who small {
-  font-size: 0.8125rem;
+  font-size: 14px;
   color: inherit;
 }
 
@@ -2518,7 +2482,7 @@ input[type='checkbox'] {
 .ph-more {
   min-height: 44px;
   min-width: 44px;
-  font-size: 1.2rem;
+  font-size: 20px;
 }
 
 .phone .mm-menuwrap .mm-menu {
@@ -2530,7 +2494,7 @@ input[type='checkbox'] {
   border-bottom: 1px solid var(--line);
   background: #f3f4f6;
   color: var(--ink);
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 .ph-info p {
@@ -2561,7 +2525,7 @@ input[type='checkbox'] {
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.8);
-  font-size: 0.8125rem;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -2595,7 +2559,7 @@ input[type='checkbox'] {
 
 .ph-msg small {
   align-self: flex-end;
-  font-size: 0.75rem;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -2633,7 +2597,7 @@ input[type='checkbox'] {
 
 .ph-transcript {
   font-style: italic;
-  font-size: 0.875rem;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -2642,7 +2606,7 @@ input[type='checkbox'] {
   padding: 0.25rem 0.8rem;
   background: #e5e7eb;
   color: #374151;
-  font-size: 0.8125rem;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
@@ -2655,7 +2619,7 @@ input[type='checkbox'] {
 .ph-draft {
   padding: 0.4rem 0.8rem;
   background: #fef3c7;
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 .ph-input {
@@ -2735,14 +2699,14 @@ input[type='checkbox'] {
   background: var(--gm-bg);
 }
 .gm-burger {
-  font-size: 1.2rem;
+  font-size: 20px;
   color: var(--gm-mute);
 }
 .gm-logo {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 1.15rem;
+  font-size: 18px;
   color: var(--gm-mute);
   white-space: nowrap;
 }
@@ -2759,7 +2723,7 @@ input[type='checkbox'] {
   border-radius: 999px;
   background: #eaf1fb;
   color: var(--gm-mute);
-  font-size: 0.9rem;
+  font-size: 14px;
   overflow: hidden;
   white-space: nowrap;
 }
@@ -2786,7 +2750,7 @@ input[type='checkbox'] {
   border: 0;
   padding: 0.3rem 0.4rem;
   gap: 0;
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 .gm-compose-btn {
   display: inline-flex;
@@ -2814,7 +2778,7 @@ input[type='checkbox'] {
 }
 .gm-side .mm-folder b {
   margin-left: auto;
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 .gm-ico {
   width: 1.1rem;
@@ -2830,7 +2794,7 @@ input[type='checkbox'] {
 .gm-tabs {
   display: flex;
   border-bottom: 1px solid var(--gm-line);
-  font-size: 0.8rem;
+  font-size: 12px;
   color: var(--gm-mute);
 }
 .gm-tabs span {
@@ -2862,7 +2826,7 @@ input[type='checkbox'] {
   border-left: 0;
   background: #fff;
   color: var(--gm-mute);
-  font-size: 0.8125rem;
+  font-size: 14px;
 }
 .gm-main .gm-rows li.is-on {
   background: #e8f0fe;
@@ -2888,7 +2852,7 @@ input[type='checkbox'] {
 }
 .gm-rows li time {
   grid-area: t;
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 .gm-main .gm-rows li .gm-snip {
   grid-area: snip;
@@ -2936,7 +2900,7 @@ input[type='checkbox'] {
   background: none;
   color: var(--gm-mute);
   font: inherit;
-  font-size: 1rem;
+  font-size: 16px;
   cursor: pointer;
 }
 .gm-icon:hover,
@@ -2948,7 +2912,7 @@ input[type='checkbox'] {
   padding: 0.2rem 1rem 0.4rem 3.2rem;
 }
 .gm .mm-subject strong {
-  font-size: 1.35rem;
+  font-size: 20px;
   font-weight: 400;
 }
 .gm .mm-label-chip {
@@ -2956,7 +2920,7 @@ input[type='checkbox'] {
   border-radius: 6px;
   background: #ddd;
   color: #444746;
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 .gm .mm-sender {
   padding: 0.3rem 1rem;
@@ -2970,7 +2934,7 @@ input[type='checkbox'] {
 }
 .gm .mm-name {
   color: var(--gm-ink);
-  font-size: 0.9375rem;
+  font-size: 14px;
 }
 .gm .mm-tome {
   display: block;
@@ -2998,7 +2962,7 @@ input[type='checkbox'] {
   border: 1px solid var(--gm-line);
   border-radius: 8px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
-  font-size: 0.8125rem;
+  font-size: 14px;
   color: var(--gm-mute);
 }
 .gm-details dd {
@@ -3055,7 +3019,7 @@ input[type='checkbox'] {
   }
   .gm-compose-btn::before {
     content: '✎';
-    font-size: 1rem;
+    font-size: 16px;
   }
   .gm-side .mm-folder {
     padding: 0.5rem;
@@ -3181,30 +3145,26 @@ body::before {
 
 h1 {
   font-size: var(--fs-2xl);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
 h2 {
   font-size: var(--fs-xl);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
 h3 {
   font-size: var(--fs-lg);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 h4 {
   font-size: var(--fs-base);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
-}
-
-.card {
-  box-shadow: var(--shadow);
 }
 
 @media print {
@@ -3216,4 +3176,14 @@ h4 {
 .intro > button,
 .intro .help-toggle {
   margin-top: 1rem;
+}
+
+/* Touch targets of the simulated mail client inside the game: every clickable piece keeps
+   the shared 44 px minimum (content wraps instead of shrinking the hit area). */
+.gm-icon,
+.mm-name,
+.mm-cta,
+.gm-details-btn {
+  min-height: var(--ds-control-min);
+  min-width: var(--ds-control-min);
 }

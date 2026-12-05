@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
+import { BookOpen, FlaskConical, Fish, GraduationCap, ScanSearch, type LucideIcon } from 'lucide-react';
 import { AppHeader } from './ds';
 import { RadarIcon } from './components/icons';
 import { uiMessages } from './i18n';
@@ -8,6 +9,14 @@ const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Ga
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
 
 const LabWorkspace = lazy(() => import('./components/LabWorkspace'));
+
+const ROUTE_ICONS: Record<string, LucideIcon> = {
+  analyzer: ScanSearch,
+  game: Fish,
+  guide: BookOpen,
+  labs: FlaskConical,
+  study: GraduationCap
+};
 
 export default function App() {
   const { language: lang, setLanguage } = useStore();
@@ -58,7 +67,13 @@ export default function App() {
           subtitle: it ? 'Forense email nel browser' : 'In-browser email forensics',
           href: '#analyzer'
         }}
-        items={routes.map(([r, label]) => ({ id: r, label, href: '#' + r, current: current === r }))}
+        items={routes.map(([r, label]) => ({
+          id: r,
+          label,
+          icon: ROUTE_ICONS[r],
+          href: '#' + r,
+          current: current === r
+        }))}
         navLabel={it ? 'Navigazione principale' : 'Main navigation'}
         onNavigate={() => content.current?.focus()}
       />
