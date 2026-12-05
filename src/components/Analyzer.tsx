@@ -304,8 +304,8 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
           <h2>{t('Messaggio da esaminare', 'Message to inspect')}</h2>
           <div className="tabs">
             {[
-              ['file', t('Apri un file', 'Open a file')],
-              ['paste', t('Incolla testo', 'Paste text')]
+              ['file', t('File', 'File')],
+              ['paste', t('Testo', 'Text')]
             ].map(([k, v]) => (
               <button
                 className="ds-btn"

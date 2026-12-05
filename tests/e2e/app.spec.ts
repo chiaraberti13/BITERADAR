@@ -6,7 +6,7 @@ test('local analysis, isolated body, redacted report and clearing', async ({ pag
     if (/^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:4173/')) external.push(r.url());
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Incolla testo' }).click();
+  await page.getByRole('button', { name: 'Testo', exact: true }).click();
   const message = [
     'Authentication-Results: in1-smtp.messagingengine.com; dmarc=fail header.from=riva.example',
     'Received: from relay.example by in1-smtp.messagingengine.com',
@@ -37,7 +37,7 @@ test('local analysis, isolated body, redacted report and clearing', async ({ pag
 test('daily result, bilingual controls and PNG', async ({ page }) => {
   await page.goto('/#game');
   await page.getByRole('button', { name: /EN · English/ }).click();
-  await page.getByRole('button', { name: 'Daily challenge' }).click();
+  await page.getByRole('button', { name: 'Challenge', exact: true }).click();
   await page.getByRole('button', { name: 'Insufficient evidence' }).click();
   await page.getByRole('button', { name: 'Pause and verify through a separate channel' }).click();
   await page.getByRole('button', { name: 'View result' }).click();
@@ -207,7 +207,7 @@ test('game feedback updates an existing status and advancing focuses the next he
   await expect(card.getByRole('heading', { level: 2 })).toBeFocused();
   await expect(status).toBeEmpty();
 
-  await page.getByRole('button', { name: 'Campagna awareness' }).click();
+  await page.getByRole('button', { name: 'Campagna', exact: true }).click();
   await card.getByRole('button', { name: 'Legittima', exact: true }).press('Enter');
   await expect(card.getByRole('heading', { name: 'Qual è il prossimo passo più sicuro?' })).toBeFocused();
   await card.getByRole('button', { name: /Prosegui dal canale ufficiale/ }).press('Enter');

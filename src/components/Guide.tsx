@@ -101,13 +101,11 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
         <nav className="guide-toc" aria-label={it ? 'In questa pagina' : 'On this page'}>
           <span className="guide-toc-title">{it ? 'In questa pagina' : 'On this page'}</span>
           {[
-            selected.keyTerms && selected.keyTerms.length > 0
-              ? ['g-terms', it ? 'Concetti chiave' : 'Key concepts']
-              : null,
-            ['g-steps', it ? 'Passo per passo' : 'Step by step'],
-            practice ? ['g-practice', it ? 'Mettiti alla prova' : 'Try it'] : null,
-            selected.myths && selected.myths.length > 0 ? ['g-myths', it ? 'Falsi miti' : 'Myths'] : null,
-            ['g-checklist', it ? 'Checklist e fonti' : 'Checklist & sources']
+            selected.keyTerms && selected.keyTerms.length > 0 ? ['g-terms', it ? 'Concetti' : 'Concepts'] : null,
+            ['g-steps', it ? 'Passi' : 'Steps'],
+            practice ? ['g-practice', it ? 'Pratica' : 'Practice'] : null,
+            selected.myths && selected.myths.length > 0 ? ['g-myths', it ? 'Miti' : 'Myths'] : null,
+            ['g-checklist', it ? 'Fonti' : 'Sources']
           ].map((entry) =>
             entry ? (
               <button
@@ -336,7 +334,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
         <div className="guide-filters" role="group" aria-label={it ? 'Filtra per livello' : 'Filter by level'}>
           {(
             [
-              ['all', `${it ? 'Tutti i percorsi' : 'All paths'} (${counts.all})`],
+              ['all', `${it ? 'Tutti' : 'All'} (${counts.all})`],
               ['base', `${levelLabel.base[lang]} (${counts.base})`],
               ['intermediate', `${levelLabel.intermediate[lang]} (${counts.intermediate})`],
               ['advanced', `${levelLabel.advanced[lang]} (${counts.advanced})`]

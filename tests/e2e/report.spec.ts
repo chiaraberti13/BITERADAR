@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 test('HTML and printed PDF preserve the redacted preview', async ({ page }, info) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Incolla testo' }).click();
+  await page.getByRole('button', { name: 'Testo', exact: true }).click();
   await page
     .getByLabel('Email grezza o header originali')
     .fill(
@@ -61,7 +61,7 @@ test('HTML and printed PDF preserve the redacted preview', async ({ page }, info
 
 test('IOC JSON has its own editable preview and downloads only reviewed bytes', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Incolla testo' }).click();
+  await page.getByRole('button', { name: 'Testo', exact: true }).click();
   await page
     .getByLabel('Email grezza o header originali')
     .fill(

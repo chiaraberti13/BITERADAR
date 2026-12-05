@@ -14,7 +14,7 @@ function actionFor(scenario: (typeof SCENARIOS)[number] & { safeActionChoice?: k
 
 test('campaign uses nine distinct cases and scores the pre-test and post-test separately', async ({ page }) => {
   await page.goto('/#game');
-  await page.getByRole('button', { name: 'Campagna awareness' }).click();
+  await page.getByRole('button', { name: 'Campagna', exact: true }).click();
   const card = page.locator('.game-card');
   const seen = new Set<string>();
   const labels = {

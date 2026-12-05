@@ -43,7 +43,7 @@ for (const hash of ['#game', '#guide'])
 test('the simulated source shows the real header notation, not an invented summary', async ({ page }) => {
   await page.goto('/#game');
   await page.locator('summary', { hasText: 'Riepilogo dei dati in tabella' }).click();
-  await page.getByRole('button', { name: 'Mostra come appare nel sorgente dell’email' }).click();
+  await page.getByRole('button', { name: 'Sorgente', exact: true }).click();
   const source = page.locator('.game-raw-headers');
   await expect(source).toContainText('Authentication-Results: mx.provider.example;');
   await expect(source).toContainText('dmarc=pass header.from=biblioteca.example');
@@ -85,7 +85,7 @@ test('the webmail mock lets you use real controls and answers with a note under 
   await mock.getByRole('button', { name: /Altro/ }).click();
   await mock.getByRole('button', { name: 'Mostra originale' }).click();
   await expect(mock.locator('.mm-source')).toContainText('Authentication-Results');
-  await mock.getByRole('button', { name: 'Che cosa so di questo messaggio?' }).click();
+  await mock.getByRole('button', { name: 'Indizi', exact: true }).click();
   await expect(mock.locator('.mm-coach-context')).toContainText('ciò che sai già');
   await expect(mock.getByText('Hai esplorato 5 punti su 5.')).toBeVisible();
 });
@@ -124,7 +124,7 @@ for (const [idx, id, expected] of [
     while (day % 78 !== idx) day++;
     await page.clock.install({ time: day * 86400000 + 3600000 });
     await page.goto('/#game');
-    await page.getByRole('button', { name: 'Sfida del giorno' }).click();
+    await page.getByRole('button', { name: 'Sfida', exact: true }).click();
     const mock = page.locator('.mailmock');
     await expect(mock.locator('.mm-body')).not.toBeEmpty();
     if (id === 'BR-25') await expect(mock.getByRole('button', { name: expected })).toBeVisible();
@@ -153,7 +153,7 @@ test('Reply explains in plain words when the answer would go to a different doma
   while (day % 78 !== 9) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
-  await page.getByRole('button', { name: 'Sfida del giorno' }).click();
+  await page.getByRole('button', { name: 'Sfida', exact: true }).click();
   const mock = page.locator('.mailmock');
   await mock.getByRole('button', { name: /Rispondi/ }).click();
   await expect(mock.locator('.mm-compose')).toContainText('cassa@fornltore-pay.example');
@@ -165,7 +165,7 @@ test('guide article has an in-page contents nav that moves to the section', asyn
   await page.goto('/#guide/what-is-phishing');
   const nav = page.getByRole('navigation', { name: /In questa pagina|On this page/ });
   await expect(nav).toBeVisible();
-  await nav.getByRole('button', { name: 'Checklist e fonti' }).click();
+  await nav.getByRole('button', { name: 'Fonti', exact: true }).click();
   await expect(page.locator('#g-checklist h2').first()).toBeFocused();
   await expect(page).toHaveURL(/#guide\/what-is-phishing$/);
 });
@@ -175,7 +175,7 @@ async function openDaily(page: import('@playwright/test').Page, idx: number) {
   while (day % 78 !== idx) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
-  await page.getByRole('button', { name: 'Sfida del giorno' }).click();
+  await page.getByRole('button', { name: 'Sfida', exact: true }).click();
 }
 
 test('SMS case: the phone shows the shortened link and never opens it', async ({ page }) => {
@@ -198,7 +198,7 @@ test('WhatsApp case: contact info, reply note, voice transcript and outside clue
   await expect(phone.locator('.ph-info')).toContainText('Non è nei tuoi contatti');
   await phone.getByRole('button', { name: 'Scrivi un messaggio' }).click();
   await expect(page.locator('.mm-coach-reply')).toContainText('Che cosa succede se rispondi');
-  await page.getByRole('button', { name: 'Che cosa so di questo messaggio?' }).click();
+  await page.getByRole('button', { name: 'Indizi', exact: true }).click();
   await expect(page.locator('.mm-coach-context')).toContainText('non ti ha avvisato');
   await openDaily(page, 58); // BR-59: voice note
   await page
@@ -341,7 +341,7 @@ test('dark theme keeps the simulated webmail and phone readable', async ({ brows
       })()
     });
     await page.goto('/#game');
-    await page.getByRole('button', { name: /Sfida del giorno/ }).click();
+    await page.getByRole('button', { name: 'Sfida', exact: true }).click();
     await page.locator('.mm-name, .ph-who').first().click();
     await page.waitForTimeout(400); // let colour transitions settle before measuring contrast
     const results = await new AxeBuilder({ page })

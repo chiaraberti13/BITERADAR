@@ -232,7 +232,7 @@ export const mailMock = {
     'Un indizio non compare in nessuna webmail: ciò che sai tu. Premi il pulsante per ragionarci.',
     'One clue appears in no webmail: what you know. Press the button to think it through.'
   ),
-  outsideButton: bi('Che cosa so di questo messaggio?', 'What do I know about this message?'),
+  outsideButton: bi('Indizi', 'Clues'),
   progress: (n: number, total: number): Localized =>
     bi(`Hai esplorato ${n} ${n === 1 ? 'punto' : 'punti'} su ${total}.`, `You have explored ${n} of ${total} points.`),
   parts: {
@@ -330,7 +330,7 @@ export const chatMock = {
     'Un indizio non compare su nessuno schermo: ciò che sai tu. Premi il pulsante per ragionarci.',
     'One clue appears on no screen: what you know. Press the button to think it through.'
   ),
-  outsideButton: bi('Che cosa so di questo messaggio?', 'What do I know about this message?'),
+  outsideButton: bi('Indizi', 'Clues'),
   progress: (n: number, total: number): Localized =>
     bi(`Hai esplorato ${n} ${n === 1 ? 'punto' : 'punti'} su ${total}.`, `You have explored ${n} of ${total} points.`),
   parts: {

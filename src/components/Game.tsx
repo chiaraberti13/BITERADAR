@@ -248,8 +248,8 @@ export function Game({ lang }: { lang: Language }) {
           <h2>{t('Modalità', 'Mode')}</h2>
           {[
             ['practice', t('Allenamento', 'Practice')],
-            ['daily', t('Sfida del giorno', 'Daily challenge')],
-            ['campaign', t('Campagna awareness', 'Awareness campaign')]
+            ['daily', t('Sfida', 'Challenge')],
+            ['campaign', t('Campagna', 'Campaign')]
           ].map(([k, v]) => (
             <button
               className="ds-btn ds-btn--block choice"
