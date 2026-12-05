@@ -1,0 +1,153 @@
+import { useState } from 'react';
+import type { Language } from '../types';
+import { EXERCISES, type Exercise } from '../assessment/catalog';
+import { DOMAINS } from '../content/coverage';
+import guides from '../content/guides.json';
+import { useStore } from '../store';
+
+const titles = new Map((guides as { slug: string; title: Record<Language, string> }[]).map((g) => [g.slug, g.title]));
+const domainName = new Map(DOMAINS.map((d) => [d.id, d.name]));
+
+function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }) {
+  const it = lang === 'it';
+  const recordAnswer = useStore((s) => s.recordAnswer);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [done, setDone] = useState(false);
+  const name = 'exercise-' + exercise.id;
+  return (
+    <article className="card" aria-labelledby={name + '-q'}>
+      <p>
+        <small>{domainName.get(exercise.domain)?.[lang]}</small>
+      </p>
+      <p>{exercise.scenario[lang]}</p>
+      <fieldset disabled={done}>
+        <legend id={name + '-q'}>{exercise.question[lang]}</legend>
+        {exercise.options.map((option, index) => (
+          <label key={index} className="assess-option">
+            <input type="radio" name={name} checked={choice === index} onChange={() => setChoice(index)} />{' '}
+            <span>{option.text[lang]}</span>
+          </label>
+        ))}
+      </fieldset>
+      {!done ? (
+        <button
+          type="button"
+          className="ds-btn ds-btn-primary"
+          disabled={choice === null}
+          onClick={() => {
+            if (choice === null) return;
+            setDone(true);
+            recordAnswer(exercise.id, choice === exercise.answer);
+          }}
+        >
+          {it ? 'Rispondi' : 'Answer'}
+        </button>
+      ) : (
+        <div aria-live="polite">
+          <p role="status">
+            <strong>
+              {choice === exercise.answer
+                ? it
+                  ? 'Risposta corretta.'
+                  : 'Correct answer.'
+                : it
+                  ? 'Risposta non corretta.'
+                  : 'Incorrect answer.'}
+            </strong>
+          </p>
+          <h3>{it ? 'Spiegazione di ogni opzione' : 'Explanation of every option'}</h3>
+          <ul>
+            {exercise.options.map((option, index) => (
+              <li key={index} className="assess-why">
+                <strong>
+                  {index === exercise.answer ? '✓ ' : '✗ '}
+                  {index === choice ? (it ? 'La tua scelta: ' : 'Your choice: ') : ''}
+                </strong>
+                {option.text[lang]} — {option.why[lang]}
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href={'#guide/' + exercise.guide}>
+              {it ? 'Guida' : 'Guide'}: {titles.get(exercise.guide)?.[lang] ?? exercise.guide}
+            </a>
+          </p>
+        </div>
+      )}
+    </article>
+  );
+}
+
+export function Assessment({ lang }: { lang: Language }) {
+  const it = lang === 'it';
+  const progress = useStore((s) => s.assessment);
+  const resetAssessment = useStore((s) => s.resetAssessment);
+  // Changing the key remounts the cards, clearing their local choices after a reset.
+  const [round, setRound] = useState(0);
+  const answered = EXERCISES.filter((e) => progress[e.id]);
+  const correct = answered.filter((e) => progress[e.id]?.correct).length;
+  const wrong = answered.filter((e) => progress[e.id] && !progress[e.id]?.correct);
+  return (
+    <>
+      <header className="intro">
+        <h1>{it ? 'Verifica' : 'Assessment'}</h1>
+        <p className="lead">
+          {it
+            ? 'Esercizi basati su scenari con dati sintetici. Scegli una risposta: ogni opzione ha una spiegazione e gli errori finiscono nel ripasso.'
+            : 'Scenario-based exercises on synthetic data. Pick an answer: every option is explained and mistakes land in the review list.'}
+        </p>
+      </header>
+      <section className="card" aria-label={it ? 'Progressi' : 'Progress'}>
+        <p role="status">
+          {it
+            ? `${answered.length} di ${EXERCISES.length} svolti · ${correct} corretti`
+            : `${answered.length} of ${EXERCISES.length} done · ${correct} correct`}
+        </p>
+        <p>
+          <small>
+            {it
+              ? 'In locale si salvano solo l’id dell’esercizio, l’esito e il giorno. Nessun testo libero, nessuna email.'
+              : 'Only the exercise id, the outcome and the day are stored locally. No free text, no email.'}
+          </small>
+        </p>
+        <button
+          type="button"
+          className="ds-btn ds-btn--sm"
+          onClick={() => {
+            resetAssessment();
+            setRound((value) => value + 1);
+          }}
+        >
+          {it ? 'Azzera' : 'Reset'}
+        </button>
+      </section>
+      <section className="card" aria-label={it ? 'Ripasso' : 'Review'}>
+        <h2>{it ? 'Ripasso' : 'Review'}</h2>
+        {wrong.length === 0 ? (
+          <p>
+            {it
+              ? 'Nessun esercizio da ripassare: le risposte sbagliate compaiono qui.'
+              : 'Nothing to review: wrong answers appear here.'}
+          </p>
+        ) : (
+          <>
+            <p>{it ? 'Esercizi con risposta errata più recente:' : 'Exercises most recently answered wrongly:'}</p>
+            <ul>
+              {wrong.map((e) => (
+                <li key={e.id}>
+                  {e.question[lang]}{' '}
+                  <a href={'#guide/' + e.guide}>
+                    {it ? 'Apri la guida' : 'Open the guide'}: {titles.get(e.guide)?.[lang] ?? e.guide}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+      {EXERCISES.map((exercise) => (
+        <ExerciseCard key={exercise.id + round} exercise={exercise} lang={lang} />
+      ))}
+    </>
+  );
+}

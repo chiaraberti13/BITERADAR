@@ -3185,3 +3185,60 @@ h4 {
   min-height: var(--ds-control-min);
   min-width: var(--ds-control-min);
 }
+
+/* Seven-section pages: overview coverage table, glossary list, assessment options. */
+.coverage-scroll {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+
+.coverage-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 36rem;
+  font-size: 14px;
+}
+
+.coverage-scroll th,
+.coverage-scroll td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.coverage-scroll thead th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.glossary-list > div {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.glossary-list dt {
+  margin: 0;
+}
+
+.glossary-list dd {
+  margin: 0.25rem 0 0;
+  font-size: 14px;
+}
+
+.assess-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  font-size: 14px;
+}
+
+.assess-option input {
+  margin-top: 0.25rem;
+}
+
+.assess-why {
+  margin: 0.5rem 0;
+  font-size: 14px;
+}

@@ -100,7 +100,7 @@ test('results, report and game expose accessible controls', async ({ page }) => 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('textbox', { name: 'Anteprima modificabile' })).toBeVisible();
   await check();
-  await page.getByRole('link', { name: 'Spot the Phish', exact: true }).click();
+  await page.getByRole('link', { name: 'Simulazioni', exact: true }).click();
   const choice = page.getByRole('button', { name: 'Legittima', exact: true });
   await choice.focus();
   await page.keyboard.press('Enter');
@@ -130,18 +130,18 @@ test('mobile navigation follows the keyboard and returns focus when dismissed', 
   // The drawer moves focus to its first control (close) once it has opened.
   await expect(page.getByRole('dialog').getByRole('button').first()).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Analizzatore' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Panoramica' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog').getByRole('button').first()).toBeFocused();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Spot the Phish' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Guida', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await expect(page).toHaveURL(/#game$/);
+  await expect(page).toHaveURL(/#guide$/);
 });
 
 test('an unresponsive DNS lookup times out and can be retried', async ({ page }) => {

@@ -13,6 +13,12 @@ export const en: UiMessages = {
     study: 'Study guide',
     analyzer: 'Analyzer',
     game: 'Spot the Phish',
+    overview: 'Overview',
+    guide: 'Guide',
+    tools: 'Tools',
+    simulations: 'Simulations',
+    glossary: 'Glossary',
+    assessment: 'Assessment',
     language: 'Language'
   },
   game: {

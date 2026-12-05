@@ -13,6 +13,12 @@ export const it = {
     study: 'Guida allo studio',
     analyzer: 'Analizzatore',
     game: 'Spot the Phish',
+    overview: 'Panoramica',
+    guide: 'Guida',
+    tools: 'Strumenti',
+    simulations: 'Simulazioni',
+    glossary: 'Glossario',
+    assessment: 'Verifica',
     language: 'Lingua'
   },
   game: {

@@ -19,6 +19,20 @@
 
 ## 🇬🇧 English
 
+## Seven sections
+
+The header organises the lab in seven sections that follow the learning chain Guide → Tool → Lab → Simulation → Assessment → Review:
+
+- **Overview** (`#overview`) — the learning path and an honest coverage table of the twelve domains (available, partial, planned).
+- **Guide** (`#guide`) — the 28 guides, plus the explanations of the four labs (`#study`) and the privacy page (`#privacy`).
+- **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. An empty address still opens the analyzer.
+- **Labs** (`#labs`) — Trust, Links, DNS and Report, three synthetic cases each.
+- **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 78 scenarios.
+- **Glossary** (`#glossary`) — 18 terms in alphabetical order, each linked to the guide that teaches it.
+- **Assessment** (`#assessment`) — 11 scenario exercises with every option explained. Progress stores only the exercise id, the outcome and the day in local storage; never any message content.
+
+All previous addresses keep working. Quiz aggregation from the guides into Assessment is still partial.
+
 ## Guided practice and study
 
 Open **Labs** to inspect synthetic email headers, compare a displayed link with its destination, interpret a DNS snapshot, or prepare a report. Each tool offers three cases. Change a parameter and compare the results before deciding what evidence you would need next. The linked **Study** module provides a basic track, advanced interpretation, a checklist and a glossary. The exercises run locally with prepared data.

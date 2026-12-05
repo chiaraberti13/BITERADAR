@@ -24,7 +24,7 @@ for (const [sample, outcome] of cases) {
     const report = result.getByRole('textbox', { name: 'Anteprima modificabile' });
     await expect(report).toHaveValue(new RegExp(outcome));
     expect(await result.ariaSnapshot()).toContain('textbox "Anteprima modificabile"');
-    await page.getByRole('link', { name: 'Spot the Phish', exact: true }).press('Enter');
+    await page.getByRole('link', { name: 'Simulazioni', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'Legittima', exact: true }).press('Enter');
     await page.getByRole('button', { name: /Prosegui dal canale ufficiale/ }).press('Enter');
     const feedback = page.getByRole('heading', { name: /Risposta motivata/ });

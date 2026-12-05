@@ -4,6 +4,10 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- The lab now has seven sections in the header — Overview, Guide, Tools, Labs, Simulations, Glossary and Assessment — following the chain Guide → Tool → Lab → Simulation → Assessment. Every previous address still works (`#analyzer`, `#game`, `#guide`, `#labs`, `#study`, `#privacy`, sample links) and `#tools` / `#simulations` are new aliases; an empty address still opens the analyzer. New: an Overview with an honest coverage table of twelve domains, an A–Z Glossary of 18 terms linked to their guides, and an Assessment of 11 synthetic scenario exercises that explain every option. Assessment progress stores only the exercise id, the outcome and the day; no message content is ever persisted.
+
+- Il laboratorio ha ora sette sezioni nell'header — Panoramica, Guida, Strumenti, Laboratori, Simulazioni, Glossario e Verifica — secondo la catena Guida → Strumento → Laboratorio → Simulazione → Verifica. Tutti gli indirizzi precedenti continuano a funzionare (`#analyzer`, `#game`, `#guide`, `#labs`, `#study`, `#privacy`, link agli esempi) e `#tools` / `#simulations` sono nuovi alias; un indirizzo vuoto apre ancora l'analizzatore. Novità: una Panoramica con tabella di copertura onesta dei dodici domini, un Glossario A–Z di 18 termini collegati alle guide e una Verifica di 11 esercizi a scenario sintetici che spiegano ogni opzione. I progressi della Verifica salvano solo l'id dell'esercizio, l'esito e il giorno; il contenuto dei messaggi non viene mai conservato.
+
 - Header navigation now collapses into the hamburger drawer only when it does not fit (measured before paint instead of fixed breakpoints), inline tabs are a single 36 px row, the header is 57 px high with or without the navigation, and the brand title wraps instead of being truncated.
 
 - La navigazione dell'header passa nel menu hamburger solo quando non entra (misurata prima del paint invece di soglie fisse), i tab inline sono su un'unica riga alta 36 px, l'header è alto 57 px con o senza navigazione e il titolo del brand va a capo invece di essere troncato.
