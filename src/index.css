@@ -1663,6 +1663,49 @@ h4 + ol li {
   overflow-wrap: anywhere;
   font-size: 12px;
 }
+/* "Show original" authentication summary (Gmail-style). Neutral by design:
+   no reassuring green, since a passing result does not prove trust. */
+.mm-origsum {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-top: 1px solid var(--line);
+  background: var(--field);
+}
+.mm-origsum__title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mm-origsum__auth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mm-origsum__chip {
+  font-size: 12px;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+.mm-origsum__chip b {
+  color: var(--muted);
+  font-weight: 600;
+}
+.mm-origsum__hint {
+  font-size: 12px;
+  color: var(--muted);
+}
 .mm-detail {
   margin-top: 0.6rem;
   padding: 0.7rem 0.9rem;
