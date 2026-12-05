@@ -1,4 +1,5 @@
 import { bi as b, type Localized, type Language } from '../types';
+import { getDomain } from 'tldts';
 import { identifyTrustBoundary } from '../lib/trustModel';
 import { analyze } from '../lib/scoring';
 import { readContent } from '../worker/html';
@@ -38,6 +39,17 @@ const auth = 'Authentication-Results: mx.team.example; dmarc=pass header.from=se
 const queue = 'team@desk.example';
 const address = (host: string) => 'https://' + host;
 const anchor = (label: string, host: string) => '<a href="' + address(host) + '">' + label + '</a>';
+
+/** Synthetic payment-request fields in a fixed, language-neutral layout (see `runLab`). */
+function becInput(displayName: string, from: string, replyTo: string, subject: string, body: string) {
+  return [
+    'Display-Name: ' + displayName,
+    'From: ' + from,
+    'Reply-To: ' + replyTo,
+    'Subject: ' + subject,
+    'Body: ' + body
+  ].join('\n');
+}
 
 export const labs: Lab[] = [
   {
@@ -496,6 +508,141 @@ export const labs: Lab[] = [
         }
       ]
     }
+  },
+  {
+    id: 'bec',
+    title: b('Verificare una richiesta di pagamento', 'Verify a payment request'),
+    parameter: b('Vista di analisi', 'Analysis view'),
+    options: [b('Identità del mittente', 'Sender identity'), b('Segnali del motore', 'Engine signals')],
+    cases: [
+      {
+        id: 'settled-invoice',
+        title: b('Conferma di incasso', 'Settlement confirmation'),
+        kind: 'legitimate',
+        level: 'basic',
+        input: becInput(
+          'Amministrazione Rossi Forniture',
+          'amministrazione@supplier.example',
+          'amministrazione@supplier.example',
+          'Fattura 2026-014 saldata',
+          'Confermiamo l’incasso della fattura 2026-014. Nessuna azione richiesta.'
+        ),
+        meaning: b(
+          'Mittente, indirizzo di risposta e nome visualizzato sono coerenti e il testo non chiede di agire sul pagamento.',
+          'Sender, reply address and display name are consistent and the text asks for no action on a payment.'
+        ),
+        limit: b(
+          'Un messaggio coerente non dimostra che la casella non sia compromessa: l’identità reale non si legge dal testo.',
+          'A consistent message does not prove the mailbox is uncompromised: the real identity cannot be read from the text.'
+        ),
+        action: b(
+          'Nessuna azione sul pagamento. Registra la conferma come di consueto.',
+          'No action on the payment. File the confirmation as usual.'
+        )
+      },
+      {
+        id: 'spoofed-iban-change',
+        title: b('Cambio IBAN con risposta deviata', 'IBAN change with diverted reply'),
+        kind: 'dangerous',
+        level: 'basic',
+        input: becInput(
+          'amministrazione@supplier.example',
+          'pagamenti@supplier-billing.example',
+          'ufficio@billing-desk.example',
+          'URGENTE: nuove coordinate bancarie',
+          'Da oggi accredita le fatture sul conto IT00 X000 0000 0000 0000 0000 000 (IBAN fittizio). Conferma subito.'
+        ),
+        meaning: b(
+          'Il nome visualizzato richiama un indirizzo di un altro dominio, la risposta va a un terzo dominio e il testo spinge a pagare subito su un nuovo conto.',
+          'The display name quotes an address from another domain, the reply goes to a third domain and the text pushes an immediate payment to a new account.'
+        ),
+        limit: b(
+          'I segnali indicano una richiesta da non eseguire senza verifica, non provano chi l’abbia scritta.',
+          'The signals mean the request must not be acted on without verification; they do not prove who wrote it.'
+        ),
+        action: b(
+          'Non rispondere e non pagare. Contatta il fornitore con un recapito già in tuo possesso e segnala il messaggio.',
+          'Do not reply or pay. Contact the supplier on a contact you already hold and report the message.'
+        )
+      },
+      {
+        id: 'new-iban-no-signals',
+        title: b('Cambio IBAN senza segnali evidenti', 'IBAN change without obvious signals'),
+        kind: 'ambiguous',
+        level: 'advanced',
+        input: becInput(
+          'Amministrazione Rossi Forniture',
+          'amministrazione@supplier.example',
+          'amministrazione@supplier.example',
+          'Aggiornamento coordinate bancarie',
+          'Dal prossimo trimestre il conto di accredito cambia: IT00 X000 0000 0000 0000 0000 000 (IBAN fittizio).'
+        ),
+        meaning: b(
+          'Il motore non rileva segnali sull’identità, ma la richiesta modifica dove va il denaro: è il caso tipico in cui l’assenza di segnali non basta.',
+          'The engine finds no identity signals, yet the request changes where money goes: the typical case where no signals is not enough.'
+        ),
+        limit: b(
+          'Una casella legittima compromessa produrrebbe lo stesso quadro. Il testo non permette di distinguere.',
+          'A compromised legitimate mailbox would give the same picture. The text cannot tell them apart.'
+        ),
+        action: b(
+          'Verifica la variazione con un secondo canale già noto (telefono dal contratto) e applica la regola dei due approvatori prima di modificare l’anagrafica.',
+          'Verify the change through a second, already-known channel (phone number from the contract) and apply the two-approver rule before editing the vendor record.'
+        )
+      }
+    ],
+    guide: {
+      goal: b(
+        'Decidere se una richiesta di pagamento o di cambio IBAN può essere eseguita, separando ciò che il messaggio mostra da ciò che va verificato fuori banda.',
+        'Decide whether a payment or IBAN-change request can be acted on, separating what the message shows from what must be verified out of band.'
+      ),
+      basic: b(
+        'Confronta nome visualizzato, indirizzo mittente e indirizzo di risposta: devono appartenere alla stessa organizzazione. Poi guarda cosa chiede il testo: un cambio di conto o un tono urgente richiedono sempre una verifica indipendente. Le due viste mostrano prima l’identità, poi i segnali del motore.',
+        'Compare display name, sender address and reply address: they must belong to the same organisation. Then look at what the text asks: an account change or an urgent tone always calls for independent verification. The two views show the identity first, then the engine signals.'
+      ),
+      mistakes: b(
+        'Considerare sicuro un messaggio senza segnali. Nelle frodi sui pagamenti la richiesta può arrivare da una casella reale compromessa.',
+        'Treating a message with no signals as safe. In payment fraud the request can come from a real compromised mailbox.'
+      ),
+      advanced: b(
+        'Il motore applica le regole di identità e di urgenza già presenti nell’analizzatore (risposta su dominio diverso, indirizzo citato nel nome visualizzato, linguaggio urgente). Non conosce il contesto dell’organizzazione: l’elenco dei fornitori e le coordinate bancarie note restano il riferimento.',
+        'The engine applies the identity and urgency rules already in the analyzer (reply to another domain, address quoted in the display name, urgent language). It does not know the organisation’s context: the vendor list and known bank details remain the reference.'
+      ),
+      edge: b(
+        'Un fornitore reale può chiedere di cambiare IBAN: il rischio sta nella procedura, non nel messaggio. Una risposta verso un dominio diverso può anche essere un servizio di fatturazione legittimo.',
+        'A real supplier can ask to change an IBAN: the risk lies in the procedure, not the message. A reply to a different domain can also be a legitimate invoicing service.'
+      ),
+      checklist: [
+        b(
+          'Prima: tieni un elenco di recapiti e coordinate bancarie verificate.',
+          'Before: keep a list of verified contacts and bank details.'
+        ),
+        b(
+          'Durante: confronta identità e testo, e non usare i recapiti scritti nel messaggio.',
+          'During: compare identity and text, and do not use the contact details written in the message.'
+        ),
+        b(
+          'Dopo: richiedi una seconda approvazione e conferma con un canale già noto prima di modificare l’anagrafica.',
+          'After: require a second approval and confirm over an already-known channel before editing the vendor record.'
+        )
+      ],
+      glossary: [
+        {
+          term: b('BEC', 'BEC'),
+          definition: b(
+            'Business Email Compromise: frode che usa l’email per deviare pagamenti o dati aziendali.',
+            'Business Email Compromise: fraud that uses email to divert payments or business data.'
+          )
+        },
+        {
+          term: b('Verifica fuori banda', 'Out-of-band verification'),
+          definition: b(
+            'Conferma tramite un canale diverso da quello della richiesta, con un recapito già noto.',
+            'Confirmation through a channel other than the request, using an already-known contact.'
+          )
+        }
+      ]
+    }
   }
 ];
 
@@ -587,6 +734,60 @@ export function runLab(lab: Lab, item: LabCase, option: number, lang: Lang) {
                 'The synthetic response contains no relevant values.'
               )
             : t('La fotografia registra un errore di disponibilità.', 'The snapshot records an availability error.')
+    };
+  }
+  if (lab.id === 'bec') {
+    const field = (name: string) => item.input.match(new RegExp('^' + name + ': (.*)$', 'm'))?.[1] ?? '';
+    const from = field('From');
+    const replyTo = field('Reply-To');
+    const displayName = field('Display-Name');
+    const org = (address: string) => getDomain(address.split('@').pop() ?? '') ?? '';
+    const quoted = displayName.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i)?.[0] ?? null;
+    const result = analyze({
+      headers: [],
+      from,
+      fromDomain: from.split('@').pop() ?? '',
+      displayName,
+      subject: field('Subject'),
+      replyTo,
+      returnPath: '',
+      sender: '',
+      attachments: [],
+      ...readContent('', field('Body'))
+    });
+    if (option === 0) {
+      const sameReply = org(replyTo) === org(from);
+      const sameQuoted = quoted ? org(quoted) === org(from) : null;
+      return {
+        output: JSON.stringify(
+          { displayName, from, replyTo, replyToSameOrganization: sameReply, quotedAddressSameOrganization: sameQuoted },
+          null,
+          2
+        ),
+        observation:
+          sameReply && sameQuoted !== false
+            ? t(
+                'Le identità visibili appartengono alla stessa organizzazione.',
+                'The visible identities belong to the same organisation.'
+              )
+            : t(
+                'Le identità visibili non appartengono alla stessa organizzazione.',
+                'The visible identities do not belong to the same organisation.'
+              )
+      };
+    }
+    return {
+      output: JSON.stringify(
+        { outcome: result.outcome, signals: result.signals.map((signal) => signal.rule.id) },
+        null,
+        2
+      ),
+      observation: result.signals.length
+        ? t('Il motore ha rilevato segnali da verificare.', 'The engine found signals to verify.')
+        : t(
+            'Il motore non ha rilevato segnali: la richiesta va comunque verificata fuori banda.',
+            'The engine found no signals: the request still needs out-of-band verification.'
+          )
     };
   }
   const email = {

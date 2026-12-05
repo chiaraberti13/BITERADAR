@@ -8,6 +8,8 @@ export const EXERCISE_IDS = [
   'no-signal',
   'insufficient-data',
   'bec-payment',
+  'bec-reply-to',
+  'bec-no-signals',
   'punycode-link',
   'display-name',
   'qr-code'

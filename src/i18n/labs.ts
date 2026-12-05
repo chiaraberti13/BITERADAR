@@ -44,6 +44,7 @@ const it = {
   inputTrust: 'Intestazioni del messaggio',
   inputLinks: 'Frammento del messaggio',
   inputDns: 'Richiesta DNS di esempio',
+  inputBec: 'Richiesta di pagamento di esempio',
   inputReport: 'Dati del rapporto'
 };
 const en: typeof it = {
@@ -92,6 +93,7 @@ const en: typeof it = {
   inputTrust: 'Message headers',
   inputLinks: 'Message excerpt',
   inputDns: 'Sample DNS request',
+  inputBec: 'Sample payment request',
   inputReport: 'Report data'
 };
 export const labMessages = { it, en };

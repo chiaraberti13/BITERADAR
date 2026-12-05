@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const labRoutes = ['trust', 'links', 'dns', 'report'];
+const labRoutes = ['trust', 'links', 'dns', 'report', 'bec'];
 
 async function audit(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

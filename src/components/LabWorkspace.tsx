@@ -105,6 +105,7 @@ function Simulator({ lab, lang }: { lab: Lab; lang: Lang }) {
     trust: t.inputTrust,
     links: t.inputLinks,
     dns: t.inputDns,
+    bec: t.inputBec,
     report: t.inputReport
   };
   return (

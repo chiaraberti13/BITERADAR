@@ -69,9 +69,9 @@ export const DOMAINS: readonly Domain[] = [
     name: bi('Business Email Compromise', 'Business Email Compromise'),
     guide: 'payments',
     tool: 'P',
-    lab: 'PL',
+    lab: 'D',
     simulation: 'PL',
-    assessment: 'P'
+    assessment: 'D'
   },
   {
     id: 'url',

@@ -26,10 +26,10 @@ L'header organizza il laboratorio in sette sezioni che seguono la catena didatti
 - **Panoramica** (`#overview`) — il percorso didattico e una tabella di copertura onesta dei dodici domini (disponibile, parziale, pianificato).
 - **Guida** (`#guide`) — le 28 guide, più le spiegazioni dei quattro laboratori (`#study`) e la pagina privacy (`#privacy`).
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. Un indirizzo vuoto apre ancora l'analizzatore.
-- **Laboratori** (`#labs`) — Trust, Link, DNS e Report, tre casi sintetici ciascuno.
+- **Laboratori** (`#labs`) — Trust, Link, DNS, Report e BEC (verifica di una richiesta di pagamento), tre casi sintetici ciascuno.
 - **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 78 scenari.
 - **Glossario** (`#glossary`) — 18 termini in ordine alfabetico, ognuno collegato alla guida che lo insegna.
-- **Verifica** (`#assessment`) — 11 esercizi a scenario con ogni opzione spiegata. I progressi salvano nello storage locale solo l'id dell'esercizio, l'esito e il giorno; mai il contenuto di un messaggio.
+- **Verifica** (`#assessment`) — 13 esercizi a scenario con ogni opzione spiegata. I progressi salvano nello storage locale solo l'id dell'esercizio, l'esito e il giorno; mai il contenuto di un messaggio.
 
 Tutti gli indirizzi precedenti continuano a funzionare. L'aggregazione dei quiz delle guide dentro Verifica è ancora parziale.
 

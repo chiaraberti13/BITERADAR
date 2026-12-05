@@ -9,7 +9,7 @@ function checkText(value: { it: string; en: string }) {
 
 function checkExamples(text: string) {
   const hosts = text.match(/\b(?:[a-z][\w-]*\.)+[a-z]{2,}\b/gi) ?? [];
-  for (const host of hosts.filter((h) => !/^(?:header|smtp|policy|body)\./i.test(h)))
+  for (const host of hosts.filter((h) => !/^(?:header|smtp|policy|body|identity)\./i.test(h)))
     expect(host.toLowerCase()).toMatch(/\.example$/);
   for (const ip of text.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) ?? []) {
     expect(ip).toMatch(/^(?:192\.0\.2|198\.51\.100|203\.0\.113)\./);
@@ -25,9 +25,9 @@ describe('guided labs', () => {
     expect(labCopy('unsupported')).toEqual(labMessages.it);
     expect(labCopy('en')).toEqual(labMessages.en);
   });
-  it('assigns four unique route identifiers, each with a matching study module and three distinct cases', () => {
-    expect(labs).toHaveLength(4);
-    expect(new Set(labs.map((lab) => lab.id)).size).toBe(4);
+  it('assigns five unique route identifiers, each with a matching study module and three distinct cases', () => {
+    expect(labs).toHaveLength(5);
+    expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     for (const lab of labs) {
       expect(lab.id).toMatch(/^[a-z-]+$/);
       expect(lab.cases.map((item) => item.kind).sort()).toEqual(['ambiguous', 'dangerous', 'legitimate']);
@@ -78,5 +78,18 @@ describe('guided labs', () => {
       }
     }
     expect(changed).toBe(true);
+  });
+
+  it('shows that a payment-change request with no engine signals still needs out-of-band verification', () => {
+    const lab = labs.find((entry) => entry.id === 'bec')!;
+    const signals = (id: string) => {
+      const item = lab.cases.find((entry) => entry.id === id)!;
+      return JSON.parse(runLab(lab, item, 1, 'en').output).signals as string[];
+    };
+    expect(signals('settled-invoice')).toEqual([]);
+    expect(signals('new-iban-no-signals')).toEqual([]);
+    expect(signals('spoofed-iban-change')).toEqual(expect.arrayContaining(['identity.reply', 'body.urgency']));
+    const ambiguous = lab.cases.find((entry) => entry.id === 'new-iban-no-signals')!;
+    expect(runLab(lab, ambiguous, 1, 'en').observation).toMatch(/out-of-band/);
   });
 });

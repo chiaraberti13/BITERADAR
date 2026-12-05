@@ -431,5 +431,85 @@ export const EXERCISES: readonly Exercise[] = [
       }
     ],
     answer: 2
+  },
+  {
+    id: 'bec-reply-to',
+    domain: 'bec',
+    guide: 'payments',
+    scenario: bi(
+      'Una fattura arriva da amministrazione@supplier.example, ma l’indirizzo di risposta è ufficio@billing-desk.example e chiede di pagare su un nuovo conto entro oggi.',
+      'An invoice arrives from amministrazione@supplier.example, but the reply address is ufficio@billing-desk.example and it asks to pay a new account by today.'
+    ),
+    question: bi('Quale segnale ti dice di fermarti?', 'Which signal tells you to stop?'),
+    options: [
+      {
+        text: bi(
+          'La risposta va a un dominio diverso da quello del mittente, insieme a un cambio di conto con scadenza ravvicinata.',
+          'The reply goes to a different domain than the sender, together with an account change and a tight deadline.'
+        ),
+        why: bi(
+          'Corretto: premere Rispondi invierebbe la conferma a un terzo. Il segnale non dimostra la frode, ma impone una verifica fuori banda.',
+          'Correct: pressing Reply would send the confirmation to a third party. The signal does not prove fraud, but it requires out-of-band verification.'
+        )
+      },
+      {
+        text: bi('Il fatto che sia una fattura.', 'The fact that it is an invoice.'),
+        why: bi(
+          'Le fatture sono messaggi ordinari: il segnale sta nel dominio di risposta e nella richiesta, non nel tipo di documento.',
+          'Invoices are ordinary messages: the signal is in the reply domain and the request, not in the document type.'
+        )
+      },
+      {
+        text: bi('Nessuno: il mittente visibile è quello atteso.', 'None: the visible sender is the expected one.'),
+        why: bi(
+          'Il mittente visibile è solo una parte dell’identità: l’indirizzo di risposta decide dove va la conversazione.',
+          'The visible sender is only part of the identity: the reply address decides where the conversation goes.'
+        )
+      }
+    ],
+    answer: 0
+  },
+  {
+    id: 'bec-no-signals',
+    domain: 'bec',
+    guide: 'payments',
+    scenario: bi(
+      'Un fornitore noto scrive dal solito indirizzo che il conto di accredito cambia dal prossimo trimestre. L’analisi non mostra segnali sull’identità né linguaggio urgente.',
+      'A known supplier writes from the usual address that the payment account changes next quarter. The analysis shows no identity signals and no urgent language.'
+    ),
+    question: bi('Come interpreti l’assenza di segnali?', 'How do you read the absence of signals?'),
+    options: [
+      {
+        text: bi(
+          'La richiesta è sicura e aggiorno l’anagrafica.',
+          'The request is safe and I update the vendor record.'
+        ),
+        why: bi(
+          'Una casella legittima compromessa darebbe lo stesso quadro: nessun segnale non equivale a sicurezza.',
+          'A compromised legitimate mailbox would give the same picture: no signals is not the same as safe.'
+        )
+      },
+      {
+        text: bi(
+          'Non prova nulla sulla richiesta: la confermo con un canale già noto e con una seconda approvazione.',
+          'It proves nothing about the request: I confirm it through an already-known channel and a second approval.'
+        ),
+        why: bi(
+          'Corretto: il rischio sta nella variazione delle coordinate, che si controlla con la procedura, non con il testo del messaggio.',
+          'Correct: the risk is in the change of bank details, which is controlled by procedure, not by the message text.'
+        )
+      },
+      {
+        text: bi(
+          'Rispondo al messaggio e attendo la conferma scritta.',
+          'I reply to the message and wait for written confirmation.'
+        ),
+        why: bi(
+          'Se la casella è compromessa, la conferma arriva dall’attaccante: serve un canale indipendente.',
+          'If the mailbox is compromised, the confirmation comes from the attacker: an independent channel is needed.'
+        )
+      }
+    ],
+    answer: 1
   }
 ];
