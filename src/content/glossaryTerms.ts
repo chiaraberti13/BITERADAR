@@ -190,5 +190,53 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'Esito corretto quando mancano le evidenze per decidere. «Nessun segnale evidente» non significa «messaggio sicuro».',
       'The correct outcome when evidence is missing. “No evident signal” does not mean “message is safe”.'
     )
+  },
+  {
+    id: 'dmarc-enforcement',
+    term: 'DMARC enforcement (p=quarantine/reject)',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'La policy DMARC che chiede ai riceventi di mettere in quarantena o respingere le email non allineate. Si raggiunge partendo da p=none e usando i report aggregati (rua) per inventariare i mittenti legittimi prima di irrigidire la regola.',
+      'The DMARC policy asking receivers to quarantine or reject unaligned mail. It is reached starting from p=none and using aggregate (rua) reports to inventory legitimate senders before tightening the rule.'
+    )
+  },
+  {
+    id: 'mta-sts',
+    term: 'MTA-STS',
+    name: 'SMTP MTA Strict Transport Security',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'Policy pubblicata dal dominio che impone ai server mittenti un trasporto SMTP cifrato e autenticato verso di esso. Protegge il transito, non l’identità del mittente visibile né i domini simili.',
+      'A domain-published policy requiring sending servers to use encrypted, authenticated SMTP transport toward it. It protects transit, not the visible sender’s identity or lookalike domains.'
+    )
+  },
+  {
+    id: 'tls-rpt',
+    term: 'TLS-RPT',
+    name: 'SMTP TLS Reporting',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'Record DNS che fa inviare al dominio report sui fallimenti di cifratura del trasporto SMTP. Rende visibili i problemi di consegna cifrata, così MTA-STS non resta una policy senza riscontro.',
+      'A DNS record that has the domain receive reports on SMTP transport encryption failures. It makes encrypted-delivery problems visible, so MTA-STS is not a policy without feedback.'
+    )
+  },
+  {
+    id: 'bimi',
+    term: 'BIMI',
+    name: 'Brand Indicators for Message Identification',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'Standard che mostra il logo del marchio accanto ai messaggi, ma solo quando il dominio è già in enforcement DMARC. È un segnale visivo, non un controllo di autenticazione: da solo non ferma lo spoofing.',
+      'A standard that shows the brand logo next to messages, but only when the domain is already at DMARC enforcement. It is a visual signal, not an authentication control: on its own it does not stop spoofing.'
+    )
+  },
+  {
+    id: 'detection-rule',
+    term: 'Regola di detection / Detection rule',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'Regola SOC che segnala messaggi sospetti. Una regola affidabile correla più segnali anziché singole parole chiave, ed è misurata sui falsi positivi con un campione etichettato.',
+      'A SOC rule that flags suspicious messages. A reliable rule correlates several signals instead of single keywords, and is measured for false positives against a labeled sample.'
+    )
   }
 ];

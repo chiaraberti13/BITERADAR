@@ -511,5 +511,137 @@ export const EXERCISES: readonly Exercise[] = [
       }
     ],
     answer: 1
+  },
+  {
+    id: 'dmarc-enforcement',
+    domain: 'threat-intel',
+    guide: 'infrastructure-and-detection',
+    scenario: bi(
+      'Il dominio corp.example pubblica DMARC con p=none e un indirizzo rua per i report aggregati. I report mostrano un servizio di fatturazione legittimo che invia per conto del dominio ma non è ancora allineato.',
+      'The domain corp.example publishes DMARC with p=none and a rua address for aggregate reports. The reports show a legitimate billing service that sends on behalf of the domain but is not yet aligned.'
+    ),
+    question: bi(
+      'Qual è il passo corretto prima di portare la policy a p=reject?',
+      'What is the correct step before moving the policy to p=reject?'
+    ),
+    options: [
+      {
+        text: bi(
+          'Passare subito a p=reject: i report dimostrano che il dominio è abusato.',
+          'Switch to p=reject immediately: the reports prove the domain is being abused.'
+        ),
+        why: bi(
+          'I report rua mostrano la distribuzione dei mittenti, non un abuso: forzare reject ora scarterebbe le email legittime non ancora allineate.',
+          'The rua reports show the distribution of senders, not abuse: forcing reject now would drop the legitimate, not-yet-aligned mail.'
+        )
+      },
+      {
+        text: bi(
+          'Inventariare i mittenti dai report, allinearli con SPF/DKIM e passare prima a quarantine, poi a reject.',
+          'Inventory the senders from the reports, align them with SPF/DKIM, and move first to quarantine, then to reject.'
+        ),
+        why: bi(
+          'Corretto: la migrazione p=none → quarantine → reject usa l’inventario dei report rua per non bloccare i servizi legittimi.',
+          'Correct: the p=none → quarantine → reject migration uses the rua inventory so legitimate services are not blocked.'
+        )
+      },
+      {
+        text: bi(
+          'Pubblicare BIMI: mostrando il logo, i ricerventi smetteranno di consegnare lo spoofing.',
+          'Publish BIMI: showing the logo will make receivers stop delivering spoofing.'
+        ),
+        why: bi(
+          'BIMI mostra un logo solo quando DMARC è già in enforcement: non è un controllo di autenticazione e non sostituisce la migrazione.',
+          'BIMI shows a logo only once DMARC is already enforced: it is not an authentication control and does not replace the migration.'
+        )
+      }
+    ],
+    answer: 1
+  },
+  {
+    id: 'mta-sts-scope',
+    domain: 'threat-intel',
+    guide: 'infrastructure-and-detection',
+    scenario: bi(
+      'Un responsabile chiede se pubblicare MTA-STS e TLS-RPT per corp.example fermi il phishing che imita il marchio da domini simili.',
+      'A manager asks whether publishing MTA-STS and TLS-RPT for corp.example will stop phishing that imitates the brand from lookalike domains.'
+    ),
+    question: bi('Cosa coprono davvero MTA-STS e TLS-RPT?', 'What do MTA-STS and TLS-RPT actually cover?'),
+    options: [
+      {
+        text: bi(
+          'Garantiscono il trasporto SMTP cifrato e autenticato verso il dominio e ne riportano i guasti; non coprono i domini simili.',
+          'They enforce authenticated, encrypted SMTP transport to the domain and report its failures; they do not cover lookalike domains.'
+        ),
+        why: bi(
+          'Corretto: proteggono il transito verso corp.example, ma il phishing da un dominio sosia non attraversa quel canale.',
+          'Correct: they protect transit to corp.example, but phishing from a lookalike domain does not travel through that channel.'
+        )
+      },
+      {
+        text: bi(
+          'Bloccano ogni email proveniente da domini che somigliano a corp.example.',
+          'They block any mail coming from domains that resemble corp.example.'
+        ),
+        why: bi(
+          'MTA-STS riguarda la cifratura del trasporto verso il proprio dominio, non la somiglianza dei domini mittenti.',
+          'MTA-STS concerns transport encryption toward one’s own domain, not the resemblance of sending domains.'
+        )
+      },
+      {
+        text: bi(
+          'Autenticano l’indirizzo From visibile all’utente.',
+          'They authenticate the From address the user sees.'
+        ),
+        why: bi(
+          'L’allineamento del From è compito di DMARC con SPF/DKIM: MTA-STS e TLS-RPT operano sul livello di trasporto.',
+          'From alignment is the job of DMARC with SPF/DKIM: MTA-STS and TLS-RPT operate at the transport layer.'
+        )
+      }
+    ],
+    answer: 0
+  },
+  {
+    id: 'soc-correlation',
+    domain: 'threat-intel',
+    guide: 'infrastructure-and-detection',
+    scenario: bi(
+      'Una regola SOC segnala ogni email che contiene la parola «fattura». Genera molti falsi positivi su messaggi legittimi del reparto acquisti.',
+      'A SOC rule flags every email containing the word “invoice”. It produces many false positives on legitimate messages from the purchasing team.'
+    ),
+    question: bi('Come rendi la regola più utile?', 'How do you make the rule more useful?'),
+    options: [
+      {
+        text: bi(
+          'Aggiungere altre parole chiave sospette alla stessa regola.',
+          'Add more suspicious keywords to the same rule.'
+        ),
+        why: bi(
+          'Più parole chiave singole aumentano i falsi positivi: il testo da solo non distingue il legittimo dall’abuso.',
+          'More single keywords increase false positives: text alone does not separate the legitimate from the abusive.'
+        )
+      },
+      {
+        text: bi(
+          'Correlare più segnali (fallimento DMARC, dominio di risposta diverso, mittente nuovo) e misurare i falsi positivi su un campione etichettato.',
+          'Correlate several signals (DMARC failure, different reply domain, new sender) and measure false positives on a labeled sample.'
+        ),
+        why: bi(
+          'Corretto: una regola multi-segnale colpisce la combinazione che caratterizza l’abuso, e la misura sul campione ne tiene sotto controllo il rumore.',
+          'Correct: a multi-signal rule targets the combination that characterizes abuse, and measuring it on the sample keeps its noise in check.'
+        )
+      },
+      {
+        text: bi(
+          'Disattivare la regola: i falsi positivi dimostrano che la detection non serve.',
+          'Disable the rule: the false positives prove detection is pointless.'
+        ),
+        why: bi(
+          'Il rumore indica una regola da affinare, non l’inutilità della detection: si corregge con la correlazione e la misura.',
+          'Noise indicates a rule to refine, not that detection is useless: it is fixed with correlation and measurement.'
+        )
+      }
+    ],
+    answer: 1
   }
 ];
