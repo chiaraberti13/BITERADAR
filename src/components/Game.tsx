@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCENARIOS, dailyScenario, type GameAnswer, type Scenario } from '../content/dailyChallenge';
+import { SCENARIOS, BEC_SCENARIOS, dailyScenario, type GameAnswer, type Scenario } from '../content/dailyChallenge';
 import { uiMessages } from '../i18n';
 import { download } from '../report/download';
 import { answerHelp, clueLegend, gameHelp } from '../content/onboarding';
@@ -57,17 +57,19 @@ export function Game({ lang }: { lang: Language }) {
   }, [index]);
 
   const pool =
-    mode === 'daily'
-      ? [dailyScenario(day)!]
-      : mode === 'campaign'
-        ? [...SCENARIOS.slice(0, 3), ...SCENARIOS.slice(8, 11), ...SCENARIOS.slice(18, 21)]
-        : mode === 'retry'
-          ? retryCases
-          : SCENARIOS.filter((s) =>
-              channel === 'qr'
-                ? isQr(s)
-                : s.level === level && (channel === 'all' || (s.chat?.channel ?? 'email') === channel)
-            );
+    mode === 'bec'
+      ? BEC_SCENARIOS
+      : mode === 'daily'
+        ? [dailyScenario(day)!]
+        : mode === 'campaign'
+          ? [...SCENARIOS.slice(0, 3), ...SCENARIOS.slice(8, 11), ...SCENARIOS.slice(18, 21)]
+          : mode === 'retry'
+            ? retryCases
+            : SCENARIOS.filter((s) =>
+                channel === 'qr'
+                  ? isQr(s)
+                  : s.level === level && (channel === 'all' || (s.chat?.channel ?? 'email') === channel)
+              );
 
   const s = pool[index],
     picked = picks[index],
@@ -122,6 +124,10 @@ export function Game({ lang }: { lang: Language }) {
     campaign: t(
       'Protocollo a 9 casi: Pre-test (1–3 senza feedback), Allenamento guidato (4–6) e Post-test (7–9 senza feedback) per confrontare i punteggi.',
       '9-case awareness protocol: blind Pre-test (1–3), guided Practice (4–6) and blind Post-test (7–9) to compare scores.'
+    ),
+    bec: t(
+      'Indaga le richieste di pagamento: valuta le evidenze, scegli una misura prudente e verifica fuori banda.',
+      'Investigate payment requests: assess evidence, choose a safe action and verify out of band.'
     ),
     retry: game.retryDescription
   };
@@ -249,7 +255,8 @@ export function Game({ lang }: { lang: Language }) {
           {[
             ['practice', t('Allenamento', 'Practice')],
             ['daily', t('Sfida', 'Challenge')],
-            ['campaign', t('Campagna', 'Campaign')]
+            ['campaign', t('Campagna', 'Campaign')],
+            ['bec', t('Indagine BEC', 'BEC investigation')]
           ].map(([k, v]) => (
             <button
               className="ds-btn ds-btn--block choice"
@@ -385,7 +392,7 @@ export function Game({ lang }: { lang: Language }) {
                 </ul>
               </details>
               <div className="actions">
-                {(mode === 'practice' || mode === 'retry') && missed.length > 0 && (
+                {(mode === 'practice' || mode === 'retry' || mode === 'bec') && missed.length > 0 && (
                   <button
                     className="ds-btn ds-btn-primary"
                     onClick={() => {

@@ -35,7 +35,7 @@ Inventario: Analizzatore EML/MSG con parsing in worker, trust model, regole dete
 | 3   | DNS e domini (MX, TXT, IDN, Punycode)   | P                                       | D          | D (DNS)                | PL                         | P              |
 | 4   | Email forensics                         | D (`forensic-triage`)                   | D          | D                      | P                          | P              |
 | 5   | Phishing e social engineering           | D                                       | D          | —                      | D (78 scenari)             | D (2 esercizi) |
-| 6   | BEC                                     | P (`payments`)                          | P          | D (BEC)                | PL                         | D (3 esercizi) |
+| 6   | BEC                                     | P (`payments`)                          | P          | D (BEC)                | D (6 casi, modalità BEC) | D (3 esercizi) |
 | 7   | URL analysis                            | D (`links-and-spoofing`)                | D          | D (Links)              | D                          | P              |
 | 8   | Allegati                                | D (`attachment-and-container-analysis`) | D          | PL                     | P                          | P              |
 | 9   | Messaging security                      | D                                       | D          | —                      | D (20 chat)                | P              |

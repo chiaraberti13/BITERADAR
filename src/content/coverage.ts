@@ -70,7 +70,7 @@ export const DOMAINS: readonly Domain[] = [
     guide: 'payments',
     tool: 'P',
     lab: 'D',
-    simulation: 'PL',
+    simulation: 'D',
     assessment: 'D'
   },
   {

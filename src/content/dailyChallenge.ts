@@ -3405,6 +3405,9 @@ export const SCENARIOS: Scenario[] = rows.map((row, i) => ({
   ...(row.chat ? { chat: row.chat } : {})
 }));
 
+/** Dedicated payment/BEC practice without changing the existing daily rotation. */
+export const BEC_SCENARIOS = SCENARIOS.filter((scenario) => scenario.guideSlug === 'payments');
+
 export function dailyScenario(date: Date, pool = SCENARIOS) {
   const day = Math.floor(date.getTime() / 86400000);
   return pool[((day % pool.length) + pool.length) % pool.length] ?? null;

@@ -27,7 +27,7 @@ The header organises the lab in seven sections that follow the learning chain Gu
 - **Guide** (`#guide`) — the 28 guides, plus the explanations of the four labs (`#study`) and the privacy page (`#privacy`).
 - **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. An empty address still opens the analyzer.
 - **Labs** (`#labs`) — Trust, Links, DNS, Report and BEC (payment-request verification), three synthetic cases each.
-- **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 78 scenarios.
+- **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 78 scenarios, including a dedicated six-case BEC investigation mode.
 - **Glossary** (`#glossary`) — 18 terms in alphabetical order, each linked to the guide that teaches it.
 - **Assessment** (`#assessment`) — 13 scenario exercises with every option explained. Progress stores only the exercise id, the outcome and the day in local storage; never any message content.
 

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { SCENARIOS } from './dailyChallenge';
+import { SCENARIOS, BEC_SCENARIOS } from './dailyChallenge';
 
 it('gives each built-in case its own evidence limit, next step and reassessment in both languages', () => {
   expect(SCENARIOS).toHaveLength(78);
@@ -35,4 +35,11 @@ it('gives every chat case a bilingual, synthetic conversation and no email field
     }
     expect(c.replyNote.it && c.replyNote.en && c.context.it && c.context.en, s.id).toBeTruthy();
   }
+});
+
+it('selects dedicated payment cases without changing the daily catalogue', () => {
+  expect(BEC_SCENARIOS).toHaveLength(6);
+  expect(BEC_SCENARIOS.every((s) => s.guideSlug === 'payments' && !!s.clues)).toBe(true);
+  expect(BEC_SCENARIOS.some((s) => s.answer === 'verify-elsewhere')).toBe(true);
+  expect(new Set(BEC_SCENARIOS.map((s) => s.id)).size).toBe(6);
 });
