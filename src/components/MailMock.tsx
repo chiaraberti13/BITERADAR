@@ -117,6 +117,13 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
   };
   const domainOf = (v: string) => /@([a-z0-9.-]+)/i.exec(v)?.[1]?.toLowerCase() ?? '';
   const hostOf = (u: string) => /^[a-z]+:\/\/([^/?#]+)/i.exec(u)?.[1]?.toLowerCase() ?? '';
+  // Email-authentication results for the "Show original" summary, read from the
+  // same technical lines the guided note cites. Presented neutrally on purpose:
+  // the design forbids a reassuring green, because a scammer can also pass them.
+  const authRows = (['spf', 'dkim', 'dmarc'] as const).map((k) => {
+    const m = new RegExp(`\\b${k}=([a-z]+)`, 'i').exec(clues.auth);
+    return { key: k.toUpperCase(), status: (m?.[1] ?? 'none').toLowerCase() };
+  });
   const verdict: Record<MailPart, string> = (() => {
     const sender = bareAddress(clues.from);
     const sDomain = domainOf(sender);
@@ -531,6 +538,23 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
                 <p className="mm-compose-body">{t('Scrivi la tua risposta…', 'Write your reply…')}</p>
                 <span className="mm-btn" aria-disabled="true">
                   {t('Invia (disattivato)', 'Send (disabled)')}
+                </span>
+              </div>
+            )}
+            {showSource && !content.noSource && (
+              <div className="mm-origsum" role="group" aria-label={t('Messaggio originale', 'Original message')}>
+                <span className="mm-origsum__title">
+                  {t('Autenticazione del messaggio', 'Message authentication')}
+                </span>
+                <ul className="mm-origsum__auth">
+                  {authRows.map((row) => (
+                    <li key={row.key} className="mm-origsum__chip">
+                      <b>{row.key}</b> {row.status}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mm-origsum__hint">
+                  {t('«pass» non significa affidabile.', '“pass” does not mean trustworthy.')}
                 </span>
               </div>
             )}
