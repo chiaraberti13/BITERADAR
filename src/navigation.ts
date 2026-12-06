@@ -10,7 +10,7 @@ export type Section = (typeof SECTIONS)[number];
 
 /** First hash segment as written in the URL (the previous route names are kept). */
 export type RouteKind =
-  'overview' | 'guide' | 'privacy' | 'study' | 'analyzer' | 'labs' | 'game' | 'glossary' | 'assessment';
+  'overview' | 'guide' | 'privacy' | 'study' | 'analyzer' | 'labs' | 'game' | 'soc' | 'glossary' | 'assessment';
 
 export interface Route {
   section: Section;
@@ -44,6 +44,7 @@ const KIND_SECTION: Record<RouteKind, Section> = {
   analyzer: 'tools',
   labs: 'labs',
   game: 'simulations',
+  soc: 'simulations',
   glossary: 'glossary',
   assessment: 'assessment'
 };

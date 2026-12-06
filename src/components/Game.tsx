@@ -230,6 +230,14 @@ export function Game({ lang }: { lang: Language }) {
             'Practise spotting a scam in email, SMS or chat: look at the clues, decide what to do and compare your reasoning with the explanation.'
           )}
         </p>
+        <p>
+          <a href="#soc">
+            {t(
+              'Workspace SOC: triage di comunicazioni sospette (simulazione)',
+              'SOC workspace: suspicious-communication triage (simulation)'
+            )}
+          </a>
+        </p>
         <button
           className="ds-btn ds-btn-primary help-toggle"
           type="button"

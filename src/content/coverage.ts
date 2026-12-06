@@ -114,7 +114,7 @@ export const DOMAINS: readonly Domain[] = [
     name: bi('Operazioni SOC', 'SOC operations'),
     tool: 'PL',
     lab: 'PL',
-    simulation: 'PL',
+    simulation: 'P',
     assessment: 'PL'
   },
   {
