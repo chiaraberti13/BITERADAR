@@ -8,3 +8,5 @@ Cerca e analizza le roadmap preesistenti prima di modificarle. Se non esistono, 
 A ogni sessione riesamina tutte le attività residue, applica i criteri di chiusura e continua con le attività indipendenti in caso di blocco. Non creare una roadmap vuota prima dell’analisi. Non dichiarare concluso il progetto prima della validazione finale.
 
 **Vincolo di pubblicazione (permanente):** ogni tranche verificata va SEMPRE pubblicata su `main` (push diretto, fast-forward, senza force push). Un eventuale branch di lavoro della sessione è solo di appoggio: dopo ogni tranche si allinea e si pubblica `main`, verificando lo SHA remoto.
+
+**Principio delle simulazioni (permanente):** ogni simulazione deve riprodurre gli strumenti e il flusso di lavoro reali del ruolo (es. per il SOC: ticketing/ITSM, email security, SIEM con query, threat intelligence, playbook, azioni di risposta), con dati inventati e conseguenze simulate. Non ridurre mai una simulazione a un form o a un quiz con cornice. Prima di costruirla, esplicitare quali strumenti reali imita.

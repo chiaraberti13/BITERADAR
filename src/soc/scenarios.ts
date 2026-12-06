@@ -17,6 +17,14 @@ export interface Evidence {
   ioc?: { type: 'domain' | 'email' | 'ipv4'; value: string };
 }
 
+/** One row of the email-security message trace. A row linked to an evidence can be added to the case. */
+export interface TraceRow {
+  label: Localized;
+  value: string;
+  evidence?: string;
+}
+export type ResponseAction = 'block-domain' | 'purge-mail' | 'notify-users';
+
 export interface TicketScenario {
   id: string;
   assignee: string;
@@ -27,13 +35,19 @@ export interface TicketScenario {
   subject: Localized;
   body: Localized;
   evidence: Evidence[];
+  /** Message-trace rows (email security console). */
+  trace: TraceRow[];
+  /** Domain looked up in threat intel -> evidence it supports. */
+  intelEvidence: Record<string, string>;
+  /** Indicator suggested in the threat-intel tab. */
+  indicator: string;
   /** Synthetic independent directory entry used for out-of-band verification. */
   directory: { contact: string; confirms: boolean | null; result: Localized };
   expected: { verdict: Verdict; minEvidence: number; needsVerification: boolean; maxConfidence: Confidence };
   debrief: Localized;
 }
 
-export const SOC_SCENARIO_VERSION = '1.0.0';
+export const SOC_SCENARIO_VERSION = '2.0.0';
 /** Fixed synthetic base time (UTC): user actions are placed deterministically after it. */
 export const SOC_BASE_TIME = '2026-12-06T09:00:00Z';
 
@@ -81,7 +95,33 @@ export const SOC_TICKETS: TicketScenario[] = [
           'The Received header names a vendor relay.'
         ),
         limit: bi('Mostra il percorso, non l’intento.', 'It shows the path, not the intent.')
+      },
+      {
+        id: 'e-101-d',
+        observation: bi(
+          'Il dominio vendor.example risulta registrato da circa 3200 giorni.',
+          'The domain vendor.example has been registered for about 3200 days.'
+        ),
+        limit: bi(
+          'Un dominio vecchio non è per questo affidabile: una casella compromessa userebbe lo stesso dominio.',
+          'An old domain is not reliable by itself: a compromised mailbox would use the same domain.'
+        )
       }
+    ],
+    indicator: 'vendor.example',
+    intelEvidence: { 'vendor.example': 'e-101-d' },
+    trace: [
+      { label: bi('Return-Path', 'Return-Path'), value: 'billing@vendor.example' },
+      { label: bi('Mittente (From)', 'From'), value: 'billing@vendor.example' },
+      { label: bi('Reply-To', 'Reply-To'), value: 'billing@vendor.example', evidence: 'e-101-a' },
+      { label: bi('SPF / DKIM / DMARC', 'SPF / DKIM / DMARC'), value: 'pass / pass / pass (aligned: vendor.example)' },
+      {
+        label: bi('Received', 'Received'),
+        value: 'from relay.vendor.example [192.0.2.60] by mx.corp.example',
+        evidence: 'e-101-c'
+      },
+      { label: bi('Collegamenti nel testo', 'Links in the body'), value: '0', evidence: 'e-101-b' },
+      { label: bi('Destinatari consegnati', 'Delivered recipients'), value: '1' }
     ],
     directory: {
       contact: 'vendor-contact.example',
@@ -140,7 +180,60 @@ export const SOC_TICKETS: TicketScenario[] = [
           'The text asks to reply to the message instead of using the known channel.'
         ),
         limit: bi('Non identifica l’autore.', 'It does not identify the author.')
+      },
+      {
+        id: 'e-102-d',
+        observation: bi(
+          'Il proxy registra accessi consentiti a vend0r-pay.example da 2 utenti nelle ultime ore.',
+          'The proxy logs allowed visits to vend0r-pay.example by 2 users in the last hours.'
+        ),
+        limit: bi(
+          'Una visita non prova che siano state inserite credenziali o che l’account sia compromesso.',
+          'A visit does not prove credentials were entered or that the account is compromised.'
+        ),
+        ioc: { type: 'domain', value: 'vend0r-pay.example' }
+      },
+      {
+        id: 'e-102-e',
+        observation: bi(
+          'Il dominio vend0r-pay.example risulta registrato da 4 giorni e non è nello snapshot locale.',
+          'The domain vend0r-pay.example was registered 4 days ago and is not in the local snapshot.'
+        ),
+        limit: bi(
+          'Un dominio recente è un indizio, non una prova; l’assenza dallo snapshot non lo rende sicuro.',
+          'A recent domain is a lead, not proof; absence from the snapshot does not make it safe.'
+        )
+      },
+      {
+        id: 'e-102-f',
+        observation: bi(
+          'DMARC risulta «fail» per vendor.example, con policy «none»: il messaggio è stato consegnato comunque.',
+          'DMARC is “fail” for vendor.example, with policy “none”: the message was delivered anyway.'
+        ),
+        limit: bi(
+          'Un fail indica che il messaggio non è allineato al dominio, ma da solo non dice chi l’abbia inviato.',
+          'A fail shows the message is not aligned with the domain, but alone it does not say who sent it.'
+        )
       }
+    ],
+    indicator: 'vend0r-pay.example',
+    intelEvidence: { 'vend0r-pay.example': 'e-102-e' },
+    trace: [
+      { label: bi('Return-Path', 'Return-Path'), value: 'bounce@vend0r-pay.example' },
+      { label: bi('Mittente (From)', 'From'), value: 'billing@vendor.example' },
+      { label: bi('Reply-To', 'Reply-To'), value: 'billing@vend0r-pay.example', evidence: 'e-102-a' },
+      {
+        label: bi('SPF / DKIM / DMARC', 'SPF / DKIM / DMARC'),
+        value: 'softfail / none / fail (policy: none)',
+        evidence: 'e-102-f'
+      },
+      {
+        label: bi('Richiesta nel testo', 'Request in the body'),
+        value: 'IBAN change, confirm within one hour',
+        evidence: 'e-102-b'
+      },
+      { label: bi('Istruzione di risposta', 'Reply instruction'), value: 'reply to this message', evidence: 'e-102-c' },
+      { label: bi('Destinatari consegnati', 'Delivered recipients'), value: '4' }
     ],
     directory: {
       contact: 'vendor-contact.example',
@@ -193,6 +286,16 @@ export const SOC_TICKETS: TicketScenario[] = [
         )
       }
     ],
+    indicator: 'portal-hr.example',
+    intelEvidence: {},
+    trace: [
+      { label: bi('Mittente (From)', 'From'), value: 'hr-notice@staff.example' },
+      { label: bi('Reply-To', 'Reply-To'), value: '—' },
+      { label: bi('SPF / DKIM / DMARC', 'SPF / DKIM / DMARC'), value: 'n/a' },
+      { label: bi('Intestazioni complete', 'Full headers'), value: 'not available', evidence: 'e-103-b' },
+      { label: bi('Collegamento nel testo', 'Link in the body'), value: 'portal-hr.example', evidence: 'e-103-a' },
+      { label: bi('Destinatari consegnati', 'Delivered recipients'), value: '1' }
+    ],
     directory: {
       contact: 'hr-desk.example',
       confirms: null,
@@ -208,3 +311,28 @@ export const SOC_TICKETS: TicketScenario[] = [
     )
   }
 ];
+
+/** Simulated response actions: the consequence is text only, nothing is blocked or purged anywhere. */
+export const SOC_RESPONSES: Record<ResponseAction, { label: Localized; consequence: Localized }> = {
+  'block-domain': {
+    label: bi('Blocca il dominio sul gateway e sul proxy', 'Block the domain on the gateway and proxy'),
+    consequence: bi(
+      'Simulazione: le nuove visite al dominio vengono bloccate. Se il dominio fosse legittimo, bloccarlo interromperebbe un servizio reale.',
+      'Simulation: new visits to the domain are blocked. If the domain were legitimate, blocking it would interrupt a real service.'
+    )
+  },
+  'purge-mail': {
+    label: bi('Rimuovi il messaggio da tutte le caselle', 'Purge the message from all mailboxes'),
+    consequence: bi(
+      'Simulazione: il messaggio sparisce dalle caselle dei destinatari. Non annulla gli accessi già avvenuti.',
+      'Simulation: the message disappears from recipients’ mailboxes. It does not undo visits that already happened.'
+    )
+  },
+  'notify-users': {
+    label: bi('Avvisa i destinatari', 'Notify the recipients'),
+    consequence: bi(
+      'Simulazione: i destinatari ricevono un avviso con le istruzioni per segnalare. Un avviso errato genera confusione.',
+      'Simulation: recipients receive a notice with reporting instructions. A mistaken notice causes confusion.'
+    )
+  }
+};
