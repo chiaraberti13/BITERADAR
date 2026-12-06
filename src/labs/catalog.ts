@@ -4,6 +4,7 @@ import { identifyTrustBoundary } from '../lib/trustModel';
 import { analyze } from '../lib/scoring';
 import { readContent } from '../worker/html';
 import { reportText, DEFAULT_REDACTION } from '../report';
+import { lookupIndicator, IOC_SNAPSHOT, STALE_AFTER_DAYS } from '../lib/iocSnapshot';
 
 export type Lang = Language;
 export type Text = Localized;
@@ -643,6 +644,131 @@ export const labs: Lab[] = [
         }
       ]
     }
+  },
+  {
+    id: 'ioc',
+    title: b('Confrontare un indicatore con uno snapshot locale', 'Compare an indicator with a local snapshot'),
+    parameter: b('Vista dei risultati', 'Result view'),
+    options: [b('Corrispondenza', 'Match'), b('Provenienza ed età', 'Provenance and age')],
+    cases: [
+      {
+        id: 'listed-recent',
+        title: b('Dominio segnalato di recente', 'Recently reported domain'),
+        kind: 'dangerous',
+        level: 'basic',
+        input: 'login-secure.badhost.example',
+        meaning: b(
+          'Lo snapshot contiene una segnalazione recente e ad alta confidenza: è un indizio forte da affiancare agli altri elementi del messaggio.',
+          'The snapshot holds a recent, high-confidence report: a strong lead to weigh next to the other elements of the message.'
+        ),
+        limit: b(
+          'Un indicatore è un indizio, non la prova che questo messaggio sia fraudolento, e la reputazione non è un verdetto.',
+          'An indicator is a lead, not proof that this message is fraudulent, and reputation is not a verdict.'
+        ),
+        action: b(
+          'Non aprire il collegamento, segnala il messaggio e conserva l’indicatore nel ticket con fonte e data.',
+          'Do not open the link, report the message and keep the indicator in the ticket with its source and date.'
+        )
+      },
+      {
+        id: 'allowlisted',
+        title: b('Dominio in elenco di servizi noti', 'Domain on a known-services list'),
+        kind: 'legitimate',
+        level: 'basic',
+        input: 'cdn.shared-host.example',
+        meaning: b(
+          'Lo snapshot lo classifica come servizio condiviso noto: ospitare contenuti non rende sospetto il messaggio.',
+          'The snapshot lists it as a known shared service: hosting content does not make the message suspicious.'
+        ),
+        limit: b(
+          'Un servizio noto può ospitare anche contenuti dannosi, quindi l’elenco non dimostra che il messaggio sia autentico.',
+          'A known service can also host harmful content, so the list does not prove the message is genuine.'
+        ),
+        action: b(
+          'Valuta gli altri elementi (mittente, richiesta, contesto) prima di concludere.',
+          'Weigh the other elements (sender, request, context) before concluding.'
+        )
+      },
+      {
+        id: 'not-listed',
+        title: b('Dominio assente dallo snapshot', 'Domain absent from the snapshot'),
+        kind: 'ambiguous',
+        level: 'advanced',
+        input: 'invoice-update.newhost.example',
+        meaning: b(
+          'Nessuna corrispondenza: lo snapshot non conosce questo dominio, che potrebbe essere nuovo o semplicemente non coperto.',
+          'No match: the snapshot does not know this domain, which may be new or simply not covered.'
+        ),
+        limit: b(
+          'L’assenza dallo snapshot non prova che il dominio sia sicuro: dice solo che questa fonte non lo conosce.',
+          'Absence from the snapshot does not prove the domain is safe: it only says this source does not know it.'
+        ),
+        action: b(
+          'Procedi con le altre verifiche e con una conferma indipendente; registra la lacuna nel ticket.',
+          'Proceed with the other checks and an independent confirmation; record the gap in the ticket.'
+        )
+      }
+    ],
+    guide: {
+      goal: b(
+        'Confrontare un indicatore con uno snapshot locale distinguendo indizio e prova, e leggendo fonte, età e confidenza.',
+        'Compare an indicator with a local snapshot, separating lead from proof and reading source, age and confidence.'
+      ),
+      basic: b(
+        'Scegli un caso e osserva prima se c’è una corrispondenza, poi da dove viene e quanto è vecchia. Nessuna ricerca parte: il confronto avviene sullo snapshot incluso nell’app.',
+        'Pick a case and first see whether there is a match, then where it comes from and how old it is. No lookup is sent: the comparison runs against the snapshot bundled in the app.'
+      ),
+      mistakes: b(
+        'Trattare una corrispondenza come verdetto, o l’assenza di corrispondenza come garanzia di sicurezza.',
+        'Treating a match as a verdict, or no match as a guarantee of safety.'
+      ),
+      advanced: b(
+        'Ogni voce porta fonte, ultima osservazione e confidenza; oltre ' +
+          STALE_AFTER_DAYS +
+          ' giorni è segnata come datata. Lo snapshot ha versione ' +
+          IOC_SNAPSHOT.version +
+          ' e copre solo domini e indirizzi IPv4.',
+        'Each entry carries source, last observation and confidence; after ' +
+          STALE_AFTER_DAYS +
+          ' days it is flagged as stale. The snapshot is version ' +
+          IOC_SNAPSHOT.version +
+          ' and covers only domains and IPv4 addresses.'
+      ),
+      edge: b(
+        'Un’osservazione vecchia o a bassa confidenza può riguardare un’infrastruttura già riassegnata: va pesata, non ignorata.',
+        'An old or low-confidence observation can concern infrastructure that has since been reassigned: weigh it, do not ignore it.'
+      ),
+      checklist: [
+        b(
+          'Prima: individua l’indicatore e il tipo (dominio o IPv4).',
+          'Before: identify the indicator and its type (domain or IPv4).'
+        ),
+        b(
+          'Durante: leggi corrispondenza, fonte, età e confidenza, senza visitare nulla.',
+          'During: read match, source, age and confidence, without visiting anything.'
+        ),
+        b(
+          'Dopo: annota nel ticket indizio e lacune, e conferma con un canale indipendente.',
+          'After: note the lead and the gaps in the ticket, and confirm through an independent channel.'
+        )
+      ],
+      glossary: [
+        {
+          term: b('IOC', 'IOC'),
+          definition: b(
+            'Indicator of Compromise: dato osservabile (dominio, IP, hash) associato a un’attività sospetta.',
+            'Indicator of Compromise: an observable (domain, IP, hash) associated with suspicious activity.'
+          )
+        },
+        {
+          term: b('Confidenza', 'Confidence'),
+          definition: b(
+            'Quanto una fonte ritiene affidabile la propria segnalazione, non una probabilità di frode.',
+            'How reliable a source considers its own report, not a probability of fraud.'
+          )
+        }
+      ]
+    }
   }
 ];
 
@@ -734,6 +860,60 @@ export function runLab(lab: Lab, item: LabCase, option: number, lang: Lang) {
                 'The synthetic response contains no relevant values.'
               )
             : t('La fotografia registra un errore di disponibilità.', 'The snapshot records an availability error.')
+    };
+  }
+  if (lab.id === 'ioc') {
+    const result = lookupIndicator(item.input);
+    if (option === 0) {
+      return {
+        output: JSON.stringify(
+          {
+            indicator: result.indicator,
+            type: result.type,
+            snapshotMatch: result.matched,
+            isVerdict: result.isVerdict
+          },
+          null,
+          2
+        ),
+        observation: result.matched
+          ? t(
+              'C’è una corrispondenza nello snapshot: è un indizio, non un verdetto.',
+              'There is a snapshot match: it is a lead, not a verdict.'
+            )
+          : t(
+              'Nessuna corrispondenza: la fonte non conosce l’indicatore, e non è una prova di sicurezza.',
+              'No match: the source does not know the indicator, which is not proof of safety.'
+            )
+      };
+    }
+    return {
+      output: JSON.stringify(
+        {
+          snapshotVersion: result.snapshotVersion,
+          entries: result.entries.map(({ disposition, source, confidence, ageDays, stale }) => ({
+            disposition,
+            source,
+            confidence,
+            ageDays,
+            stale
+          })),
+          coverageGap: result.matched ? null : 'indicator not present in this snapshot'
+        },
+        null,
+        2
+      ),
+      observation: result.matched
+        ? result.entries.some((entry) => entry.stale)
+          ? t('La segnalazione è datata: pesala con cautela.', 'The report is stale: weigh it with caution.')
+          : t(
+              'Fonte, età e confidenza sono mostrate accanto alla corrispondenza.',
+              'Source, age and confidence are shown next to the match.'
+            )
+        : t(
+            'Non ci sono dati di provenienza: lo snapshot ha una lacuna per questo indicatore.',
+            'There is no provenance data: the snapshot has a gap for this indicator.'
+          )
     };
   }
   if (lab.id === 'bec') {

@@ -25,9 +25,9 @@ describe('guided labs', () => {
     expect(labCopy('unsupported')).toEqual(labMessages.it);
     expect(labCopy('en')).toEqual(labMessages.en);
   });
-  it('assigns five unique route identifiers, each with a matching study module and three distinct cases', () => {
-    expect(labs).toHaveLength(5);
-    expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
+  it('assigns six unique route identifiers, each with a matching study module and three distinct cases', () => {
+    expect(labs).toHaveLength(6);
+    expect(new Set(labs.map((lab) => lab.id)).size).toBe(6);
     for (const lab of labs) {
       expect(lab.id).toMatch(/^[a-z-]+$/);
       expect(lab.cases.map((item) => item.kind).sort()).toEqual(['ambiguous', 'dangerous', 'legitimate']);
@@ -78,6 +78,22 @@ describe('guided labs', () => {
       }
     }
     expect(changed).toBe(true);
+  });
+
+  it('keeps an IOC match distinct from a verdict and absence distinct from safety', () => {
+    const lab = labs.find((entry) => entry.id === 'ioc')!;
+    const out = (id: string, option: number) =>
+      JSON.parse(
+        runLab(
+          lab,
+          lab.cases.find((entry) => entry.id === id)!,
+          option,
+          'en'
+        ).output
+      );
+    expect(out('listed-recent', 0)).toMatchObject({ snapshotMatch: true, isVerdict: false });
+    expect(out('not-listed', 0)).toMatchObject({ snapshotMatch: false, isVerdict: false });
+    expect(out('not-listed', 1).coverageGap).not.toBeNull();
   });
 
   it('shows that a payment-change request with no engine signals still needs out-of-band verification', () => {

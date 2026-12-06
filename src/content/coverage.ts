@@ -105,7 +105,7 @@ export const DOMAINS: readonly Domain[] = [
     name: bi('Threat intelligence', 'Threat intelligence'),
     guide: 'infrastructure-and-detection',
     tool: 'PL',
-    lab: 'PL',
+    lab: 'D',
     simulation: 'PL',
     assessment: 'D'
   },
