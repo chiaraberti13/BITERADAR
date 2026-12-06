@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="BiteRadar">
-  <defs>
-    <linearGradient id="br-bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#171e2c"/>
-      <stop offset="100%" stop-color="#0c1017"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="url(#br-bg)" stroke="#273144" stroke-width="1"/>
-  <path d="M16 16 L22.51 9.49 A9.2 9.2 0 0 1 25.2 16 Z" fill="#60a5fa" fill-opacity="0.18"/>
-  <path d="M16 6.8 A9.2 9.2 0 1 0 25.2 16" fill="none" stroke="#edf0f5" stroke-width="2" stroke-linecap="round"/>
-  <path d="M16 10.8 A5.2 5.2 0 1 0 21.2 16" fill="none" stroke="#4c5e7d" stroke-width="1.6" stroke-linecap="round"/>
-  <line x1="16" y1="16" x2="21.94" y2="10.06" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="16" cy="16" r="2.1" fill="#edf0f5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BITERADAR"><rect width="64" height="64" rx="14" fill="#0b1220"/><svg x="12" y="12" width="40" height="40" viewBox="0 0 640 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="#22D3EE" d="M64 112c0-26.5 21.5-48 48-48l416 0c26.5 0 48 21.5 48 48l0 81.4c-24.4-11.2-51.4-17.4-80-17.4-87.7 0-161.7 58.8-184.7 139.2-7.1-1.3-14.1-4.2-20.1-8.8l-208-156C71.1 141.3 64 127.1 64 112zM304 368c0 28.6 6.2 55.6 17.4 80L128 448c-35.3 0-64-28.7-64-64l0-188 198.4 148.8c12.6 9.4 26.9 15.4 41.7 17.9 0 1.8-.1 3.5-.1 5.3zm48 0a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm201.4-60.9c-7.1-5.2-17.2-3.6-22.4 3.5l-53 72.9-26.8-26.8c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l40 40c3.3 3.3 7.9 5 12.6 4.6s8.9-2.8 11.7-6.5l64-88c5.2-7.1 3.6-17.2-3.5-22.3z"/></svg></svg>
