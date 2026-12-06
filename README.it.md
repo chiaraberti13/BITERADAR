@@ -59,8 +59,6 @@ flowchart TD
     app --> game["Gioco, sfida UTC e campagne"]
 ```
 
-![BiteRadar Analyzer](assets/analyzer.png)
-
 ## Funzionalità
 
 - **Modello di fiducia e timeline degli hop** — Contano solo gli `Authentication-Results` aggiunti dal _ricevente fidato_; tutto ciò che è sotto il confine di fiducia è marcato _"riportato, non verificabile"_. Header in conflitto, salti temporali anomali negli header `Received` e contesto `ARC` / `List-Id` sono evidenziati esplicitamente. Basato su [RFC 8601](https://www.rfc-editor.org/rfc/rfc8601) e [RFC 8617](https://www.rfc-editor.org/rfc/rfc8617) (ARC).
