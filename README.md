@@ -60,8 +60,6 @@ flowchart TD
     app --> game["Game, UTC challenge and campaigns"]
 ```
 
-![BiteRadar Analyzer](assets/analyzer.png)
-
 ## Features
 
 - **Trust model & hop timeline** — Only the `Authentication-Results` added by the _trusted recipient_ count; everything below the trust boundary is marked _"reported, not verifiable"_. Conflicting authentication headers, backward `Received` hop timestamps, and `ARC` / `List-Id` context are surfaced explicitly. Based on [RFC 8601](https://www.rfc-editor.org/rfc/rfc8601) and [RFC 8617](https://www.rfc-editor.org/rfc/rfc8617) (ARC).
