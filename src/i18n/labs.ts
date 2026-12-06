@@ -45,6 +45,7 @@ const it = {
   inputLinks: 'Frammento del messaggio',
   inputDns: 'Richiesta DNS di esempio',
   inputBec: 'Richiesta di pagamento di esempio',
+  inputIoc: 'Indicatore da confrontare',
   inputReport: 'Dati del rapporto'
 };
 const en: typeof it = {
@@ -94,6 +95,7 @@ const en: typeof it = {
   inputLinks: 'Message excerpt',
   inputDns: 'Sample DNS request',
   inputBec: 'Sample payment request',
+  inputIoc: 'Indicator to compare',
   inputReport: 'Report data'
 };
 export const labMessages = { it, en };
