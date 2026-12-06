@@ -231,6 +231,13 @@ export function Game({ lang }: { lang: Language }) {
           )}
         </p>
         <p>
+          <a href="#sim">
+            {t(
+              'Telefono virtuale: SMS di consegna, modalità cittadino e analista',
+              'Virtual phone: delivery SMS, citizen and analyst modes'
+            )}
+          </a>
+          {' · '}
           <a href="#soc">
             {t(
               'Workspace SOC: triage di comunicazioni sospette (simulazione)',

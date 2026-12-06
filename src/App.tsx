@@ -18,6 +18,7 @@ const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Ga
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
 
 const LabWorkspace = lazy(() => import('./components/LabWorkspace'));
+const PhoneSim = lazy(() => import('./components/PhoneSim'));
 const SocWorkspace = lazy(() => import('./components/SocWorkspace'));
 const Overview = lazy(() => import('./components/Overview').then((m) => ({ default: m.Overview })));
 const GlossaryPage = lazy(() => import('./components/GlossaryPage').then((m) => ({ default: m.GlossaryPage })));
@@ -110,6 +111,8 @@ export default function App() {
           )}
           {current === 'tools' ? null : current === 'overview' ? (
             <Overview lang={lang} />
+          ) : parsed.kind === 'sim' ? (
+            <PhoneSim lang={lang} />
           ) : parsed.kind === 'soc' ? (
             <SocWorkspace lang={lang} />
           ) : current === 'simulations' ? (
