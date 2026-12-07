@@ -18,6 +18,7 @@ const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Ga
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
 
 const LabWorkspace = lazy(() => import('./components/LabWorkspace'));
+const BrowserSim = lazy(() => import('./components/BrowserSim'));
 const CallSim = lazy(() => import('./components/CallSim'));
 const PhoneSim = lazy(() => import('./components/PhoneSim'));
 const SocWorkspace = lazy(() => import('./components/SocWorkspace'));
@@ -113,7 +114,9 @@ export default function App() {
           {current === 'tools' ? null : current === 'overview' ? (
             <Overview lang={lang} />
           ) : parsed.kind === 'sim' ? (
-            parsed.item === 'br-002' ? (
+            parsed.item === 'br-003' ? (
+              <BrowserSim lang={lang} />
+            ) : parsed.item === 'br-002' ? (
               <CallSim lang={lang} />
             ) : (
               <PhoneSim lang={lang} />

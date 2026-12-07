@@ -2,6 +2,7 @@ import { useReducer, useState } from 'react';
 import type { Language } from '../types';
 import { BR002, type Confidence, type Hypothesis, type LineId } from '../sim/br002';
 import { canClose, decisionOfCall, initialCall, reduceCall, reviewCall } from '../sim/call';
+import { SimNav } from './SimNav';
 import './PhoneSim.css';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
@@ -52,12 +53,7 @@ export default function CallSim({ lang }: { lang: Language }) {
         )}
         {BR002.tools[lang]}
       </p>
-      <p>
-        <a href="#sim">BR-001 · SMS</a> ·{' '}
-        <a href="#sim/br-002" aria-current="page">
-          BR-002 · {x('Vishing', 'Vishing')}
-        </a>
-      </p>
+      <SimNav current="br-002" lang={lang} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button

@@ -1,0 +1,80 @@
+.bw {
+  max-width: 46rem;
+  margin: 0.8rem auto;
+  border: 1px solid #94a3b8;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  color: #111827;
+}
+.bw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.4rem;
+  background: #e2e8f0;
+}
+.bw-url {
+  flex: 1 1 14rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid #94a3b8;
+  border-radius: 999px;
+  background: #fff;
+}
+.bw-url input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.bw-marks {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.2rem 0.4rem;
+  background: #f1f5f9;
+  border-top: 1px solid #cbd5e1;
+}
+.bw-page {
+  padding: 1rem;
+  min-height: 18rem;
+}
+.bw-result {
+  margin: 0 0 1rem;
+}
+.bw-result small {
+  display: block;
+  color: #475569;
+}
+.bw-sponsor {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.bw-form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 20rem;
+}
+.bw-form input {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+}
+.bw-pop {
+  margin: 0.4rem;
+  padding: 0.6rem;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+}
