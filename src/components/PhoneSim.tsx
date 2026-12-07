@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR001, type Confidence, type Hypothesis } from '../sim/br001';
 import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen } from '../sim/engine';
 import { SimNav } from './SimNav';
+import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks } from './SimParts';
 import './PhoneSim.css';
 
@@ -20,6 +21,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
   const analyst = s.mode === 'analyst';
   const decision = decisionOf(s);
   const picked = decision ? BR001.decisions[decision] : null;
+  useRecordPractice('br-001', decision ? BR001.decisions[decision].tone : undefined, decision);
   const review = reviewAnalyst(s);
   const outcome = {
     appropriate: x('Decisione appropriata', 'Appropriate decision'),

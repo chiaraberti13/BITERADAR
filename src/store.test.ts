@@ -11,17 +11,17 @@ describe('assessment progress store', () => {
   it('records only the outcome and the day, never content', () => {
     useStore.getState().recordAnswer('spf-scope', true);
     const entry = useStore.getState().assessment['spf-scope'];
-    expect(Object.keys(entry ?? {}).sort()).toEqual(['at', 'correct']);
+    expect(Object.keys(entry ?? {}).sort()).toEqual(['at', 'correct', 'first']);
     expect(entry?.at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const raw = localStorage.getItem('biteradar.preferences') ?? '';
-    expect(Object.keys(JSON.parse(raw).state).sort()).toEqual(['assessment', 'language']);
+    expect(Object.keys(JSON.parse(raw).state).sort()).toEqual(['assessment', 'language', 'practice']);
   });
 
   it('drops malformed or unknown entries when rehydrating', async () => {
     localStorage.setItem(
       'biteradar.preferences',
       JSON.stringify({
-        version: 5,
+        version: 6,
         state: {
           language: 'en',
           assessment: {
@@ -37,5 +37,37 @@ describe('assessment progress store', () => {
     const a = useStore.getState().assessment;
     expect(Object.keys(a)).toEqual(['spf-scope']);
     expect(useStore.getState().language).toBe('en');
+  });
+
+  it('tracks the first attempt of a simulation and of an exercise without scoring', () => {
+    useStore.getState().resetPractice();
+    useStore.getState().recordPractice('br-005', 'risky');
+    useStore.getState().recordPractice('br-005', 'appropriate');
+    const entry = useStore.getState().practice['br-005'];
+    expect(entry).toMatchObject({ first: 'risky', last: 'appropriate', attempts: 2 });
+    useStore.getState().recordAnswer('spf-scope', false);
+    useStore.getState().recordAnswer('spf-scope', true);
+    expect(useStore.getState().assessment['spf-scope']).toMatchObject({ correct: true, first: false });
+  });
+
+  it('drops malformed practice entries when rehydrating', async () => {
+    localStorage.setItem(
+      'biteradar.preferences',
+      JSON.stringify({
+        version: 6,
+        state: {
+          language: 'it',
+          assessment: {},
+          practice: {
+            'br-001': { first: 'appropriate', last: 'appropriate', attempts: 1, at: '2026-01-02' },
+            'br-002': { first: 'great', last: 'risky', attempts: 1, at: '2026-01-02' },
+            'br-003': { first: 'risky', last: 'risky', attempts: 0, at: '2026-01-02' },
+            'br-999': { first: 'risky', last: 'risky', attempts: 1, at: '2026-01-02' }
+          }
+        }
+      })
+    );
+    await useStore.persist.rehydrate();
+    expect(Object.keys(useStore.getState().practice)).toEqual(['br-001']);
   });
 });

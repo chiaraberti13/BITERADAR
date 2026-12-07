@@ -11,6 +11,7 @@ import {
   type MarketView
 } from '../sim/market';
 import { SimNav } from './SimNav';
+import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks } from './SimParts';
 import './BrowserSim.css';
 
@@ -26,6 +27,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
   const closable = canClose(s);
   const decision = decisionOfMarket(s);
   const picked = decision ? BR004.decisions[decision] : null;
+  useRecordPractice('br-004', decision ? BR004.decisions[decision].tone : undefined, decision);
   const review = reviewMarket(s);
   const outcome = {
     appropriate: x('Decisione appropriata', 'Appropriate decision'),

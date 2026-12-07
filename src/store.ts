@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AnalysisResult, Language } from './types';
 import { EXERCISE_IDS, type ExerciseId } from './assessment/ids';
+import { PRACTICE_IDS, type PracticeId, type PracticeTone } from './content/practice';
 
 /**
  * Global in-memory state.
@@ -18,12 +19,26 @@ export interface AssessmentEntry {
   correct: boolean;
   /** Day of the last answer, `YYYY-MM-DD`. */
   at: string;
+  /** Whether the very first answer was correct (autonomous recognition, before any feedback). */
+  first: boolean;
 }
+
+export interface PracticeEntry {
+  /** Outcome tone of the first attempt, before any feedback. */
+  first: PracticeTone;
+  last: PracticeTone;
+  attempts: number;
+  at: string;
+}
+
+const TONES: readonly PracticeTone[] = ['risky', 'incomplete', 'appropriate'];
 
 interface Preferences {
   language: Language;
   /** Assessment progress: only the exercise id, the outcome and the day. Never email content. */
   assessment: Partial<Record<ExerciseId, AssessmentEntry>>;
+  /** Simulation outcomes: id, tone of the first and last attempt, attempt count and day. Never content. */
+  practice: Partial<Record<PracticeId, PracticeEntry>>;
 }
 
 /** Keep only well-formed progress entries for known exercises; drop everything else. */
@@ -33,9 +48,32 @@ function sanitizeAssessment(value: unknown): Preferences['assessment'] {
   for (const id of EXERCISE_IDS) {
     const entry = (value as Record<string, unknown>)[id];
     if (typeof entry !== 'object' || entry === null) continue;
-    const { correct, at } = entry as Record<string, unknown>;
+    const { correct, at, first } = entry as Record<string, unknown>;
     if (typeof correct === 'boolean' && typeof at === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(at)) {
-      clean[id] = { correct, at };
+      clean[id] = { correct, at, first: typeof first === 'boolean' ? first : correct };
+    }
+  }
+  return clean;
+}
+
+function sanitizePractice(value: unknown): Preferences['practice'] {
+  const clean: Preferences['practice'] = {};
+  if (typeof value !== 'object' || value === null) return clean;
+  for (const id of PRACTICE_IDS) {
+    const entry = (value as Record<string, unknown>)[id];
+    if (typeof entry !== 'object' || entry === null) continue;
+    const { first, last, attempts, at } = entry as Record<string, unknown>;
+    if (
+      TONES.includes(first as PracticeTone) &&
+      TONES.includes(last as PracticeTone) &&
+      typeof attempts === 'number' &&
+      Number.isInteger(attempts) &&
+      attempts >= 1 &&
+      attempts <= 999 &&
+      typeof at === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(at)
+    ) {
+      clean[id] = { first: first as PracticeTone, last: last as PracticeTone, attempts, at };
     }
   }
   return clean;
@@ -47,7 +85,9 @@ interface State extends Preferences {
   setLanguage: (language: Language) => void;
   setAnalysis: (analysis: AnalysisResult | null) => void;
   recordAnswer: (id: ExerciseId, correct: boolean) => void;
+  recordPractice: (id: PracticeId, tone: PracticeTone) => void;
   resetAssessment: () => void;
+  resetPractice: () => void;
   clearAnalysis: () => void;
 }
 
@@ -56,25 +96,52 @@ export const useStore = create<State>()(
     (set) => ({
       language: 'it',
       assessment: {},
+      practice: {},
       analysis: null,
       setLanguage: (language) => set({ language }),
       setAnalysis: (analysis) => set({ analysis }),
       recordAnswer: (id, correct) =>
         set((state) => ({
-          assessment: { ...state.assessment, [id]: { correct, at: new Date().toISOString().slice(0, 10) } }
+          assessment: {
+            ...state.assessment,
+            [id]: {
+              correct,
+              at: new Date().toISOString().slice(0, 10),
+              first: state.assessment[id]?.first ?? correct
+            }
+          }
         })),
+      recordPractice: (id, tone) =>
+        set((state) => {
+          const prev = state.practice[id];
+          const at = new Date().toISOString().slice(0, 10);
+          return {
+            practice: {
+              ...state.practice,
+              [id]: prev
+                ? { ...prev, last: tone, attempts: Math.min(prev.attempts + 1, 999), at }
+                : { first: tone, last: tone, attempts: 1, at }
+            }
+          };
+        }),
       resetAssessment: () => set({ assessment: {} }),
+      resetPractice: () => set({ assessment: {}, practice: {} }),
       clearAnalysis: () => set({ analysis: null })
     }),
     {
       name: 'biteradar.preferences',
-      version: 5,
+      version: 6,
       // Version 4 moves the theme to the shared design system (key `ds-theme`). Anything stored
       // is validated: an unknown language falls back to Italian.
-      // Version 5 adds the assessment progress (id, outcome, day).
+      // Version 5 adds the assessment progress (id, outcome, day); version 6 adds the first-attempt
+      // flag and the simulation outcomes (id, tones, attempts, day).
       migrate: (stored): Preferences => {
         const s = stored as Partial<Preferences> | null;
-        return { language: s?.language === 'en' ? 'en' : 'it', assessment: sanitizeAssessment(s?.assessment) };
+        return {
+          language: s?.language === 'en' ? 'en' : 'it',
+          assessment: sanitizeAssessment(s?.assessment),
+          practice: sanitizePractice(s?.practice)
+        };
       },
       // The persisted state is re-validated on every load, not only on version changes.
       merge: (persisted, current) => {
@@ -82,11 +149,16 @@ export const useStore = create<State>()(
         return {
           ...current,
           language: p.language === 'en' ? 'en' : p.language === 'it' ? 'it' : current.language,
-          assessment: sanitizeAssessment(p.assessment)
+          assessment: sanitizeAssessment(p.assessment),
+          practice: sanitizePractice(p.practice)
         };
       },
       // Allowlist: only the UI language and the assessment progress persist; the analysis stays in memory.
-      partialize: (state): Preferences => ({ language: state.language, assessment: state.assessment })
+      partialize: (state): Preferences => ({
+        language: state.language,
+        assessment: state.assessment,
+        practice: state.practice
+      })
     }
   )
 );

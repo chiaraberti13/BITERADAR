@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR003, type Confidence, type Hypothesis } from '../sim/br003';
 import { canClose, decisionOfBrowser, initialBrowser, reduceBrowser, reviewBrowser } from '../sim/browser';
 import { SimNav } from './SimNav';
+import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks } from './SimParts';
 import './BrowserSim.css';
 
@@ -18,6 +19,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const decision = decisionOfBrowser(s);
   const picked = decision ? BR003.decisions[decision] : null;
+  useRecordPractice('br-003', decision ? BR003.decisions[decision].tone : undefined, decision);
   const review = reviewBrowser(s);
   const onPortal = s.view === 'fake' || s.view === 'official';
   const host =

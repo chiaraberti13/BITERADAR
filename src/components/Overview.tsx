@@ -1,6 +1,7 @@
 import type { Language } from '../types';
 import { DOMAINS, STATUS_LABEL } from '../content/coverage';
 import { SECTION_HASH, type Section } from '../navigation';
+import { Autonomy } from './Autonomy';
 
 const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; body: [string, string] }[] = [
   {
@@ -23,16 +24,16 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
     section: 'labs',
     title: ['Laboratori', 'Labs'],
     body: [
-      'Quattro laboratori (Trust, Link, DNS, Report) con tre casi ciascuno: legittimo, ambiguo, problematico.',
-      'Four labs (Trust, Links, DNS, Report) with three cases each: legitimate, ambiguous, problematic.'
+      'Sei laboratori (Trust, Link, DNS, Report, BEC, IOC) su casi legittimi, ambigui e problematici.',
+      'Six labs (Trust, Links, DNS, Report, BEC, IOC) on legitimate, ambiguous and problematic cases.'
     ]
   },
   {
     section: 'simulations',
     title: ['Simulazioni', 'Simulations'],
     body: [
-      'Spot the Phish: 78 scenari su webmail e smartphone simulati, con campagna di consapevolezza.',
-      'Spot the Phish: 78 scenarios on simulated webmail and smartphone, with an awareness campaign.'
+      'Spot the Phish (78 scenari su webmail e smartphone simulati), più sei simulazioni interattive e la postazione SOC.',
+      'Spot the Phish (78 scenarios on simulated webmail and smartphone), plus six interactive simulations and the SOC workstation.'
     ]
   },
   {
@@ -53,15 +54,6 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
   }
 ];
 
-const chain: [string, string][] = [
-  ['Guida', 'Guide'],
-  ['Strumento', 'Tool'],
-  ['Laboratorio', 'Lab'],
-  ['Simulazione', 'Simulation'],
-  ['Verifica', 'Assessment'],
-  ['Ripasso', 'Review']
-];
-
 export function Overview({ lang }: { lang: Language }) {
   const it = lang === 'it';
   const col = it ? 0 : 1;
@@ -75,16 +67,7 @@ export function Overview({ lang }: { lang: Language }) {
             : 'BiteRadar is an email forensics and SOC lab on synthetic data: you learn to read signals, weigh them and state what you cannot conclude.'}
         </p>
       </header>
-      <section className="card" aria-labelledby="overview-chain">
-        <h2 id="overview-chain">{it ? 'Percorso didattico' : 'Learning path'}</h2>
-        <ol className="start-steps">
-          {chain.map((step) => (
-            <li key={step[0]}>
-              <span>{step[col]}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Autonomy lang={lang} />
       <ol className="guide-list">
         {cards.map((card) => (
           <li key={card.section}>

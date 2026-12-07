@@ -4,6 +4,7 @@ import { BR006 } from '../sim/br006';
 import { canClose, decisionOfQr, initialQr, reduceQr, reviewQr, type QrView } from '../sim/qrsim';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
 import { SimNav } from './SimNav';
+import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function QrSim({ lang }: { lang: Language }) {
@@ -13,6 +14,7 @@ export default function QrSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const closable = canClose(s);
   const decision = decisionOfQr(s);
+  useRecordPractice('br-006', decision ? BR006.decisions[decision].tone : undefined, decision);
   const views: { id: QrView; label: string }[] = [
     { id: 'meter', label: x('Parcometro', 'Parking meter') },
     { id: 'scanner', label: x('Lettore QR', 'QR reader') },

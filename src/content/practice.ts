@@ -1,0 +1,15 @@
+import { bi, type Localized } from '../types';
+
+/** Interactive simulations whose outcome is tracked (id, tone, day only). */
+export const PRACTICE_IDS = ['br-001', 'br-002', 'br-003', 'br-004', 'br-005', 'br-006'] as const;
+export type PracticeId = (typeof PRACTICE_IDS)[number];
+export type PracticeTone = 'risky' | 'incomplete' | 'appropriate';
+
+export const PRACTICE_INFO: Record<PracticeId, { href: string; title: Localized }> = {
+  'br-001': { href: '#sim', title: bi('SMS sospetto', 'Suspicious SMS') },
+  'br-002': { href: '#sim/br-002', title: bi('Telefonata della «banca»', 'Call from the “bank”') },
+  'br-003': { href: '#sim/br-003', title: bi('Annuncio e portale', 'Ad and portal') },
+  'br-004': { href: '#sim/br-004', title: bi('Marketplace', 'Marketplace') },
+  'br-005': { href: '#sim/br-005', title: bi('Chat «nuovo numero»', 'Chat “new number”') },
+  'br-006': { href: '#sim/br-006', title: bi('QR sul parcometro', 'QR on the parking meter') }
+};

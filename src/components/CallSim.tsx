@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR002, type Confidence, type Hypothesis, type LineId } from '../sim/br002';
 import { canClose, decisionOfCall, initialCall, reduceCall, reviewCall } from '../sim/call';
 import { SimNav } from './SimNav';
+import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks } from './SimParts';
 import './PhoneSim.css';
 
@@ -16,6 +17,7 @@ export default function CallSim({ lang }: { lang: Language }) {
   const analyst = s.mode === 'analyst';
   const decision = decisionOfCall(s);
   const picked = decision ? BR002.decisions[decision] : null;
+  useRecordPractice('br-002', decision ? BR002.decisions[decision].tone : undefined, decision);
   const review = reviewCall(s);
   const locked = !!s.ending;
   const outcome = {

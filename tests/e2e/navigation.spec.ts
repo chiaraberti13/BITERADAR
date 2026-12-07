@@ -75,7 +75,7 @@ test('assessment explains every option and stores only the outcome and the day',
   const state = JSON.parse(raw ?? '{}').state as { assessment: Record<string, Record<string, unknown>> };
   const entries = Object.values(state.assessment);
   expect(entries).toHaveLength(1);
-  expect(Object.keys(entries[0]!).sort()).toEqual(['at', 'correct']);
+  expect(Object.keys(entries[0]!).sort()).toEqual(['at', 'correct', 'first']);
   expect(raw).not.toMatch(/scenario|From:|@/);
 });
 
@@ -127,4 +127,37 @@ test('glossary: level filter, confusable terms, related links and deep link from
   await page.getByRole('link', { name: 'Quishing' }).click();
   await expect(page).toHaveURL(/#glossary\/quishing$/);
   await expect(page.locator('#term-quishing')).toHaveAttribute('aria-current', 'true');
+});
+
+test('overview has no learning-path list and shows autonomous recognition, not a score', async ({ page }) => {
+  await page.goto('/#overview');
+  await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Percorso didattico' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Il tuo riconoscimento autonomo' })).toBeVisible();
+  await expect(page.getByText('Non ancora provato').first()).toBeVisible();
+  await expect(page.getByText('Non hai ancora provato nulla')).toBeVisible();
+  // First attempt risky, second appropriate: "recognized after 2 attempts", never "on your own".
+  await page.goto('/#sim/br-006');
+  const scene = page.getByRole('group', { name: 'Scena simulata' });
+  await scene.getByRole('button', { name: 'Lettore QR' }).click();
+  await scene.getByRole('button', { name: 'Inquadra il QR del parcometro' }).click();
+  await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await scene.getByRole('button', { name: 'App ufficiale' }).click();
+  await scene.getByRole('button', { name: 'Paga la sosta' }).click();
+  // First attempt appropriate on another scenario.
+  await page.goto('/#sim/br-004');
+  await page
+    .getByRole('group', { name: 'App marketplace simulata' })
+    .getByRole('button', { name: 'Acquista con Pagamento Protetto' })
+    .click();
+  await page.goto('/#overview');
+  const panel = page.locator('section[aria-labelledby="overview-autonomy"]');
+  await expect(panel).toContainText('QR sul parcometro: Riconosciuto dopo 2 tentativi');
+  await expect(panel).toContainText('Marketplace: Riconosciuto da solo al primo tentativo');
+  await expect(panel).toContainText('Simulazioni: 1 su 2 provate riconosciute da solo');
+  const stored = await page.evaluate(() => localStorage.getItem('biteradar.preferences') ?? '');
+  expect(stored).not.toMatch(/mail|password|IBAN/i);
+  await panel.getByRole('button', { name: 'Azzera i progressi' }).click();
+  await expect(panel.getByText('Non ancora provato').first()).toBeVisible();
 });
