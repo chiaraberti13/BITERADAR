@@ -67,6 +67,7 @@ export default tseslint.config(
   { ignores: ['dist', 'coverage', 'playwright-report', 'test-results', 'public/ds-theme-init.js'] },
   js.configs.recommended,
   { files: ['scripts/**/*.mjs'], languageOptions: { globals: globals.node } },
+  { files: ['scripts/ui-audit.mjs'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   ...tseslint.configs.recommended,
   {
     files: ['src/**/*.{ts,tsx}'],
