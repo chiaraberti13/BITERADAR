@@ -390,7 +390,9 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             ? 'Spiegazioni dei quattro laboratori (Trust, Link, DNS, Report): cosa misurano, come leggerli e dove sono i limiti.'
             : 'Explanations of the four labs (Trust, Links, DNS, Report): what they measure, how to read them and where the limits are.'}
         </p>
-        <a href="#study">{it ? 'Apri la teoria dei laboratori' : 'Open the labs theory'}</a>
+        <a className="guide-cta" href="#study">
+          {it ? 'Apri la teoria dei laboratori' : 'Open the labs theory'}
+        </a>
       </section>
       <section className="card guide-arch" aria-labelledby="arch-heading">
         <h2 id="arch-heading">

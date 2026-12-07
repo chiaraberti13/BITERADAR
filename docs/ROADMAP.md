@@ -548,3 +548,16 @@ Modalità Indagine BEC: selezione dei sei casi collegati alla guida pagamenti, r
 Nuovo laboratorio `bec` («Verificare una richiesta di pagamento»): tre casi sintetici (conferma di incasso, cambio IBAN con risposta deviata, cambio IBAN senza segnali evidenti) e due viste (identità del mittente, segnali del motore) che usano le regole reali dell'analizzatore (`identity.reply`, `identity.display`, `body.urgency`). Il caso ambiguo insegna che l'assenza di segnali non basta: serve la verifica fuori banda. Aggiunti 2 esercizi di Verifica (totale 13, di cui 3 BEC) e il dominio BEC passa a Laboratorio D / Verifica D in `coverage.ts`. Restano **PL**: simulazione BEC e strumento dedicato (nel motore esiste solo la regola «ruolo aziendale su casella gratuita»).
 
 **Evidenze EV-04 BEC.** `tsc`, `eslint`, `prettier` verdi; `vitest` 9 file / 94 test verdi; e2e Chromium 86/86 verdi in sequenza (il laboratorio `bec` rientra nel ciclo axe 390/1280 px chiaro/scuro di `labs.spec.ts`). Un solo fallimento axe isolato su `navigation.spec.ts` (1280 px, chiaro) in una prima esecuzione parziale non si è riprodotto in 3 riesecuzioni della spec né nella suite completa; la violazione non è stata catturata, quindi resta un'instabilità **non spiegata**, da monitorare in EV-05.
+
+## Audit UI/UX e Visual Design (UI)
+
+Documento di dettaglio: [AUDIT_UI_UX.md](AUDIT_UI_UX.md). Riferimento: Studio Design System v2.0.0 (kit non modificabile qui; `ds:check` verde).
+
+| ID | Stato | Pri | Attività | Criterio di chiusura | Evidenze |
+| --- | --- | --- | --- | --- | --- |
+| UI-A1 | FEATURE_DONE | P1 | Audit renderizzato 18 rotte × 12 viewport × 2 temi (432 pagine) | 0 overflow, 0 axe, difetti classificati | `scripts/ui-audit.mjs`; 0/432 overflow, 0/432 axe |
+| UI-F1 | FEATURE_DONE | P2 | Tranche 1: UX-01…UX-06 (glossario, guida, verifica, panoramica) | Difetti misurati risolti, e2e verdi | tsc/lint/ds:check verdi; e2e navigation+guide+onboarding 57/57 Chromium |
+| UI-F2 | TODO | P3 | UX-07 (link introduttivi Spot the Phish) | Link in blocco azioni coerente | — |
+| UI-A2 | TODO | P2 | Zoom 200 %, testo ingrandito, altezza notebook < 600 px | Nessun controllo inaccessibile, screenshot | — |
+| UI-A3 | TODO | P2 | Revisione visiva di tutte le rotte rimanenti (SOC, laboratori, simulazioni, analizzatore) | Gerarchia/spaziatura verificate a occhio | 5/18 viste |
+| UI-A4 | TODO | P2 | Parità visiva IT/EN (lunghezze, a capo) | Nessun troncamento in EN | — |

@@ -55,7 +55,7 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
           autoComplete="off"
           onChange={(event) => setQuery(event.target.value)}
         />
-        <div role="group" aria-label={it ? 'Livello' : 'Level'} className="lab-tracks">
+        <div role="group" aria-label={it ? 'Livello' : 'Level'} className="gl-filters">
           <button
             type="button"
             className="ds-btn ds-btn--sm"
@@ -93,26 +93,26 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
                 <dd>
                   {entry.definition[lang]}{' '}
                   {entry.differs ? (
-                    <>
-                      <br />
-                      <em>{it ? 'Da non confondere' : 'Do not confuse'}:</em> {entry.differs[lang]}{' '}
-                    </>
+                    <span className="gl-extra">
+                      <em>{it ? 'Da non confondere' : 'Do not confuse'}:</em> {entry.differs[lang]}
+                    </span>
                   ) : null}
                   {entry.related?.length ? (
-                    <>
-                      <br />
+                    <span className="gl-extra">
                       <em>{it ? 'Vedi anche' : 'See also'}:</em>{' '}
                       {entry.related.map((id, i) => (
                         <span key={id}>
                           {i > 0 ? ', ' : ''}
                           <a href={'#glossary/' + id}>{termIndex.get(id)?.term ?? id}</a>
                         </span>
-                      ))}{' '}
-                    </>
+                      ))}
+                    </span>
                   ) : null}
-                  <a href={'#guide/' + entry.guide}>
-                    {it ? 'Guida' : 'Guide'}: {titles.get(entry.guide)?.[lang] ?? entry.guide}
-                  </a>
+                  <span className="gl-extra">
+                    <a href={'#guide/' + entry.guide}>
+                      {it ? 'Guida' : 'Guide'}: {titles.get(entry.guide)?.[lang] ?? entry.guide}
+                    </a>
+                  </span>
                 </dd>
               </div>
             ))}

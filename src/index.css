@@ -583,7 +583,9 @@ input[type='checkbox'] {
 
 input[type='radio'] {
   flex: none;
-  width: auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
 }
 
 textarea,
@@ -3270,8 +3272,44 @@ h4 {
 }
 
 .glossary-list dd {
-  margin: 0.25rem 0 0;
+  margin: 0;
   font-size: 14px;
+}
+
+/* Fixed term column so definitions align row after row; stacked under 720px. */
+.glossary-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+}
+
+.glossary-list dt {
+  min-width: 0;
+}
+
+.gl-extra {
+  display: block;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 719.98px) {
+  .glossary-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Search field and level filters must not touch. */
+.gl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Inline code inside a pre keeps the pre size on narrow screens (no 9.8px mono). */
+.guide-article pre code {
+  font-size: inherit;
 }
 
 .assess-option {
@@ -3283,7 +3321,7 @@ h4 {
 }
 
 .assess-option input {
-  margin-top: 0.25rem;
+  margin-top: 0.15rem;
 }
 
 .assess-why {
@@ -3313,4 +3351,8 @@ fieldset + .ds-btn {
   .ds-header-nav .ds-tab {
     padding: 0 8px;
   }
+}
+
+.autonomy-note {
+  margin-top: 1rem;
 }

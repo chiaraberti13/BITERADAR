@@ -61,7 +61,7 @@ export function Autonomy({ lang }: { lang: Language }) {
           </li>
         ))}
       </ul>
-      <p>
+      <p className="autonomy-note">
         <small>
           {it
             ? 'Il progresso resta solo su questo dispositivo (id, esito e giorno) e non è una certificazione: è un modo per vedere dove ti serve ancora un aiuto.'
