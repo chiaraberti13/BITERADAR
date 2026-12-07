@@ -4,17 +4,17 @@ Matrice di audit prevista dal vincolo «sensibilizzazione e riconoscimento delle
 
 ## Criteri (C1–C9)
 
-| ID | Criterio | Domanda di verifica |
-| -- | -------- | ------------------- |
-| C1 | Comprensibilità | Un utente non tecnico capisce cosa fare e perché, senza gergo non spiegato? |
-| C2 | Realismo | Riproduce strumenti e flusso reali (telefono, chat, posta, social, browser, chiamate, portali)? |
-| C3 | Interattività | L'utente esplora, ispeziona, decide e vede conseguenze simulate? Nessuna decorazione. |
-| C4 | Correttezza tecnica | Fatti verificabili; nessun verdetto assoluto; l'assenza di segnali non prova sicurezza. |
-| C5 | Progressione | Dal quotidiano all'analisi tecnica, con assistenza decrescente e casi ambigui. |
-| C6 | Distrattori | Plausibili, senza indizi per lunghezza/dettaglio; casi legittimi, fraudolenti, ambigui, non verificabili. |
-| C7 | Feedback | Ogni alternativa e ogni conseguenza spiegata; distinzione fatti/supposizioni. |
-| C8 | Accessibilità | WCAG 2.2 AA, tastiera, contrasto, responsive, tema chiaro/scuro. |
-| C9 | Parità IT/EN e sicurezza | Chiavi e qualità equivalenti; dati sintetici, link inerti, nessuna rete, nessun invio reale. |
+| ID  | Criterio                 | Domanda di verifica                                                                                       |
+| --- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| C1  | Comprensibilità          | Un utente non tecnico capisce cosa fare e perché, senza gergo non spiegato?                               |
+| C2  | Realismo                 | Riproduce strumenti e flusso reali (telefono, chat, posta, social, browser, chiamate, portali)?           |
+| C3  | Interattività            | L'utente esplora, ispeziona, decide e vede conseguenze simulate? Nessuna decorazione.                     |
+| C4  | Correttezza tecnica      | Fatti verificabili; nessun verdetto assoluto; l'assenza di segnali non prova sicurezza.                   |
+| C5  | Progressione             | Dal quotidiano all'analisi tecnica, con assistenza decrescente e casi ambigui.                            |
+| C6  | Distrattori              | Plausibili, senza indizi per lunghezza/dettaglio; casi legittimi, fraudolenti, ambigui, non verificabili. |
+| C7  | Feedback                 | Ogni alternativa e ogni conseguenza spiegata; distinzione fatti/supposizioni.                             |
+| C8  | Accessibilità            | WCAG 2.2 AA, tastiera, contrasto, responsive, tema chiaro/scuro.                                          |
+| C9  | Parità IT/EN e sicurezza | Chiavi e qualità equivalenti; dati sintetici, link inerti, nessuna rete, nessun invio reale.              |
 
 Esiti per cella: **OK** (verificato con evidenza), **PARZ** (parziale), **DA FARE** (non verificato), **N/A**.
 
@@ -22,19 +22,19 @@ Esiti per cella: **OK** (verificato con evidenza), **PARZ** (parziale), **DA FAR
 
 L'esito OK indica soltanto ciò che ha un test o un controllo visivo registrato; le revisioni umane (tecnico-didattiche e linguistiche) non sono state svolte, quindi C1, C6 e C9 (qualità linguistica) restano al massimo PARZ.
 
-| Famiglia | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | Note / difetti aperti |
-| -------- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --------------------- |
-| Analizzatore email | PARZ | OK | OK | PARZ | PARZ | N/A | PARZ | PARZ | PARZ | Tema scuro e matrice viewport da completare |
-| Guida e glossario | PARZ | N/A | PARZ | PARZ | PARZ | N/A | N/A | PARZ | PARZ | 28 guide con livello base/intermedio/avanzato; glossario a 66 termini con livello, «da non confondere», voci correlate e collegamento dalle simulazioni; manca revisione umana |
-| Verifica (quiz) | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | C6: lunghezza e posizione bilanciate e protette da test (AF-01); restano solo 3 opzioni per esercizio, nessun esercizio «legittimo da non segnalare» né a risposta multipla, revisione umana dei distrattori |
-| Laboratori (6) | PARZ | PARZ | OK | PARZ | PARZ | N/A | PARZ | OK | PARZ | axe 390/1280 chiaro/scuro su `labs.spec.ts` |
-| BR-001 telefono/SMS | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano WhatsApp/Telegram/Messenger |
-| BR-002 vishing | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | |
-| BR-003 browser/portale | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano QR (quishing), pop-up assistenza, Wi-Fi |
-| BR-004 marketplace | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Manca romance |
-| BR-005 chat «nuovo numero» | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | App inventata (non WhatsApp/Telegram/Messenger con i loro marchi); manca gruppo/voce |
-| BR-006 QR su parcometro | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Quishing in contesto fisico; manca QR nelle email |
-| Workspace SOC | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Livello avanzato |
+| Famiglia                   | C1   | C2   | C3   | C4   | C5   | C6   | C7   | C8   | C9   | Note / difetti aperti                                                                                                                                                                                        |
+| -------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Analizzatore email         | PARZ | OK   | OK   | PARZ | PARZ | N/A  | PARZ | PARZ | PARZ | Tema scuro e matrice viewport da completare                                                                                                                                                                  |
+| Guida e glossario          | PARZ | N/A  | PARZ | PARZ | PARZ | N/A  | N/A  | PARZ | PARZ | 28 guide con livello base/intermedio/avanzato; glossario a 66 termini con livello, «da non confondere», voci correlate e collegamento dalle simulazioni; manca revisione umana                               |
+| Verifica (quiz)            | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | C6: lunghezza e posizione bilanciate e protette da test (AF-01); restano solo 3 opzioni per esercizio, nessun esercizio «legittimo da non segnalare» né a risposta multipla, revisione umana dei distrattori |
+| Laboratori (6)             | PARZ | PARZ | OK   | PARZ | PARZ | N/A  | PARZ | OK   | PARZ | axe 390/1280 chiaro/scuro su `labs.spec.ts`                                                                                                                                                                  |
+| BR-001 telefono/SMS        | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Mancano WhatsApp/Telegram/Messenger                                                                                                                                                                          |
+| BR-002 vishing             | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ |                                                                                                                                                                                                              |
+| BR-003 browser/portale     | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Mancano QR (quishing), pop-up assistenza, Wi-Fi                                                                                                                                                              |
+| BR-004 marketplace         | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Manca romance                                                                                                                                                                                                |
+| BR-005 chat «nuovo numero» | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | App inventata (non WhatsApp/Telegram/Messenger con i loro marchi); manca gruppo/voce                                                                                                                         |
+| BR-006 QR su parcometro    | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Quishing in contesto fisico; manca QR nelle email                                                                                                                                                            |
+| Workspace SOC              | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Livello avanzato                                                                                                                                                                                             |
 
 ## Difetti e azioni aperte
 

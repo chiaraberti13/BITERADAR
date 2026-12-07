@@ -3374,3 +3374,16 @@ fieldset + .ds-btn {
   min-height: 44px;
   text-align: left;
 }
+
+/* Very short viewports (landscape phones, 300–400 % zoom): a sticky header would take a third of the
+   screen and can hide the focused control (WCAG 2.4.11), so it scrolls away with the page. */
+@media (max-height: 480px) {
+  .ds-header {
+    position: static;
+  }
+  [id],
+  h1,
+  h2 {
+    scroll-margin-top: 0.5rem;
+  }
+}

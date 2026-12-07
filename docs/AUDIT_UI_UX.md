@@ -22,16 +22,17 @@ Audit dell'applicazione **effettivamente renderizzata** (Chromium, `scripts/ui-a
 
 Priorità: **P1** compromette uso/lettura; **P2** incoerenza visibile; **P3** rifinitura. Dipendenze: nessuna, salvo dove indicato.
 
-| ID    | Pri | Schermata                      | Difetto osservato (misurato)                                                                                                                | Impatto                       | Stato                                                                        |
-| ----- | --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------- |
-| UX-01 | P2  | Glossario                      | Campo di ricerca e filtri di livello **a contatto** (0 px); colonna del termine di larghezza diversa a ogni riga, definizioni non allineate | Ritmo verticale e leggibilità | **FIXED** (`.gl-filters`, griglia a colonna fissa 15 rem, impilata < 720 px) |
-| UX-02 | P2  | Glossario                      | «Vedi anche» e link «Guida» accodati sulla stessa riga senza separazione                                                                    | Link difficili da distinguere | **FIXED** (`.gl-extra`, una riga per blocco)                                 |
-| UX-03 | P2  | Guida                          | Link «Apri la teoria dei laboratori» alto 20 px, sotto il minimo di 24 px (WCAG 2.5.8) e incoerente con le altre CTA                        | Target piccolo                | **FIXED** (usa `.guide-cta`)                                                 |
-| UX-04 | P3  | Guide mobili (≤ 380 px)        | `code` dentro `pre` ridotto a 9,84 px (doppia riduzione)                                                                                    | Leggibilità esempi tecnici    | **FIXED** (`.guide-article pre code{font-size:inherit}`)                     |
-| UX-05 | P3  | Verifica                       | Radio nativi 13×13 px: area utile data solo dall'etichetta                                                                                  | Affordance touch              | **FIXED** (1,15 rem)                                                         |
-| UX-06 | P3  | Panoramica                     | Nota sul progresso troppo vicina all'elenco                                                                                                 | Ritmo verticale               | **FIXED** (`.autonomy-note`)                                                 |
-| UX-07 | P3  | Intestazione di Spot the Phish | Due link in linea nel paragrafo introduttivo, senza separazione né gerarchia                                                                | Azioni poco riconoscibili     | TODO                                                                         |
-| UX-08 | P3  | Intestazioni dei pulsanti      | Pulsanti lingua/tema a 2 px (progetto del kit)                                                                                              | Nessuno: è il design del kit  | WONTFIX (kit canonico)                                                       |
+| ID    | Pri | Schermata                      | Difetto osservato (misurato)                                                                                                                | Impatto                        | Stato                                                                        |
+| ----- | --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------- |
+| UX-01 | P2  | Glossario                      | Campo di ricerca e filtri di livello **a contatto** (0 px); colonna del termine di larghezza diversa a ogni riga, definizioni non allineate | Ritmo verticale e leggibilità  | **FIXED** (`.gl-filters`, griglia a colonna fissa 15 rem, impilata < 720 px) |
+| UX-02 | P2  | Glossario                      | «Vedi anche» e link «Guida» accodati sulla stessa riga senza separazione                                                                    | Link difficili da distinguere  | **FIXED** (`.gl-extra`, una riga per blocco)                                 |
+| UX-03 | P2  | Guida                          | Link «Apri la teoria dei laboratori» alto 20 px, sotto il minimo di 24 px (WCAG 2.5.8) e incoerente con le altre CTA                        | Target piccolo                 | **FIXED** (usa `.guide-cta`)                                                 |
+| UX-04 | P3  | Guide mobili (≤ 380 px)        | `code` dentro `pre` ridotto a 9,84 px (doppia riduzione)                                                                                    | Leggibilità esempi tecnici     | **FIXED** (`.guide-article pre code{font-size:inherit}`)                     |
+| UX-05 | P3  | Verifica                       | Radio nativi 13×13 px: area utile data solo dall'etichetta                                                                                  | Affordance touch               | **FIXED** (1,15 rem)                                                         |
+| UX-06 | P3  | Panoramica                     | Nota sul progresso troppo vicina all'elenco                                                                                                 | Ritmo verticale                | **FIXED** (`.autonomy-note`)                                                 |
+| UX-07 | P3  | Intestazione di Spot the Phish | Due link in linea nel paragrafo introduttivo, senza separazione né gerarchia                                                                | Azioni poco riconoscibili      | TODO                                                                         |
+| UX-09 | P2  | Altezze ridotte / zoom 400 %   | Header sticky = 57 px su 180 px (32 % dello schermo), rischio focus oscurato (WCAG 2.4.11)                                                  | Uso a zoom elevato e landscape | **FIXED** (`@media (max-height: 480px)` header statico)                      |
+| UX-08 | P3  | Intestazioni dei pulsanti      | Pulsanti lingua/tema a 2 px (progetto del kit)                                                                                              | Nessuno: è il design del kit   | WONTFIX (kit canonico)                                                       |
 
 ### Falsi positivi dell'audit (classificati, non difetti)
 
@@ -43,7 +44,7 @@ Priorità: **P1** compromette uso/lettura; **P2** incoerenza visibile; **P3** ri
 
 ## Verifiche non ancora svolte
 
-- Zoom 200 % / testo ingrandito e altezze notebook < 600 px con screenshot dedicati (UI-A2).
+- Zoom e altezze ridotte (UI-A2): eseguito su 73 pagine in tema chiaro (0 overflow, 0 axe); tema scuro non ripetuto.
 - Confronto sistematico degli screenshot di tutte le 18 rotte con occhio umano oltre le 5 esaminate (UI-A3).
 - Parità visiva IT/EN misurata (le stringhe EN sono più lunghe) (UI-A4).
 - Firefox/WebKit: due difetti reali corretti (code scorrevole in Firefox, drawer fuori schermo in WebKit); suite completa da rieseguire (vedi AF-04 in ROADMAP).
