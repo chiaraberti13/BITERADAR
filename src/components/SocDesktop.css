@@ -49,6 +49,7 @@
 .soc-table {
   width: 100%;
   border-collapse: collapse;
+  min-width: 34rem;
   font-size: 0.88rem;
 }
 .soc-table th,
@@ -57,7 +58,7 @@
   vertical-align: top;
   padding: 0.35rem 0.5rem;
   border-bottom: 1px solid var(--line);
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .soc-scroll {
   overflow-x: auto;

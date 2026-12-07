@@ -138,6 +138,10 @@ const bad = { overflow: 0, small: 0, touching: 0, overlap: 0, tiny: 0, axe: 0 };
 let n = 0;
 for (const theme of themes) {
   const ctx = await browser.newContext({ colorScheme: theme });
+  if (opt('--lang') === 'en')
+    await ctx.addInitScript(() =>
+      localStorage.setItem('biteradar.preferences', JSON.stringify({ state: { language: 'en' }, version: 6 }))
+    );
   const page = await ctx.newPage();
   for (const [w, h] of viewports) {
     await page.setViewportSize({ width: w, height: h });

@@ -3526,3 +3526,13 @@ fieldset > legend {
 .ph-lock p {
   color: inherit;
 }
+
+/* SOC tables scroll sideways on narrow screens instead of breaking words mid-letter. */
+.soc-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.soc-table th,
+.soc-table td:first-child {
+  white-space: nowrap;
+}

@@ -228,7 +228,12 @@ export default function SocWorkspace({ lang }: { lang: Language }) {
           'tickets',
           <>
             <h2>{x('Coda ticket', 'Ticket queue')}</h2>
-            <div className="soc-scroll">
+            <div
+              className="soc-scroll"
+              role="region"
+              tabIndex={0}
+              aria-label={x('Tabella (scorri in orizzontale)', 'Table (scroll sideways)')}
+            >
               <table className="soc-table">
                 <caption className="mm-sr">{x('Ticket aperti', 'Open tickets')}</caption>
                 <thead>
@@ -294,7 +299,12 @@ export default function SocWorkspace({ lang }: { lang: Language }) {
           <>
             <h2>{x('Email security · message trace', 'Email security · message trace')}</h2>
             <p>{scenario.body[lang]}</p>
-            <div className="soc-scroll">
+            <div
+              className="soc-scroll"
+              role="region"
+              tabIndex={0}
+              aria-label={x('Tabella (scorri in orizzontale)', 'Table (scroll sideways)')}
+            >
               <table className="soc-table">
                 <caption className="mm-sr">{x('Dettagli del messaggio', 'Message details')}</caption>
                 <thead>
@@ -383,7 +393,12 @@ export default function SocWorkspace({ lang }: { lang: Language }) {
                   <strong>{ran.rows.length}</strong> {x('eventi', 'events')}
                 </p>
                 {ran.rows.length > 0 && (
-                  <div className="soc-scroll">
+                  <div
+                    className="soc-scroll"
+                    role="region"
+                    tabIndex={0}
+                    aria-label={x('Tabella (scorri in orizzontale)', 'Table (scroll sideways)')}
+                  >
                     <table className="soc-table">
                       <caption className="mm-sr">{x('Risultati', 'Results')}</caption>
                       <thead>
@@ -458,7 +473,12 @@ export default function SocWorkspace({ lang }: { lang: Language }) {
             </form>
             {lookup && (
               <div role="status">
-                <div className="soc-scroll">
+                <div
+                  className="soc-scroll"
+                  role="region"
+                  tabIndex={0}
+                  aria-label={x('Tabella (scorri in orizzontale)', 'Table (scroll sideways)')}
+                >
                   <table className="soc-table">
                     <caption className="mm-sr">{x('Esito della ricerca', 'Lookup result')}</caption>
                     <tbody>
