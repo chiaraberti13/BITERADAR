@@ -12,6 +12,7 @@ const routes = [
   '#sim/br-005',
   '#sim/br-006',
   '#sim/br-007',
+  '#sim/br-008',
   '#soc'
 ];
 
