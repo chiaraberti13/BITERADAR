@@ -1,0 +1,50 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+test('virtual phone BR-002 vishing: risky and independent-verification paths, analyst notes, EN, no network, axe', async ({
+  page
+}) => {
+  const external: string[] = [];
+  page.on('request', (r) => {
+    if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url())) external.push(r.url());
+  });
+  await page.setViewportSize({ width: 1100, height: 1000 });
+  await page.goto('/#sim/br-002');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-002');
+  const phone = page.getByRole('group', { name: 'Telefono simulato' });
+  const result = page.getByRole('status').last();
+  // The caller ID can be spoofed: it is inspectable and its limit is stated in the notebook (analyst).
+  await phone.getByRole('button', { name: 'Info chiamante' }).click();
+  await expect(phone).toContainText('non è quello salvato in Rubrica');
+  // Risky: read the code to the caller.
+  await phone.getByRole('button', { name: 'Rispondi' }).click();
+  await expect(phone.getByRole('log', { name: 'Trascrizione della chiamata' })).toContainText('antifrode');
+  await phone.getByRole('button', { name: /Leggo il codice/ }).click();
+  await expect(result).toContainText('potenzialmente rischiosa');
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  // Appropriate: ask for proof (pressure rises), hang up, call the official number from Contacts, then report.
+  await phone.getByRole('button', { name: 'Rispondi' }).click();
+  await phone.getByRole('button', { name: /Come posso verificare/ }).click();
+  await expect(phone.getByRole('log')).toContainText('scade tra due minuti');
+  await phone.getByRole('button', { name: 'Riattacca' }).click();
+  await phone.getByRole('button', { name: 'Rubrica' }).click();
+  await phone.getByRole('button', { name: 'Chiama', exact: true }).click();
+  await expect(phone.getByRole('status')).toContainText('nessun nostro operatore');
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'Registro chiamate' }).click();
+  await phone.getByRole('button', { name: 'Segnala e blocca' }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Analyst: only phrases actually heard can be noted; a hypothesis is required before closing.
+  await page.getByRole('button', { name: 'Analista' }).click();
+  await phone.getByRole('button', { name: 'Rispondi' }).click();
+  await phone.getByRole('button', { name: 'Annota' }).click();
+  await phone.getByRole('button', { name: 'Riattacca' }).click();
+  await expect(page.getByText('Richiesta del codice').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Registra l’ipotesi' }).click();
+  await phone.getByRole('button', { name: 'Non faccio altro' }).click();
+  await expect(page.getByText('Manca una verifica da un canale indipendente')).toBeVisible();
+  await page.getByRole('button', { name: 'EN' }).first().click();
+  await expect(page.getByRole('button', { name: 'Repeat simulation' })).toBeVisible();
+  expect(external).toEqual([]);
+});

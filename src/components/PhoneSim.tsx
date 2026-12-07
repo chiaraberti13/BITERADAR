@@ -49,6 +49,12 @@ export default function PhoneSim({ lang }: { lang: Language }) {
         )}
         {BR001.tools[lang]}
       </p>
+      <p>
+        <a href="#sim" aria-current="page">
+          BR-001 · SMS
+        </a>{' '}
+        · <a href="#sim/br-002">BR-002 · Vishing</a>
+      </p>
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button
