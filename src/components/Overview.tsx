@@ -32,8 +32,8 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
     section: 'simulations',
     title: ['Simulazioni', 'Simulations'],
     body: [
-      'Spot the Phish (78 scenari su webmail e smartphone simulati), più otto simulazioni interattive e la postazione SOC.',
-      'Spot the Phish (78 scenarios on simulated webmail and smartphone), plus eight interactive simulations and the SOC workstation.'
+      'Spot the Phish (78 scenari su webmail e smartphone simulati), più nove simulazioni interattive e la postazione SOC.',
+      'Spot the Phish (78 scenarios on simulated webmail and smartphone), plus nine interactive simulations and the SOC workstation.'
     ]
   },
   {

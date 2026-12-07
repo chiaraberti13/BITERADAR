@@ -8,7 +8,8 @@ const ITEMS = [
   { id: 'br-005', href: '#sim/br-005', it: 'BR-005 · Chat «nuovo numero»', en: 'BR-005 · Chat “new number”' },
   { id: 'br-006', href: '#sim/br-006', it: 'BR-006 · QR sul parcometro', en: 'BR-006 · QR on the meter' },
   { id: 'br-007', href: '#sim/br-007', it: 'BR-007 · QR in un’email', en: 'BR-007 · QR in an email' },
-  { id: 'br-008', href: '#sim/br-008', it: 'BR-008 · Conoscenza online', en: 'BR-008 · Online acquaintance' }
+  { id: 'br-008', href: '#sim/br-008', it: 'BR-008 · Conoscenza online', en: 'BR-008 · Online acquaintance' },
+  { id: 'br-009', href: '#sim/br-009', it: 'BR-009 · Falso supporto', en: 'BR-009 · Fake support' }
 ] as const;
 
 /** Switcher shared by the interactive simulations. */

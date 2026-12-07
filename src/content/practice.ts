@@ -10,6 +10,7 @@ export const PRACTICE_IDS = [
   'br-006',
   'br-007',
   'br-008',
+  'br-009',
   'soc'
 ] as const;
 export type PracticeId = (typeof PRACTICE_IDS)[number];
@@ -24,5 +25,6 @@ export const PRACTICE_INFO: Record<PracticeId, { href: string; title: Localized 
   'br-006': { href: '#sim/br-006', title: bi('QR sul parcometro', 'QR on the parking meter') },
   'br-007': { href: '#sim/br-007', title: bi('QR in un’email', 'QR in an email') },
   'br-008': { href: '#sim/br-008', title: bi('Conoscenza online', 'Online acquaintance') },
+  'br-009': { href: '#sim/br-009', title: bi('Falso supporto sui social', 'Fake support on social media') },
   soc: { href: '#soc', title: bi('Postazione SOC (tre ticket)', 'SOC workstation (three tickets)') }
 };
