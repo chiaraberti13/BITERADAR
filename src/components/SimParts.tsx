@@ -1,0 +1,177 @@
+import { useState } from 'react';
+import type { Language } from '../types';
+import type { Confidence, Hypothesis, SimMode, Tone } from '../sim/br001';
+
+/** Parts shared by the interactive simulations: perspective switch, analyst notebook, outcome card. */
+const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
+const confidences: Confidence[] = ['low', 'medium', 'high'];
+const tx = (lang: Language) => (it: string, en: string) => (lang === 'it' ? it : en);
+
+export function PerspectiveSwitch({
+  lang,
+  mode,
+  onChange
+}: {
+  lang: Language;
+  mode: SimMode;
+  onChange: (m: SimMode) => void;
+}) {
+  const x = tx(lang);
+  return (
+    <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
+      {(['citizen', 'analyst'] as const).map((m) => (
+        <button
+          key={m}
+          type="button"
+          className="ds-btn ds-btn--sm"
+          aria-pressed={mode === m}
+          onClick={() => onChange(m)}
+        >
+          {m === 'citizen' ? x('Cittadino', 'Citizen') : x('Analista', 'Analyst')}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+interface Inspect {
+  title: Record<Language, string>;
+  observation: Record<Language, string>;
+  limit: Record<Language, string>;
+}
+
+export function AnalystNotebook<E extends string>({
+  lang,
+  evidence,
+  inspect,
+  hypothesis,
+  confidence,
+  ended,
+  onHypothesis
+}: {
+  lang: Language;
+  evidence: E[];
+  inspect: Record<E, Inspect>;
+  hypothesis?: Hypothesis;
+  confidence?: Confidence;
+  ended: boolean;
+  onHypothesis: (h: Hypothesis, c: Confidence) => void;
+}) {
+  const x = tx(lang);
+  const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
+  return (
+    <div className="card">
+      <h2>{x('Taccuino delle evidenze', 'Evidence notebook')}</h2>
+      {evidence.length === 0 ? (
+        <p>{x('Usa gli strumenti per raccogliere osservazioni.', 'Use the tools to collect observations.')}</p>
+      ) : (
+        <ul>
+          {evidence.map((e) => (
+            <li key={e}>
+              <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}{' '}
+              <small>
+                ({x('cosa non si può dedurre', 'what cannot be inferred')}: {inspect[e].limit[lang]})
+              </small>
+            </li>
+          ))}
+        </ul>
+      )}
+      {evidence.length > 0 && !ended && (
+        <fieldset>
+          <legend>{x('Ipotesi', 'Hypothesis')}</legend>
+          {hypotheses.map((h) => (
+            <label key={h} className="assess-option">
+              <input type="radio" name="hyp" checked={draft.h === h} onChange={() => setDraft({ ...draft, h })} />{' '}
+              {h === 'suspicious'
+                ? x('Sospetto da verificare', 'Suspicious, to verify')
+                : h === 'legitimate'
+                  ? x('Probabilmente legittimo', 'Probably legitimate')
+                  : x('Dati insufficienti', 'Insufficient data')}
+            </label>
+          ))}
+          <label>
+            {x('Confidenza', 'Confidence')}{' '}
+            <select value={draft.c} onChange={(e) => setDraft({ ...draft, c: e.target.value as Confidence })}>
+              {confidences.map((c) => (
+                <option key={c} value={c}>
+                  {c === 'low' ? x('Bassa', 'Low') : c === 'medium' ? x('Media', 'Medium') : x('Alta', 'High')}
+                </option>
+              ))}
+            </select>
+          </label>{' '}
+          <button type="button" className="ds-btn ds-btn--sm" onClick={() => onHypothesis(draft.h, draft.c)}>
+            {x('Registra l’ipotesi', 'Record the hypothesis')}
+          </button>
+          {hypothesis && (
+            <p role="status">
+              {x('Ipotesi registrata', 'Hypothesis recorded')}: <strong>{hypothesis}</strong> ({confidence})
+            </p>
+          )}
+        </fieldset>
+      )}
+    </div>
+  );
+}
+
+export function OutcomeCard({
+  lang,
+  decision,
+  concepts,
+  review,
+  independentLabel,
+  onRetry
+}: {
+  lang: Language;
+  decision: { tone: Tone; consequence: Record<Language, string>; debrief: Record<Language, string> };
+  concepts: Record<Language, string>;
+  review: { calibrated: boolean; hypothesisOk: boolean; independent: boolean } | null;
+  independentLabel: { yes: [string, string]; no: [string, string] };
+  onRetry: () => void;
+}) {
+  const x = tx(lang);
+  const outcome = {
+    appropriate: x('Decisione appropriata', 'Appropriate decision'),
+    incomplete: x('Decisione prudente, ma incompleta', 'Prudent, but incomplete'),
+    risky: x('Decisione potenzialmente rischiosa', 'Potentially risky decision')
+  };
+  const ind = review?.independent ? independentLabel.yes : independentLabel.no;
+  return (
+    <div className="card" role="status">
+      <h2>{outcome[decision.tone]}</h2>
+      <p>{decision.consequence[lang]}</p>
+      <p>{decision.debrief[lang]}</p>
+      {review && (
+        <>
+          <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>
+          <ul>
+            <li>
+              {review.calibrated
+                ? x('Confidenza calibrata.', 'Calibrated confidence.')
+                : x(
+                    'Confidenza troppo alta per le evidenze raccolte.',
+                    'Confidence too high for the evidence collected.'
+                  )}
+            </li>
+            <li>
+              {review.hypothesisOk
+                ? x('L’ipotesi resta un’ipotesi, non una prova.', 'The hypothesis stays a hypothesis, not proof.')
+                : x(
+                    'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
+                    'A legitimacy hypothesis is not supported by this evidence.'
+                  )}
+            </li>
+            <li>{x(ind[0], ind[1])}</li>
+          </ul>
+        </>
+      )}
+      <small>
+        {x('Concetti associati', 'Related concepts')}: {concepts[lang]}.
+      </small>
+      <p>
+        <button type="button" className="ds-btn" onClick={onRetry}>
+          {x('Ripeti simulazione', 'Repeat simulation')}
+        </button>
+      </p>
+    </div>
+  );
+}

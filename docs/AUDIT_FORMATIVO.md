@@ -31,13 +31,15 @@ L'esito OK indica soltanto ciò che ha un test o un controllo visivo registrato;
 | BR-001 telefono/SMS | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano WhatsApp/Telegram/Messenger |
 | BR-002 vishing | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | |
 | BR-003 browser/portale | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano QR (quishing), pop-up assistenza, Wi-Fi |
-| BR-004 marketplace | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano romance e impersonificazione social |
+| BR-004 marketplace | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Manca romance |
+| BR-005 chat «nuovo numero» | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | App inventata (non WhatsApp/Telegram/Messenger con i loro marchi); manca gruppo/voce |
+| BR-006 QR su parcometro | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Quishing in contesto fisico; manca QR nelle email |
 | Workspace SOC | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Livello avanzato |
 
 ## Difetti e azioni aperte
 
 1. **AF-01 (PARTIAL, 2026-12-07)** Audit dei distrattori e della lunghezza delle opzioni in Verifica (C6). Fatto: misurato il difetto (risposta corretta più lunga in 16/16 esercizi, posizioni 3/8/5), riscritte le 16 opzioni con distrattori plausibili e lunghezza simile, posizioni 6/5/5, risposta più lunga 6/16, test `catalog.test.ts` come guardia. Aggiunti 6 esercizi (22 in totale) su comunicazioni legittime, ambigue e non verificabili: avviso di corriere coerente con un ordine reale, avviso IT confermato dalla intranet, newsletter con fornitore di invio, nuovo numero WhatsApp di un collega, codice OTP non richiesto, fattura attesa con macro. Il test `catalog.test.ts` verifica anche che la risposta indicata coincida con la spiegazione «Corretto». Residuo: più di 3 alternative, più casi legittimi nei livelli avanzati, revisione umana.
-2. **AF-02** Mancano canali familiari (WhatsApp, Telegram, Messenger) e scenari quishing, romance, impersonificazione (C2, C5).
+2. **AF-02 (PARTIAL, 2026-12-07)** Canali familiari e scenari (C2, C5). Fatto: BR-005 (chat, impersonificazione) e BR-006 (quishing). Residuo: romance/investimento in chat lunga, gruppi, note vocali, falsa assistenza via social, QR in email; revisione umana.
 3. **AF-03** Guida per livelli e glossario esteso (C1, C5).
 4. **AF-04** Revisione umana tecnico-didattica e linguistica IT/EN; tema scuro e Firefox/WebKit delle simulazioni (C8, C9).
 5. **AF-05** Metrica di successo: misurare autonomia e capacità di riconoscimento, non punteggi (C5, C7).
