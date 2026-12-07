@@ -13,13 +13,10 @@ const ITEMS = [
 export function SimNav({ current, lang }: { current: (typeof ITEMS)[number]['id']; lang: Language }) {
   return (
     <nav className="sim-nav" aria-label={lang === 'it' ? 'Simulazioni interattive' : 'Interactive simulations'}>
-      {ITEMS.map((item, i) => (
-        <span key={item.id}>
-          {i > 0 ? ' · ' : ''}
-          <a href={item.href} aria-current={item.id === current ? 'page' : undefined}>
-            {item[lang]}
-          </a>
-        </span>
+      {ITEMS.map((item) => (
+        <a key={item.id} href={item.href} aria-current={item.id === current ? 'page' : undefined}>
+          {item[lang]}
+        </a>
       ))}
     </nav>
   );

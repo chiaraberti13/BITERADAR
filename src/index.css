@@ -3342,10 +3342,26 @@ fieldset + .ds-btn {
 }
 
 /* Simulation switcher: links meet the 24px target size of WCAG 2.2 (2.5.8) even when stacked. */
+.sim-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 .sim-nav a {
-  display: inline-block;
-  min-height: 24px;
-  padding: 2px 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.sim-nav a[aria-current='page'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-accent);
+  font-weight: 600;
 }
 
 /* Header navigation on laptop widths: the design-system kit moves the navigation into the drawer
