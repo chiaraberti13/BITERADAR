@@ -3521,3 +3521,8 @@ fieldset + .ds-btn {
 fieldset > legend {
   font-weight: 600;
 }
+
+/* Lock/incoming-call screens are dark: the global muted paragraph colour made them unreadable. */
+.ph-lock p {
+  color: inherit;
+}
