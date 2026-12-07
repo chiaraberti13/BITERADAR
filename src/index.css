@@ -3310,6 +3310,7 @@ h4 {
 /* Inline code inside a pre keeps the pre size on narrow screens (no 9.8px mono). */
 .guide-article pre code {
   font-size: inherit;
+  overflow: visible; /* the focusable pre scrolls; a nested scroller fails axe in Firefox */
 }
 
 .assess-option {
