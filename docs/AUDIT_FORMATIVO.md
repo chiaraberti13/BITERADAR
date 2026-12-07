@@ -26,7 +26,7 @@ L'esito OK indica soltanto ciò che ha un test o un controllo visivo registrato;
 | -------- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --------------------- |
 | Analizzatore email | PARZ | OK | OK | PARZ | PARZ | N/A | PARZ | PARZ | PARZ | Tema scuro e matrice viewport da completare |
 | Guida e glossario | PARZ | N/A | PARZ | PARZ | PARZ | N/A | N/A | PARZ | PARZ | Guida per livelli e glossario completo da estendere (18 termini) |
-| Verifica (quiz) | PARZ | PARZ | PARZ | PARZ | PARZ | DA FARE | PARZ | PARZ | PARZ | Audit distrattori non eseguito; verificare lunghezza/dettaglio delle opzioni |
+| Verifica (quiz) | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | PARZ | C6: lunghezza e posizione bilanciate e protette da test (AF-01); restano solo 3 opzioni per esercizio, nessun esercizio «legittimo da non segnalare» né a risposta multipla, revisione umana dei distrattori |
 | Laboratori (6) | PARZ | PARZ | OK | PARZ | PARZ | N/A | PARZ | OK | PARZ | axe 390/1280 chiaro/scuro su `labs.spec.ts` |
 | BR-001 telefono/SMS | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano WhatsApp/Telegram/Messenger |
 | BR-002 vishing | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | |
@@ -36,7 +36,7 @@ L'esito OK indica soltanto ciò che ha un test o un controllo visivo registrato;
 
 ## Difetti e azioni aperte
 
-1. **AF-01** Audit dei distrattori e della lunghezza delle opzioni in Verifica (C6). Chiusura: revisione di tutte le opzioni, nessuna riconoscibile per lunghezza/dettaglio, test automatico di bilanciamento.
+1. **AF-01 (PARTIAL, 2026-12-07)** Audit dei distrattori e della lunghezza delle opzioni in Verifica (C6). Fatto: misurato il difetto (risposta corretta più lunga in 16/16 esercizi, posizioni 3/8/5), riscritte le 16 opzioni con distrattori plausibili e lunghezza simile, posizioni 6/5/5, risposta più lunga 6/16, test `catalog.test.ts` come guardia. Residuo per la chiusura: esercizi con comunicazione legittima/ambigua da non segnalare (oggi quasi tutti fraudolenti o tecnici), più di 3 alternative, revisione umana.
 2. **AF-02** Mancano canali familiari (WhatsApp, Telegram, Messenger) e scenari quishing, romance, impersonificazione (C2, C5).
 3. **AF-03** Guida per livelli e glossario esteso (C1, C5).
 4. **AF-04** Revisione umana tecnico-didattica e linguistica IT/EN; tema scuro e Firefox/WebKit delle simulazioni (C8, C9).

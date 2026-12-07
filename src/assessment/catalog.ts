@@ -24,6 +24,11 @@ export interface Exercise {
   answer: 0 | 1 | 2;
 }
 
+const o = (it: string, en: string, whyIt: string, whyEn: string): Option => ({
+  text: bi(it, en),
+  why: bi(whyIt, whyEn)
+});
+
 export const EXERCISES: readonly Exercise[] = [
   {
     id: 'spf-scope',
@@ -35,32 +40,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Cosa dimostra quel «spf=pass»?', 'What does that “spf=pass” prove?'),
     options: [
-      {
-        text: bi('Che il mittente visibile è autentico.', 'That the visible sender is authentic.'),
-        why: bi(
-          'SPF controlla il dominio dell’envelope (mailer.news-sender.example), non l’indirizzo From che legge l’utente.',
-          'SPF checks the envelope domain (mailer.news-sender.example), not the From address the user reads.'
-        )
-      },
-      {
-        text: bi(
-          'Che il server era autorizzato per il dominio dell’envelope, non per quello del From.',
-          'That the server was authorized for the envelope domain, not for the From domain.'
-        ),
-        why: bi(
-          'Corretto: senza allineamento con il dominio From, il «pass» non dice nulla sull’identità visibile.',
-          'Correct: without alignment with the From domain, the “pass” says nothing about the visible identity.'
-        )
-      },
-      {
-        text: bi('Che il messaggio non è stato modificato.', 'That the message was not modified.'),
-        why: bi(
-          'SPF non protegge il contenuto: l’integrità è compito di DKIM.',
-          'SPF does not protect the content: integrity is DKIM’s job.'
-        )
-      }
+      o(
+        'Che il server era autorizzato a inviare per il dominio dell’envelope, non necessariamente per quello del From.',
+        'That the server was allowed to send for the envelope domain, not necessarily for the From domain.',
+        'Corretto: senza allineamento con il dominio From, il «pass» non dice nulla sull’identità visibile.',
+        'Correct: without alignment with the From domain, the “pass” says nothing about the visible identity.'
+      ),
+      o(
+        'Che il dominio del mittente visibile è stato verificato e il messaggio proviene davvero da banca-clienti.example.',
+        'That the visible sender’s domain was verified and the message really comes from banca-clienti.example.',
+        'SPF controlla il dominio dell’envelope (mailer.news-sender.example), non l’indirizzo From che legge l’utente.',
+        'SPF checks the envelope domain (mailer.news-sender.example), not the From address the user reads.'
+      ),
+      o(
+        'Che il contenuto non è stato alterato durante il percorso e il messaggio è arrivato integro al destinatario.',
+        'That the content was not altered in transit and the message reached the recipient intact.',
+        'SPF non protegge il contenuto: l’integrità è compito di DKIM.',
+        'SPF does not protect the content: integrity is DKIM’s job.'
+      )
     ],
-    answer: 1
+    answer: 0
   },
   {
     id: 'dkim-meaning',
@@ -72,35 +71,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Cosa puoi concludere?', 'What can you conclude?'),
     options: [
-      {
-        text: bi(
-          'Che promo-sender.example ha firmato le parti indicate; non che banca-clienti.example abbia inviato il messaggio.',
-          'That promo-sender.example signed the indicated parts; not that banca-clienti.example sent the message.'
-        ),
-        why: bi(
-          'Corretto: la firma è valida per il dominio d=, che qui non coincide con il From.',
-          'Correct: the signature is valid for the d= domain, which here does not match the From.'
-        )
-      },
-      {
-        text: bi('Che il messaggio è sicuro.', 'That the message is safe.'),
-        why: bi(
-          'Una firma valida non dice nulla sull’onestà del contenuto o sull’identità visibile.',
-          'A valid signature says nothing about the honesty of the content or the visible identity.'
-        )
-      },
-      {
-        text: bi(
-          'Che la firma è falsa perché i domini differiscono.',
-          'That the signature is fake because the domains differ.'
-        ),
-        why: bi(
-          'La firma può essere valida: è l’assenza di allineamento a rendere il «pass» poco informativo.',
-          'The signature can be valid: it is the lack of alignment that makes the “pass” uninformative.'
-        )
-      }
+      o(
+        'Che la firma è valida e il messaggio non è stato modificato, quindi il contenuto si può considerare affidabile.',
+        'That the signature is valid and the message was not modified, so the content can be considered reliable.',
+        'Una firma valida non dice nulla sull’onestà del contenuto o sull’identità visibile.',
+        'A valid signature says nothing about the honesty of the content or the visible identity.'
+      ),
+      o(
+        'Che promo-sender.example ha firmato il messaggio; non che banca-clienti.example lo abbia inviato.',
+        'That promo-sender.example signed the message; not that banca-clienti.example sent it.',
+        'Corretto: la firma è valida per il dominio d=, che qui non coincide con il From.',
+        'Correct: the signature is valid for the d= domain, which here does not match the From.'
+      ),
+      o(
+        'Che la firma è sospetta perché il dominio firmatario e quello del From non coincidono, quindi è stata falsificata.',
+        'That the signature is suspicious because the signing domain and the From domain differ, so it was forged.',
+        'La firma può essere valida: è l’assenza di allineamento a rendere il «pass» poco informativo.',
+        'The signature can be valid: it is the lack of alignment that makes the “pass” uninformative.'
+      )
     ],
-    answer: 0
+    answer: 1
   },
   {
     id: 'dmarc-alignment',
@@ -112,30 +102,24 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Perché DMARC fallisce?', 'Why does DMARC fail?'),
     options: [
-      {
-        text: bi('Perché SPF e DKIM non sono stati controllati.', 'Because SPF and DKIM were not checked.'),
-        why: bi(
-          'Sono stati controllati e sono passati: il problema è altrove.',
-          'They were checked and passed: the problem is elsewhere.'
-        )
-      },
-      {
-        text: bi('Perché il record DMARC è mancante.', 'Because the DMARC record is missing.'),
-        why: bi(
-          'Con un record mancante l’esito sarebbe «none», non un fallimento per allineamento.',
-          'With a missing record the result would be “none”, not an alignment failure.'
-        )
-      },
-      {
-        text: bi(
-          'Perché nessuno dei due «pass» è allineato con il dominio del From.',
-          'Because neither “pass” is aligned with the From domain.'
-        ),
-        why: bi(
-          'Corretto: DMARC richiede che il dominio autenticato coincida con quello visibile.',
-          'Correct: DMARC requires the authenticated domain to match the visible one.'
-        )
-      }
+      o(
+        'Perché il ricevente non ha potuto completare i controlli SPF e DKIM prima di valutare la policy.',
+        'Because the receiver could not complete the SPF and DKIM checks before evaluating the policy.',
+        'Sono stati controllati e sono passati: il problema è altrove.',
+        'They were checked and passed: the problem is elsewhere.'
+      ),
+      o(
+        'Perché il dominio del From non pubblica un record DMARC e il ricevente applica quindi il valore predefinito.',
+        'Because the From domain does not publish a DMARC record and the receiver applies the default value.',
+        'Con un record mancante l’esito sarebbe «none», non un fallimento per allineamento.',
+        'With a missing record the result would be “none”, not an alignment failure.'
+      ),
+      o(
+        'Perché i due «pass» riguardano domini diversi da quello del From, quindi nessuno è allineato.',
+        'Because the two “pass” results concern domains other than the From domain, so neither is aligned.',
+        'Corretto: DMARC richiede che il dominio autenticato coincida con quello visibile.',
+        'Correct: DMARC requires the authenticated domain to match the visible one.'
+      )
     ],
     answer: 2
   },
@@ -149,32 +133,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Come lo interpreti?', 'How do you read it?'),
     options: [
-      {
-        text: bi('Phishing: SPF è fallito.', 'Phishing: SPF failed.'),
-        why: bi(
-          'L’inoltro cambia il server di invio e rompe SPF senza che ci sia un attacco.',
-          'Forwarding changes the sending server and breaks SPF without any attack.'
-        )
-      },
-      {
-        text: bi('Non si può dire nulla senza leggere il testo.', 'Nothing can be said without reading the text.'),
-        why: bi(
-          'Le evidenze di autenticazione esistono e vanno pesate, non ignorate.',
-          'The authentication evidence exists and must be weighed, not ignored.'
-        )
-      },
-      {
-        text: bi(
-          'Un fallimento SPF compatibile con un inoltro; DKIM allineato e ARC pesano di più, ma non provano da soli la legittimità.',
-          'An SPF failure compatible with forwarding; aligned DKIM and ARC weigh more, but do not prove legitimacy on their own.'
-        ),
-        why: bi(
-          'Corretto: si pesano le evidenze e si dichiara cosa resta da verificare.',
-          'Correct: weigh the evidence and state what is left to verify.'
-        )
-      }
+      o(
+        'Probabile spoofing: il fallimento SPF indica che il server di invio non era autorizzato dal dominio.',
+        'Likely spoofing: the SPF failure indicates the sending server was not authorized by the domain.',
+        'L’inoltro cambia il server di invio e rompe SPF senza che ci sia un attacco.',
+        'Forwarding changes the sending server and breaks SPF without any attack.'
+      ),
+      o(
+        'Un fallimento SPF compatibile con l’inoltro; DKIM allineato e ARC pesano di più, ma non provano da soli la legittimità.',
+        'An SPF failure compatible with forwarding; aligned DKIM and ARC weigh more, but do not prove legitimacy on their own.',
+        'Corretto: si pesano le evidenze e si dichiara cosa resta da verificare.',
+        'Correct: weigh the evidence and state what is left to verify.'
+      ),
+      o(
+        'Risultati contraddittori: finché non si legge il testo del messaggio, l’autenticazione non permette alcuna lettura.',
+        'Contradictory results: until the message text is read, authentication allows no reading at all.',
+        'Le evidenze di autenticazione esistono e vanno pesate, non ignorate.',
+        'The authentication evidence exists and must be weighed, not ignored.'
+      )
     ],
-    answer: 2
+    answer: 1
   },
   {
     id: 'received-order',
@@ -186,32 +164,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Di quali Received puoi fidarti?', 'Which Received headers can you trust?'),
     options: [
-      {
-        text: bi('Di tutti, perché sono generati dai server.', 'All of them, because servers generate them.'),
-        why: bi(
-          'Il mittente può inserire header falsi prima di consegnare il messaggio.',
-          'The sender can insert fake headers before handing the message over.'
-        )
-      },
-      {
-        text: bi(
-          'Solo del più basso, perché è il più vicino al mittente.',
-          'Only the lowest, because it is closest to the sender.'
-        ),
-        why: bi('È proprio il più facile da falsificare.', 'It is precisely the easiest to forge.')
-      },
-      {
-        text: bi(
-          'Di quelli aggiunti dai tuoi server o dal tuo provider; gli altri sono dichiarazioni da verificare.',
-          'Of those added by your own servers or provider; the others are claims to verify.'
-        ),
-        why: bi(
-          'Corretto: l’affidabilità dipende da chi ha aggiunto l’header.',
-          'Correct: reliability depends on who added the header.'
-        )
-      }
+      o(
+        'Di quelli aggiunti dai tuoi server o dal tuo provider; gli altri sono dichiarazioni da verificare.',
+        'Of those added by your own servers or provider; the others are claims to verify.',
+        'Corretto: l’affidabilità dipende da chi ha aggiunto l’header.',
+        'Correct: reliability depends on who added the header.'
+      ),
+      o(
+        'Del più basso, perché registra il primo passaggio ed è quindi il più vicino al mittente reale.',
+        'Of the lowest, because it records the first hop and is therefore closest to the real sender.',
+        'È proprio il più facile da falsificare: il mittente può scriverlo prima di consegnare il messaggio.',
+        'It is precisely the easiest to forge: the sender can write it before handing the message over.'
+      ),
+      o(
+        'Di tutti, perché ogni server della catena aggiunge il proprio e la sequenza non può essere alterata.',
+        'Of all of them, because every server in the chain adds its own and the sequence cannot be altered.',
+        'Il mittente può inserire header falsi prima di consegnare il messaggio.',
+        'The sender can insert fake headers before handing the message over.'
+      )
     ],
-    answer: 2
+    answer: 0
   },
   {
     id: 'no-signal',
@@ -223,35 +195,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Qual è la conclusione corretta?', 'What is the correct conclusion?'),
     options: [
-      {
-        text: bi('Il messaggio è sicuro.', 'The message is safe.'),
-        why: bi(
-          '«Nessun segnale evidente» non è «sicuro»: una richiesta di pagamento ben scritta non lascia tracce tecniche.',
-          '“No evident signal” is not “safe”: a well-written payment request leaves no technical trace.'
-        )
-      },
-      {
-        text: bi(
-          'Nessun segnale evidente nei dati analizzati; il contesto della richiesta va comunque valutato.',
-          'No evident signal in the analysed data; the context of the request must still be assessed.'
-        ),
-        why: bi(
-          'Corretto: l’assenza di segnali non sostituisce il giudizio sul contesto.',
-          'Correct: absence of signals does not replace judgment on the context.'
-        )
-      },
-      {
-        text: bi(
-          'Il messaggio è malevolo, perché è troppo pulito.',
-          'The message is malicious, because it is too clean.'
-        ),
-        why: bi(
-          'Un messaggio pulito non è un indizio di colpa: sarebbe una conclusione non giustificata.',
-          'A clean message is not a sign of guilt: that would be an unjustified conclusion.'
-        )
-      }
+      o(
+        'Il messaggio risulta sicuro: autenticazione allineata e assenza di link e allegati coprono i vettori principali.',
+        'The message is safe: aligned authentication and no links or attachments cover the main vectors.',
+        '«Nessun segnale evidente» non è «sicuro»: una richiesta di pagamento ben scritta non lascia tracce tecniche.',
+        '“No evident signal” is not “safe”: a well-written payment request leaves no technical trace.'
+      ),
+      o(
+        'Il messaggio è sospetto proprio perché troppo pulito: un mittente legittimo lascerebbe qualche irregolarità.',
+        'The message is suspicious precisely because it is too clean: a legitimate sender would leave some irregularity.',
+        'Un messaggio pulito non è un indizio di colpa: sarebbe una conclusione non giustificata.',
+        'A clean message is not a sign of guilt: that would be an unjustified conclusion.'
+      ),
+      o(
+        'Nessun segnale nei dati analizzati; il contesto e la richiesta vanno comunque valutati.',
+        'No signal in the analysed data; the context and the request must still be assessed.',
+        'Corretto: l’assenza di segnali non sostituisce il giudizio sul contesto.',
+        'Correct: absence of signals does not replace judgment on the context.'
+      )
     ],
-    answer: 1
+    answer: 2
   },
   {
     id: 'insufficient-data',
@@ -263,29 +226,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Cosa puoi dire sull’autenticazione?', 'What can you say about authentication?'),
     options: [
-      {
-        text: bi('Che SPF, DKIM e DMARC sono falliti.', 'That SPF, DKIM and DMARC failed.'),
-        why: bi(
-          'Senza header non si sa nulla: dichiararlo falliti sarebbe inventare un risultato.',
-          'Without headers nothing is known: declaring them failed would invent a result.'
-        )
-      },
-      {
-        text: bi('Che sono passati.', 'That they passed.'),
-        why: bi('Anche «passati» sarebbe inventato.', 'Declaring them passed would be invented too.')
-      },
-      {
-        text: bi(
-          'Dati insufficienti: servono gli header originali.',
-          'Insufficient data: the original headers are needed.'
-        ),
-        why: bi(
-          'Corretto: dichiarare i limiti è un esito valido e premiato.',
-          'Correct: stating the limits is a valid and rewarded outcome.'
-        )
-      }
+      o(
+        'Che probabilmente SPF, DKIM e DMARC sono falliti, dato che chi invia phishing di solito non li configura.',
+        'That SPF, DKIM and DMARC probably failed, since whoever sends phishing usually does not configure them.',
+        'Senza header non si sa nulla: dichiararli falliti sarebbe inventare un risultato.',
+        'Without headers nothing is known: declaring them failed would invent a result.'
+      ),
+      o(
+        'Dati insufficienti: servono gli header originali per valutare SPF, DKIM e DMARC.',
+        'Insufficient data: the original headers are needed to assess SPF, DKIM and DMARC.',
+        'Corretto: dichiarare i limiti è un esito valido e premiato.',
+        'Correct: stating the limits is a valid and rewarded outcome.'
+      ),
+      o(
+        'Che probabilmente sono passati, perché il testo è scritto bene e il messaggio è arrivato in casella.',
+        'That they probably passed, because the text is well written and the message reached the inbox.',
+        'Anche «passati» sarebbe inventato: arrivare in casella non dice nulla sugli esiti.',
+        'Declaring them passed would be invented too: reaching the inbox says nothing about the results.'
+      )
     ],
-    answer: 2
+    answer: 1
   },
   {
     id: 'bec-payment',
@@ -297,32 +257,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Cosa fai?', 'What do you do?'),
     options: [
-      {
-        text: bi('Procedo: l’autenticazione è a posto.', 'I proceed: authentication is fine.'),
-        why: bi(
-          'Un account compromesso o un dominio simile può superare i controlli tecnici: la leva è il contesto.',
-          'A compromised account or a look-alike domain can pass the technical checks: the lever is the context.'
-        )
-      },
-      {
-        text: bi(
-          'Sospendo e verifico fuori banda, con un canale già noto, prima di cambiare l’IBAN.',
-          'I pause and verify out of band, through an already known channel, before changing the IBAN.'
-        ),
-        why: bi(
-          'Corretto: la verifica fuori banda è il controllo proporzionato a una richiesta di pagamento.',
-          'Correct: out-of-band verification is the proportionate control for a payment request.'
-        )
-      },
-      {
-        text: bi('Rispondo all’email chiedendo conferma.', 'I reply to the email asking for confirmation.'),
-        why: bi(
-          'Se l’account è compromesso, la risposta arriva all’attaccante.',
-          'If the account is compromised, the reply reaches the attacker.'
-        )
-      }
+      o(
+        'Sospendo e verifico fuori banda, con un canale già noto, prima di cambiare l’IBAN.',
+        'I pause and verify out of band, through an already known channel, before changing the IBAN.',
+        'Corretto: la verifica fuori banda è il controllo proporzionato a una richiesta di pagamento.',
+        'Correct: out-of-band verification is the proportionate control for a payment request.'
+      ),
+      o(
+        'Procedo: l’autenticazione è allineata e non ci sono link né allegati, quindi i controlli tecnici sono a posto.',
+        'I proceed: authentication is aligned and there are no links or attachments, so the technical checks are fine.',
+        'Un account compromesso o un dominio simile può superare i controlli tecnici: la leva è il contesto.',
+        'A compromised account or a look-alike domain can pass the technical checks: the lever is the context.'
+      ),
+      o(
+        'Rispondo all’email chiedendo conferma della richiesta e attendo la risposta prima di cambiare l’IBAN.',
+        'I reply to the email asking for confirmation of the request and wait for the answer before changing the IBAN.',
+        'Se l’account è compromesso, la risposta arriva all’attaccante.',
+        'If the account is compromised, the reply reaches the attacker.'
+      )
     ],
-    answer: 1
+    answer: 0
   },
   {
     id: 'punycode-link',
@@ -334,32 +288,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Come procedi?', 'How do you proceed?'),
     options: [
-      {
-        text: bi('Apro il link per vedere dove porta.', 'I open the link to see where it leads.'),
-        why: bi(
-          'Aprire un link sospetto espone a rischi: in analisi si decodifica e si confronta senza visitarlo.',
-          'Opening a suspicious link exposes you to risk: in analysis you decode and compare without visiting.'
-        )
-      },
-      {
-        text: bi(
-          'Decodifico il Punycode e confronto l’host reale con quello mostrato, senza aprire il link.',
-          'I decode the Punycode and compare the real host with the displayed one, without opening the link.'
-        ),
-        why: bi(
-          'Corretto: la differenza tra host mostrato e reale è un segnale, da valutare con il contesto.',
-          'Correct: the difference between displayed and real host is a signal, to weigh with the context.'
-        )
-      },
-      {
-        text: bi('Lo ignoro: sembra identico.', 'I ignore it: it looks identical.'),
-        why: bi(
-          'Proprio l’aspetto identico è lo scopo di un dominio omografico.',
-          'Looking identical is exactly the purpose of a homograph domain.'
-        )
-      }
+      o(
+        'Apro il link in una scheda privata per vedere dove porta, senza inserire nessun dato.',
+        'I open the link in a private tab to see where it leads, without entering any data.',
+        'Aprire un link sospetto espone comunque a rischi: in analisi si decodifica e si confronta senza visitarlo.',
+        'Opening a suspicious link still exposes you to risk: in analysis you decode and compare without visiting.'
+      ),
+      o(
+        'Lo considero identico: le due forme differiscono solo per un accento, che i browser normalizzano.',
+        'I treat it as identical: the two forms differ only by an accent, which browsers normalize.',
+        'Proprio l’aspetto quasi identico è lo scopo di un dominio omografico: sono domini diversi.',
+        'Looking almost identical is exactly the purpose of a homograph domain: they are different domains.'
+      ),
+      o(
+        'Decodifico il Punycode e confronto l’host reale con quello mostrato, senza aprire il link.',
+        'I decode the Punycode and compare the real host with the displayed one, without opening the link.',
+        'Corretto: la differenza tra host mostrato e reale è un segnale, da valutare con il contesto.',
+        'Correct: the difference between displayed and real host is a signal, to weigh with the context.'
+      )
     ],
-    answer: 1
+    answer: 2
   },
   {
     id: 'display-name',
@@ -371,27 +319,24 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Quanto ti fidi del nome visualizzato?', 'How much do you trust the displayed name?'),
     options: [
-      {
-        text: bi('Molto: è il nome del reparto.', 'A lot: it is the department’s name.'),
-        why: bi('Il nome visualizzato lo sceglie il mittente.', 'The sender chooses the displayed name.')
-      },
-      {
-        text: bi(
-          'Per nulla: non è un’identità verificata; conta l’indirizzo e il contesto.',
-          'Not at all: it is not a verified identity; the address and context matter.'
-        ),
-        why: bi(
-          'Corretto: si verifica l’indirizzo reale e la richiesta, non l’etichetta.',
-          'Correct: verify the real address and the request, not the label.'
-        )
-      },
-      {
-        text: bi('Basta che non ci siano link.', 'As long as there are no links.'),
-        why: bi(
-          'L’assenza di link non verifica l’identità del mittente.',
-          'The absence of links does not verify the sender’s identity.'
-        )
-      }
+      o(
+        'Abbastanza: corrisponde a un reparto reale e il client di posta non lo mostrerebbe se fosse falso.',
+        'Fairly: it matches a real department and the mail client would not show it if it were fake.',
+        'Il nome visualizzato lo sceglie il mittente: il client mostra ciò che l’header dichiara.',
+        'The sender chooses the displayed name: the client shows what the header declares.'
+      ),
+      o(
+        'Non è un’identità verificata: contano l’indirizzo reale, il contesto e la richiesta.',
+        'It is not a verified identity: the real address, the context and the request matter.',
+        'Corretto: si verifica l’indirizzo reale e la richiesta, non l’etichetta.',
+        'Correct: verify the real address and the request, not the label.'
+      ),
+      o(
+        'Dipende dal contenuto: se non ci sono link né richieste di dati, il nome si può considerare attendibile.',
+        'It depends on the content: if there are no links or requests for data, the name can be considered reliable.',
+        'L’assenza di link non verifica l’identità del mittente.',
+        'The absence of links does not verify the sender’s identity.'
+      )
     ],
     answer: 1
   },
@@ -405,32 +350,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Qual è la risposta proporzionata?', 'What is the proportionate response?'),
     options: [
-      {
-        text: bi('Inquadro: è solo un codice.', 'I scan it: it is only a code.'),
-        why: bi(
-          'Il QR nasconde la destinazione e sposta l’azione su un dispositivo meno protetto.',
-          'The QR hides the destination and moves the action to a less protected device.'
-        )
-      },
-      {
-        text: bi('Elimino l’email senza dirlo a nessuno.', 'I delete the email without telling anyone.'),
-        why: bi(
-          'Eliminare non permette di avvisare gli altri destinatari né di migliorare i controlli.',
-          'Deleting does not let you warn other recipients or improve the controls.'
-        )
-      },
-      {
-        text: bi(
-          'Non inquadro; segnalo tramite il canale previsto e, se serve, decodifico l’URL in un ambiente controllato senza aprirlo.',
-          'I do not scan it; I report it through the designated channel and, if needed, decode the URL in a controlled environment without opening it.'
-        ),
-        why: bi(
-          'Corretto: si segnala e si valuta la destinazione senza visitarla.',
-          'Correct: report it and assess the destination without visiting it.'
-        )
-      }
+      o(
+        'Non inquadro; segnalo tramite il canale previsto e valuto la destinazione solo in un ambiente controllato.',
+        'I do not scan it; I report it through the designated channel and assess the destination only in a controlled environment.',
+        'Corretto: si segnala e si valuta la destinazione senza visitarla.',
+        'Correct: report it and assess the destination without visiting it.'
+      ),
+      o(
+        'Inquadro con cautela e controllo l’indirizzo mostrato dal telefono prima di inserire qualsiasi dato.',
+        'I scan it carefully and check the address shown by the phone before entering any data.',
+        'Il QR sposta l’azione su un dispositivo personale meno protetto, e la pagina può già raccogliere dati o impronte.',
+        'The QR moves the action to a less protected personal device, and the page may already collect data or fingerprints.'
+      ),
+      o(
+        'Elimino l’email e non faccio altro: così il rischio per me è azzerato e il problema è chiuso.',
+        'I delete the email and do nothing else: that removes the risk for me and closes the matter.',
+        'Eliminare non permette di avvisare gli altri destinatari né di migliorare i controlli.',
+        'Deleting does not let you warn other recipients or improve the controls.'
+      )
     ],
-    answer: 2
+    answer: 0
   },
   {
     id: 'bec-reply-to',
@@ -442,32 +381,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Quale segnale ti dice di fermarti?', 'Which signal tells you to stop?'),
     options: [
-      {
-        text: bi(
-          'La risposta va a un dominio diverso da quello del mittente, insieme a un cambio di conto con scadenza ravvicinata.',
-          'The reply goes to a different domain than the sender, together with an account change and a tight deadline.'
-        ),
-        why: bi(
-          'Corretto: premere Rispondi invierebbe la conferma a un terzo. Il segnale non dimostra la frode, ma impone una verifica fuori banda.',
-          'Correct: pressing Reply would send the confirmation to a third party. The signal does not prove fraud, but it requires out-of-band verification.'
-        )
-      },
-      {
-        text: bi('Il fatto che sia una fattura.', 'The fact that it is an invoice.'),
-        why: bi(
-          'Le fatture sono messaggi ordinari: il segnale sta nel dominio di risposta e nella richiesta, non nel tipo di documento.',
-          'Invoices are ordinary messages: the signal is in the reply domain and the request, not in the document type.'
-        )
-      },
-      {
-        text: bi('Nessuno: il mittente visibile è quello atteso.', 'None: the visible sender is the expected one.'),
-        why: bi(
-          'Il mittente visibile è solo una parte dell’identità: l’indirizzo di risposta decide dove va la conversazione.',
-          'The visible sender is only part of the identity: the reply address decides where the conversation goes.'
-        )
-      }
+      o(
+        'Il fatto che arrivi una fattura non attesa, perché le fatture sono il formato preferito dalle frodi.',
+        'The fact that an unexpected invoice arrives, because invoices are the format fraud prefers.',
+        'Le fatture sono messaggi ordinari: il segnale sta nel dominio di risposta e nella richiesta, non nel tipo di documento.',
+        'Invoices are ordinary messages: the signal is in the reply domain and the request, not in the document type.'
+      ),
+      o(
+        'Nessuno in particolare: il mittente visibile è quello atteso e la scadenza è normale per un pagamento.',
+        'None in particular: the visible sender is the expected one and the deadline is normal for a payment.',
+        'Il mittente visibile è solo una parte dell’identità: l’indirizzo di risposta decide dove va la conversazione.',
+        'The visible sender is only part of the identity: the reply address decides where the conversation goes.'
+      ),
+      o(
+        'La risposta va a un dominio diverso dal mittente, insieme a un cambio di conto con scadenza ravvicinata.',
+        'The reply goes to a different domain than the sender, together with an account change and a tight deadline.',
+        'Corretto: premere Rispondi invierebbe la conferma a un terzo. Il segnale non dimostra la frode, ma impone una verifica fuori banda.',
+        'Correct: pressing Reply would send the confirmation to a third party. The signal does not prove fraud, but it requires out-of-band verification.'
+      )
     ],
-    answer: 0
+    answer: 2
   },
   {
     id: 'bec-no-signals',
@@ -479,38 +412,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Come interpreti l’assenza di segnali?', 'How do you read the absence of signals?'),
     options: [
-      {
-        text: bi(
-          'La richiesta è sicura e aggiorno l’anagrafica.',
-          'The request is safe and I update the vendor record.'
-        ),
-        why: bi(
-          'Una casella legittima compromessa darebbe lo stesso quadro: nessun segnale non equivale a sicurezza.',
-          'A compromised legitimate mailbox would give the same picture: no signals is not the same as safe.'
-        )
-      },
-      {
-        text: bi(
-          'Non prova nulla sulla richiesta: la confermo con un canale già noto e con una seconda approvazione.',
-          'It proves nothing about the request: I confirm it through an already-known channel and a second approval.'
-        ),
-        why: bi(
-          'Corretto: il rischio sta nella variazione delle coordinate, che si controlla con la procedura, non con il testo del messaggio.',
-          'Correct: the risk is in the change of bank details, which is controlled by procedure, not by the message text.'
-        )
-      },
-      {
-        text: bi(
-          'Rispondo al messaggio e attendo la conferma scritta.',
-          'I reply to the message and wait for written confirmation.'
-        ),
-        why: bi(
-          'Se la casella è compromessa, la conferma arriva dall’attaccante: serve un canale indipendente.',
-          'If the mailbox is compromised, the confirmation comes from the attacker: an independent channel is needed.'
-        )
-      }
+      o(
+        'Non prova nulla sulla richiesta: la confermo con un canale già noto e con una seconda approvazione.',
+        'It proves nothing about the request: I confirm it through an already-known channel and a second approval.',
+        'Corretto: il rischio sta nella variazione delle coordinate, che si controlla con la procedura, non con il testo del messaggio.',
+        'Correct: the risk is in the change of bank details, which is controlled by procedure, not by the message text.'
+      ),
+      o(
+        'È un indizio favorevole: un truffatore userebbe urgenza e pressione, quindi aggiorno l’anagrafica.',
+        'It is a favorable sign: a fraudster would use urgency and pressure, so I update the vendor record.',
+        'Una casella legittima compromessa darebbe lo stesso quadro: nessun segnale non equivale a sicurezza.',
+        'A compromised legitimate mailbox would give the same picture: no signals is not the same as safe.'
+      ),
+      o(
+        'Rispondo al messaggio chiedendo una conferma scritta e aggiorno l’anagrafica quando arriva.',
+        'I reply to the message asking for written confirmation and update the vendor record when it arrives.',
+        'Se la casella è compromessa, la conferma arriva dall’attaccante: serve un canale indipendente.',
+        'If the mailbox is compromised, the confirmation comes from the attacker: an independent channel is needed.'
+      )
     ],
-    answer: 1
+    answer: 0
   },
   {
     id: 'dmarc-enforcement',
@@ -525,36 +446,24 @@ export const EXERCISES: readonly Exercise[] = [
       'What is the correct step before moving the policy to p=reject?'
     ),
     options: [
-      {
-        text: bi(
-          'Passare subito a p=reject: i report dimostrano che il dominio è abusato.',
-          'Switch to p=reject immediately: the reports prove the domain is being abused.'
-        ),
-        why: bi(
-          'I report rua mostrano la distribuzione dei mittenti, non un abuso: forzare reject ora scarterebbe le email legittime non ancora allineate.',
-          'The rua reports show the distribution of senders, not abuse: forcing reject now would drop the legitimate, not-yet-aligned mail.'
-        )
-      },
-      {
-        text: bi(
-          'Inventariare i mittenti dai report, allinearli con SPF/DKIM e passare prima a quarantine, poi a reject.',
-          'Inventory the senders from the reports, align them with SPF/DKIM, and move first to quarantine, then to reject.'
-        ),
-        why: bi(
-          'Corretto: la migrazione p=none → quarantine → reject usa l’inventario dei report rua per non bloccare i servizi legittimi.',
-          'Correct: the p=none → quarantine → reject migration uses the rua inventory so legitimate services are not blocked.'
-        )
-      },
-      {
-        text: bi(
-          'Pubblicare BIMI: mostrando il logo, i ricerventi smetteranno di consegnare lo spoofing.',
-          'Publish BIMI: showing the logo will make receivers stop delivering spoofing.'
-        ),
-        why: bi(
-          'BIMI mostra un logo solo quando DMARC è già in enforcement: non è un controllo di autenticazione e non sostituisce la migrazione.',
-          'BIMI shows a logo only once DMARC is already enforced: it is not an authentication control and does not replace the migration.'
-        )
-      }
+      o(
+        'Passare subito a p=reject: i report dimostrano che il dominio è abusato e va protetto senza attendere.',
+        'Switch to p=reject immediately: the reports prove the domain is being abused and must be protected without waiting.',
+        'I report rua mostrano la distribuzione dei mittenti, non un abuso: forzare reject ora scarterebbe le email legittime non ancora allineate.',
+        'The rua reports show the distribution of senders, not abuse: forcing reject now would drop the legitimate, not-yet-aligned mail.'
+      ),
+      o(
+        'Inventariare i mittenti dai report, allinearli con SPF/DKIM e passare prima a quarantine, poi a reject.',
+        'Inventory the senders from the reports, align them with SPF/DKIM, and move first to quarantine, then to reject.',
+        'Corretto: la migrazione p=none → quarantine → reject usa l’inventario dei report rua per non bloccare i servizi legittimi.',
+        'Correct: the p=none → quarantine → reject migration uses the rua inventory so legitimate services are not blocked.'
+      ),
+      o(
+        'Pubblicare BIMI con il logo del marchio: i riceventi smetteranno di consegnare i messaggi con spoofing.',
+        'Publish BIMI with the brand logo: receivers will stop delivering messages that spoof the domain.',
+        'BIMI mostra un logo solo quando DMARC è già in enforcement: non è un controllo di autenticazione e non sostituisce la migrazione.',
+        'BIMI shows a logo only once DMARC is already enforced: it is not an authentication control and does not replace the migration.'
+      )
     ],
     answer: 1
   },
@@ -568,38 +477,26 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Cosa coprono davvero MTA-STS e TLS-RPT?', 'What do MTA-STS and TLS-RPT actually cover?'),
     options: [
-      {
-        text: bi(
-          'Garantiscono il trasporto SMTP cifrato e autenticato verso il dominio e ne riportano i guasti; non coprono i domini simili.',
-          'They enforce authenticated, encrypted SMTP transport to the domain and report its failures; they do not cover lookalike domains.'
-        ),
-        why: bi(
-          'Corretto: proteggono il transito verso corp.example, ma il phishing da un dominio sosia non attraversa quel canale.',
-          'Correct: they protect transit to corp.example, but phishing from a lookalike domain does not travel through that channel.'
-        )
-      },
-      {
-        text: bi(
-          'Bloccano ogni email proveniente da domini che somigliano a corp.example.',
-          'They block any mail coming from domains that resemble corp.example.'
-        ),
-        why: bi(
-          'MTA-STS riguarda la cifratura del trasporto verso il proprio dominio, non la somiglianza dei domini mittenti.',
-          'MTA-STS concerns transport encryption toward one’s own domain, not the resemblance of sending domains.'
-        )
-      },
-      {
-        text: bi(
-          'Autenticano l’indirizzo From visibile all’utente.',
-          'They authenticate the From address the user sees.'
-        ),
-        why: bi(
-          'L’allineamento del From è compito di DMARC con SPF/DKIM: MTA-STS e TLS-RPT operano sul livello di trasporto.',
-          'From alignment is the job of DMARC with SPF/DKIM: MTA-STS and TLS-RPT operate at the transport layer.'
-        )
-      }
+      o(
+        'Bloccano le email provenienti da domini che somigliano a corp.example, perché i riceventi li confrontano con il record pubblicato.',
+        'They block mail coming from domains that resemble corp.example, because receivers compare them with the published record.',
+        'MTA-STS riguarda la cifratura del trasporto verso il proprio dominio, non la somiglianza dei domini mittenti.',
+        'MTA-STS concerns transport encryption toward one’s own domain, not the resemblance of sending domains.'
+      ),
+      o(
+        'Autenticano l’indirizzo From visibile all’utente, completando in questo modo ciò che SPF e DKIM non coprono.',
+        'They authenticate the From address the user sees, thereby completing what SPF and DKIM do not cover.',
+        'L’allineamento del From è compito di DMARC con SPF/DKIM: MTA-STS e TLS-RPT operano sul livello di trasporto.',
+        'From alignment is the job of DMARC with SPF/DKIM: MTA-STS and TLS-RPT operate at the transport layer.'
+      ),
+      o(
+        'Impongono un trasporto SMTP cifrato e autenticato verso il dominio e ne riportano i guasti; i domini simili restano fuori.',
+        'They enforce authenticated, encrypted SMTP transport to the domain and report its failures; lookalike domains stay out of scope.',
+        'Corretto: proteggono il transito verso corp.example, ma il phishing da un dominio sosia non attraversa quel canale.',
+        'Correct: they protect transit to corp.example, but phishing from a lookalike domain does not travel through that channel.'
+      )
     ],
-    answer: 0
+    answer: 2
   },
   {
     id: 'soc-correlation',
@@ -611,37 +508,25 @@ export const EXERCISES: readonly Exercise[] = [
     ),
     question: bi('Come rendi la regola più utile?', 'How do you make the rule more useful?'),
     options: [
-      {
-        text: bi(
-          'Aggiungere altre parole chiave sospette alla stessa regola.',
-          'Add more suspicious keywords to the same rule.'
-        ),
-        why: bi(
-          'Più parole chiave singole aumentano i falsi positivi: il testo da solo non distingue il legittimo dall’abuso.',
-          'More single keywords increase false positives: text alone does not separate the legitimate from the abusive.'
-        )
-      },
-      {
-        text: bi(
-          'Correlare più segnali (fallimento DMARC, dominio di risposta diverso, mittente nuovo) e misurare i falsi positivi su un campione etichettato.',
-          'Correlate several signals (DMARC failure, different reply domain, new sender) and measure false positives on a labeled sample.'
-        ),
-        why: bi(
-          'Corretto: una regola multi-segnale colpisce la combinazione che caratterizza l’abuso, e la misura sul campione ne tiene sotto controllo il rumore.',
-          'Correct: a multi-signal rule targets the combination that characterizes abuse, and measuring it on the sample keeps its noise in check.'
-        )
-      },
-      {
-        text: bi(
-          'Disattivare la regola: i falsi positivi dimostrano che la detection non serve.',
-          'Disable the rule: the false positives prove detection is pointless.'
-        ),
-        why: bi(
-          'Il rumore indica una regola da affinare, non l’inutilità della detection: si corregge con la correlazione e la misura.',
-          'Noise indicates a rule to refine, not that detection is useless: it is fixed with correlation and measurement.'
-        )
-      }
+      o(
+        'Correlo più segnali (fallimento DMARC, dominio di risposta diverso, mittente nuovo) e misuro i falsi positivi su un campione etichettato.',
+        'I correlate several signals (DMARC failure, different reply domain, new sender) and measure false positives on a labeled sample.',
+        'Corretto: una regola multi-segnale colpisce la combinazione che caratterizza l’abuso, e la misura sul campione ne tiene sotto controllo il rumore.',
+        'Correct: a multi-signal rule targets the combination that characterizes abuse, and measuring it on the sample keeps its noise in check.'
+      ),
+      o(
+        'Estendo la regola con altre parole tipiche delle frodi (pagamento, urgente, IBAN) per catturare più casi sospetti.',
+        'I extend the rule with other words typical of fraud (payment, urgent, IBAN) to catch more suspicious cases.',
+        'Più parole chiave singole aumentano i falsi positivi: il testo da solo non distingue il legittimo dall’abuso.',
+        'More single keywords increase false positives: text alone does not separate the legitimate from the abusive.'
+      ),
+      o(
+        'La disattivo e mi affido ai controlli sul mittente: i falsi positivi mostrano che questa detection non serve.',
+        'I disable it and rely on sender checks: the false positives show that this detection is not useful.',
+        'Il rumore indica una regola da affinare, non l’inutilità della detection: si corregge con la correlazione e la misura.',
+        'Noise indicates a rule to refine, not that detection is useless: it is fixed with correlation and measurement.'
+      )
     ],
-    answer: 1
+    answer: 0
   }
 ];
