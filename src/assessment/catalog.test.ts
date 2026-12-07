@@ -35,3 +35,17 @@ describe('assessment distractor quality (AF-01)', () => {
       for (const l of langs) expect(e.options[e.answer].text[l]).not.toMatch(/^(corretto|correct)/i);
   });
 });
+
+describe('assessment answer key', () => {
+  it('marks as correct exactly the option whose explanation says so', () => {
+    for (const e of EXERCISES) {
+      e.options.forEach((o, i) => {
+        for (const [l, re] of [
+          ['it', /^Corretto/],
+          ['en', /^Correct/]
+        ] as const)
+          expect(re.test(o.why[l]), `${e.id} option ${i} ${l}`).toBe(i === e.answer);
+      });
+    }
+  });
+});

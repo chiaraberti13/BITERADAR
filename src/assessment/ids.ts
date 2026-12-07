@@ -15,6 +15,12 @@ export const EXERCISE_IDS = [
   'qr-code',
   'dmarc-enforcement',
   'mta-sts-scope',
-  'soc-correlation'
+  'soc-correlation',
+  'legit-delivery',
+  'legit-it-notice',
+  'ambiguous-newsletter',
+  'ambiguous-new-number',
+  'unrequested-otp',
+  'expected-macro-invoice'
 ] as const;
 export type ExerciseId = (typeof EXERCISE_IDS)[number];

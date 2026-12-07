@@ -528,5 +528,191 @@ export const EXERCISES: readonly Exercise[] = [
       )
     ],
     answer: 0
+  },
+  {
+    id: 'legit-delivery',
+    domain: 'messaging',
+    guide: 'delivery-bank-and-authority-messages',
+    scenario: bi(
+      'Hai ordinato un pacco ieri. Arriva un SMS da «CorriereDemo» con un codice di tracciamento identico a quello nell’email di conferma del negozio e un link a corrieredemo.example. Non chiede pagamenti né dati.',
+      'You ordered a parcel yesterday. An SMS arrives from “CourierDemo” with a tracking code identical to the one in the shop’s confirmation email and a link to corrieredemo.example. It asks for no payment and no data.'
+    ),
+    question: bi('Come ti comporti?', 'How do you behave?'),
+    options: [
+      o(
+        'Lo segnalo come smishing ed elimino l’SMS: ogni messaggio con un link da un corriere va trattato come una truffa.',
+        'I report it as smishing and delete the SMS: every courier message with a link must be treated as a scam.',
+        'Così si perde un avviso probabilmente reale: sospettare di tutto è una strategia costosa quanto fidarsi di tutto, e abitua a ignorare le segnalazioni.',
+        'That discards a probably real notice: suspecting everything is as costly as trusting everything, and teaches people to ignore reports.'
+      ),
+      o(
+        'Controllo la spedizione dall’app del corriere o dall’area ordini del negozio, senza dipendere dal link dell’SMS.',
+        'I check the shipment from the courier’s app or the shop’s order area, without depending on the SMS link.',
+        'Corretto: il messaggio è plausibile e coerente con un ordine reale, ma non è dimostrato. Il percorso che conosci già dà la stessa informazione senza rischio.',
+        'Correct: the message is plausible and consistent with a real order, but not proven. The path you already know gives the same information at no risk.'
+      ),
+      o(
+        'Apro il link: il codice coincide con quello dell’email, quindi il messaggio è autentico e posso fidarmi della pagina.',
+        'I open the link: the code matches the email, so the message is authentic and I can trust the page.',
+        'Un codice corretto non prova l’autenticità: il numero può essere stato visto in un’altra fuga di dati o dedotto, e il link resta da verificare.',
+        'A correct code does not prove authenticity: the number may have leaked elsewhere or been guessed, and the link is still unverified.'
+      )
+    ],
+    answer: 1
+  },
+  {
+    id: 'legit-it-notice',
+    domain: 'phishing',
+    guide: 'incident-reporting',
+    scenario: bi(
+      'Da it@corp.example, con autenticazione allineata, arriva un avviso: «Domani la politica delle password cambia. Accedi come sempre alla intranet dal tuo segnalibro per aggiornarla». Nessun link, nessun allegato; lo stesso annuncio è già sulla intranet.',
+      'From it@corp.example, with aligned authentication, a notice arrives: “Tomorrow the password policy changes. Sign in to the intranet from your bookmark as usual to update it.” No links, no attachments; the same announcement is already on the intranet.'
+    ),
+    question: bi('Qual è la risposta proporzionata?', 'What is the proportionate response?'),
+    options: [
+      o(
+        'Segnalo il messaggio al SOC: qualunque comunicazione sulle password è un tentativo di phishing finché non è dimostrato il contrario.',
+        'I report the message to the SOC: any communication about passwords is a phishing attempt until proven otherwise.',
+        'L’avviso è confermato da un canale indipendente (la intranet) e non chiede nulla di rischioso: segnalare tutto sovraccarica il SOC e riduce l’attenzione sui casi reali.',
+        'The notice is confirmed by an independent channel (the intranet) and asks nothing risky: reporting everything overloads the SOC and reduces attention to real cases.'
+      ),
+      o(
+        'Rispondo all’email per chiedere al reparto IT se l’aggiornamento è obbligatorio e attendo la loro risposta prima di muovermi.',
+        'I reply to the email to ask IT whether the update is mandatory and wait for their answer before acting.',
+        'La verifica c’è già, e proprio da un canale indipendente: rispondere allo stesso messaggio non aggiunge garanzie e rallenta un’azione che non richiede dati.',
+        'The check already exists, and from an independent channel: replying to the same message adds no assurance and delays an action that needs no data.'
+      ),
+      o(
+        'Aggiorno la password dalla intranet aperta dal segnalibro: l’email avvisa, la fonte che conta è la intranet.',
+        'I update the password from the intranet opened via my bookmark: the email warns, the source that counts is the intranet.',
+        'Corretto: la comunicazione è coerente con un canale indipendente e non chiede dati. L’azione avviene sul percorso che già conosci, non su ciò che il messaggio contiene.',
+        'Correct: the communication is consistent with an independent channel and asks for no data. The action happens on the path you already know, not on what the message contains.'
+      )
+    ],
+    answer: 2
+  },
+  {
+    id: 'ambiguous-newsletter',
+    domain: 'email-fundamentals',
+    guide: 'links-and-spoofing',
+    scenario: bi(
+      'Ricevi la prima email di «NegozioDemo» (negoziodemo.example) da offerte@mail.promo-invii.example, con spf, dkim e dmarc allineati con promo-invii.example. I link puntano a click.promo-invii.example. Ti eri iscritto alla newsletter la settimana scorsa.',
+      'You receive the first email from “ShopDemo” (negoziodemo.example) from offerte@mail.promo-invii.example, with spf, dkim and dmarc aligned with promo-invii.example. The links point to click.promo-invii.example. You subscribed to the newsletter last week.'
+    ),
+    question: bi('Cosa puoi concludere?', 'What can you conclude?'),
+    options: [
+      o(
+        'Che i dati tecnici non bastano: confronto con la conferma di iscrizione e raggiungo il negozio dal sito noto.',
+        'That the technical data is not enough: I compare it with the subscription confirmation and reach the shop from the known site.',
+        'Corretto: è compatibile con un fornitore di invio legittimo, ma il legame con il negozio si conferma con una fonte indipendente, come la conferma di iscrizione.',
+        'Correct: it is compatible with a legitimate sending provider, but the link to the shop is confirmed by an independent source, such as the subscription confirmation.'
+      ),
+      o(
+        'Che è autentica: spf, dkim e dmarc passano, quindi il messaggio è sicuro e posso cliccare i link.',
+        'That it is authentic: spf, dkim and dmarc pass, so the message is safe and I can click the links.',
+        'L’allineamento è con promo-invii.example, non con il negozio: autentica il fornitore, non il rapporto con NegozioDemo né la sicurezza dei link.',
+        'Alignment is with promo-invii.example, not with the shop: it authenticates the provider, not the relation with ShopDemo nor the safety of the links.'
+      ),
+      o(
+        'Che è una frode: il dominio mittente non è negoziodemo.example, e un’azienda legittima scriverebbe dal proprio dominio.',
+        'That it is fraud: the sender domain is not negoziodemo.example, and a legitimate company would write from its own domain.',
+        'Molte aziende usano fornitori di invio con domini propri: la differenza è un indizio da verificare, non una prova.',
+        'Many companies use sending providers with their own domains: the difference is a lead to verify, not proof.'
+      )
+    ],
+    answer: 0
+  },
+  {
+    id: 'ambiguous-new-number',
+    domain: 'messaging',
+    guide: 'whatsapp-and-messaging-app-scams',
+    scenario: bi(
+      'Su WhatsApp, da un numero che non hai in rubrica, arriva: «Ciao, sono Marco, ho cambiato telefono. Mi mandi l’ordine del giorno della riunione di domani?». La foto profilo è quella di Marco, il tuo collega.',
+      'On WhatsApp, from a number not in your contacts, you get: “Hi, it’s Marco, I changed phones. Can you send me tomorrow’s meeting agenda?” The profile picture is your colleague Marco’s.'
+    ),
+    question: bi('Come procedi?', 'How do you proceed?'),
+    options: [
+      o(
+        'Non rispondo sul nuovo numero: chiamo Marco sul numero che conosco o gli scrivo sul canale aziendale.',
+        'I do not reply on the new number: I call Marco on the number I know or message him on the company channel.',
+        'Corretto: è un caso ambiguo che si risolve con una verifica fuori banda, prima di rispondere. Se è lui, costa un minuto; se non lo è, ha fermato la frode.',
+        'Correct: it is an ambiguous case solved by out-of-band verification before replying. If it is him, it costs a minute; if not, it stopped the fraud.'
+      ),
+      o(
+        'Blocco e segnalo il numero come truffa: un contatto non salvato che chiede qualcosa è sempre un tentativo di frode.',
+        'I block and report the number as a scam: an unsaved contact asking for something is always a fraud attempt.',
+        'Potrebbe essere davvero Marco: bloccare subito, senza controllare, può far perdere un contatto legittimo. Il comportamento giusto è verificare.',
+        'It might really be Marco: blocking at once without checking can lose a legitimate contact. The right behaviour is to verify.'
+      ),
+      o(
+        'Lo invio: l’ordine del giorno non è riservato e la foto è quella di Marco, quindi il rischio è trascurabile.',
+        'I send it: the agenda is not confidential and the picture is Marco’s, so the risk is negligible.',
+        'La foto si copia in pochi secondi e la richiesta è fatta per essere innocua: una prima risposta conferma che il numero è attivo e apre la strada a richieste successive.',
+        'The picture is copied in seconds and the request is designed to look harmless: a first reply confirms the number is active and opens the way to later requests.'
+      )
+    ],
+    answer: 0
+  },
+  {
+    id: 'unrequested-otp',
+    domain: 'phishing',
+    guide: 'passwords-and-mfa',
+    scenario: bi(
+      'Ricevi un SMS dal tuo servizio di posta: «Codice di verifica: 482915. Non condividerlo». Non hai tentato alcun accesso. Dopo pochi minuti un numero sconosciuto ti chiama e dice di essere «l’assistenza».',
+      'You receive an SMS from your mail service: “Verification code: 482915. Do not share it.” You attempted no sign-in. A few minutes later an unknown number calls and says it is “support”.'
+    ),
+    question: bi('Cosa fai?', 'What do you do?'),
+    options: [
+      o(
+        'Ignoro l’SMS e il codice: sarà stato un errore del servizio, e senza clic non può succedere nulla di male.',
+        'I ignore the SMS and the code: it must have been a service error, and without a click nothing bad can happen.',
+        'Un codice non richiesto indica che qualcuno sta provando ad accedere al tuo account, forse con la tua password: lasciarlo correre toglie l’occasione di reagire.',
+        'An unrequested code suggests someone is trying to sign in to your account, possibly with your password: letting it pass removes the chance to react.'
+      ),
+      o(
+        'Non comunico il codice, chiudo la chiamata e cambio la password dal sito ufficiale, controllando gli accessi attivi.',
+        'I do not share the code, hang up and change the password from the official site, checking active sessions.',
+        'Corretto: non è provato che l’account sia compromesso, ma il quadro è coerente con un tentativo in corso. Si agisce sul canale ufficiale, senza fornire il codice.',
+        'Correct: it is not proven the account is compromised, but the picture is consistent with an attempt in progress. Act on the official channel without giving the code.'
+      ),
+      o(
+        'Rispondo alla chiamata e comunico il codice per confermare l’identità: il chiamante sa già che l’SMS è appena arrivato.',
+        'I answer the call and give the code to confirm my identity: the caller already knows the SMS just arrived.',
+        'Che il chiamante sappia dell’SMS è proprio il motivo per sospettare: sta tentando l’accesso in quel momento e ha bisogno del codice. Il codice non si comunica a nessuno.',
+        'The caller knowing about the SMS is exactly why to be suspicious: they are signing in right now and need the code. The code is never given to anyone.'
+      )
+    ],
+    answer: 1
+  },
+  {
+    id: 'expected-macro-invoice',
+    domain: 'attachments',
+    guide: 'attachment-and-container-analysis',
+    scenario: bi(
+      'Un fornitore che conosci ti manda dalla sua solita casella la fattura attesa questa settimana, come fattura.xlsm. Aprendola compare «Abilita contenuto per visualizzare i dati». Il corpo del messaggio è breve e coerente con le vostre email precedenti.',
+      'A supplier you know sends from their usual mailbox the invoice you expected this week, as invoice.xlsm. Opening it shows “Enable content to view the data”. The message body is short and consistent with your earlier emails.'
+    ),
+    question: bi('Come procedi?', 'How do you proceed?'),
+    options: [
+      o(
+        'Abilito il contenuto: il fornitore è noto, la fattura è attesa e il messaggio è coerente, quindi il file è affidabile.',
+        'I enable the content: the supplier is known, the invoice is expected and the message is consistent, so the file is reliable.',
+        'Il contesto attendibile non dimostra che il file sia innocuo: una casella compromessa spedisce allegati credibili. La richiesta di abilitare le macro è il vero segnale.',
+        'A trustworthy context does not prove the file is harmless: a compromised mailbox sends credible attachments. The request to enable macros is the real signal.'
+      ),
+      o(
+        'Elimino il file e blocco il mittente: un allegato con macro è sempre malevolo e il fornitore va considerato compromesso.',
+        'I delete the file and block the sender: an attachment with macros is always malicious and the supplier must be considered compromised.',
+        'Le macro hanno usi legittimi e la compromissione non è provata: bloccare un fornitore reale danneggia il rapporto e non risolve la domanda sulla fattura.',
+        'Macros have legitimate uses and compromise is not proven: blocking a real supplier damages the relationship and does not answer the question about the invoice.'
+      ),
+      o(
+        'Non abilito il contenuto: chiedo al fornitore, su un canale noto, se ha inviato un file con macro e chiedo il PDF.',
+        'I do not enable the content: I ask the supplier, on a known channel, whether they sent a file with macros and request a PDF.',
+        'Corretto: non è dimostrato che il file sia malevolo, ma abilitare le macro è un’azione difficile da annullare. La verifica fuori banda costa poco e propone un formato più sicuro.',
+        'Correct: it is not proven the file is malicious, but enabling macros is hard to undo. Out-of-band verification costs little and proposes a safer format.'
+      )
+    ],
+    answer: 2
   }
 ];
