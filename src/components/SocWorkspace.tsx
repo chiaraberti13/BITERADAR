@@ -22,6 +22,8 @@ import { DOMAIN_AGE_DAYS, SIEM_RANGES, eventTime, runQuery, type SiemRange } fro
 import { IOC_SNAPSHOT, lookupIndicator } from '../lib/iocSnapshot';
 import { download } from '../report/download';
 import './SocDesktop.css';
+import { useRecordPractice } from './useRecordPractice';
+import type { Tone } from '../sim/br001';
 
 const TABS = ['tickets', 'mail', 'siem', 'intel', 'playbook', 'case'] as const;
 type Tab = (typeof TABS)[number];
@@ -59,6 +61,18 @@ export default function SocWorkspace({ lang }: { lang: Language }) {
   const act = (a: SocAction) => dispatch(a);
   const done = ts.status === 'closed';
   const score = scoreTicket(scenario, ts);
+  // Practice record: once every ticket is handled, one outcome for the whole shift. A wrong verdict is
+  // risky; right verdicts with a missing rubric item (evidence, calibration, containment...) are incomplete.
+  const handled = SOC_TICKETS.every((t) => ['closed', 'escalated'].includes(state.tickets[t.id].status));
+  const shift = SOC_TICKETS.map((t) => scoreTicket(t, state.tickets[t.id]));
+  const shiftTone: Tone | undefined = !handled
+    ? undefined
+    : shift.some((sc) => sc.items.find((i) => i.id === 'verdict')?.points === 0)
+      ? 'risky'
+      : shift.every((sc) => sc.earned === sc.max)
+        ? 'appropriate'
+        : 'incomplete';
+  useRecordPractice('soc', shiftTone, handled ? 'shift' : null);
   const status = {
     new: x('Nuovo', 'New'),
     investigating: x('In indagine', 'Investigating'),
