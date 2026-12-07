@@ -1,62 +1,146 @@
 import { BR001, type Confidence, type Decision, type Hypothesis, type Inspectable, type SimMode } from './br001';
 
-/** Pure engine for BR-001: only actions allowed in the current state are applied; no I/O. */
+/**
+ * Pure engine for BR-001. The user acts through the phone's own tools (Messages, Mail, Browser and, for
+ * analysts, a URL scanner); the outcome is derived from what was actually done, never picked from a list.
+ * Only actions allowed in the current state are applied; nothing is sent, opened or stored.
+ */
+export type Screen = 'lock' | 'home' | 'messages' | 'mail' | 'browser' | 'scanner';
+export type Ending = 'open' | 'reply' | 'report' | 'delete';
+export type BrowserPage = 'blank' | 'tracking-form' | 'tracking-result' | 'tracking-none' | 'fake' | 'notfound';
+
 export interface SimState {
   mode: SimMode;
-  inspected: Inspectable[];
+  screen: Screen;
+  senderOpen: boolean;
+  linkSheet: boolean;
+  evidence: Inspectable[];
+  page: BrowserPage;
+  scanned: boolean;
   hypothesis?: Hypothesis;
   confidence?: Confidence;
-  decision?: Decision;
+  ending?: Ending;
   rejected: number;
 }
 
 export type SimAction =
   | { type: 'mode'; mode: SimMode }
-  | { type: 'inspect'; what: Inspectable }
+  | { type: 'go'; screen: Screen }
+  | { type: 'sender' }
+  | { type: 'preview-link' }
+  | { type: 'close-sheet' }
+  | { type: 'open-link' }
+  | { type: 'read-order' }
+  | { type: 'browse'; url: string }
+  | { type: 'track'; code: string }
+  | { type: 'scan'; url: string }
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
-  | { type: 'decide'; decision: Decision }
+  | { type: 'reply' }
+  | { type: 'report' }
+  | { type: 'delete' }
   | { type: 'retry' };
 
-export const initialSim = (mode: SimMode = 'citizen'): SimState => ({ mode, inspected: [], rejected: 0 });
+export const initialSim = (mode: SimMode = 'citizen'): SimState => ({
+  mode,
+  screen: 'lock',
+  senderOpen: false,
+  linkSheet: false,
+  evidence: [],
+  page: 'blank',
+  scanned: false,
+  rejected: 0
+});
 
-export function canDecide(s: SimState) {
-  if (s.decision) return false;
-  return s.mode === 'citizen' || s.hypothesis !== undefined;
-}
+/** Host of what the user typed: scheme, path and case are ignored. */
+export const hostOf = (raw: string) =>
+  raw
+    .trim()
+    .toLowerCase()
+    .replace(/^[a-z]+:\/\//, '')
+    .split(/[/?#]/)[0];
+
+/** Analysts must state a hypothesis (after gathering something) before closing the matter. */
+export const canEnd = (s: SimState) => !s.ending && (s.mode === 'citizen' || s.hypothesis !== undefined);
+
+const add = (s: SimState, e: Inspectable): SimState =>
+  s.evidence.includes(e) ? s : { ...s, evidence: [...s.evidence, e] };
 
 export function reduceSim(s: SimState, a: SimAction): SimState {
   const reject = { ...s, rejected: s.rejected + 1 };
+  if (a.type === 'mode') return initialSim(a.mode);
+  if (a.type === 'retry') return initialSim(s.mode);
+  if (s.ending) return reject;
   switch (a.type) {
-    case 'mode':
-      // Changing mode restarts the scenario: the two perspectives never mix evidence.
-      return initialSim(a.mode);
-    case 'inspect':
-      if (s.decision || s.inspected.includes(a.what) || !(a.what in BR001.inspect)) return reject;
-      return { ...s, inspected: [...s.inspected, a.what] };
+    case 'go':
+      if (a.screen === 'scanner' && s.mode !== 'analyst') return reject;
+      if (s.screen === 'lock' && a.screen !== 'messages') return reject;
+      return { ...s, screen: a.screen, linkSheet: false, senderOpen: false };
+    case 'sender':
+      return s.screen === 'messages' ? add({ ...s, senderOpen: !s.senderOpen }, 'sender') : reject;
+    case 'preview-link':
+      return s.screen === 'messages' ? add({ ...s, linkSheet: true }, 'link') : reject;
+    case 'close-sheet':
+      return s.linkSheet ? { ...s, linkSheet: false } : reject;
+    case 'open-link':
+      return s.linkSheet ? { ...s, linkSheet: false, screen: 'browser', page: 'fake', ending: 'open' } : reject;
+    case 'read-order':
+      return s.screen === 'mail' ? add(s, 'order') : reject;
+    case 'browse': {
+      if (s.screen !== 'browser') return reject;
+      const host = hostOf(a.url);
+      if (host === BR001.linkHost) return { ...s, page: 'fake', ending: 'open' };
+      return { ...s, page: host === BR001.courier.host ? 'tracking-form' : 'notfound' };
+    }
+    case 'track':
+      if (s.screen !== 'browser' || s.page === 'blank' || s.page === 'fake' || s.page === 'notfound') return reject;
+      return a.code.trim().toUpperCase() === BR001.courier.code
+        ? add({ ...s, page: 'tracking-result' }, 'tracking')
+        : { ...s, page: 'tracking-none' };
+    case 'scan':
+      if (s.screen !== 'scanner' || s.mode !== 'analyst') return reject;
+      return hostOf(a.url) === BR001.linkHost ? add({ ...s, scanned: true }, 'scanner') : { ...s, scanned: false };
     case 'hypothesize':
-      if (s.mode !== 'analyst' || s.decision || s.inspected.length === 0) return reject;
-      return { ...s, hypothesis: a.hypothesis, confidence: a.confidence };
-    case 'decide':
-      if (!canDecide(s) || !(a.decision in BR001.decisions)) return reject;
-      return { ...s, decision: a.decision };
-    case 'retry':
-      return initialSim(s.mode);
+      return s.mode === 'analyst' && s.evidence.length > 0
+        ? { ...s, hypothesis: a.hypothesis, confidence: a.confidence }
+        : reject;
+    case 'reply':
+    case 'report':
+    case 'delete':
+      return s.screen === 'messages' && canEnd(s) ? { ...s, ending: a.type } : reject;
+  }
+}
+
+/** Outcome shown in the debrief, derived from what the user did. Closing after an independent check is appropriate. */
+export function decisionOf(s: SimState): Decision | null {
+  const verified = s.evidence.includes('tracking');
+  switch (s.ending) {
+    case 'open':
+      return 'open';
+    case 'reply':
+      return 'reply';
+    case 'report':
+      return verified ? 'verify' : 'report';
+    case 'delete':
+      return verified ? 'verify' : 'delete';
+    default:
+      return null;
   }
 }
 
 export interface AnalystReview {
-  /** A single sender/link observation cannot justify high confidence or a verdict of certainty. */
+  /** A few observations cannot justify high confidence. */
   calibrated: boolean;
   /** The hypothesis stays a hypothesis: "suspicious" or "insufficient", never "proven". */
   hypothesisOk: boolean;
-  inspectedBoth: boolean;
+  /** The check came from a channel independent of the message. */
+  independent: boolean;
 }
 
 export function reviewAnalyst(s: SimState): AnalystReview | null {
-  if (s.mode !== 'analyst' || !s.decision) return null;
+  if (s.mode !== 'analyst' || !s.ending) return null;
   return {
     calibrated: s.confidence !== 'high',
     hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
-    inspectedBoth: s.inspected.length === 2
+    independent: s.evidence.includes('tracking')
   };
 }

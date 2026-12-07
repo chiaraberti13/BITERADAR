@@ -1,232 +1,402 @@
 import { useReducer, useState } from 'react';
 import type { Language } from '../types';
-import { BR001, type Confidence, type Decision, type Hypothesis } from '../sim/br001';
-import { canDecide, initialSim, reduceSim, reviewAnalyst } from '../sim/engine';
+import { BR001, type Confidence, type Hypothesis } from '../sim/br001';
+import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen } from '../sim/engine';
+import './PhoneSim.css';
 
-const text = {
-  it: {
-    title: 'Telefono virtuale · SMS di consegna',
-    badge: 'Simulazione',
-    intro:
-      'Un telefono finto con dati inventati: tocca il contatto o il collegamento per ispezionarli, poi decidi. Nulla viene aperto, inviato o salvato.',
-    mode: 'Prospettiva',
-    citizen: 'Cittadino',
-    analyst: 'Analista',
-    citizenNote: 'Modalità cittadino: riconosci il rischio e scegli come comportarti.',
-    phone: 'Telefono simulato',
-    today: 'Oggi',
-    infoBtn: 'Info contatto',
-    notebook: 'Taccuino delle evidenze',
-    empty: 'Ispeziona il contatto o il collegamento per raccogliere osservazioni.',
-    fact: 'Osservazione (fatto)',
-    limit: 'Cosa non si può dedurre',
-    hypothesis: 'Ipotesi',
-    hyp: {
-      suspicious: 'Sospetto da verificare',
-      legitimate: 'Probabilmente legittimo',
-      insufficient: 'Dati insufficienti'
-    },
-    confidence: 'Confidenza',
-    conf: { low: 'Bassa', medium: 'Media', high: 'Alta' },
-    record: 'Registra l’ipotesi',
-    decide: 'Come decidi di comportarti?',
-    outcome: {
-      appropriate: 'Decisione appropriata',
-      incomplete: 'Decisione prudente, ma incompleta',
-      risky: 'Decisione potenzialmente rischiosa'
-    },
-    concepts: 'Concetti associati',
-    review: 'Revisione dell’analista',
-    rev: {
-      calibrated: [
-        'Confidenza calibrata: due osservazioni non bastano per «alta».',
-        'Confidenza troppo alta: due osservazioni non bastano per «alta».'
-      ],
-      hypothesisOk: [
-        'L’ipotesi resta un’ipotesi, non una prova.',
-        'Un’ipotesi di legittimità non è sostenuta da queste evidenze.'
-      ],
-      inspectedBoth: [
-        'Hai ispezionato sia il contatto sia il collegamento.',
-        'Non hai ispezionato tutte le evidenze disponibili.'
-      ]
-    },
-    retry: 'Ripeti simulazione',
-    hint: 'La scelta migliore non dipende dal sapere con certezza che sia una truffa.'
-  },
-  en: {
-    title: 'Virtual phone · delivery SMS',
-    badge: 'Simulation',
-    intro:
-      'A fake phone with invented data: tap the contact or the link to inspect them, then decide. Nothing is opened, sent or saved.',
-    mode: 'Perspective',
-    citizen: 'Citizen',
-    analyst: 'Analyst',
-    citizenNote: 'Citizen mode: recognise the risk and choose how to behave.',
-    phone: 'Simulated phone',
-    today: 'Today',
-    infoBtn: 'Contact info',
-    notebook: 'Evidence notebook',
-    empty: 'Inspect the contact or the link to collect observations.',
-    fact: 'Observation (fact)',
-    limit: 'What cannot be inferred',
-    hypothesis: 'Hypothesis',
-    hyp: { suspicious: 'Suspicious, to verify', legitimate: 'Probably legitimate', insufficient: 'Insufficient data' },
-    confidence: 'Confidence',
-    conf: { low: 'Low', medium: 'Medium', high: 'High' },
-    record: 'Record the hypothesis',
-    decide: 'How do you decide to behave?',
-    outcome: {
-      appropriate: 'Appropriate decision',
-      incomplete: 'Prudent, but incomplete',
-      risky: 'Potentially risky decision'
-    },
-    concepts: 'Related concepts',
-    review: 'Analyst review',
-    rev: {
-      calibrated: [
-        'Calibrated confidence: two observations are not enough for “high”.',
-        'Confidence too high: two observations are not enough for “high”.'
-      ],
-      hypothesisOk: [
-        'The hypothesis stays a hypothesis, not proof.',
-        'A legitimacy hypothesis is not supported by this evidence.'
-      ],
-      inspectedBoth: ['You inspected both the contact and the link.', 'You did not inspect all the available evidence.']
-    },
-    retry: 'Repeat simulation',
-    hint: 'The best choice does not depend on knowing for sure that it is a scam.'
-  }
-} as const;
-
-const decisions: Decision[] = ['open', 'reply', 'verify', 'delete'];
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function PhoneSim({ lang }: { lang: Language }) {
-  const t = text[lang];
-  const [state, dispatch] = useReducer(reduceSim, undefined, () => initialSim());
+  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const [s, dispatch] = useReducer(reduceSim, undefined, () => initialSim());
+  const [reply, setReply] = useState('');
+  const [url, setUrl] = useState('');
+  const [code, setCode] = useState('');
+  const [scanUrl, setScanUrl] = useState('');
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
-  const sender = state.inspected.includes('sender');
-  const link = state.inspected.includes('link');
-  const picked = state.decision ? BR001.decisions[state.decision] : null;
-  const review = reviewAnalyst(state);
+  const analyst = s.mode === 'analyst';
+  const decision = decisionOf(s);
+  const picked = decision ? BR001.decisions[decision] : null;
+  const review = reviewAnalyst(s);
+  const outcome = {
+    appropriate: x('Decisione appropriata', 'Appropriate decision'),
+    incomplete: x('Decisione prudente, ma incompleta', 'Prudent, but incomplete'),
+    risky: x('Decisione potenzialmente rischiosa', 'Potentially risky decision')
+  };
+  const go = (screen: Screen) => dispatch({ type: 'go', screen });
+  const locked = !!s.ending;
+  const apps: { id: Screen; label: string }[] = [
+    { id: 'messages', label: x('Messaggi', 'Messages') },
+    { id: 'mail', label: x('Posta', 'Mail') },
+    { id: 'browser', label: 'Browser' },
+    ...(analyst ? [{ id: 'scanner' as Screen, label: x('URL scanner', 'URL scanner') }] : [])
+  ];
+  const notebookNote = (e: keyof typeof BR001.inspect) => BR001.inspect[e];
+
   return (
     <section className="mailmock phonesim" aria-labelledby="phonesim-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {t.badge}
+        {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="phonesim-title">
-        {t.title} · {BR001.id}
+        {x('Telefono virtuale · SMS di consegna', 'Virtual phone · delivery SMS')} · {BR001.id}
       </h1>
-      <p>{t.intro}</p>
-      <div role="group" aria-label={t.mode} className="lab-tracks">
+      <p>
+        {x(
+          'Un telefono finto con dati inventati: usa le sue app come faresti davvero. Nulla viene aperto, inviato o salvato. Strumenti imitati: ',
+          'A fake phone with invented data: use its apps as you really would. Nothing is opened, sent or saved. Tools imitated: '
+        )}
+        {BR001.tools[lang]}
+      </p>
+      <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button
             key={m}
             type="button"
             className="ds-btn ds-btn--sm"
-            aria-pressed={state.mode === m}
+            aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {t[m]}
+            {m === 'citizen' ? x('Cittadino', 'Citizen') : x('Analista', 'Analyst')}
           </button>
         ))}
       </div>
-      <p>{state.mode === 'citizen' ? t.citizenNote : BR001.analystNote[lang]}</p>
-      <div className="phone ds-theme-day phone-sms" role="group" aria-label={t.phone}>
+      <p>
+        {analyst
+          ? BR001.analystNote[lang]
+          : x(
+              'Modalità cittadino: riconosci il rischio e scegli come comportarti.',
+              'Citizen mode: recognise the risk and choose how to behave.'
+            )}
+      </p>
+
+      <div
+        className="phone ds-theme-day phone-sms ph-os"
+        role="group"
+        aria-label={x('Telefono simulato', 'Simulated phone')}
+      >
         <div className="ph-status" aria-hidden="true">
           <span>{BR001.time}</span>
-          <span>SMS · {lang === 'it' ? 'simulato' : 'simulated'}</span>
+          <span>{x('simulato', 'simulated')}</span>
         </div>
-        <div className="ph-head">
-          <span className="ph-back" aria-hidden="true">
-            ‹
-          </span>
-          <span className="ph-avatar" aria-hidden="true">
-            S
-          </span>
-          <button
-            type="button"
-            className="ph-who"
-            aria-expanded={sender}
-            disabled={!!state.decision}
-            onClick={() => dispatch({ type: 'inspect', what: 'sender' })}
-          >
-            <b>{BR001.contact[lang]}</b>
-            <small>{BR001.contactSub[lang]}</small>
-            <span className="mm-sr"> — {t.infoBtn}</span>
-          </button>
-        </div>
-        {sender && (
-          <div className="ph-info">
-            <p>
-              <strong>{BR001.inspect.sender.title[lang]}</strong>
+
+        {s.screen === 'lock' && (
+          <div className="ph-lock">
+            <p className="ph-clock" aria-hidden="true">
+              {BR001.time}
             </p>
-            <p>{BR001.inspect.sender.observation[lang]}</p>
-          </div>
-        )}
-        <div className="ph-body">
-          <p className="ph-day">
-            {t.today}, {BR001.time}
-          </p>
-          <div className="ph-msg ph-them">
-            <span>{BR001.message[lang]} </span>
-            <button
-              type="button"
-              className="ph-link"
-              aria-expanded={link}
-              disabled={!!state.decision}
-              onClick={() => dispatch({ type: 'inspect', what: 'link' })}
-            >
-              {BR001.linkLabel[lang]}
+            <button type="button" className="ph-notif" onClick={() => go('messages')}>
+              <small>SMS · {BR001.time}</small>
+              <b>{BR001.contact[lang]}</b>
+              <span>{BR001.message[lang]}</span>
+              <span className="mm-sr"> — {x('tocca per aprire Messaggi', 'tap to open Messages')}</span>
             </button>
           </div>
-          {link && (
-            <div className="ph-info">
-              <p>
-                <strong>{BR001.inspect.link.title[lang]}</strong>
-              </p>
-              <p>
-                <code>{BR001.linkHost.replace(/\./g, '[.]')}</code>
-              </p>
-              <p>{BR001.inspect.link.observation[lang]}</p>
+        )}
+
+        {s.screen === 'home' && (
+          <div className="ph-home">
+            {apps.map((a) => (
+              <button key={a.id} type="button" className="ph-app" disabled={locked} onClick={() => go(a.id)}>
+                <span aria-hidden="true">{a.label.slice(0, 1)}</span>
+                {a.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {s.screen === 'messages' && (
+          <>
+            <div className="ph-head">
+              <span className="ph-avatar" aria-hidden="true">
+                S
+              </span>
+              <button
+                type="button"
+                className="ph-who"
+                aria-expanded={s.senderOpen}
+                disabled={locked}
+                onClick={() => dispatch({ type: 'sender' })}
+              >
+                <b>{BR001.contact[lang]}</b>
+                <small>{BR001.contactSub[lang]}</small>
+                <span className="mm-sr"> — {x('info contatto', 'contact info')}</span>
+              </button>
             </div>
-          )}
-        </div>
+            {s.senderOpen && (
+              <div className="ph-info">
+                <p>
+                  <strong>{BR001.inspect.sender.title[lang]}</strong>
+                </p>
+                <p>{BR001.inspect.sender.observation[lang]}</p>
+              </div>
+            )}
+            <div className="ph-body">
+              <p className="ph-day">
+                {x('Oggi', 'Today')}, {BR001.time}
+              </p>
+              <div className="ph-msg ph-them">
+                <span>{BR001.message[lang]} </span>
+                <button
+                  type="button"
+                  className="ph-link"
+                  disabled={locked}
+                  onClick={() => dispatch({ type: 'preview-link' })}
+                >
+                  {BR001.linkLabel[lang]}
+                </button>
+              </div>
+            </div>
+            <div className="ph-compose">
+              <label className="mm-sr" htmlFor="ph-reply">
+                {x('Messaggio SMS', 'SMS message')}
+              </label>
+              <input
+                id="ph-reply"
+                type="text"
+                value={reply}
+                disabled={locked}
+                placeholder={x('Messaggio SMS', 'SMS message')}
+                onChange={(e) => setReply(e.target.value)}
+              />
+              <button
+                type="button"
+                className="ds-btn ds-btn--sm"
+                disabled={!reply.trim() || !canEnd(s)}
+                onClick={() => {
+                  dispatch({ type: 'reply' });
+                  setReply('');
+                }}
+              >
+                {x('Invia', 'Send')}
+              </button>
+            </div>
+            <div className="ph-actions">
+              <button
+                type="button"
+                className="ds-btn ds-btn--sm"
+                disabled={!canEnd(s)}
+                onClick={() => dispatch({ type: 'report' })}
+              >
+                {x('Segnala come spam e blocca', 'Report as spam and block')}
+              </button>
+              <button
+                type="button"
+                className="ds-btn ds-btn--sm"
+                disabled={!canEnd(s)}
+                onClick={() => dispatch({ type: 'delete' })}
+              >
+                {x('Elimina conversazione', 'Delete conversation')}
+              </button>
+            </div>
+            {s.linkSheet && (
+              <div className="ph-sheet" role="dialog" aria-label={x('Anteprima del collegamento', 'Link preview')}>
+                <p>
+                  <strong>{x('Aprire questo collegamento?', 'Open this link?')}</strong>
+                </p>
+                <p>
+                  {x('Destinazione', 'Destination')}: <code>{BR001.linkHost.replace(/\./g, '[.]')}</code>
+                </p>
+                <p className="soc-note">{BR001.inspect.link.observation[lang]}</p>
+                <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
+                  {x('Apri', 'Open')}
+                </button>{' '}
+                <button
+                  type="button"
+                  className="ds-btn ds-btn--sm ds-btn-primary"
+                  onClick={() => dispatch({ type: 'close-sheet' })}
+                >
+                  {x('Annulla', 'Cancel')}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+
+        {s.screen === 'mail' && (
+          <div className="ph-pane">
+            <h2>{x('Posta in arrivo', 'Inbox')}</h2>
+            <div className="ph-card">
+              <p>
+                <b>{BR001.order.subject[lang]}</b>
+                <br />
+                <small>{BR001.order.from}</small>
+              </p>
+              {s.evidence.includes('order') ? (
+                <p>{BR001.order.body[lang]}</p>
+              ) : (
+                <button
+                  type="button"
+                  className="ds-btn ds-btn--sm"
+                  disabled={locked}
+                  onClick={() => dispatch({ type: 'read-order' })}
+                >
+                  {x('Apri messaggio', 'Open message')}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {s.screen === 'browser' && (
+          <div className="ph-pane">
+            <form
+              className="ph-urlbar"
+              onSubmit={(e) => {
+                e.preventDefault();
+                dispatch({ type: 'browse', url });
+              }}
+            >
+              <label className="mm-sr" htmlFor="ph-url">
+                {x('Indirizzo', 'Address')}
+              </label>
+              <input
+                id="ph-url"
+                type="text"
+                value={url}
+                disabled={locked}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder={x('Scrivi un indirizzo', 'Type an address')}
+                onChange={(e) => setUrl(e.target.value)}
+              />
+              <button type="submit" className="ds-btn ds-btn--sm" disabled={locked}>
+                {x('Vai', 'Go')}
+              </button>
+            </form>
+            {s.page === 'blank' && (
+              <p className="soc-note">
+                {x(
+                  'Nessuna pagina aperta. Digita un indirizzo: i collegamenti non si aprono da soli.',
+                  'No page open. Type an address: links do not open by themselves.'
+                )}
+              </p>
+            )}
+            {s.page === 'notfound' && <p>{x('Pagina non trovata (simulata).', 'Page not found (simulated).')}</p>}
+            {s.page === 'fake' && <p role="alert">{BR001.fakePage[lang]}</p>}
+            {(s.page === 'tracking-form' || s.page === 'tracking-none') && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  dispatch({ type: 'track', code });
+                }}
+              >
+                <h2>{BR001.courier.name}</h2>
+                <label htmlFor="ph-code">{x('Codice di tracciamento', 'Tracking code')}</label>{' '}
+                <input
+                  id="ph-code"
+                  type="text"
+                  value={code}
+                  autoComplete="off"
+                  onChange={(e) => setCode(e.target.value)}
+                />{' '}
+                <button type="submit" className="ds-btn ds-btn--sm">
+                  {x('Cerca', 'Search')}
+                </button>
+                {s.page === 'tracking-none' && <p role="status">{BR001.tracking.none[lang]}</p>}
+              </form>
+            )}
+            {s.page === 'tracking-result' && (
+              <div role="status">
+                <h2>{BR001.courier.name}</h2>
+                <p>{BR001.tracking.result[lang]}</p>
+                <small>{BR001.tracking.limit[lang]}</small>
+              </div>
+            )}
+          </div>
+        )}
+
+        {s.screen === 'scanner' && (
+          <div className="ph-pane">
+            <h2>{x('URL scanner (simulato)', 'URL scanner (simulated)')}</h2>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                dispatch({ type: 'scan', url: scanUrl });
+              }}
+            >
+              <label className="mm-sr" htmlFor="ph-scan">
+                URL
+              </label>
+              <input
+                id="ph-scan"
+                type="text"
+                value={scanUrl}
+                disabled={locked}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="dominio.example"
+                onChange={(e) => setScanUrl(e.target.value)}
+              />{' '}
+              <button type="submit" className="ds-btn ds-btn--sm" disabled={locked}>
+                {x('Analizza', 'Scan')}
+              </button>
+            </form>
+            {s.scanned ? (
+              <div role="status">
+                <p>{BR001.scanner.registered[lang]}</p>
+                <small>{BR001.scanner.limit[lang]}</small>
+              </div>
+            ) : (
+              <p className="soc-note">
+                {x(
+                  'Incolla il dominio del collegamento: nessuna richiesta parte, i dati sono sintetici.',
+                  'Paste the link’s domain: no request is sent, data is synthetic.'
+                )}
+              </p>
+            )}
+          </div>
+        )}
+
+        {s.screen !== 'lock' && (
+          <button type="button" className="ph-homebtn" onClick={() => go('home')} aria-label={x('Home', 'Home')}>
+            ⌂ Home
+          </button>
+        )}
       </div>
-      {state.mode === 'analyst' && (
+
+      {analyst && (
         <div className="card">
-          <h2>{t.notebook}</h2>
-          {state.inspected.length === 0 ? (
-            <p>{t.empty}</p>
+          <h2>{x('Taccuino delle evidenze', 'Evidence notebook')}</h2>
+          {s.evidence.length === 0 ? (
+            <p>
+              {x(
+                'Usa le app del telefono per raccogliere osservazioni.',
+                'Use the phone apps to collect observations.'
+              )}
+            </p>
           ) : (
             <ul>
-              {state.inspected.map((what) => (
-                <li key={what}>
-                  <strong>{t.fact}:</strong> {BR001.inspect[what].observation[lang]}{' '}
+              {s.evidence.map((e) => (
+                <li key={e}>
+                  <strong>{notebookNote(e).title[lang]}:</strong> {notebookNote(e).observation[lang]}{' '}
                   <small>
-                    ({t.limit}: {BR001.inspect[what].limit[lang]})
+                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {notebookNote(e).limit[lang]})
                   </small>
                 </li>
               ))}
             </ul>
           )}
-          {state.inspected.length > 0 && !state.decision && (
+          {s.evidence.length > 0 && !s.ending && (
             <fieldset>
-              <legend>{t.hypothesis}</legend>
+              <legend>{x('Ipotesi', 'Hypothesis')}</legend>
               {hypotheses.map((h) => (
                 <label key={h} className="assess-option">
                   <input type="radio" name="hyp" checked={draft.h === h} onChange={() => setDraft({ ...draft, h })} />{' '}
-                  {t.hyp[h]}
+                  {h === 'suspicious'
+                    ? x('Sospetto da verificare', 'Suspicious, to verify')
+                    : h === 'legitimate'
+                      ? x('Probabilmente legittimo', 'Probably legitimate')
+                      : x('Dati insufficienti', 'Insufficient data')}
                 </label>
               ))}
               <label>
-                {t.confidence}{' '}
+                {x('Confidenza', 'Confidence')}{' '}
                 <select value={draft.c} onChange={(e) => setDraft({ ...draft, c: e.target.value as Confidence })}>
                   {confidences.map((c) => (
                     <option key={c} value={c}>
-                      {t.conf[c]}
+                      {c === 'low' ? x('Bassa', 'Low') : c === 'medium' ? x('Media', 'Medium') : x('Alta', 'High')}
                     </option>
                   ))}
                 </select>
@@ -236,53 +406,57 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 className="ds-btn ds-btn--sm"
                 onClick={() => dispatch({ type: 'hypothesize', hypothesis: draft.h, confidence: draft.c })}
               >
-                {t.record}
+                {x('Registra l’ipotesi', 'Record the hypothesis')}
               </button>
-              {state.hypothesis && (
+              {s.hypothesis && (
                 <p role="status">
-                  {t.hypothesis}: <strong>{t.hyp[state.hypothesis]}</strong> ({t.conf[state.confidence!]})
+                  {x('Ipotesi registrata', 'Hypothesis recorded')}: <strong>{s.hypothesis}</strong> ({s.confidence})
                 </p>
               )}
             </fieldset>
           )}
         </div>
       )}
-      <fieldset disabled={!!state.decision}>
-        <legend>{t.decide}</legend>
-        {decisions.map((d) => (
-          <label key={d} className="assess-option">
-            <input
-              type="radio"
-              name="decision"
-              checked={state.decision === d}
-              disabled={!canDecide(state) && !state.decision}
-              onChange={() => dispatch({ type: 'decide', decision: d })}
-            />{' '}
-            {BR001.decisions[d].label[lang]}
-          </label>
-        ))}
-      </fieldset>
+
       {picked && (
         <div className="card" role="status">
-          <h2>{t.outcome[picked.tone]}</h2>
+          <h2>{outcome[picked.tone]}</h2>
           <p>{picked.consequence[lang]}</p>
           <p>{picked.debrief[lang]}</p>
           {review && (
             <>
-              <h3>{t.review}</h3>
+              <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>
               <ul>
-                <li>{t.rev.calibrated[review.calibrated ? 0 : 1]}</li>
-                <li>{t.rev.hypothesisOk[review.hypothesisOk ? 0 : 1]}</li>
-                <li>{t.rev.inspectedBoth[review.inspectedBoth ? 0 : 1]}</li>
+                <li>
+                  {review.calibrated
+                    ? x('Confidenza calibrata.', 'Calibrated confidence.')
+                    : x(
+                        'Confidenza troppo alta per le evidenze raccolte.',
+                        'Confidence too high for the evidence collected.'
+                      )}
+                </li>
+                <li>
+                  {review.hypothesisOk
+                    ? x('L’ipotesi resta un’ipotesi, non una prova.', 'The hypothesis stays a hypothesis, not proof.')
+                    : x(
+                        'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
+                        'A legitimacy hypothesis is not supported by this evidence.'
+                      )}
+                </li>
+                <li>
+                  {review.independent
+                    ? x('Hai verificato da un canale indipendente.', 'You verified through an independent channel.')
+                    : x('Manca una verifica da un canale indipendente.', 'An independent-channel check is missing.')}
+                </li>
               </ul>
             </>
           )}
           <small>
-            {t.concepts}: {BR001.concepts[lang]}. {t.hint}
+            {x('Concetti associati', 'Related concepts')}: {BR001.concepts[lang]}.
           </small>
           <p>
             <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'retry' })}>
-              {t.retry}
+              {x('Ripeti simulazione', 'Repeat simulation')}
             </button>
           </p>
         </div>

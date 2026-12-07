@@ -1,32 +1,58 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('virtual phone BR-001: citizen and analyst paths, retry, no network, axe', async ({ page }) => {
+test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no network, axe', async ({ page }) => {
   const external: string[] = [];
   page.on('request', (r) => {
     if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url())) external.push(r.url());
   });
+  await page.setViewportSize({ width: 1100, height: 1000 });
   await page.goto('/#sim');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-001');
-  // Citizen: inspect the link (inert), then a risky decision shows a simulated consequence.
-  await page.getByRole('button', { name: 'Visualizza dettagli' }).click();
-  await expect(page.getByText('consegna-demo[.]example').first()).toBeVisible();
-  await page.getByLabel('Seguire il collegamento ricevuto').check();
-  await expect(page.getByRole('status')).toContainText('potenzialmente rischiosa');
-  expect(page.url()).toContain('#sim');
+  const phone = page.getByRole('group', { name: 'Telefono simulato' });
+  // Risky path: tap the notification, preview the link (shows the destination), open it.
+  await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
+  await phone.getByRole('button', { name: 'Visualizza dettagli' }).click();
+  await expect(phone.getByRole('dialog')).toContainText('consegna-demo[.]example');
+  await phone.getByRole('button', { name: 'Apri', exact: true }).click();
+  await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  await page.getByLabel(/canale ufficiale indipendente/).check();
-  await expect(page.getByRole('status')).toContainText('Decisione appropriata');
+  // Appropriate path: verify the order on the courier's official site, typed by hand, then report.
+  await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'Posta' }).click();
+  await phone.getByRole('button', { name: 'Apri messaggio' }).click();
+  await expect(phone).toContainText('NX-482910');
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'Browser' }).click();
+  await phone.getByRole('textbox', { name: 'Indirizzo' }).fill('https://nordexpress.example');
+  await phone.getByRole('button', { name: 'Vai' }).click();
+  await phone.getByRole('textbox', { name: 'Codice di tracciamento' }).fill('XX-0');
+  await phone.getByRole('button', { name: 'Cerca' }).click();
+  await expect(phone).toContainText('Nessuna spedizione trovata');
+  await phone.getByRole('textbox', { name: 'Codice di tracciamento' }).fill('NX-482910');
+  await phone.getByRole('button', { name: 'Cerca' }).click();
+  await expect(phone).toContainText('Nessun problema e nessun costo');
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'Messaggi' }).click();
+  await phone.getByRole('button', { name: 'Segnala come spam e blocca' }).click();
+  await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  // Analyst: decisions are blocked until a hypothesis is recorded.
+  // Analyst: URL scanner exists only here, and a hypothesis is required before closing.
   await page.getByRole('button', { name: 'Analista' }).click();
-  await expect(page.getByLabel(/canale ufficiale indipendente/)).toBeDisabled();
-  await page.getByRole('button', { name: 'Visualizza dettagli' }).click();
-  await page.getByRole('button', { name: /Info contatto/ }).click();
+  await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
+  await phone.getByRole('button', { name: /info contatto/ }).click();
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'URL scanner' }).click();
+  await phone.getByRole('textbox', { name: 'URL' }).fill('consegna-demo.example');
+  await phone.getByRole('button', { name: 'Analizza' }).click();
+  await expect(phone).toContainText('registrato 2 giorni fa');
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'Messaggi' }).click();
+  await expect(phone.getByRole('button', { name: 'Elimina conversazione' })).toBeDisabled();
   await page.getByRole('button', { name: 'Registra l’ipotesi' }).click();
-  await page.getByLabel(/canale ufficiale indipendente/).check();
-  await expect(page.getByText('Confidenza calibrata')).toBeVisible();
-  // English.
+  await phone.getByRole('button', { name: 'Elimina conversazione' }).click();
+  await expect(page.getByText('Manca una verifica da un canale indipendente')).toBeVisible();
   await page.getByRole('button', { name: 'EN' }).first().click();
   await expect(page.getByRole('button', { name: 'Repeat simulation' })).toBeVisible();
   expect(external).toEqual([]);
