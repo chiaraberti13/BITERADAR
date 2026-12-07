@@ -556,7 +556,7 @@ label {
 }
 
 textarea,
-input:not([type='checkbox']),
+input:not([type='checkbox']):not([type='radio']),
 select {
   display: block;
   width: 100%;
@@ -571,13 +571,18 @@ select {
 }
 
 textarea:focus,
-input:not([type='checkbox']):focus,
+input:not([type='checkbox']):not([type='radio']):focus,
 select:focus {
   border-color: var(--accent);
 }
 
 input[type='checkbox'] {
   margin-right: 0.55rem;
+}
+
+input[type='radio'] {
+  flex: none;
+  width: auto;
 }
 
 textarea,
@@ -3284,4 +3289,8 @@ h4 {
 .assess-why {
   margin: 0.5rem 0;
   font-size: 14px;
+}
+
+fieldset + .ds-btn {
+  margin-top: 0.75rem;
 }

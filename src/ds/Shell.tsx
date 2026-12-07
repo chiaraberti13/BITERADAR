@@ -480,8 +480,14 @@ export function AppHeader({
     header.dataset.fit = 'measure';
     const cs = getComputedStyle(inner);
     const limit = inner.getBoundingClientRect().right - parseFloat(cs.paddingRight);
-    const overflow = utilities.getBoundingClientRect().right > limit + 0.5 || inner.scrollWidth > inner.clientWidth + 1;
-    const next = overflow ? 'compact' : 'inline';
+    const overflows = () =>
+      utilities.getBoundingClientRect().right > limit + 0.5 || inner.scrollWidth > inner.clientWidth + 1;
+    // Before giving up on the bar, try the tight variant (no icons, narrower pills).
+    let next = 'inline';
+    if (overflows()) {
+      header.dataset.fit = 'measure-tight';
+      next = overflows() ? 'compact' : 'tight';
+    }
     header.dataset.fit = next;
     // The brand is never cut with an ellipsis: when title or subtitle do not fit in one line, the
     // subtitle is dropped and the title wraps (it is exactly as tall as the brand mark).

@@ -3,7 +3,8 @@ import type { Language } from '../types';
 const ITEMS = [
   { id: 'br-001', href: '#sim', it: 'BR-001 · SMS', en: 'BR-001 · SMS' },
   { id: 'br-002', href: '#sim/br-002', it: 'BR-002 · Vishing', en: 'BR-002 · Vishing' },
-  { id: 'br-003', href: '#sim/br-003', it: 'BR-003 · Browser e portale', en: 'BR-003 · Browser and portal' }
+  { id: 'br-003', href: '#sim/br-003', it: 'BR-003 · Browser e portale', en: 'BR-003 · Browser and portal' },
+  { id: 'br-004', href: '#sim/br-004', it: 'BR-004 · Marketplace', en: 'BR-004 · Marketplace' }
 ] as const;
 
 /** Switcher shared by the interactive simulations. */
