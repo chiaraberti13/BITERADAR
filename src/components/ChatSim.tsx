@@ -73,9 +73,9 @@ export default function ChatSim({ lang }: { lang: Language }) {
               <p className="soc-note">
                 {x('Conversazione con', 'Conversation with')} <code>{BR005.newNumber}</code>
               </p>
-              <div role="log" aria-label={x('Conversazione', 'Conversation')}>
+              <div role="log" className="chat-log" aria-label={x('Conversazione', 'Conversation')}>
                 {s.lines.map((l: ChatLine) => (
-                  <p key={l}>
+                  <p key={l} className={l.startsWith('m') ? 'chat-bubble chat-in' : 'chat-bubble chat-out'}>
                     <strong>{l.startsWith('m') ? BR005.newNumber : x('Tu', 'You')}:</strong> {BR005.lines[l][lang]}{' '}
                     {analyst && l.startsWith('m') && (
                       <button
@@ -91,7 +91,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
                 ))}
               </div>
               {!locked && !asked && (
-                <p>
+                <p className="chat-replies">
                   <button
                     type="button"
                     className="ds-btn ds-btn--sm"

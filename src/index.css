@@ -3387,3 +3387,120 @@ fieldset + .ds-btn {
     scroll-margin-top: 0.5rem;
   }
 }
+
+/* ---- UI audit: simulation stages and SOC workstation rhythm ---- */
+.mailmock > h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(24px, 3.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.mailmock > p {
+  margin: 0 0 0.9rem;
+}
+
+.mailmock > .sim-nav {
+  margin: 0 0 1rem;
+}
+
+.mailmock .lab-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.soc-panel h2,
+.soc-panel h3 {
+  margin: 1.1rem 0 0.4rem;
+}
+.soc-panel > :first-child {
+  margin-top: 0;
+}
+.soc-panel p {
+  margin: 0.4rem 0 0.85rem;
+}
+.soc-table td {
+  vertical-align: middle;
+}
+.soc-row-sel {
+  padding: 0;
+  text-align: left;
+}
+.soc-panel .ds-btn {
+  margin-top: 0.25rem;
+}
+
+/* Shared by the SOC workstation and the browser/phone/chat simulations (kept global so a fresh load of any
+   simulation does not depend on the SOC chunk having been fetched). */
+.soc-row-sel {
+  min-height: 44px;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.soc-row-sel[aria-pressed='true'] {
+  font-weight: 700;
+}
+.soc-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Chat simulation: messages read as a messaging app, not as lines of text. */
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.9rem;
+}
+.chat-bubble {
+  max-width: min(32rem, 85%);
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 14px;
+  font-size: 14px;
+  color: #111827;
+  overflow-wrap: anywhere;
+}
+.chat-in {
+  align-self: flex-start;
+  border-top-left-radius: 4px;
+  background: #e5e7eb;
+}
+.chat-out {
+  align-self: flex-end;
+  border-top-right-radius: 4px;
+  background: #cfe8ef;
+}
+.chat-bubble strong {
+  display: block;
+  font-size: 12px;
+  color: #374151;
+}
+.chat-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}

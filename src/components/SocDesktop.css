@@ -73,18 +73,6 @@
   min-height: 44px;
   font-family: var(--ds-font-mono, monospace);
 }
-.soc-row-sel {
-  min-height: 44px;
-  background: none;
-  border: 0;
-  color: var(--accent);
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
-}
-.soc-row-sel[aria-pressed='true'] {
-  font-weight: 700;
-}
 .soc-chips {
   display: flex;
   flex-wrap: wrap;
@@ -93,10 +81,6 @@
 }
 .soc-check li.is-done {
   font-weight: 600;
-}
-.soc-note {
-  color: var(--muted);
-  font-size: 0.85rem;
 }
 @media (forced-colors: active) {
   .soc-tab,
