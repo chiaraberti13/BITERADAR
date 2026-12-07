@@ -553,14 +553,14 @@ Nuovo laboratorio `bec` («Verificare una richiesta di pagamento»): tre casi si
 
 Documento di dettaglio: [AUDIT_UI_UX.md](AUDIT_UI_UX.md). Riferimento: Studio Design System v2.0.0 (kit non modificabile qui; `ds:check` verde).
 
-| ID    | Stato        | Pri | Attività                                                                                  | Criterio di chiusura                       | Evidenze                                                                |
-| ----- | ------------ | --- | ----------------------------------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------- |
-| UI-A1 | FEATURE_DONE | P1  | Audit renderizzato 18 rotte × 12 viewport × 2 temi (432 pagine)                           | 0 overflow, 0 axe, difetti classificati    | `scripts/ui-audit.mjs`; 0/432 overflow, 0/432 axe                       |
-| UI-F1 | FEATURE_DONE | P2  | Tranche 1: UX-01…UX-06 (glossario, guida, verifica, panoramica)                           | Difetti misurati risolti, e2e verdi        | tsc/lint/ds:check verdi; e2e navigation+guide+onboarding 57/57 Chromium |
-| UI-F2 | TODO         | P3  | UX-07 (link introduttivi Spot the Phish)                                                  | Link in blocco azioni coerente             | —                                                                       |
-| UI-A2 | TODO         | P2  | Zoom 200 %, testo ingrandito, altezza notebook < 600 px                                   | Nessun controllo inaccessibile, screenshot | —                                                                       |
-| UI-A3 | TODO         | P2  | Revisione visiva di tutte le rotte rimanenti (SOC, laboratori, simulazioni, analizzatore) | Gerarchia/spaziatura verificate a occhio   | 5/18 viste                                                              |
-| UI-A4 | TODO         | P2  | Parità visiva IT/EN (lunghezze, a capo)                                                   | Nessun troncamento in EN                   | —                                                                       |
+| ID    | Stato        | Pri | Attività                                                                                         | Criterio di chiusura                       | Evidenze                                                                                |
+| ----- | ------------ | --- | ------------------------------------------------------------------------------------------------ | ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| UI-A1 | FEATURE_DONE | P1  | Audit renderizzato 18 rotte × 12 viewport × 2 temi (432 pagine)                                  | 0 overflow, 0 axe, difetti classificati    | `scripts/ui-audit.mjs`; 0/432 overflow, 0/432 axe                                       |
+| UI-F1 | FEATURE_DONE | P2  | Tranche 1: UX-01…UX-06 (glossario, guida, verifica, panoramica)                                  | Difetti misurati risolti, e2e verdi        | tsc/lint/ds:check verdi; e2e navigation+guide+onboarding 57/57 Chromium                 |
+| UI-F2 | TODO         | P3  | UX-07 (link introduttivi Spot the Phish)                                                         | Link in blocco azioni coerente             | —                                                                                       |
+| UI-A2 | TODO         | P2  | Zoom 200 %, testo ingrandito, altezza notebook < 600 px                                          | Nessun controllo inaccessibile, screenshot | —                                                                                       |
+| UI-A3 | FEATURE_DONE | P2  | Revisione visiva di tutte le rotte (SOC, laboratori, simulazioni, analizzatore, guide, Verifica) | Gerarchia/spaziatura verificate a occhio   | tutte le rotte riviste (chiaro/scuro, IT/EN); UX-10…19 corretti; e2e Chromium sim 36/36 |
+| UI-A4 | FEATURE_DONE | P2  | Parità visiva IT/EN (lunghezze, a capo)                                                          | Nessun troncamento in EN                   | 160 pagine EN (chiaro/scuro, 320…1920 px): 0 overflow, 0 axe; UX-18 corretto            |
 
 ### Registro AF-04 — Firefox e WebKit (2026-12-07)
 
