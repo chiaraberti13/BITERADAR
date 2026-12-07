@@ -543,9 +543,7 @@ export function MailMock({ scenario, lang, rawHeader }: Props) {
             )}
             {showSource && !content.noSource && (
               <div className="mm-origsum" role="group" aria-label={t('Messaggio originale', 'Original message')}>
-                <span className="mm-origsum__title">
-                  {t('Autenticazione del messaggio', 'Message authentication')}
-                </span>
+                <span className="mm-origsum__title">{t('Autenticazione del messaggio', 'Message authentication')}</span>
                 <ul className="mm-origsum__auth">
                   {authRows.map((row) => (
                     <li key={row.key} className="mm-origsum__chip">

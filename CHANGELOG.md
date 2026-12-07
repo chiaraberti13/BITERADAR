@@ -4,6 +4,18 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Added six interactive simulations that imitate the real tools of each scenario (SMS phone, vishing call, browser and portal, marketplace, "new number" chat, parking-meter QR) and a SOC analyst workstation (ticketing, email security, SIEM queries, threat intelligence, playbook). Each decision has simulated consequences; analyst endings require a hypothesis, a confidence level and an independent verification.
+- Aggiunte sei simulazioni interattive che imitano gli strumenti reali di ogni scenario (telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat «nuovo numero», QR sul parcometro) e una postazione analista SOC (ticketing, email security, query SIEM, threat intelligence, playbook). Ogni decisione ha conseguenze simulate; i finali da analista richiedono ipotesi, livello di confidenza e verifica indipendente.
+
+- The Glossary grows to 66 terms with level filter, "do not confuse" notes, cross-references and deep links from the simulations; the Assessment grows to 22 exercises, including legitimate and ambiguous communications, with realistic distractors and no length or detail giveaways.
+- Il Glossario sale a 66 termini con filtro per livello, note «da non confondere», rimandi e link diretti dalle simulazioni; la Verifica sale a 22 esercizi, comprese comunicazioni legittime e ambigue, con distrattori realistici e senza indizi di lunghezza o dettaglio.
+
+- New "autonomous recognition" panel on the Overview: which simulations you handled on your own at the first attempt and which exercises you got right before any feedback. Stored locally as ids, outcomes and days only.
+- Nuovo pannello «riconoscimento autonomo» nella Panoramica: quali simulazioni hai affrontato da solo al primo tentativo e quali esercizi hai risolto prima di ogni feedback. Salvato solo in locale come id, esiti e giorni.
+
+- UI/UX audit on 432+ rendered pages (320–2560 px, light/dark, IT/EN): glossary layout, readable text on dark phone screens, chat bubbles, SOC tables that scroll instead of breaking words, simulation switcher chips, full-width guide cards, non-sticky header on very short viewports; cross-browser fixes for Firefox and WebKit. Details in `docs/AUDIT_UI_UX.md`.
+- Audit UI/UX su oltre 432 pagine renderizzate (320–2560 px, chiaro/scuro, IT/EN): layout del glossario, testo leggibile sulle schermate scure del telefono, bolle della chat, tabelle SOC che scorrono invece di spezzare le parole, chip del selettore di simulazioni, card delle guide a larghezza piena, header non fisso su altezze molto ridotte; correzioni cross-browser per Firefox e WebKit. Dettagli in `docs/AUDIT_UI_UX.md`.
+
 - Added a fifth lab, BEC: verify a payment request, with three synthetic cases (settlement confirmation, IBAN change with a diverted reply, IBAN change with no obvious signals) and two views that run the analyzer's real identity and urgency rules. The assessment grows to 13 exercises, three of them on BEC.
 
 - Aggiunto un quinto laboratorio, BEC: verificare una richiesta di pagamento, con tre casi sintetici (conferma di incasso, cambio IBAN con risposta deviata, cambio IBAN senza segnali evidenti) e due viste che eseguono le regole reali di identità e urgenza dell'analizzatore. La Verifica sale a 13 esercizi, tre dei quali sul BEC.

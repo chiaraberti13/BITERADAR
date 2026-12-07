@@ -23,13 +23,13 @@
 
 L'header organizza il laboratorio in sette sezioni che seguono la catena didattica Guida → Strumento → Laboratorio → Simulazione → Verifica → Ripasso:
 
-- **Panoramica** (`#overview`) — il percorso didattico e una tabella di copertura onesta dei dodici domini (disponibile, parziale, pianificato).
+- **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo) e una tabella di copertura onesta dei dodici domini (disponibile, parziale, pianificato).
 - **Guida** (`#guide`) — le 28 guide, più le spiegazioni dei quattro laboratori (`#study`) e la pagina privacy (`#privacy`).
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. Un indirizzo vuoto apre ancora l'analizzatore.
 - **Laboratori** (`#labs`) — Trust, Link, DNS, Report e BEC (verifica di una richiesta di pagamento), tre casi sintetici ciascuno.
-- **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 78 scenari, inclusa la modalità Indagine BEC con sei casi dedicati.
-- **Glossario** (`#glossary`) — 18 termini in ordine alfabetico, ognuno collegato alla guida che lo insegna.
-- **Verifica** (`#assessment`) — 13 esercizi a scenario con ogni opzione spiegata. I progressi salvano nello storage locale solo l'id dell'esercizio, l'esito e il giorno; mai il contenuto di un messaggio.
+- **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 78 scenari (inclusa la modalità Indagine BEC con sei casi), sei simulazioni interattive che imitano gli strumenti reali (`#sim`: telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat «nuovo numero», QR sul parcometro) e una postazione analista SOC (`#soc`: ticketing, email security, query SIEM, threat intel, playbook).
+- **Glossario** (`#glossary`) — 66 termini in ordine alfabetico con filtro per livello, note «da non confondere» e rimandi, ognuno collegato alla guida che lo insegna.
+- **Verifica** (`#assessment`) — 22 esercizi a scenario (anche legittimi e ambigui, con distrattori realistici) con ogni opzione spiegata. I progressi salvano nello storage locale solo l'id dell'esercizio, l'esito e il giorno; mai il contenuto di un messaggio.
 
 Tutti gli indirizzi precedenti continuano a funzionare. L'aggregazione dei quiz delle guide dentro Verifica è ancora parziale.
 
