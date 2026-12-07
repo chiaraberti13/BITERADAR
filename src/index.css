@@ -5,7 +5,8 @@
 
 :root,
 .mm-window,
-.phone {
+.phone,
+.bw {
   /* BiteRadar legacy token names, now aliases of the shared Studio design system
      (src/design-system.css). Semantic risk/warning hues stay reserved for forensic
      outcomes and are never paired with a reassuring green. The simulated webmail and
@@ -3293,4 +3294,11 @@ h4 {
 
 fieldset + .ds-btn {
   margin-top: 0.75rem;
+}
+
+/* Simulation switcher: links meet the 24px target size of WCAG 2.2 (2.5.8) even when stacked. */
+.sim-nav a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 4px;
 }

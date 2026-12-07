@@ -12,7 +12,7 @@ const ITEMS = [
 /** Switcher shared by the interactive simulations. */
 export function SimNav({ current, lang }: { current: (typeof ITEMS)[number]['id']; lang: Language }) {
   return (
-    <nav aria-label={lang === 'it' ? 'Simulazioni interattive' : 'Interactive simulations'}>
+    <nav className="sim-nav" aria-label={lang === 'it' ? 'Simulazioni interattive' : 'Interactive simulations'}>
       {ITEMS.map((item, i) => (
         <span key={item.id}>
           {i > 0 ? ' · ' : ''}
