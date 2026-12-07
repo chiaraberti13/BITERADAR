@@ -1,0 +1,43 @@
+# Audit formativo
+
+Matrice di audit prevista dal vincolo «sensibilizzazione e riconoscimento delle minacce digitali» in [AGENTS.md](../AGENTS.md). Va applicata a ogni famiglia di contenuti, strumenti, laboratori e simulazioni; difetti, correzioni, test ed evidenze vanno registrati in [ROADMAP.md](ROADMAP.md). Competenze di riferimento: [COMPETENZE.md](COMPETENZE.md). Principio di fondo: formare un analista che ragiona e decide, non un utente che risolve quiz.
+
+## Criteri (C1–C9)
+
+| ID | Criterio | Domanda di verifica |
+| -- | -------- | ------------------- |
+| C1 | Comprensibilità | Un utente non tecnico capisce cosa fare e perché, senza gergo non spiegato? |
+| C2 | Realismo | Riproduce strumenti e flusso reali (telefono, chat, posta, social, browser, chiamate, portali)? |
+| C3 | Interattività | L'utente esplora, ispeziona, decide e vede conseguenze simulate? Nessuna decorazione. |
+| C4 | Correttezza tecnica | Fatti verificabili; nessun verdetto assoluto; l'assenza di segnali non prova sicurezza. |
+| C5 | Progressione | Dal quotidiano all'analisi tecnica, con assistenza decrescente e casi ambigui. |
+| C6 | Distrattori | Plausibili, senza indizi per lunghezza/dettaglio; casi legittimi, fraudolenti, ambigui, non verificabili. |
+| C7 | Feedback | Ogni alternativa e ogni conseguenza spiegata; distinzione fatti/supposizioni. |
+| C8 | Accessibilità | WCAG 2.2 AA, tastiera, contrasto, responsive, tema chiaro/scuro. |
+| C9 | Parità IT/EN e sicurezza | Chiavi e qualità equivalenti; dati sintetici, link inerti, nessuna rete, nessun invio reale. |
+
+Esiti per cella: **OK** (verificato con evidenza), **PARZ** (parziale), **DA FARE** (non verificato), **N/A**.
+
+## Matrice (stato al 2026-12-07, da riesaminare a ogni sessione)
+
+L'esito OK indica soltanto ciò che ha un test o un controllo visivo registrato; le revisioni umane (tecnico-didattiche e linguistiche) non sono state svolte, quindi C1, C6 e C9 (qualità linguistica) restano al massimo PARZ.
+
+| Famiglia | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | Note / difetti aperti |
+| -------- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --------------------- |
+| Analizzatore email | PARZ | OK | OK | PARZ | PARZ | N/A | PARZ | PARZ | PARZ | Tema scuro e matrice viewport da completare |
+| Guida e glossario | PARZ | N/A | PARZ | PARZ | PARZ | N/A | N/A | PARZ | PARZ | Guida per livelli e glossario completo da estendere (18 termini) |
+| Verifica (quiz) | PARZ | PARZ | PARZ | PARZ | PARZ | DA FARE | PARZ | PARZ | PARZ | Audit distrattori non eseguito; verificare lunghezza/dettaglio delle opzioni |
+| Laboratori (6) | PARZ | PARZ | OK | PARZ | PARZ | N/A | PARZ | OK | PARZ | axe 390/1280 chiaro/scuro su `labs.spec.ts` |
+| BR-001 telefono/SMS | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano WhatsApp/Telegram/Messenger |
+| BR-002 vishing | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | |
+| BR-003 browser/portale | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano QR (quishing), pop-up assistenza, Wi-Fi |
+| BR-004 marketplace | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Mancano romance e impersonificazione social |
+| Workspace SOC | PARZ | OK | OK | PARZ | PARZ | N/A | OK | PARZ | PARZ | Livello avanzato |
+
+## Difetti e azioni aperte
+
+1. **AF-01** Audit dei distrattori e della lunghezza delle opzioni in Verifica (C6). Chiusura: revisione di tutte le opzioni, nessuna riconoscibile per lunghezza/dettaglio, test automatico di bilanciamento.
+2. **AF-02** Mancano canali familiari (WhatsApp, Telegram, Messenger) e scenari quishing, romance, impersonificazione (C2, C5).
+3. **AF-03** Guida per livelli e glossario esteso (C1, C5).
+4. **AF-04** Revisione umana tecnico-didattica e linguistica IT/EN; tema scuro e Firefox/WebKit delle simulazioni (C8, C9).
+5. **AF-05** Metrica di successo: misurare autonomia e capacità di riconoscimento, non punteggi (C5, C7).
