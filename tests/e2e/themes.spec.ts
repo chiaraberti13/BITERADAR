@@ -4,7 +4,16 @@ import { setScheme } from './helpers';
 
 // Every interactive simulation, in both themes and at phone/desktop widths: WCAG 2.2 AA via axe, no
 // horizontal overflow, and the finished state (outcome card) as well as the first screen.
-const routes = ['#sim', '#sim/br-002', '#sim/br-003', '#sim/br-004', '#sim/br-005', '#sim/br-006', '#soc'];
+const routes = [
+  '#sim',
+  '#sim/br-002',
+  '#sim/br-003',
+  '#sim/br-004',
+  '#sim/br-005',
+  '#sim/br-006',
+  '#sim/br-007',
+  '#soc'
+];
 
 for (const scheme of ['light', 'dark'] as const)
   for (const width of [390, 1280])

@@ -3552,3 +3552,15 @@ fieldset > legend {
 .soc-table td:first-child {
   white-space: nowrap;
 }
+
+.eqr-figure {
+  margin: 0.75rem 0;
+  display: inline-block;
+  text-align: center;
+}
+.eqr-figure .mm-qr {
+  width: 8.5rem;
+  height: 8.5rem;
+  display: block;
+  margin: 0 auto 0.25rem;
+}
