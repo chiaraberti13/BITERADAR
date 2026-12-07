@@ -137,7 +137,7 @@ export default function App() {
           ) : current === 'labs' || parsed.kind === 'study' ? (
             <LabWorkspace lang={lang} section={parsed.kind === 'study' ? 'study' : 'labs'} id={parsed.item} />
           ) : current === 'glossary' ? (
-            <GlossaryPage lang={lang} />
+            <GlossaryPage lang={lang} term={parsed.kind === 'glossary' ? parsed.item : undefined} />
           ) : current === 'assessment' ? (
             <Assessment lang={lang} />
           ) : (

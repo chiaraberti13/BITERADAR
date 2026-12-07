@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR003, type Confidence, type Hypothesis } from '../sim/br003';
 import { canClose, decisionOfBrowser, initialBrowser, reduceBrowser, reviewBrowser } from '../sim/browser';
 import { SimNav } from './SimNav';
+import { GlossaryLinks } from './SimParts';
 import './BrowserSim.css';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
@@ -375,6 +376,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           <small>
             {x('Concetti associati', 'Related concepts')}: {BR003.concepts[lang]}.
           </small>
+          <GlossaryLinks lang={lang} ids={['phishing', 'lookalike-domain', 'out-of-band']} />
           <p>
             <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'retry' })}>
               {x('Ripeti simulazione', 'Repeat simulation')}

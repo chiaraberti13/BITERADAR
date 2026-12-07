@@ -63,3 +63,34 @@ describe('assessment catalog', () => {
     }
   });
 });
+
+describe('glossary completeness (AF-03)', () => {
+  const ids = new Set(GLOSSARY_TERMS.map((t) => t.id));
+  it('is a broad catalogue with related terms and confusable pairs explained', () => {
+    expect(GLOSSARY_TERMS.length).toBeGreaterThanOrEqual(60);
+    expect(GLOSSARY_TERMS.filter((t) => t.differs).length).toBeGreaterThanOrEqual(10);
+    for (const t of GLOSSARY_TERMS) {
+      if (t.differs) expect(filled(t.differs), t.id).toBe(true);
+      for (const r of t.related ?? []) {
+        expect(ids.has(r), `${t.id} → ${r}`).toBe(true);
+        expect(r, t.id).not.toBe(t.id);
+      }
+    }
+  });
+  it('expands every acronym', () => {
+    for (const t of GLOSSARY_TERMS) if (/^[A-Z][A-Z0-9-]{1,}$/.test(t.term)) expect(t.name, t.term).toBeTruthy();
+  });
+  it('covers every threat named in the product constraint', () => {
+    for (const id of [
+      'phishing',
+      'smishing',
+      'vishing',
+      'quishing',
+      'social-engineering',
+      'bec',
+      'impersonation',
+      'spoofing'
+    ])
+      expect(ids.has(id), id).toBe(true);
+  });
+});

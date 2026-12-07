@@ -105,3 +105,26 @@ for (const width of [320, 1280])
         await audit(page);
       }
     });
+
+test('glossary: level filter, confusable terms, related links and deep link from a simulation', async ({ page }) => {
+  await page.goto('/#glossary');
+  await expect(page.getByRole('heading', { level: 1, name: 'Glossario' })).toBeVisible();
+  await expect(page.locator('.glossary-list > div').first()).toBeVisible();
+  const total = await page.locator('.glossary-list > div').count();
+  expect(total).toBeGreaterThanOrEqual(60);
+  await page.getByRole('button', { name: 'Avanzato' }).click();
+  const advanced = await page.locator('.glossary-list > div').count();
+  expect(advanced).toBeLessThan(total);
+  await page.getByRole('button', { name: 'Tutti' }).click();
+  await page.getByLabel('Cerca un termine').fill('smishing');
+  await expect(page.locator('#term-smishing')).toContainText('Da non confondere');
+  await page.locator('#term-smishing').getByRole('link', { name: 'Vishing' }).click();
+  await expect(page).toHaveURL(/#glossary\/vishing$/);
+  // From a simulation outcome to the term.
+  await page.goto('/#sim/br-006');
+  await page.getByRole('button', { name: 'App ufficiale' }).click();
+  await page.getByRole('button', { name: 'Paga la sosta' }).click();
+  await page.getByRole('link', { name: 'Quishing' }).click();
+  await expect(page).toHaveURL(/#glossary\/quishing$/);
+  await expect(page.locator('#term-quishing')).toHaveAttribute('aria-current', 'true');
+});

@@ -15,6 +15,10 @@ export interface GlossaryTerm {
   /** Slug of the guide that teaches the term. */
   guide: string;
   core?: boolean;
+  /** What the term is easily confused with, and how it differs. */
+  differs?: Localized;
+  /** Ids of closely related terms. */
+  related?: string[];
 }
 
 export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
@@ -112,6 +116,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   {
     id: 'txt',
     term: 'TXT',
+    name: 'DNS text record',
     guide: 'authentication',
     definition: bi(
       'Record DNS di testo libero, usato per pubblicare le policy SPF, le chiavi DKIM e la policy DMARC.',
@@ -238,5 +243,516 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'Regola SOC che segnala messaggi sospetti. Una regola affidabile correla più segnali anziché singole parole chiave, ed è misurata sui falsi positivi con un campione etichettato.',
       'A SOC rule that flags suspicious messages. A reliable rule correlates several signals instead of single keywords, and is measured for false positives against a labeled sample.'
     )
+  },
+  {
+    id: 'phishing',
+    term: 'Phishing',
+    guide: 'what-is-phishing',
+    definition: bi(
+      'Messaggio che finge di venire da una fonte fidata per spingerti a cliccare, pagare o rivelare dati. È la categoria generale: cambia il canale, non l’idea.',
+      'A message pretending to come from a trusted source to push you to click, pay or reveal data. It is the general category: the channel changes, not the idea.'
+    ),
+    differs: bi(
+      'Smishing (SMS), vishing (voce) e quishing (QR) sono phishing con un canale diverso; spear phishing e whaling sono phishing mirato.',
+      'Smishing (SMS), vishing (voice) and quishing (QR) are phishing over a different channel; spear phishing and whaling are targeted phishing.'
+    ),
+    related: ['smishing', 'vishing', 'quishing', 'spear-phishing', 'spoofing']
+  },
+  {
+    id: 'smishing',
+    term: 'Smishing',
+    name: 'SMS phishing',
+    guide: 'sms-voice-and-messaging-scams',
+    definition: bi(
+      'Phishing via SMS o app di messaggistica: pacco in giacenza, banca, multa. Il testo breve nasconde i segnali che un’email mostra negli header.',
+      'Phishing through SMS or messaging apps: held parcel, bank, fine. The short text hides the signals an email shows in its headers.'
+    ),
+    differs: bi(
+      'Come il phishing ma su SMS; il vishing usa la voce. Il numero mittente può essere falsificato.',
+      'Like phishing but over SMS; vishing uses voice. The sender number can be spoofed.'
+    ),
+    related: ['phishing', 'vishing']
+  },
+  {
+    id: 'vishing',
+    term: 'Vishing',
+    name: 'Voice phishing',
+    guide: 'sms-voice-and-messaging-scams',
+    definition: bi(
+      'Truffa telefonica in cui chi chiama finge di essere banca, assistenza o autorità e usa urgenza e autorità per ottenere codici, pagamenti o accessi.',
+      'A phone scam in which the caller pretends to be a bank, support or an authority and uses urgency and authority to obtain codes, payments or access.'
+    ),
+    differs: bi(
+      'Non si risolve guardando il numero: l’identificativo di chiamata si può falsificare. Si verifica richiamando un numero già noto.',
+      'It cannot be solved by looking at the number: caller ID can be spoofed. Verify by calling back a number you already know.'
+    ),
+    related: ['smishing', 'out-of-band', 'toad']
+  },
+  {
+    id: 'spear-phishing',
+    term: 'Spear phishing',
+    guide: 'what-is-phishing',
+    definition: bi(
+      'Phishing costruito su una persona o un piccolo gruppo con informazioni reali (ruolo, colleghi, progetti). È più credibile e più raro di quello di massa.',
+      'Phishing built on one person or a small group with real information (role, colleagues, projects). It is more believable and rarer than mass phishing.'
+    ),
+    differs: bi(
+      'Il phishing di massa è generico; il whaling è spear phishing contro dirigenti.',
+      'Mass phishing is generic; whaling is spear phishing against executives.'
+    ),
+    related: ['phishing', 'whaling']
+  },
+  {
+    id: 'whaling',
+    term: 'Whaling',
+    guide: 'what-is-phishing',
+    definition: bi(
+      'Spear phishing rivolto a dirigenti o a chi autorizza pagamenti: il danno possibile è più alto, quindi l’attaccante investe più tempo.',
+      'Spear phishing aimed at executives or people who authorize payments: the possible damage is higher, so the attacker invests more time.'
+    ),
+    related: ['spear-phishing', 'bec']
+  },
+  {
+    id: 'clone-phishing',
+    term: 'Clone phishing',
+    guide: 'what-is-phishing',
+    definition: bi(
+      'L’attaccante copia un messaggio vero già ricevuto, sostituisce un link o un allegato e lo rinvia da un indirizzo simile dicendo «rinvio la versione corretta».',
+      'The attacker copies a genuine message you already received, swaps a link or attachment and resends it from a similar address saying “here is the corrected version”.'
+    ),
+    related: ['thread-hijacking']
+  },
+  {
+    id: 'pharming',
+    term: 'Pharming',
+    guide: 'what-is-phishing',
+    definition: bi(
+      'Reindirizzamento a un sito falso anche digitando l’indirizzo giusto, per esempio alterando DNS o file hosts. Lo contrastano HTTPS corretto e DNS affidabili.',
+      'Redirection to a fake site even when typing the right address, for example by tampering with DNS or the hosts file. Correct HTTPS and trustworthy DNS counter it.'
+    ),
+    differs: bi(
+      'Nel phishing sei tu a seguire un’esca; nel pharming l’inganno è nella risoluzione dell’indirizzo.',
+      'In phishing you follow a lure; in pharming the deception is in address resolution.'
+    ),
+    related: ['phishing']
+  },
+  {
+    id: 'social-engineering',
+    term: 'Social engineering',
+    guide: 'social-engineering',
+    definition: bi(
+      'Manipolazione di una persona, non di un sistema, per farle compiere un’azione o rivelare un’informazione: fiducia, autorità, urgenza, paura, curiosità.',
+      'Manipulation of a person, not of a system, to make them take an action or reveal information: trust, authority, urgency, fear, curiosity.'
+    ),
+    differs: bi(
+      'Il phishing è una tecnica di social engineering via messaggio; il pretexting costruisce lo scenario che la rende credibile.',
+      'Phishing is a social engineering technique delivered by message; pretexting builds the scenario that makes it believable.'
+    ),
+    related: ['phishing', 'pretexting', 'impersonation']
+  },
+  {
+    id: 'pretexting',
+    term: 'Pretexting',
+    guide: 'social-engineering',
+    definition: bi(
+      'Costruzione di uno scenario plausibile (supporto IT, HR, corriere) per giustificare una richiesta anomala.',
+      'Crafting a plausible narrative (IT support, HR, courier) to justify an unusual request.'
+    ),
+    related: ['social-engineering', 'impersonation']
+  },
+  {
+    id: 'impersonation',
+    term: 'Impersonificazione',
+    name: 'Impersonation',
+    guide: 'lookalike-domains-and-brand-impersonation',
+    definition: bi(
+      'Fingersi una persona o un marchio noto (un parente, un collega, una banca) con nome, foto, tono o dominio simile.',
+      'Pretending to be a known person or brand (a relative, a colleague, a bank) with a similar name, photo, tone or domain.'
+    ),
+    differs: bi(
+      'Lo spoofing falsifica un identificativo tecnico; l’impersonificazione è l’inganno sull’identità, con o senza falsificazione tecnica.',
+      'Spoofing falsifies a technical identifier; impersonation is the deception about identity, with or without technical falsification.'
+    ),
+    related: ['spoofing', 'display-name', 'lookalike-domain']
+  },
+  {
+    id: 'spoofing',
+    term: 'Spoofing',
+    guide: 'authentication',
+    definition: bi(
+      'Falsificazione di un identificativo (indirizzo From, numero di telefono, nome visualizzato) perché sembri di un altro.',
+      'Falsifying an identifier (From address, phone number, display name) so it looks like someone else’s.'
+    ),
+    differs: bi(
+      'Lo spoofing è la tecnica, il phishing è la truffa che spesso la usa. SPF, DKIM e DMARC ne riducono una parte, non l’impersonificazione in generale.',
+      'Spoofing is the technique, phishing is the scam that often uses it. SPF, DKIM and DMARC reduce part of it, not impersonation in general.'
+    ),
+    related: ['impersonation', 'dmarc', 'display-name']
+  },
+  {
+    id: 'lookalike-domain',
+    term: 'Dominio simile',
+    name: 'Lookalike domain (typosquatting)',
+    guide: 'lookalike-domains-and-brand-impersonation',
+    definition: bi(
+      'Dominio che somiglia a un altro per un carattere cambiato, aggiunto o scambiato (typosquatting) o per caratteri visivamente affini.',
+      'A domain that resembles another through a changed, added or swapped character (typosquatting) or visually similar characters.'
+    ),
+    differs: bi(
+      'L’omografo usa caratteri Unicode simili; il typosquatting sfrutta errori di battitura.',
+      'A homograph uses similar Unicode characters; typosquatting exploits typing errors.'
+    ),
+    related: ['homograph', 'punycode']
+  },
+  {
+    id: 'malware',
+    term: 'Malware',
+    name: 'Malicious software',
+    guide: 'fake-updates-and-malicious-downloads',
+    definition: bi(
+      'Software creato per danneggiare, spiare o prendere il controllo di un dispositivo. Arriva spesso da un allegato, un download o un falso aggiornamento.',
+      'Software built to damage, spy on or take control of a device. It often arrives through an attachment, a download or a fake update.'
+    ),
+    differs: bi(
+      'Il ransomware è un tipo di malware che blocca i dati e chiede un riscatto.',
+      'Ransomware is a type of malware that locks data and demands a ransom.'
+    ),
+    related: ['ransomware', 'macro']
+  },
+  {
+    id: 'ransomware',
+    term: 'Ransomware',
+    guide: 'fake-updates-and-malicious-downloads',
+    definition: bi(
+      'Malware che cifra i dati o blocca l’accesso e chiede un pagamento. Le copie di sicurezza offline e un rapido isolamento riducono il danno.',
+      'Malware that encrypts data or blocks access and demands payment. Offline backups and quick isolation reduce the damage.'
+    ),
+    related: ['malware']
+  },
+  {
+    id: 'macro',
+    term: 'Macro',
+    guide: 'attachment-and-container-analysis',
+    definition: bi(
+      'Piccolo programma incorporato in un documento (per esempio un foglio di calcolo). «Abilita contenuto» lo esegue: è un’azione da evitare se non si è certi della fonte.',
+      'A small program embedded in a document (for example a spreadsheet). “Enable content” runs it: an action to avoid unless the source is certain.'
+    ),
+    differs: bi(
+      'Una fonte nota non basta: una casella compromessa spedisce allegati credibili.',
+      'A known source is not enough: a compromised mailbox sends credible attachments.'
+    ),
+    related: ['malware']
+  },
+  {
+    id: 'sandbox',
+    term: 'Sandbox',
+    guide: 'attachment-and-container-analysis',
+    definition: bi(
+      'Ambiente isolato dove si osserva un file o un link senza rischi per il sistema reale. Non è infallibile: alcuni codici riconoscono l’isolamento.',
+      'An isolated environment where a file or link is observed without risk to the real system. It is not infallible: some code recognizes the isolation.'
+    ),
+    related: ['malware', 'hash']
+  },
+  {
+    id: 'hash',
+    term: 'Hash',
+    name: 'Cryptographic hash',
+    guide: 'attachment-and-container-analysis',
+    definition: bi(
+      'Impronta di un file calcolata con una funzione unidirezionale: due file uguali danno lo stesso valore. Serve a riconoscere un file noto, non a dire se è sicuro.',
+      'A file fingerprint computed with a one-way function: identical files give the same value. It identifies a known file, not whether it is safe.'
+    ),
+    related: ['ioc', 'sandbox']
+  },
+  {
+    id: 'mfa',
+    term: 'MFA',
+    name: 'Multi-Factor Authentication',
+    guide: 'passwords-and-mfa',
+    definition: bi(
+      'Accesso che richiede più di un elemento (qualcosa che sai, hai, sei). Riduce il rischio di una password rubata, ma non elimina l’inganno su chi approva l’accesso.',
+      'Sign-in that requires more than one element (something you know, have, are). It reduces the risk of a stolen password, but does not remove deception about who approves the access.'
+    ),
+    differs: bi(
+      'L’OTP è uno dei modi di fornire il secondo fattore; non tutta l’MFA è uguale in resistenza al phishing.',
+      'An OTP is one way to provide the second factor; not all MFA is equally phishing-resistant.'
+    ),
+    related: ['otp', 'mfa-fatigue']
+  },
+  {
+    id: 'otp',
+    term: 'OTP',
+    name: 'One-Time Password',
+    guide: 'passwords-and-mfa',
+    definition: bi(
+      'Codice valido una sola volta e per poco tempo. Non va mai comunicato a nessuno: chi lo chiede sta quasi sempre accedendo al tuo posto.',
+      'A code valid once and for a short time. It must never be given to anyone: whoever asks is almost always signing in instead of you.'
+    ),
+    differs: bi(
+      'Un OTP non richiesto indica che qualcuno sta provando ad accedere: è un segnale, non un errore da ignorare.',
+      'An unrequested OTP means someone is trying to sign in: it is a signal, not an error to ignore.'
+    ),
+    related: ['mfa', 'account-takeover']
+  },
+  {
+    id: 'mfa-fatigue',
+    term: 'MFA fatigue',
+    guide: 'social-engineering',
+    definition: bi(
+      'Notifiche di approvazione ripetute o telefonate di pressione per farti approvare un accesso o leggere un codice. Si risponde rifiutando e cambiando la password.',
+      'Repeated approval prompts or pressure calls to make you approve an access or read out a code. The answer is to refuse and change the password.'
+    ),
+    related: ['mfa', 'otp']
+  },
+  {
+    id: 'credential-stuffing',
+    term: 'Credential stuffing',
+    guide: 'data-breaches-and-privacy',
+    definition: bi(
+      'Prova automatica di credenziali rubate in una violazione su altri servizi, sfruttando il riuso delle password. Password uniche e MFA lo contrastano.',
+      'Automated attempts of credentials stolen in one breach against other services, exploiting password reuse. Unique passwords and MFA counter it.'
+    ),
+    related: ['data-breach', 'account-takeover']
+  },
+  {
+    id: 'data-breach',
+    term: 'Violazione dei dati',
+    name: 'Data breach',
+    guide: 'data-breaches-and-privacy',
+    definition: bi(
+      'Accesso o divulgazione non autorizzata di dati. Per la persona significa credenziali e informazioni personali che possono alimentare phishing e furti d’identità.',
+      'Unauthorized access to or disclosure of data. For the person it means credentials and personal information that can fuel phishing and identity theft.'
+    ),
+    related: ['credential-stuffing']
+  },
+  {
+    id: 'account-takeover',
+    term: 'Account takeover',
+    name: 'Account takeover (ATO)',
+    guide: 'sim-swap-and-account-takeover',
+    definition: bi(
+      'Un attaccante prende il controllo di un tuo account con password rubate, codici carpiti o recupero dell’account. Segnali: accessi non tuoi, impostazioni cambiate.',
+      'An attacker takes control of one of your accounts through stolen passwords, captured codes or account recovery. Signals: sign-ins not yours, changed settings.'
+    ),
+    related: ['sim-swap', 'otp']
+  },
+  {
+    id: 'sim-swap',
+    term: 'SIM swap',
+    guide: 'sim-swap-and-account-takeover',
+    definition: bi(
+      'Trasferimento del tuo numero su una SIM dell’attaccante, che riceve così SMS e codici. Segnale tipico: il telefono perde improvvisamente la rete.',
+      'Transfer of your number to an attacker’s SIM, which then receives your SMS and codes. Typical signal: the phone suddenly loses signal.'
+    ),
+    related: ['account-takeover', 'otp']
+  },
+  {
+    id: 'romance-scam',
+    term: 'Truffa romantica',
+    name: 'Romance scam',
+    guide: 'job-investment-and-romance-scams',
+    definition: bi(
+      'Relazione costruita a distanza per ottenere denaro o dati. Le richieste crescono con la fiducia: prima piccole, poi urgenti, sempre senza incontrarsi.',
+      'A relationship built at a distance to obtain money or data. Requests grow with trust: small first, then urgent, always without meeting.'
+    ),
+    differs: bi(
+      'Si distingue da un’amicizia online perché prima o poi arriva una richiesta di denaro con una scusa; si verifica con una videochiamata e un controllo indipendente.',
+      'It differs from an online friendship because a money request with an excuse eventually comes; verify with a video call and an independent check.'
+    ),
+    related: ['investment-scam', 'impersonation']
+  },
+  {
+    id: 'investment-scam',
+    term: 'Truffa d’investimento',
+    name: 'Investment scam',
+    guide: 'job-investment-and-romance-scams',
+    definition: bi(
+      'Promessa di guadagni alti e sicuri su una piattaforma finta. All’inizio mostra profitti simulati per spingere a versare di più.',
+      'A promise of high, safe returns on a fake platform. It first shows simulated profits to push you to deposit more.'
+    ),
+    related: ['romance-scam']
+  },
+  {
+    id: 'marketplace-scam',
+    term: 'Truffa sui marketplace',
+    name: 'Marketplace scam',
+    guide: 'social-media-and-marketplace-scams',
+    definition: bi(
+      'Venditore o acquirente falso su una piattaforma di compravendita: prezzi troppo bassi, pressione, richieste di uscire dalla piattaforma.',
+      'A fake seller or buyer on a trading platform: prices too low, pressure, requests to leave the platform.'
+    ),
+    related: ['off-platform-payment']
+  },
+  {
+    id: 'off-platform-payment',
+    term: 'Pagamento fuori piattaforma',
+    name: 'Off-platform payment',
+    guide: 'social-media-and-marketplace-scams',
+    definition: bi(
+      'Richiesta di pagare con bonifico o collegamento esterno anziché con lo strumento protetto dell’app. Fa perdere le tutele della piattaforma.',
+      'A request to pay by transfer or an external link instead of the app’s protected tool. It loses the platform’s protections.'
+    ),
+    related: ['marketplace-scam', 'out-of-band']
+  },
+  {
+    id: 'deepfake',
+    term: 'Deepfake',
+    guide: 'ai-generated-phishing-and-deepfakes',
+    definition: bi(
+      'Immagine, video o voce generati o alterati con l’intelligenza artificiale per imitare una persona. Una voce o un volto convincenti non provano l’identità.',
+      'Image, video or voice generated or altered with artificial intelligence to imitate a person. A convincing voice or face does not prove identity.'
+    ),
+    differs: bi('Il voice cloning è un deepfake della sola voce.', 'Voice cloning is a deepfake of the voice alone.'),
+    related: ['voice-cloning']
+  },
+  {
+    id: 'voice-cloning',
+    term: 'Clonazione vocale',
+    name: 'Voice cloning',
+    guide: 'ai-generated-phishing-and-deepfakes',
+    definition: bi(
+      'Imitazione della voce di una persona a partire da pochi secondi di audio. Si contrasta con una parola concordata e richiamando un numero noto.',
+      'Imitation of a person’s voice from a few seconds of audio. It is countered with an agreed word and by calling a known number.'
+    ),
+    related: ['deepfake', 'vishing']
+  },
+  {
+    id: 'out-of-band',
+    term: 'Verifica fuori banda',
+    name: 'Out-of-band verification',
+    guide: 'message-scam-field-guide',
+    definition: bi(
+      'Controllo fatto su un canale scelto da te e già noto, diverso da quello usato da chi scrive. Rispondere al messaggio stesso non è una verifica indipendente.',
+      'A check made through a channel you chose and already know, different from the one used by the writer. Replying to the message itself is not independent verification.'
+    ),
+    related: ['bec', 'vishing']
+  },
+  {
+    id: 'toad',
+    term: 'TOAD',
+    name: 'Telephone-Oriented Attack Delivery',
+    guide: 'social-engineering',
+    definition: bi(
+      'Email senza link né allegati che spinge a telefonare a un numero (una «fattura», un «rinnovo»). La telefonata aggira i filtri e guida la vittima a installare accesso remoto.',
+      'An email with no link or attachment pushing you to phone a number (an “invoice”, a “renewal”). The call bypasses filters and walks the victim into installing remote access.'
+    ),
+    related: ['vishing']
+  },
+  {
+    id: 'thread-hijacking',
+    term: 'Thread hijacking',
+    guide: 'social-engineering',
+    definition: bi(
+      'Risposta dell’attaccante dentro una conversazione reale, di solito da una casella compromessa. «È nel thread» non prova nulla.',
+      'An attacker’s reply inside a real conversation, usually from a compromised mailbox. “It is in the thread” proves nothing.'
+    ),
+    related: ['clone-phishing', 'bec']
+  },
+  {
+    id: 'url-shortener',
+    term: 'Accorciatore di URL',
+    name: 'URL shortener',
+    guide: 'links-and-spoofing',
+    definition: bi(
+      'Servizio che sostituisce un indirizzo lungo con uno breve. Nasconde la destinazione: si espande in un ambiente controllato prima di valutarlo.',
+      'A service that replaces a long address with a short one. It hides the destination: expand it in a controlled environment before assessing it.'
+    ),
+    related: ['punycode']
+  },
+  {
+    id: 'tracking-pixel',
+    term: 'Pixel di tracciamento',
+    name: 'Tracking pixel',
+    guide: 'html-email-tracking-and-hidden-content',
+    definition: bi(
+      'Immagine invisibile in un’email che segnala all’invio quando e dove l’hai aperta. Non è pericolosa per sé, ma rivela che l’indirizzo è attivo.',
+      'An invisible image in an email that tells the sender when and where you opened it. It is not dangerous by itself, but reveals the address is active.'
+    )
+  },
+  {
+    id: 'oauth',
+    term: 'OAuth',
+    name: 'Open Authorization',
+    guide: 'oauth-and-cloud-phishing',
+    definition: bi(
+      'Standard con cui autorizzi un’app ad agire sul tuo account senza dargli la password. Un’app malevola può chiedere permessi ampi: leggi cosa autorizzi.',
+      'A standard through which you authorize an app to act on your account without giving it the password. A malicious app can ask for broad permissions: read what you authorize.'
+    )
+  },
+  {
+    id: 'pec',
+    term: 'PEC',
+    name: 'Posta Elettronica Certificata',
+    guide: 'pec-and-legal-notices',
+    definition: bi(
+      'Posta elettronica con valore legale in Italia: certifica invio e consegna. Certifica il percorso, non la sincerità del contenuto: esistono phishing ricevuti via PEC.',
+      'Email with legal value in Italy: it certifies sending and delivery. It certifies the path, not the honesty of the content: phishing exists via PEC.'
+    )
+  },
+  {
+    id: 'siem',
+    term: 'SIEM',
+    name: 'Security Information and Event Management',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'Sistema che raccoglie log e eventi di sicurezza e permette query e correlazione. L’analista lo interroga per ricostruire cosa è successo.',
+      'A system that gathers security logs and events and allows queries and correlation. The analyst queries it to reconstruct what happened.'
+    ),
+    related: ['soc']
+  },
+  {
+    id: 'soc',
+    term: 'SOC',
+    name: 'Security Operations Center',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'Gruppo che monitora, analizza e risponde agli eventi di sicurezza. Lavora con ticket, strumenti di analisi e playbook.',
+      'A team that monitors, analyzes and responds to security events. It works with tickets, analysis tools and playbooks.'
+    ),
+    related: ['siem', 'triage']
+  },
+  {
+    id: 'triage',
+    term: 'Triage',
+    guide: 'forensic-triage',
+    definition: bi(
+      'Prima valutazione di una segnalazione per decidere gravità e priorità. Distingue ciò che si osserva da ciò che si suppone e dichiara cosa manca.',
+      'First assessment of a report to decide severity and priority. It separates what is observed from what is assumed and states what is missing.'
+    ),
+    related: ['soc', 'false-positive']
+  },
+  {
+    id: 'false-negative',
+    term: 'Falso negativo',
+    guide: 'forensic-triage',
+    definition: bi(
+      'Minaccia reale che i controlli non segnalano. Per questo l’assenza di segnali non dimostra che un messaggio sia sicuro.',
+      'A real threat that the checks do not flag. That is why the absence of signals does not prove a message is safe.'
+    ),
+    differs: bi(
+      'Il falso positivo segnala come sospetto qualcosa di legittimo; il falso negativo lascia passare qualcosa di malevolo.',
+      'A false positive flags something legitimate as suspicious; a false negative lets something malicious through.'
+    ),
+    related: ['false-positive', 'insufficient-data']
+  },
+  {
+    id: 'threat-intelligence',
+    term: 'Threat intelligence',
+    guide: 'infrastructure-and-detection',
+    definition: bi(
+      'Informazioni sulle minacce (indicatori, tecniche, campagne) usate per dare contesto a ciò che si osserva. Un indicatore noto è un indizio, non un verdetto.',
+      'Information about threats (indicators, techniques, campaigns) used to give context to what is observed. A known indicator is a lead, not a verdict.'
+    ),
+    related: ['ioc']
+  },
+  {
+    id: 'playbook',
+    term: 'Playbook',
+    guide: 'incident-reporting',
+    definition: bi(
+      'Procedura scritta che guida la risposta a un tipo di incidente: chi fa cosa, in che ordine, quando si escala. Riduce l’improvvisazione sotto pressione.',
+      'A written procedure that guides the response to a type of incident: who does what, in which order, when to escalate. It reduces improvisation under pressure.'
+    ),
+    related: ['soc', 'triage']
   }
 ];

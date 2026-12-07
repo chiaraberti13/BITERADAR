@@ -186,6 +186,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
           lang={lang}
           decision={BR005.decisions[decision]}
           concepts={BR005.concepts}
+          terms={['impersonation', 'out-of-band', 'social-engineering']}
           review={reviewChat(s)}
           independentLabel={{
             yes: ['Hai verificato sul numero già in rubrica.', 'You verified on the number already in contacts.'],

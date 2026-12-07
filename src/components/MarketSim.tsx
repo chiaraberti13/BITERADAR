@@ -11,6 +11,7 @@ import {
   type MarketView
 } from '../sim/market';
 import { SimNav } from './SimNav';
+import { GlossaryLinks } from './SimParts';
 import './BrowserSim.css';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
@@ -381,6 +382,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
           <small>
             {x('Concetti associati', 'Related concepts')}: {BR004.concepts[lang]}.
           </small>
+          <GlossaryLinks lang={lang} ids={['marketplace-scam', 'off-platform-payment', 'out-of-band']} />
           <p>
             <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'retry' })}>
               {x('Ripeti simulazione', 'Repeat simulation')}

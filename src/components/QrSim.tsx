@@ -184,6 +184,7 @@ export default function QrSim({ lang }: { lang: Language }) {
           lang={lang}
           decision={BR006.decisions[decision]}
           concepts={BR006.concepts}
+          terms={['quishing', 'phishing', 'lookalike-domain']}
           review={reviewQr(s)}
           independentLabel={{
             yes: [

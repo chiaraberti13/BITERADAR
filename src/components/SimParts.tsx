@@ -5,6 +5,26 @@ import type { Confidence, Hypothesis, SimMode, Tone } from '../sim/br001';
 /** Parts shared by the interactive simulations: perspective switch, analyst notebook, outcome card. */
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
+import { GLOSSARY_TERMS } from '../content/glossaryTerms';
+
+/** Contextual glossary: links from a simulation to the terms it exercises. */
+export function GlossaryLinks({ lang, ids }: { lang: Language; ids: string[] }) {
+  const label = lang === 'it' ? 'Nel glossario' : 'In the glossary';
+  return (
+    <p>
+      <small>
+        {label}:{' '}
+        {ids.map((id, i) => (
+          <span key={id}>
+            {i > 0 ? ', ' : ''}
+            <a href={'#glossary/' + id}>{GLOSSARY_TERMS.find((t) => t.id === id)?.term ?? id}</a>
+          </span>
+        ))}
+      </small>
+    </p>
+  );
+}
+
 const tx = (lang: Language) => (it: string, en: string) => (lang === 'it' ? it : en);
 
 export function PerspectiveSwitch({
@@ -117,6 +137,7 @@ export function OutcomeCard({
   lang,
   decision,
   concepts,
+  terms,
   review,
   independentLabel,
   onRetry
@@ -124,6 +145,7 @@ export function OutcomeCard({
   lang: Language;
   decision: { tone: Tone; consequence: Record<Language, string>; debrief: Record<Language, string> };
   concepts: Record<Language, string>;
+  terms: string[];
   review: { calibrated: boolean; hypothesisOk: boolean; independent: boolean } | null;
   independentLabel: { yes: [string, string]; no: [string, string] };
   onRetry: () => void;
@@ -167,6 +189,7 @@ export function OutcomeCard({
       <small>
         {x('Concetti associati', 'Related concepts')}: {concepts[lang]}.
       </small>
+      <GlossaryLinks lang={lang} ids={terms} />
       <p>
         <button type="button" className="ds-btn" onClick={onRetry}>
           {x('Ripeti simulazione', 'Repeat simulation')}

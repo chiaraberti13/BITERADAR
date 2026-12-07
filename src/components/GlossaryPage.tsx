@@ -1,23 +1,39 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import type { Language } from '../types';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import guides from '../content/guides.json';
 
-const titles = new Map((guides as { slug: string; title: Record<Language, string> }[]).map((g) => [g.slug, g.title]));
+type Level = 'base' | 'intermediate' | 'advanced';
+const guideList = guides as { slug: string; level: Level; title: Record<Language, string> }[];
+const titles = new Map(guideList.map((g) => [g.slug, g.title]));
+const levelOf = new Map(guideList.map((g) => [g.slug, g.level]));
+const termIndex = new Map(GLOSSARY_TERMS.map((e) => [e.id, e]));
+const LEVELS: Level[] = ['base', 'intermediate', 'advanced'];
+const levelName: Record<Level, { it: string; en: string }> = {
+  base: { it: 'Base', en: 'Basic' },
+  intermediate: { it: 'Intermedio', en: 'Intermediate' },
+  advanced: { it: 'Avanzato', en: 'Advanced' }
+};
 
-export function GlossaryPage({ lang }: { lang: Language }) {
+export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) {
   const it = lang === 'it';
   const inputId = useId();
   const [query, setQuery] = useState('');
+  const [level, setLevel] = useState<Level | null>(null);
+  useEffect(() => {
+    if (term) document.getElementById('term-' + term)?.scrollIntoView({ block: 'center' });
+  }, [term]);
   const entries = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return GLOSSARY_TERMS.filter(
       (entry) =>
-        !needle || (entry.term + ' ' + (entry.name ?? '') + ' ' + entry.definition[lang]).toLowerCase().includes(needle)
+        (!level || levelOf.get(entry.guide) === level) &&
+        (!needle ||
+          (entry.term + ' ' + (entry.name ?? '') + ' ' + entry.definition[lang]).toLowerCase().includes(needle))
     )
       .slice()
       .sort((a, b) => a.term.localeCompare(b.term, lang));
-  }, [lang, query]);
+  }, [lang, query, level]);
   const count = entries.length;
   return (
     <>
@@ -25,8 +41,8 @@ export function GlossaryPage({ lang }: { lang: Language }) {
         <h1>{it ? 'Glossario' : 'Glossary'}</h1>
         <p className="lead">
           {it
-            ? 'Termini di email security in ordine alfabetico, con cosa dicono e cosa non dimostrano.'
-            : 'Email security terms in alphabetical order, with what they say and what they do not prove.'}
+            ? 'Minacce digitali, tecniche di inganno e strumenti di analisi in ordine alfabetico: cosa significano, come si distinguono e cosa non dimostrano.'
+            : 'Digital threats, deception techniques and analysis tools in alphabetical order: what they mean, how they differ and what they do not prove.'}
         </p>
       </header>
       <section className="card">
@@ -39,6 +55,27 @@ export function GlossaryPage({ lang }: { lang: Language }) {
           autoComplete="off"
           onChange={(event) => setQuery(event.target.value)}
         />
+        <div role="group" aria-label={it ? 'Livello' : 'Level'} className="lab-tracks">
+          <button
+            type="button"
+            className="ds-btn ds-btn--sm"
+            aria-pressed={level === null}
+            onClick={() => setLevel(null)}
+          >
+            {it ? 'Tutti' : 'All'}
+          </button>
+          {LEVELS.map((l) => (
+            <button
+              key={l}
+              type="button"
+              className="ds-btn ds-btn--sm"
+              aria-pressed={level === l}
+              onClick={() => setLevel(l)}
+            >
+              {levelName[l][lang]}
+            </button>
+          ))}
+        </div>
         <p role="status">
           {it ? `${count} ${count === 1 ? 'termine' : 'termini'}` : `${count} ${count === 1 ? 'term' : 'terms'}`}
         </p>
@@ -47,13 +84,32 @@ export function GlossaryPage({ lang }: { lang: Language }) {
         ) : (
           <dl className="glossary-list">
             {entries.map((entry) => (
-              <div key={entry.id} id={'term-' + entry.id}>
+              <div key={entry.id} id={'term-' + entry.id} aria-current={term === entry.id ? 'true' : undefined}>
                 <dt>
                   <strong>{entry.term}</strong>
-                  {entry.name ? <span> — {entry.name}</span> : null}
+                  {entry.name ? <span> — {entry.name}</span> : null}{' '}
+                  <small>({levelName[levelOf.get(entry.guide) ?? 'base'][lang]})</small>
                 </dt>
                 <dd>
                   {entry.definition[lang]}{' '}
+                  {entry.differs ? (
+                    <>
+                      <br />
+                      <em>{it ? 'Da non confondere' : 'Do not confuse'}:</em> {entry.differs[lang]}{' '}
+                    </>
+                  ) : null}
+                  {entry.related?.length ? (
+                    <>
+                      <br />
+                      <em>{it ? 'Vedi anche' : 'See also'}:</em>{' '}
+                      {entry.related.map((id, i) => (
+                        <span key={id}>
+                          {i > 0 ? ', ' : ''}
+                          <a href={'#glossary/' + id}>{termIndex.get(id)?.term ?? id}</a>
+                        </span>
+                      ))}{' '}
+                    </>
+                  ) : null}
                   <a href={'#guide/' + entry.guide}>
                     {it ? 'Guida' : 'Guide'}: {titles.get(entry.guide)?.[lang] ?? entry.guide}
                   </a>

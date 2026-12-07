@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR001, type Confidence, type Hypothesis } from '../sim/br001';
 import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen } from '../sim/engine';
 import { SimNav } from './SimNav';
+import { GlossaryLinks } from './SimParts';
 import './PhoneSim.css';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
@@ -456,6 +457,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
           <small>
             {x('Concetti associati', 'Related concepts')}: {BR001.concepts[lang]}.
           </small>
+          <GlossaryLinks lang={lang} ids={['smishing', 'phishing', 'url-shortener']} />
           <p>
             <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'retry' })}>
               {x('Ripeti simulazione', 'Repeat simulation')}
