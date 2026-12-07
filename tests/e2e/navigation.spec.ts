@@ -103,6 +103,8 @@ for (const width of [320, 1280])
         await page.goto('/' + hash);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         await expect(page.getByRole('main')).toBeVisible();
+        // WebKit can sample a nav tab mid colour-transition after a route change; let it settle.
+        await page.waitForTimeout(500);
         await audit(page);
       }
     });

@@ -3358,9 +3358,11 @@ fieldset + .ds-btn {
   margin-top: 1rem;
 }
 
-/* WebKit counts the off-canvas (translated) drawer of a closed dialog towards the page width. */
-.ds-dialog-root {
-  overflow: hidden;
+/* WebKit counts the off-canvas (translated) drawer of a closed dialog towards the page width and
+   ignores overflow on its fixed root; clipping the app root keeps the layout viewport intact
+   without creating a scroll container (sticky positioning is unaffected). */
+#root {
+  overflow-x: clip;
 }
 
 .game-more {
