@@ -1,0 +1,159 @@
+import { useReducer } from 'react';
+import type { Language } from '../types';
+import { BR010 } from '../sim/br010';
+import {
+  canCloseVoice,
+  decisionOfVoice,
+  initialVoice,
+  reduceVoice,
+  reviewVoice,
+  type VoiceAction,
+  type VoiceView
+} from '../sim/voice';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { SimNav } from './SimNav';
+import { useRecordPractice } from './useRecordPractice';
+import './BrowserSim.css';
+
+export default function VoiceSim({ lang }: { lang: Language }) {
+  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const [s, dispatch] = useReducer(reduceVoice, undefined, () => initialVoice());
+  const analyst = s.mode === 'analyst';
+  const locked = !!s.ending;
+  const heard = s.evidence.includes('voice');
+  const closable = canCloseVoice(s);
+  const decision = decisionOfVoice(s);
+  useRecordPractice('br-010', decision ? BR010.decisions[decision].tone : undefined, decision);
+  const views: { id: VoiceView; label: string }[] = [
+    { id: 'chat', label: x('Chat', 'Chat') },
+    { id: 'number', label: x('Scheda del numero', 'Number card') },
+    { id: 'contacts', label: x('Rubrica', 'Contacts') }
+  ];
+  const btn = (label: string, type: VoiceAction['type'], disabled = locked) => (
+    <button
+      type="button"
+      className="ds-btn ds-btn--sm"
+      disabled={disabled}
+      onClick={() => dispatch({ type } as VoiceAction)}
+    >
+      {label}
+    </button>
+  );
+  return (
+    <section className="mailmock phonesim" aria-labelledby="vo-title">
+      <p className="mm-ribbon" aria-hidden="true">
+        {x('Simulazione', 'Simulation')}
+      </p>
+      <h1 id="vo-title">
+        {x('Nota vocale di un familiare · voce clonata', 'Voice note from a relative · cloned voice')} · {BR010.id}
+      </h1>
+      <p>
+        {x(
+          'Una scena finta con persone e numeri inventati: nessun audio viene riprodotto, nessun messaggio parte e nessun pagamento avviene. Strumenti imitati: ',
+          'A fake scene with invented people and numbers: no audio is played, no message is sent and no payment happens. Tools imitated: '
+        )}
+        {BR010.tools[lang]}
+      </p>
+      <SimNav current="br-010" lang={lang} />
+      <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
+      <p>
+        {analyst
+          ? BR010.analystNote[lang]
+          : x(
+              'Modalità cittadino: sei la nonna di Marco e ricevi una nota vocale con la sua voce da un numero che non conosci.',
+              'Citizen mode: you are Marco’s grandmother and you receive a voice note in his voice from a number you do not know.'
+            )}
+      </p>
+
+      <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
+        <div className="bw-bar" role="group" aria-label={x('Sezioni', 'Sections')}>
+          {views.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className="ds-btn ds-btn--sm"
+              aria-pressed={s.view === v.id}
+              disabled={locked}
+              onClick={() => dispatch({ type: 'go', view: v.id })}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <div className="bw-page">
+          {s.view === 'chat' && (
+            <>
+              <div role="log" className="chat-log" aria-label={x('Conversazione', 'Conversation')}>
+                <p className="chat-bubble chat-in">{BR010.intro[lang]}</p>
+                {heard && <p className="chat-bubble chat-in">{BR010.transcript[lang]}</p>}
+                {s.evidence.includes('codeword') && <p className="chat-bubble chat-in">{BR010.codeword[lang]}</p>}
+              </div>
+              <p className="chat-replies">
+                {btn(x('Ascolta la nota vocale', 'Play the voice note'), 'play')}
+                {btn(
+                  x('Chiedi la parola d’ordine di famiglia', 'Ask for the family code word'),
+                  'ask-code',
+                  locked || !heard
+                )}
+                {analyst && btn(x('Analizza l’audio', 'Analyze the audio'), 'audio', locked || !heard)}
+              </p>
+              {s.evidence.includes('audio') && <p role="status">{BR010.audio[lang]}</p>}
+              <p>
+                {btn(x('Fai il bonifico da 600 €', 'Make the €600 transfer'), 'pay', locked || !heard)}{' '}
+                {btn(x('Blocca e segnala', 'Block and report'), 'block', !closable)}{' '}
+                {btn(
+                  x('Rispondi «Dove sei? Cosa serve?»', 'Reply “Where are you? What do you need?”'),
+                  'reply',
+                  !closable
+                )}
+              </p>
+            </>
+          )}
+          {s.view === 'number' && (
+            <>
+              <h2>{x('Scheda del numero', 'Number card')}</h2>
+              <p>{btn(x('Controlla il numero', 'Check the number'), 'read-number')}</p>
+              {s.evidence.includes('number') && <p role="status">{BR010.number[lang]}</p>}
+            </>
+          )}
+          {s.view === 'contacts' && (
+            <>
+              <h2>{x('Rubrica', 'Contacts')}</h2>
+              <p>{btn(x('Chiama Marco (numero salvato)', 'Call Marco (saved number)'), 'call-saved')}</p>
+              {s.evidence.includes('callback') && <p role="status">{BR010.callback[lang]}</p>}
+            </>
+          )}
+        </div>
+      </div>
+
+      {analyst && (
+        <AnalystNotebook
+          lang={lang}
+          evidence={s.evidence}
+          inspect={BR010.inspect}
+          hypothesis={s.hypothesis}
+          confidence={s.confidence}
+          ended={locked}
+          onHypothesis={(hypothesis, confidence) => dispatch({ type: 'hypothesize', hypothesis, confidence })}
+        />
+      )}
+      {decision && (
+        <OutcomeCard
+          lang={lang}
+          decision={BR010.decisions[decision]}
+          concepts={BR010.concepts}
+          terms={['voice-cloning', 'deepfake', 'out-of-band', 'impersonation']}
+          review={reviewVoice(s)}
+          independentLabel={{
+            yes: [
+              'Hai verificato con una richiamata sul numero salvato.',
+              'You verified with a call back on the saved number.'
+            ],
+            no: ['Manca la richiamata sul numero salvato.', 'The call back on the saved number is missing.']
+          }}
+          onRetry={() => dispatch({ type: 'retry' })}
+        />
+      )}
+    </section>
+  );
+}

@@ -25,6 +25,7 @@ const QrSim = lazy(() => import('./components/QrSim'));
 const EmailQrSim = lazy(() => import('./components/EmailQrSim'));
 const RomanceSim = lazy(() => import('./components/RomanceSim'));
 const SupportSim = lazy(() => import('./components/SupportSim'));
+const VoiceSim = lazy(() => import('./components/VoiceSim'));
 const CallSim = lazy(() => import('./components/CallSim'));
 const PhoneSim = lazy(() => import('./components/PhoneSim'));
 const SocWorkspace = lazy(() => import('./components/SocWorkspace'));
@@ -120,7 +121,9 @@ export default function App() {
           {current === 'tools' ? null : current === 'overview' ? (
             <Overview lang={lang} />
           ) : parsed.kind === 'sim' ? (
-            parsed.item === 'br-009' ? (
+            parsed.item === 'br-010' ? (
+              <VoiceSim lang={lang} />
+            ) : parsed.item === 'br-009' ? (
               <SupportSim lang={lang} />
             ) : parsed.item === 'br-008' ? (
               <RomanceSim lang={lang} />
