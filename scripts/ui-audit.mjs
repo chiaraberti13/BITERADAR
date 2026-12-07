@@ -32,6 +32,7 @@ const routes = opt('--routes')
       '#sim/br-008',
       '#sim/br-009',
       '#sim/br-010',
+      '#sim/br-011',
       '#glossary',
       '#assessment',
       '#privacy'
