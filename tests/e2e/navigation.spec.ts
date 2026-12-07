@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { setScheme } from './helpers';
 
 const SECTIONS = ['Panoramica', 'Guida', 'Strumenti', 'Laboratori', 'Simulazioni', 'Glossario', 'Verifica'];
 
@@ -97,7 +98,7 @@ for (const width of [320, 1280])
     test(`new sections fit and pass axe at ${width}px in ${theme}`, async ({ page }) => {
       test.setTimeout(120_000);
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme: theme });
+      await setScheme(page, theme);
       for (const hash of ['#overview', '#glossary', '#assessment', '#guide']) {
         await page.goto('/' + hash);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);

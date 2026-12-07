@@ -271,14 +271,10 @@ pre {
    first-paint fallback). `measure` lays the header out with the navigation inline and nothing
    allowed to shrink, so the real width the navigation needs can be compared with the room. */
 .ds-header[data-fit='inline'] .ds-header-nav,
-.ds-header[data-fit='tight'] .ds-header-nav,
-.ds-header[data-fit='measure-tight'] .ds-header-nav,
 .ds-header[data-fit='measure'] .ds-header-nav {
   display: block;
 }
 .ds-header[data-fit='inline'] .ds-menu-btn,
-.ds-header[data-fit='tight'] .ds-menu-btn,
-.ds-header[data-fit='measure-tight'] .ds-menu-btn,
 .ds-header[data-fit='measure'] .ds-menu-btn {
   display: none;
 }
@@ -288,26 +284,13 @@ pre {
 .ds-header[data-fit='compact'] .ds-menu-btn {
   display: inline-flex;
 }
-.ds-header[data-fit='measure'] .ds-header-inner,
-.ds-header[data-fit='measure-tight'] .ds-header-inner {
+.ds-header[data-fit='measure'] .ds-header-inner {
   flex-wrap: nowrap;
 }
 .ds-header[data-fit='measure'] .ds-header-nav,
 .ds-header[data-fit='measure'] .ds-brand,
-.ds-header[data-fit='measure'] .ds-header-utilities,
-.ds-header[data-fit='measure-tight'] .ds-header-nav,
-.ds-header[data-fit='measure-tight'] .ds-brand,
-.ds-header[data-fit='measure-tight'] .ds-header-utilities {
+.ds-header[data-fit='measure'] .ds-header-utilities {
   flex: none;
-}
-/* Tight variant: same bar, without the pill icons and with narrower padding. */
-.ds-header[data-fit='tight'] .ds-header-nav .ds-tab svg,
-.ds-header[data-fit='measure-tight'] .ds-header-nav .ds-tab svg {
-  display: none;
-}
-.ds-header[data-fit='tight'] .ds-header-nav .ds-tab,
-.ds-header[data-fit='measure-tight'] .ds-header-nav .ds-tab {
-  padding: 0 8px;
 }
 .ds-header[data-brand='short'] .ds-brand-sub {
   display: none;

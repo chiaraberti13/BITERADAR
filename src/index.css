@@ -1696,8 +1696,7 @@ h4 + ol li {
 }
 .mm-origsum__chip {
   font-size: 12px;
-  font-family:
-    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--ink);
   background: var(--panel);
   border: 1px solid var(--line);
@@ -3301,4 +3300,17 @@ fieldset + .ds-btn {
   display: inline-block;
   min-height: 24px;
   padding: 2px 4px;
+}
+
+/* Header navigation on laptop widths: the design-system kit moves the navigation into the drawer
+   when it does not fit. Application CSS may only consume the kit, so the fit is obtained here, by
+   dropping the pill icons and tightening the padding below 1280px; the kit measures the result and
+   keeps the bar inline whenever it then fits. */
+@media (max-width: 1279.98px) {
+  .ds-header-nav .ds-tab svg {
+    display: none;
+  }
+  .ds-header-nav .ds-tab {
+    padding: 0 8px;
+  }
 }

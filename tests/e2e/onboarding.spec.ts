@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { setScheme } from './helpers';
 
 test('Spot the Phish explains itself, its clue fields and its answers to a first-time visitor', async ({ page }) => {
   await page.goto('/#game');
@@ -304,13 +305,15 @@ test('IT | EN and sun | moon controls switch language and theme and remember the
 test('the theme follows the operating system until you choose one (dark by default, light only when the OS asks)', async ({
   browser
 }) => {
-  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const ctx = await browser.newContext();
   const page = await ctx.newPage();
+  await setScheme(page, 'dark');
   await page.goto('/#analyzer');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await ctx.close();
-  const lightCtx = await browser.newContext({ colorScheme: 'light' });
+  const lightCtx = await browser.newContext();
   const lightPage = await lightCtx.newPage();
+  await setScheme(lightPage, 'light');
   await lightPage.goto('/#analyzer');
   await expect(lightPage.locator('html')).toHaveAttribute('data-theme', 'light');
   await lightCtx.close();
@@ -319,8 +322,9 @@ test('the theme follows the operating system until you choose one (dark by defau
 for (const route of ['#analyzer', '#game', '#guide', '#guide/qr-codes-and-quishing'])
   for (const width of [390, 1280])
     test(`dark theme passes axe and fits at ${width}px on ${route}`, async ({ browser }) => {
-      const ctx = await browser.newContext({ colorScheme: 'dark', viewport: { width, height: 900 } });
+      const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await ctx.newPage();
+      await setScheme(page, 'dark');
       await page.goto('/' + route);
       await page.waitForSelector('main h1, main h2');
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
@@ -330,9 +334,10 @@ for (const route of ['#analyzer', '#game', '#guide', '#guide/qr-codes-and-quishi
     });
 
 test('dark theme keeps the simulated webmail and phone readable', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'dark', viewport: { width: 1280, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   for (const idx of [9, 48, 66]) {
     const page = await ctx.newPage();
+    await setScheme(page, 'dark');
     await page.clock.install({
       time: (() => {
         let d = 20000;

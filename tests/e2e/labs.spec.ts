@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { setScheme } from './helpers';
 const labRoutes = ['trust', 'links', 'dns', 'report', 'bec', 'ioc'];
 
 async function audit(page: Page) {
@@ -15,7 +16,7 @@ for (const width of [390, 1280])
     test(`all lab cases and both study tracks fit and pass axe at ${width}px in ${theme}`, async ({ page }) => {
       test.setTimeout(240_000);
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme: theme });
+      await setScheme(page, theme);
       for (const id of labRoutes) {
         await page.goto('/#labs/' + id);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { setScheme } from './helpers';
 
 // Every interactive simulation, in both themes and at phone/desktop widths: WCAG 2.2 AA via axe, no
 // horizontal overflow, and the finished state (outcome card) as well as the first screen.
@@ -9,8 +10,9 @@ for (const scheme of ['light', 'dark'] as const)
   for (const width of [390, 1280])
     for (const route of routes)
       test(`${route} passes axe and fits at ${width}px in ${scheme}`, async ({ browser }) => {
-        const ctx = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 } });
+        const ctx = await browser.newContext({ viewport: { width, height: 900 } });
         const page = await ctx.newPage();
+        await setScheme(page, scheme);
         await page.goto('/' + route);
         await page.waitForSelector('main h1');
         await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
@@ -22,8 +24,9 @@ for (const scheme of ['light', 'dark'] as const)
 
 for (const scheme of ['light', 'dark'] as const)
   test(`finished states with the analyst notebook pass axe in ${scheme}`, async ({ browser }) => {
-    const ctx = await browser.newContext({ colorScheme: scheme, viewport: { width: 1280, height: 1000 } });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
     const page = await ctx.newPage();
+    await setScheme(page, scheme);
     // Audit from the top of the page: the sticky header would otherwise overlap what a scrolled view shows.
     const run = async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
