@@ -293,7 +293,9 @@ test('IT | EN and sun | moon controls switch language and theme and remember the
   await page.getByRole('button', { name: 'Modalità scura' }).click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByRole('button', { name: 'Modalità scura' })).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
+  // A fresh navigation instead of reload(): Playwright's Firefox can hang on reload under a service worker.
+  await page.goto('about:blank');
+  await page.goto('/#analyzer');
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'Modalità chiara' }).click();
   await expect(html).toHaveAttribute('data-theme', 'light');
