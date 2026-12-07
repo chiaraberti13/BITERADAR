@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 const root = resolve('dist');
 const { headers } = JSON.parse(await readFile('vercel.json', 'utf8'));
 const types = {
@@ -24,7 +25,13 @@ createServer(async (req, res) => {
     for (const { key, value } of headers[0].headers)
       res.setHeader(key, value.replace(/;\s*upgrade-insecure-requests/, ''));
     res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');
-    res.end(bytes);
+    // Production hosting compresses text assets; do the same so the local/CI audit measures realistic transfer sizes.
+    const compressible = ['.html', '.css', '.js', '.svg', '.json', '.webmanifest', '.md'].includes(extname(file));
+    if (compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''))) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.setHeader('Vary', 'Accept-Encoding');
+      res.end(gzipSync(bytes));
+    } else res.end(bytes);
   } catch {
     res.statusCode = 404;
     res.end();
