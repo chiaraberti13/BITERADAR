@@ -3357,3 +3357,8 @@ fieldset + .ds-btn {
 .autonomy-note {
   margin-top: 1rem;
 }
+
+/* WebKit counts the off-canvas (translated) drawer of a closed dialog towards the page width. */
+.ds-dialog-root {
+  overflow: hidden;
+}

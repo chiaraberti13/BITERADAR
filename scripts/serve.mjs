@@ -19,7 +19,10 @@ createServer(async (req, res) => {
     const file = resolve(root, '.' + path + (path.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(root + sep)) throw Error('path');
     const bytes = await readFile(file);
-    for (const { key, value } of headers[0].headers) res.setHeader(key, value);
+    // This server speaks plain HTTP: WebKit would upgrade subresources to HTTPS and fail the TLS
+    // handshake, so only this local copy drops `upgrade-insecure-requests` (vercel.json is unchanged).
+    for (const { key, value } of headers[0].headers)
+      res.setHeader(key, value.replace(/;\s*upgrade-insecure-requests/, ''));
     res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');
     res.end(bytes);
   } catch {

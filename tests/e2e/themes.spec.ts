@@ -14,7 +14,7 @@ for (const scheme of ['light', 'dark'] as const)
         const page = await ctx.newPage();
         await setScheme(page, scheme);
         await page.goto('/' + route);
-        await page.waitForSelector('main h1');
+        await page.locator('main h1:visible').first().waitFor();
         await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
         const run = () => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
         expect((await run()).violations).toEqual([]);

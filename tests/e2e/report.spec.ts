@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 
 test('HTML and printed PDF preserve the redacted preview', async ({ page }, info) => {
+  test.skip(info.project.name !== 'chromium', 'page.pdf is Chromium-only');
   await page.goto('/');
   await page.getByRole('button', { name: 'Testo', exact: true }).click();
   await page

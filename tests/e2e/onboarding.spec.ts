@@ -326,7 +326,7 @@ for (const route of ['#analyzer', '#game', '#guide', '#guide/qr-codes-and-quishi
       const page = await ctx.newPage();
       await setScheme(page, 'dark');
       await page.goto('/' + route);
-      await page.waitForSelector('main h1, main h2');
+      await page.locator('main h1:visible, main h2:visible').first().waitFor();
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
       expect(results.violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);

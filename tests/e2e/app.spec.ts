@@ -58,7 +58,9 @@ for (const width of [390, 768, 1280])
     expect(scan.violations).toEqual([]);
   });
 
-test('offline reload can analyse an Outlook message without storing it', async ({ page, context }) => {
+test('offline reload can analyse an Outlook message without storing it', async ({ page, context, browserName }) => {
+  // Playwright's Firefox does not serve service-worker responses once the context is offline.
+  test.skip(browserName !== 'chromium', 'setOffline + service worker is unsupported by Playwright Firefox/WebKit');
   await page.goto('/');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -215,7 +217,14 @@ test('game feedback updates an existing status and advancing focuses the next he
   await expect(card.getByRole('heading', { name: /Risposta motivata/ })).toHaveCount(0);
 });
 
-test('DNS evidence distinguishes a missing name from a failed lookup and retains the query time', async ({ page }) => {
+test('DNS evidence distinguishes a missing name from a failed lookup and retains the query time', async ({
+  page,
+  browserName
+}) => {
+  test.skip(
+    browserName === 'webkit',
+    'Playwright WebKit does not route fetches made from workers, so DNS cannot be mocked'
+  );
   await page.route('https://cloudflare-dns.com/dns-query?**', (route) => {
     const name = new URL(route.request().url()).searchParams.get('name') ?? '';
     return name.startsWith('_dmarc.')

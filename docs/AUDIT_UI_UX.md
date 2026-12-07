@@ -46,4 +46,4 @@ Priorità: **P1** compromette uso/lettura; **P2** incoerenza visibile; **P3** ri
 - Zoom 200 % / testo ingrandito e altezze notebook < 600 px con screenshot dedicati (UI-A2).
 - Confronto sistematico degli screenshot di tutte le 18 rotte con occhio umano oltre le 5 esaminate (UI-A3).
 - Parità visiva IT/EN misurata (le stringhe EN sono più lunghe) (UI-A4).
-- Firefox/WebKit (AF-04, in corso).
+- Firefox/WebKit: due difetti reali corretti (code scorrevole in Firefox, drawer fuori schermo in WebKit); suite completa da rieseguire (vedi AF-04 in ROADMAP).
