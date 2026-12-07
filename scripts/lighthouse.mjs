@@ -43,6 +43,15 @@ try {
   for (const [key, category] of Object.entries(result.lhr.categories)) {
     console.log(key, category.score);
     if (category.score === null || category.score < 0.9) process.exitCode = 1;
+    if (key === 'performance')
+      for (const id of [
+        'first-contentful-paint',
+        'largest-contentful-paint',
+        'total-blocking-time',
+        'cumulative-layout-shift',
+        'speed-index'
+      ])
+        console.log('  ' + id, result.lhr.audits[id].displayValue);
   }
 } finally {
   if (chrome) await chrome.close();
