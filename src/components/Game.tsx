@@ -230,21 +230,20 @@ export function Game({ lang }: { lang: Language }) {
             'Practise spotting a scam in email, SMS or chat: look at the clues, decide what to do and compare your reasoning with the explanation.'
           )}
         </p>
-        <p>
-          <a href="#sim">
+        <div className="actions game-more" role="group" aria-label={t('Altre simulazioni', 'More simulations')}>
+          <a className="ds-btn ds-btn--sm" href="#sim">
             {t(
               'Telefono virtuale: SMS di consegna, modalità cittadino e analista',
               'Virtual phone: delivery SMS, citizen and analyst modes'
             )}
           </a>
-          {' · '}
-          <a href="#soc">
+          <a className="ds-btn ds-btn--sm" href="#soc">
             {t(
               'Workspace SOC: triage di comunicazioni sospette (simulazione)',
               'SOC workspace: suspicious-communication triage (simulation)'
             )}
           </a>
-        </p>
+        </div>
         <button
           className="ds-btn ds-btn-primary help-toggle"
           type="button"

@@ -3362,3 +3362,13 @@ fieldset + .ds-btn {
 .ds-dialog-root {
   overflow: hidden;
 }
+
+.game-more {
+  margin: 0.75rem 0 1rem;
+}
+.game-more .ds-btn {
+  text-decoration: none;
+  height: auto;
+  min-height: 44px;
+  text-align: left;
+}
