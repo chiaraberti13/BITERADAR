@@ -233,8 +233,8 @@ export function Game({ lang }: { lang: Language }) {
         <div className="actions game-more" role="group" aria-label={t('Altre simulazioni', 'More simulations')}>
           <a className="ds-btn ds-btn--sm" href="#sim">
             {t(
-              'Telefono virtuale: SMS di consegna, modalità cittadino e analista',
-              'Virtual phone: delivery SMS, citizen and analyst modes'
+              'Simulazioni interattive: SMS, chiamate, QR, chat e altre, in modalità cittadino e analista',
+              'Interactive simulations: SMS, calls, QR, chat and more, in citizen and analyst modes'
             )}
           </a>
           <a className="ds-btn ds-btn--sm" href="#soc">
