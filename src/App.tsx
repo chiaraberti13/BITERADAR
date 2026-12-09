@@ -23,6 +23,7 @@ const MarketSim = lazy(() => import('./components/MarketSim'));
 const ChatSim = lazy(() => import('./components/ChatSim'));
 const QrSim = lazy(() => import('./components/QrSim'));
 const EmailQrSim = lazy(() => import('./components/EmailQrSim'));
+const SimHub = lazy(() => import('./components/SimHub').then((m) => ({ default: m.SimHub })));
 const MailSim = lazy(() => import('./components/MailSim'));
 const RomanceSim = lazy(() => import('./components/RomanceSim'));
 const SupportSim = lazy(() => import('./components/SupportSim'));
@@ -147,6 +148,8 @@ export default function App() {
             ) : (
               <PhoneSim lang={lang} />
             )
+          ) : parsed.kind === 'hub' ? (
+            <SimHub lang={lang} />
           ) : current === 'simulations' ? (
             <Game lang={lang} />
           ) : current === 'labs' || parsed.kind === 'study' ? (

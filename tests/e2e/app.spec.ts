@@ -103,6 +103,7 @@ test('results, report and game expose accessible controls', async ({ page }) => 
   await expect(page.getByRole('textbox', { name: 'Anteprima modificabile' })).toBeVisible();
   await check();
   await page.getByRole('link', { name: 'Simulazioni', exact: true }).click();
+  await page.getByRole('link', { name: /Spot the Phish/ }).click();
   const choice = page.getByRole('button', { name: 'Legittima', exact: true });
   await choice.focus();
   await page.keyboard.press('Enter');

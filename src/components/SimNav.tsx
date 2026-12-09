@@ -19,6 +19,7 @@ const ITEMS = [
 export function SimNav({ current, lang }: { current: (typeof ITEMS)[number]['id']; lang: Language }) {
   return (
     <nav className="sim-nav" aria-label={lang === 'it' ? 'Simulazioni interattive' : 'Interactive simulations'}>
+      <a href="#hub">{lang === 'it' ? 'Tutte le simulazioni' : 'All simulations'}</a>
       {ITEMS.map((item) => (
         <a key={item.id} href={item.href} aria-current={item.id === current ? 'page' : undefined}>
           {item[lang]}

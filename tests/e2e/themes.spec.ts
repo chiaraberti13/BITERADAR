@@ -16,7 +16,8 @@ const routes = [
   '#sim/br-009',
   '#sim/br-010',
   '#sim/br-011',
-  '#sim/br-012'
+  '#sim/br-012',
+  '#hub'
 ];
 
 for (const scheme of ['light', 'dark'] as const)
