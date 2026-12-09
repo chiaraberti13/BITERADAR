@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR006 } from '../sim/br006';
+import { BR006, qrDecisionText, qrInspect, qrScene } from '../sim/br006';
 import { canClose, decisionOfQr, initialQr, reduceQr, reviewQr, type QrView } from '../sim/qrsim';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
@@ -14,7 +14,8 @@ export default function QrSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const closable = canClose(s);
   const decision = decisionOfQr(s);
-  useRecordPractice('br-006', decision ? BR006.decisions[decision].tone : undefined, decision);
+  const scene = qrScene(s.variant);
+  useRecordPractice('br-006', decision ? qrDecisionText(s.variant, decision).tone : undefined, decision);
   const views: { id: QrView; label: string }[] = [
     { id: 'meter', label: x('Parcometro', 'Parking meter') },
     { id: 'scanner', label: x('Lettore QR', 'QR reader') },
@@ -91,8 +92,8 @@ export default function QrSim({ lang }: { lang: Language }) {
                   {x('Leggi il cartello', 'Read the sign')}
                 </button>
               </p>
-              {s.evidence.includes('sticker') && <p role="status">{BR006.sticker[lang]}</p>}
-              {s.evidence.includes('sign') && <p role="status">{BR006.sign[lang]}</p>}
+              {s.evidence.includes('sticker') && <p role="status">{scene.sticker[lang]}</p>}
+              {s.evidence.includes('sign') && <p role="status">{scene.sign[lang]}</p>}
             </>
           )}
           {s.view === 'scanner' && (
@@ -110,13 +111,13 @@ export default function QrSim({ lang }: { lang: Language }) {
               )}
               {s.scanned && (
                 <div role="dialog" aria-label={x('Anteprima dell’indirizzo', 'Address preview')} className="bw-pop">
-                  <p>{BR006.preview[lang]}</p>
+                  <p>{scene.preview[lang]}</p>
                   {analyst && (
                     <p>
                       <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'lookup' })}>
                         {x('Età dominio', 'Domain age')}
                       </button>
-                      {s.evidence.includes('age') && <span role="status"> {BR006.age[lang]}</span>}
+                      {s.evidence.includes('age') && <span role="status"> {scene.age[lang]}</span>}
                     </p>
                   )}
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
@@ -175,7 +176,7 @@ export default function QrSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={BR006.inspect}
+          inspect={qrInspect(s.variant)}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}
@@ -185,7 +186,7 @@ export default function QrSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
-          decision={BR006.decisions[decision]}
+          decision={qrDecisionText(s.variant, decision)}
           concepts={BR006.concepts}
           terms={['quishing', 'phishing', 'lookalike-domain']}
           review={reviewQr(s)}

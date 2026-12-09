@@ -65,19 +65,26 @@ test('QR BR-006: sticker, preview, risky open, official app, report, analyst, EN
   await expect(scene).toContainText('parcheggio-pagamenti-demo.example');
   await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Appropriate: official app.
   await scene.getByRole('button', { name: 'App ufficiale' }).click();
   await scene.getByRole('button', { name: 'Paga la sosta' }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Report after observing the scene.
   await scene.getByRole('button', { name: 'Tocca il QR' }).click();
   await expect(scene).toContainText('adesivo sovrapposto');
   await scene.getByRole('button', { name: 'Segnala al Comune' }).click();
   await expect(result).toContainText('Decisione appropriata');
+  // Repeat alternates to the genuine twin: printed QR, official domain; proceeding is appropriate.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await scene.getByRole('button', { name: 'Lettore QR' }).click();
+  await scene.getByRole('button', { name: 'Inquadra il QR del parcometro' }).click();
+  await expect(scene).toContainText('esempark.example/pay');
+  await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  await page.reload();
   // Analyst: domain age only after the scan; hypothesis gate.
   await page.getByRole('button', { name: 'Analista' }).click();
   await scene.getByRole('button', { name: 'Lettore QR' }).click();

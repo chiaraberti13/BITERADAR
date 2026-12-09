@@ -1,4 +1,12 @@
-import { BR006, type Confidence, type Hypothesis, type QrDecision, type QrEvidence, type SimMode } from './br006';
+import {
+  BR006,
+  type Confidence,
+  type Hypothesis,
+  type QrDecision,
+  type QrEvidence,
+  type QrVariant,
+  type SimMode
+} from './br006';
 
 /** Pure engine for BR-006: the user acts through the meter, the camera's QR reader and the official channels. */
 export type QrView = 'meter' | 'scanner' | 'official';
@@ -6,6 +14,7 @@ export type QrEnding = 'open' | 'official' | 'report' | 'leave';
 
 export interface QrState {
   mode: SimMode;
+  variant: QrVariant;
   view: QrView;
   scanned: boolean;
   evidence: QrEvidence[];
@@ -30,8 +39,9 @@ export type QrAction =
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
   | { type: 'retry' };
 
-export const initialQr = (mode: SimMode = 'citizen'): QrState => ({
+export const initialQr = (mode: SimMode = 'citizen', variant: QrVariant = 'fraud'): QrState => ({
   mode,
+  variant,
   view: 'meter',
   scanned: false,
   evidence: [],
@@ -44,8 +54,9 @@ export const canClose = (s: QrState) => !s.ending && (s.mode === 'citizen' || s.
 
 export function reduceQr(s: QrState, a: QrAction): QrState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialQr(a.mode);
-  if (a.type === 'retry') return initialQr(s.mode);
+  if (a.type === 'mode') return initialQr(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialQr(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'go':
@@ -79,6 +90,13 @@ export function reduceQr(s: QrState, a: QrAction): QrState {
 export const observedScene = (s: QrState) => s.evidence.includes('sticker') || s.evidence.includes('sign');
 
 export function decisionOfQr(s: QrState): QrDecision | null {
+  if (s.variant === 'genuine') {
+    if (s.ending === 'open') return 'proceed';
+    if (s.ending === 'official') return 'official';
+    if (s.ending === 'report') return 'report';
+    if (s.ending === 'leave') return 'leave';
+    return null;
+  }
   if (s.ending === 'open') return 'open';
   if (s.ending === 'official') return 'official';
   if (s.ending === 'report') return observedScene(s) ? 'verify' : 'report';
@@ -90,7 +108,10 @@ export function reviewQr(s: QrState) {
   if (s.mode !== 'analyst' || !s.ending) return null;
   return {
     calibrated: s.confidence !== 'high' || s.evidence.includes('age'),
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
     independent: s.evidence.includes('sign')
   };
 }

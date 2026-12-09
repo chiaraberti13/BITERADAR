@@ -52,3 +52,31 @@ describe('BR-006 QR engine', () => {
     expect(reviewQr(s)).toEqual({ calibrated: false, hypothesisOk: true, independent: true });
   });
 });
+
+describe('BR-006 genuine twin', () => {
+  const genuine = (a: QrAction[], mode: 'citizen' | 'analyst' = 'citizen') =>
+    a.reduce(reduceQr, initialQr(mode, 'genuine'));
+  it('retry alternates the variant and mode keeps it', () => {
+    const end = run([{ type: 'touch-sticker' }, { type: 'leave' }]);
+    expect(reduceQr(end, { type: 'retry' }).variant).toBe('genuine');
+    expect(reduceQr(initialQr('citizen', 'genuine'), { type: 'mode', mode: 'analyst' }).variant).toBe('genuine');
+  });
+  it('opening the official previewed link is appropriate, reporting or leaving is incomplete', () => {
+    expect(decisionOfQr(genuine([...scan, { type: 'open-link' }]))).toBe('proceed');
+    expect(decisionOfQr(genuine([{ type: 'touch-sticker' }, { type: 'report' }]))).toBe('report');
+    expect(decisionOfQr(genuine([{ type: 'leave' }]))).toBe('leave');
+    expect(BR006.genuine.decisions.proceed.tone).toBe('appropriate');
+    expect(BR006.genuine.decisions.report.tone).toBe('incomplete');
+  });
+  it('analyst review expects legitimate/insufficient in the genuine scene', () => {
+    const s = genuine(
+      [
+        ...scan,
+        { type: 'hypothesize', hypothesis: 'legitimate', confidence: 'low' },
+        { type: 'open-link' }
+      ] as QrAction[],
+      'analyst'
+    );
+    expect(reviewQr(s)?.hypothesisOk).toBe(true);
+  });
+});

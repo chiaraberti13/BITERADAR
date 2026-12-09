@@ -4,7 +4,9 @@ import type { Confidence, Hypothesis, SimMode, Tone } from './br001';
 /** BR-006 · QR code on a parking meter (quishing). Invented city, app and domains; no link is ever opened. */
 export type { Confidence, Hypothesis, SimMode, Tone };
 export type QrEvidence = 'sticker' | 'sign' | 'url' | 'age';
-export type QrDecision = 'open' | 'official' | 'verify' | 'report' | 'leave';
+export type QrDecision = 'open' | 'official' | 'verify' | 'report' | 'leave' | 'proceed';
+/** The same scene can be a fraud or the city's genuine QR: the signals differ, the safe method does not. */
+export type QrVariant = 'fraud' | 'genuine';
 
 export const BR006 = {
   id: 'BR-006',
@@ -130,9 +132,120 @@ export const BR006 = {
         'Not using it is prudent but incomplete: pay through the official channel and report.'
       )
     }
-  } satisfies Record<QrDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  } satisfies Record<Exclude<QrDecision, 'proceed'>, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  /** Genuine twin: the QR is printed on the meter by the city and leads to the city app's own domain. */
+  genuine: {
+    sticker: bi(
+      'Sul parcometro il QR è stampato nella placca metallica, senza bordi né sovrapposizioni, con il logo del Comune e il numero dell’impianto.',
+      'On the meter the QR is printed in the metal plate, with no edges or overlays, with the city’s logo and the machine number.'
+    ),
+    sign: bi(
+      'Cartello ufficiale: «Pagamento con monete, carta, app EsemPark o inquadrando il QR stampato su questo parcometro, che porta a esempark.example».',
+      'Official signage: “Pay with coins, card, the EsemPark app or by scanning the QR printed on this meter, which leads to esempark.example.”'
+    ),
+    preview: bi(
+      'Il lettore decodifica l’indirizzo: esempark.example/pay?impianto=214, il dominio dell’app del Comune.',
+      'The reader decodes the address: esempark.example/pay?impianto=214, the city app’s domain.'
+    ),
+    age: bi('Dominio registrato 6 anni fa (simulato).', 'Domain registered 6 years ago (simulated).'),
+    inspect: {
+      sticker: {
+        title: bi('Parcometro', 'Parking meter'),
+        observation: bi(
+          'Il QR è stampato nella placca, con logo e numero dell’impianto: nessun segno di sovrapposizione.',
+          'The QR is printed in the plate, with logo and machine number: no sign of an overlay.'
+        ),
+        limit: bi(
+          'Un QR integro è un buon indizio, non una prova: si possono anche contraffare le placche.',
+          'An intact QR is a good sign, not proof: plates can also be forged.'
+        )
+      },
+      sign: {
+        title: bi('Cartello ufficiale', 'Official signage'),
+        observation: bi(
+          'Il cartello prevede il pagamento tramite il QR stampato e indica il dominio di destinazione.',
+          'The sign provides for payment through the printed QR and names the destination domain.'
+        ),
+        limit: bi(
+          'È la regola del Comune: va confrontata con ciò che il lettore mostra.',
+          'It is the city’s rule: it must be compared with what the reader shows.'
+        )
+      },
+      url: {
+        title: bi('Anteprima dell’indirizzo', 'Address preview'),
+        observation: bi(
+          'La destinazione è il dominio dell’app ufficiale e coincide con il cartello.',
+          'The destination is the official app’s domain and matches the sign.'
+        ),
+        limit: bi(
+          'La coincidenza con il cartello è un buon segnale; la pagina va comunque aperta con attenzione.',
+          'Matching the sign is a good signal; the page should still be opened with care.'
+        )
+      },
+      age: {
+        title: bi('Età del dominio (simulata)', 'Domain age (simulated)'),
+        observation: bi('Il dominio esiste da 6 anni.', 'The domain has existed for 6 years.'),
+        limit: bi('Un dominio vecchio è un indizio, non una prova.', 'An old domain is a lead, not proof.')
+      }
+    },
+    decisions: {
+      proceed: {
+        tone: 'appropriate' as Tone,
+        consequence: bi(
+          'Simulazione: apri il collegamento, vedi la pagina dell’app del Comune con il numero dell’impianto e paghi la sosta. Qui non si apre nulla.',
+          'Simulation: you open the link, see the city app’s page with the machine number and pay for parking. Nothing is opened here.'
+        ),
+        debrief: bi(
+          'Questa volta il QR era quello del Comune: stampato nella placca, previsto dal cartello e con dominio coincidente. Un QR non è sospetto per definizione: contano dove porta e se il contesto è coerente.',
+          'This time the QR was the city’s own: printed in the plate, provided for by the sign and with a matching domain. A QR is not suspicious by definition: where it leads and whether the context is consistent matter.'
+        )
+      },
+      official: {
+        tone: 'appropriate' as Tone,
+        consequence: bi(
+          'Simulazione: paghi dalla app ufficiale già installata. Stesso risultato, senza usare il codice.',
+          'Simulation: you pay from the official app already installed. Same result, without using the code.'
+        ),
+        debrief: bi(
+          'Un canale che conosci arriva sempre allo stesso punto. Qui il QR era autentico, ma non potevi saperlo prima di verificare.',
+          'A channel you know always gets to the same place. The QR was genuine here, but you could not know before verifying.'
+        )
+      },
+      report: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: segnali il QR al Comune. La segnalazione viene chiusa come infondata e la tua sosta resta da pagare.',
+          'Simulation: you report the QR to the city. The report is closed as unfounded and your parking remains unpaid.'
+        ),
+        debrief: bi(
+          'Segnalare ciò che è autentico fa perdere tempo a chi gestisce le segnalazioni vere. Cartello e anteprima bastavano a distinguerlo.',
+          'Reporting what is genuine wastes the time of those handling real reports. The sign and the preview were enough to tell it apart.'
+        )
+      },
+      leave: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: lasci il QR senza usarlo e non paghi. Al ritorno trovi un verbale per sosta non pagata.',
+          'Simulation: you leave the QR unused and do not pay. On your return you find a ticket for unpaid parking.'
+        ),
+        debrief: bi(
+          'Evitare per principio ha un costo reale: la sicurezza serve anche a poter usare i servizi autentici. Verifica e paga dal canale giusto.',
+          'Avoiding on principle has a real cost: security is also there to let you use genuine services. Verify and pay through the right channel.'
+        )
+      }
+    }
+  },
   concepts: bi(
     'quishing, QR code, adesivo sovrapposto, canale ufficiale',
     'quishing, QR code, overlay sticker, official channel'
   )
 };
+
+export const qrScene = (variant: QrVariant) => (variant === 'genuine' ? BR006.genuine : BR006);
+export const qrInspect = (variant: QrVariant) => (variant === 'genuine' ? BR006.genuine.inspect : BR006.inspect);
+
+/** Outcome text for a decision in the given variant. */
+export function qrDecisionText(variant: QrVariant, decision: QrDecision) {
+  if (variant === 'genuine') return BR006.genuine.decisions[decision as 'proceed' | 'official' | 'report' | 'leave'];
+  return BR006.decisions[decision as Exclude<QrDecision, 'proceed'>];
+}
