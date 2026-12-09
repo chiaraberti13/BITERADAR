@@ -753,7 +753,9 @@ footer {
     background: white !important;
     color: black !important;
   }
-  body * {
+  /* Only the analyzer report prints as a bare text sheet; every other page (guides, glossary, simulations)
+     prints its own content. */
+  body:has(.print-report) * {
     visibility: hidden;
   }
   body .print-report {
@@ -767,22 +769,31 @@ footer {
     white-space: pre-wrap;
     font: 11pt/1.5 monospace;
   }
-  .ds-header,
-  footer,
-  .intro,
-  .workspace,
-  .verdict,
-  .tabs,
-  .coverage,
-  .result > .card:not(:last-child) {
+  /* The analyzer's own panels are hidden only on the page that prints the report sheet. */
+  body:has(.print-report) .ds-header,
+  body:has(.print-report) footer,
+  body:has(.print-report) .intro,
+  body:has(.print-report) .workspace,
+  body:has(.print-report) .verdict,
+  body:has(.print-report) .tabs,
+  body:has(.print-report) .coverage,
+  body:has(.print-report) .result > .card:not(:last-child) {
     display: none;
   }
-  .card,
-  main {
+  body:has(.print-report) .card,
+  body:has(.print-report) main {
     border: 0;
     margin: 0;
     padding: 0;
     min-height: 0;
+  }
+  /* Pages without a report: drop interactive chrome, keep the readable content. */
+  body:not(:has(.print-report)) .ds-header,
+  body:not(:has(.print-report)) .ds-footer,
+  body:not(:has(.print-report)) nav,
+  body:not(:has(.print-report)) .lab-tracks,
+  body:not(:has(.print-report)) .ds-skip-link {
+    display: none;
   }
 }
 
