@@ -2,7 +2,7 @@
 
 ## Synthetic corpus
 
-Run `npm ci`, `npm run verify`, `npx playwright install --with-deps chromium`, `npm run test:e2e` and `npm run test:lighthouse`. The production preview applies the headers in `vercel.json`. The Lighthouse gate checks mobile performance and accessibility and writes its report to `.lighthouseci/report.json`. The accessibility scan and keyboard smoke tests cover 390, 768 and 1280 px. Test with a screen reader before claiming full WCAG conformance.
+Run `npm ci`, `npm run verify`, `npx playwright install --with-deps chromium`, `npm run test:e2e` and `npm run test:lighthouse`. The production preview applies the headers in `vercel.json`. The Lighthouse gate checks mobile performance and accessibility and writes its report to `.lighthouseci/report.json`. The accessibility scan and keyboard smoke tests cover 390, 768 and 1280 px. Visual regression baselines (Light/Dark × IT/EN) run on demand with `npm run test:visual` (regenerate with `npm run test:visual:update` after an intentional change); they are not part of CI because pixels depend on the platform's fonts. Test with a screen reader before claiming full WCAG conformance.
 
 `src/lib/corpus.test.ts` contains labelled messages including forwarding, conflicting or external receivers, benign newsletters and incomplete inputs. A wrong outcome fails the suite. The two synthetic files in `tests/corpus/` describe the same library receipt. The Outlook fixture is a generated compound file with UTF-16LE MAPI streams and a synthetic plain-text attachment. No fixture was exported from a real mailbox.
 
