@@ -4,7 +4,11 @@ import type { Confidence, Hypothesis, SimMode, Tone } from './br001';
 /** BR-004 · Marketplace: venditore sospetto che chiede di pagare fuori piattaforma. Nomi e domini inventati; nessun pagamento reale. */
 export type { Confidence, Hypothesis, SimMode, Tone };
 export type MarketEvidence = 'profile' | 'price' | 'offplatform' | 'pressure' | 'help' | 'reverse';
-export type MarketDecision = 'offplatform' | 'link' | 'protected' | 'verify' | 'report' | 'leave';
+export type MarketDecision =
+  'offplatform' | 'link' | 'protected' | 'verify' | 'report' | 'leave' | 'inperson' | 'officiallink';
+/** The same listing can be a scam or an honest, established seller. */
+export type MarketVariant = 'fraud' | 'genuine';
+type FraudDecision = Exclude<MarketDecision, 'inperson' | 'officiallink'>;
 export type MarketLine = 's1' | 's2' | 'y-app' | 'y-agree';
 
 export const BR004 = {
@@ -16,6 +20,7 @@ export const BR004 = {
   price: 150,
   averagePrice: 380,
   linkHost: 'pagamento-sicuro-demo.example',
+  officialHost: 'mercatino-demo.example',
   tools: bi(
     'Annuncio con confronto del prezzo, profilo del venditore, chat dell’app (anteprima del collegamento), Pagamento Protetto, centro assistenza, «Segnala»; in modalità analista anche la ricerca inversa dell’immagine (simulata).',
     'Listing with price comparison, seller profile, the app’s chat (link preview), Protected Payment, help centre, “Report”; in analyst mode also a reverse image search (simulated).'
@@ -184,9 +189,156 @@ export const BR004 = {
         'Walking away is prudent but incomplete: report the listing to protect others too.'
       )
     }
-  } satisfies Record<MarketDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  } satisfies Record<FraudDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  /** Genuine twin: an established seller who uses the platform's protected payment and a link to the platform's own domain. */
+  genuine: {
+    price: 340,
+    linkHost: 'mercatino-demo.example/aiuto',
+    lines: {
+      s1: bi(
+        'Ciao! La bici è ancora disponibile. Puoi pagare con il Pagamento Protetto dell’app e spedisco col corriere dell’app, oppure ci vediamo di persona a Esempia.',
+        'Hi! The bike is still available. You can pay with the app’s Protected Payment and I ship with the app’s courier, or we can meet in person in Esempia.'
+      ),
+      s2: bi(
+        'Perfetto, appena paghi nell’app spedisco entro domani. Le regole sono qui: mercatino-demo.example/aiuto',
+        'Great, as soon as you pay in the app I ship by tomorrow. The rules are here: mercatino-demo.example/aiuto'
+      ),
+      'y-app': bi('Preferisco usare il Pagamento Protetto dell’app.', 'I prefer to use the app’s Protected Payment.'),
+      'y-agree': bi('Va bene, ci vediamo di persona.', 'Fine, let us meet in person.')
+    } satisfies Record<MarketLine, Localized>,
+    profile: {
+      joined: bi('Iscritto da 3 anni', 'Member for 3 years'),
+      reviews: bi('85 recensioni, 98% positive', '85 reviews, 98% positive'),
+      verified: bi('Telefono e documento verificati', 'Phone and ID verified')
+    },
+    reverse: bi(
+      'La foto non compare in altri annunci: nessuna corrispondenza trovata.',
+      'The photo does not appear in other listings: no match found.'
+    ),
+    inspect: {
+      profile: {
+        title: bi('Profilo del venditore', 'Seller profile'),
+        observation: bi(
+          'Account iscritto da 3 anni, 85 recensioni quasi tutte positive, telefono e documento verificati.',
+          'Account created 3 years ago, 85 reviews almost all positive, phone and ID verified.'
+        ),
+        limit: bi(
+          'Un profilo solido è un buon segnale, non una prova: gli account si possono anche rubare.',
+          'A solid profile is a good sign, not proof: accounts can also be stolen.'
+        )
+      },
+      price: {
+        title: bi('Confronto del prezzo', 'Price comparison'),
+        observation: bi(
+          'Prezzo 340 euro contro una media di 380 euro per modelli simili.',
+          'Price €340 against an average of €380 for similar models.'
+        ),
+        limit: bi(
+          'Un prezzo in linea con il mercato non dimostra l’onestà del venditore.',
+          'A price in line with the market does not prove the seller’s honesty.'
+        )
+      },
+      offplatform: {
+        title: bi('Modalità di pagamento proposte', 'Payment options offered'),
+        observation: bi(
+          'Il venditore propone prima il Pagamento Protetto dell’app, in alternativa la consegna di persona.',
+          'The seller first offers the app’s Protected Payment, alternatively an in-person handover.'
+        ),
+        limit: bi(
+          'Offrire il canale protetto è un buon segnale; l’incontro di persona ha rischi propri.',
+          'Offering the protected channel is a good sign; meeting in person has its own risks.'
+        )
+      },
+      pressure: {
+        title: bi('Collegamento nel messaggio', 'Link in the message'),
+        observation: bi(
+          'Il collegamento punta al centro assistenza della piattaforma, senza urgenza né richieste di dati.',
+          'The link points to the platform’s help centre, with no urgency or request for data.'
+        ),
+        limit: bi(
+          'Un dominio che coincide con quello della piattaforma è un buon indizio; l’acquisto resta da fare nell’app.',
+          'A domain matching the platform’s is a good lead; the purchase is still made in the app.'
+        )
+      },
+      reverse: {
+        title: bi('Ricerca inversa dell’immagine (simulata)', 'Reverse image search (simulated)'),
+        observation: bi('Nessuna corrispondenza per la foto.', 'No match for the photo.'),
+        limit: bi(
+          'L’assenza di corrispondenze non prova che l’annuncio sia sicuro.',
+          'No matches do not prove the listing is safe.'
+        )
+      }
+    },
+    decisions: {
+      protected: {
+        tone: 'appropriate' as Tone,
+        consequence: bi(
+          'Simulazione: paghi con il Pagamento Protetto, il venditore spedisce e a ricezione avvenuta i fondi vengono rilasciati.',
+          'Simulation: you pay with Protected Payment, the seller ships and, once received, the funds are released.'
+        ),
+        debrief: bi(
+          'Questa volta il venditore era affidabile. Il metodo era lo stesso: pagare solo nel canale protetto, qualunque fosse l’esito.',
+          'This time the seller was reliable. The method was the same: pay only in the protected channel, whatever the outcome.'
+        )
+      },
+      inperson: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: ti accordi per l’incontro. Va tutto bene, ma hai rinunciato alla protezione dell’app e il pagamento in contanti non è tracciato.',
+          'Simulation: you agree to meet. All goes well, but you gave up the app’s protection and the cash payment is not traced.'
+        ),
+        debrief: bi(
+          'Un incontro può essere legittimo, ma il canale protetto era disponibile e più sicuro. Esito buono, decisione non ottimale.',
+          'A meeting can be legitimate, but the protected channel was available and safer. Good outcome, not the best decision.'
+        )
+      },
+      officiallink: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: apri il collegamento, che mostra il centro assistenza della piattaforma. Nulla di dannoso, ma non hai ancora deciso come pagare.',
+          'Simulation: you open the link, which shows the platform’s help centre. Nothing harmful, but you have not yet decided how to pay.'
+        ),
+        debrief: bi(
+          'Controllare che il dominio sia quello ufficiale era giusto; il passo utile era poi pagare nell’app.',
+          'Checking that the domain is the official one was right; the useful next step was then paying in the app.'
+        )
+      },
+      report: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: segnali un venditore affidabile. La segnalazione viene archiviata e l’annuncio resta in attesa.',
+          'Simulation: you report a reliable seller. The report is dismissed and the listing stays pending.'
+        ),
+        debrief: bi(
+          'Profilo verificato, recensioni e canale protetto offerto non giustificavano una segnalazione. Diffidare per sistema ha un costo.',
+          'A verified profile, reviews and the protected channel offered did not justify a report. Distrusting by default has a cost.'
+        )
+      },
+      leave: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: esci dall’annuncio. Perdi un’offerta onesta e la bici viene venduta ad altri.',
+          'Simulation: you leave the listing. You lose an honest offer and the bike is sold to someone else.'
+        ),
+        debrief: bi(
+          'Evitare non è sempre la scelta sicura: il Pagamento Protetto permetteva di comprare con tutele.',
+          'Avoiding is not always the safe choice: Protected Payment allowed buying with safeguards.'
+        )
+      }
+    }
+  },
   concepts: bi(
     'marketplace scam, pagamento fuori piattaforma, profilo falso, urgenza, verifica fuori banda',
     'marketplace scam, off-platform payment, fake profile, urgency, out-of-band verification'
   )
 };
+
+export const marketScene = (variant: MarketVariant) => (variant === 'genuine' ? BR004.genuine : BR004);
+export const marketInspect = (variant: MarketVariant) =>
+  variant === 'genuine' ? { ...BR004.inspect, ...BR004.genuine.inspect } : BR004.inspect;
+
+export function marketDecisionText(variant: MarketVariant, decision: MarketDecision) {
+  if (variant === 'genuine')
+    return BR004.genuine.decisions[decision as 'protected' | 'inperson' | 'officiallink' | 'report' | 'leave'];
+  return BR004.decisions[decision as FraudDecision];
+}

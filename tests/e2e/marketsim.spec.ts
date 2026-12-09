@@ -17,7 +17,7 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   await app.getByRole('button', { name: 'Chat', exact: true }).click();
   await app.getByRole('button', { name: 'Va bene, mandami l’IBAN.' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Risky: open the link from the preview.
   await app.getByRole('button', { name: 'Chat', exact: true }).click();
   await app.getByRole('button', { name: 'Preferisco usare il Pagamento Protetto dell’app.' }).click();
@@ -25,18 +25,35 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   await expect(app).toContainText('pagamento-sicuro-demo.example');
   await app.getByRole('button', { name: 'Apri', exact: true }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Appropriate: protected payment.
   await app.getByRole('button', { name: 'Acquista con Pagamento Protetto' }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Report after reading the platform rule.
   await app.getByRole('button', { name: 'Aiuto' }).click();
   await expect(app).toContainText('non chiede mai di pagare fuori dall’app');
   await app.getByRole('button', { name: 'Annuncio' }).click();
   await app.getByRole('button', { name: 'Segnala venditore' }).click();
   await expect(result).toContainText('Decisione appropriata');
+  // Repeat alternates to the genuine twin: established seller, link to the platform's own domain.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await app.getByRole('button', { name: 'Chat', exact: true }).click();
+  await app.getByRole('button', { name: 'Preferisco usare il Pagamento Protetto dell’app.' }).click();
+  await app.getByRole('button', { name: 'Anteprima del collegamento' }).click();
+  await expect(app).toContainText('mercatino-demo.example/aiuto');
+  await app.getByRole('button', { name: 'Apri', exact: true }).click();
+  await expect(result).toContainText('prudente, ma incompleta');
+  await page.reload();
+  await app.getByRole('button', { name: 'Acquista con Pagamento Protetto' }).click();
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await app.getByRole('button', { name: 'Venditore', exact: true }).click();
+  await expect(app).toContainText('85 recensioni');
+  await app.getByRole('button', { name: 'Annuncio' }).click();
+  await app.getByRole('button', { name: 'Acquista con Pagamento Protetto' }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  await page.reload();
   // Analyst: image search and hypothesis gate.
   await page.getByRole('button', { name: 'Analista' }).click();
   await app.getByRole('button', { name: 'Ricerca immagine' }).click();

@@ -71,7 +71,49 @@ describe('BR-004 marketplace engine', () => {
   });
   it('restarts on retry or mode change', () => {
     const s = run([{ type: 'checkout' }]);
-    expect(reduceMarket(s, { type: 'retry' })).toEqual(initialMarket());
+    expect(reduceMarket(s, { type: 'retry' })).toEqual(initialMarket('citizen', 'genuine'));
     expect(reduceMarket(s, { type: 'mode', mode: 'analyst' })).toEqual(initialMarket('analyst'));
+  });
+});
+
+describe('BR-004 genuine twin', () => {
+  const g = (actions: MarketAction[], mode: 'citizen' | 'analyst' = 'citizen') =>
+    actions.reduce(reduceMarket, initialMarket(mode, 'genuine'));
+  it('protected payment is appropriate; in-person, official link, report and leave are incomplete', () => {
+    expect(decisionOfMarket(g([{ type: 'checkout' }]))).toBe('protected');
+    expect(
+      decisionOfMarket(
+        g([
+          { type: 'go', view: 'chat' },
+          { type: 'say', option: 'agree' }
+        ])
+      )
+    ).toBe('inperson');
+    expect(
+      decisionOfMarket(
+        g([
+          { type: 'go', view: 'chat' },
+          { type: 'say', option: 'ask-app' },
+          { type: 'preview-link' },
+          { type: 'open-link' }
+        ])
+      )
+    ).toBe('officiallink');
+    expect(
+      decisionOfMarket(g([{ type: 'go', view: 'help' }, { type: 'go', view: 'listing' }, { type: 'report' }]))
+    ).toBe('report');
+    expect(decisionOfMarket(g([{ type: 'leave' }]))).toBe('leave');
+  });
+  it('analyst review expects legitimate/insufficient in the genuine scene', () => {
+    const s = g(
+      [
+        { type: 'go', view: 'help' },
+        { type: 'hypothesize', hypothesis: 'legitimate', confidence: 'high' },
+        { type: 'go', view: 'listing' },
+        { type: 'checkout' }
+      ],
+      'analyst'
+    );
+    expect(reviewMarket(s)).toEqual({ calibrated: true, hypothesisOk: true, independent: true });
   });
 });

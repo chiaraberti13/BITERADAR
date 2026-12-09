@@ -5,6 +5,7 @@ import {
   type MarketDecision,
   type MarketEvidence,
   type MarketLine,
+  type MarketVariant,
   type SimMode
 } from './br004';
 
@@ -14,6 +15,7 @@ export type MarketEnding = 'offplatform' | 'link' | 'protected' | 'report' | 'le
 
 export interface MarketState {
   mode: SimMode;
+  variant: MarketVariant;
   view: MarketView;
   lines: MarketLine[];
   linkSheet: boolean;
@@ -40,8 +42,9 @@ export type MarketAction =
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
   | { type: 'retry' };
 
-export const initialMarket = (mode: SimMode = 'citizen'): MarketState => ({
+export const initialMarket = (mode: SimMode = 'citizen', variant: MarketVariant = 'fraud'): MarketState => ({
   mode,
+  variant,
   view: 'listing',
   lines: [],
   linkSheet: false,
@@ -57,8 +60,9 @@ export const canClose = (s: MarketState) => !s.ending && (s.mode === 'citizen' |
 
 export function reduceMarket(s: MarketState, a: MarketAction): MarketState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialMarket(a.mode);
-  if (a.type === 'retry') return initialMarket(s.mode);
+  if (a.type === 'mode') return initialMarket(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialMarket(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'go': {
@@ -107,15 +111,16 @@ export function reduceMarket(s: MarketState, a: MarketAction): MarketState {
 export const checkedPlatformRule = (s: MarketState) => s.evidence.includes('help');
 
 export function decisionOfMarket(s: MarketState): MarketDecision | null {
+  const genuine = s.variant === 'genuine';
   switch (s.ending) {
     case 'offplatform':
-      return 'offplatform';
+      return genuine ? 'inperson' : 'offplatform';
     case 'link':
-      return 'link';
+      return genuine ? 'officiallink' : 'link';
     case 'protected':
       return 'protected';
     case 'report':
-      return checkedPlatformRule(s) ? 'verify' : 'report';
+      return !genuine && checkedPlatformRule(s) ? 'verify' : 'report';
     case 'leave':
       return 'leave';
     default:
@@ -126,10 +131,16 @@ export function decisionOfMarket(s: MarketState): MarketDecision | null {
 export function reviewMarket(s: MarketState) {
   if (s.mode !== 'analyst' || !s.ending) return null;
   return {
-    calibrated: s.confidence !== 'high',
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    calibrated: s.confidence !== 'high' || (s.variant === 'genuine' && checkedPlatformRule(s)),
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
     independent: checkedPlatformRule(s)
   };
 }
 
-export const PRICES = { price: BR004.price, average: BR004.averagePrice };
+export const pricesOf = (variant: MarketVariant) => ({
+  price: variant === 'genuine' ? BR004.genuine.price : BR004.price,
+  average: BR004.averagePrice
+});

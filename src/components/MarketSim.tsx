@@ -1,11 +1,19 @@
 import { useReducer, useState } from 'react';
 import type { Language } from '../types';
-import { BR004, type Confidence, type Hypothesis, type MarketLine } from '../sim/br004';
+import {
+  BR004,
+  marketDecisionText,
+  marketInspect,
+  marketScene,
+  type Confidence,
+  type Hypothesis,
+  type MarketLine
+} from '../sim/br004';
 import {
   canClose,
   decisionOfMarket,
   initialMarket,
-  PRICES,
+  pricesOf,
   reduceMarket,
   reviewMarket,
   type MarketView
@@ -26,8 +34,11 @@ export default function MarketSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const closable = canClose(s);
   const decision = decisionOfMarket(s);
-  const picked = decision ? BR004.decisions[decision] : null;
-  useRecordPractice('br-004', decision ? BR004.decisions[decision].tone : undefined, decision);
+  const scene = marketScene(s.variant);
+  const inspect = marketInspect(s.variant);
+  const prices = pricesOf(s.variant);
+  const picked = decision ? marketDecisionText(s.variant, decision) : null;
+  useRecordPractice('br-004', picked?.tone, decision);
   const review = reviewMarket(s);
   const outcome = {
     appropriate: x('Decisione appropriata', 'Appropriate decision'),
@@ -105,7 +116,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
             <>
               <h2>{BR004.item[lang]}</h2>
               <p>
-                <strong>{BR004.price} €</strong> · {x('venditore', 'seller')}: {BR004.seller}
+                <strong>{prices.price} €</strong> · {x('venditore', 'seller')}: {BR004.seller}
               </p>
               <p>
                 <button
@@ -119,8 +130,8 @@ export default function MarketSim({ lang }: { lang: Language }) {
               </p>
               {s.evidence.includes('price') && (
                 <p role="status">
-                  {x('Prezzo', 'Price')} {PRICES.price} € {x('contro una media di', 'against an average of')}{' '}
-                  {PRICES.average} €.
+                  {x('Prezzo', 'Price')} {prices.price} € {x('contro una media di', 'against an average of')}{' '}
+                  {prices.average} €.
                 </p>
               )}
               <p>
@@ -155,9 +166,9 @@ export default function MarketSim({ lang }: { lang: Language }) {
             <>
               <h2>{BR004.seller}</h2>
               <ul>
-                <li>{BR004.profile.joined[lang]}</li>
-                <li>{BR004.profile.reviews[lang]}</li>
-                <li>{BR004.profile.verified[lang]}</li>
+                <li>{scene.profile.joined[lang]}</li>
+                <li>{scene.profile.reviews[lang]}</li>
+                <li>{scene.profile.verified[lang]}</li>
               </ul>
               <button
                 type="button"
@@ -174,7 +185,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
               <div role="log" aria-label={x('Conversazione', 'Conversation')}>
                 {s.lines.map((l: MarketLine) => (
                   <p key={l}>
-                    <strong>{l.startsWith('s') ? BR004.seller : x('Tu', 'You')}:</strong> {BR004.lines[l][lang]}{' '}
+                    <strong>{l.startsWith('s') ? BR004.seller : x('Tu', 'You')}:</strong> {scene.lines[l][lang]}{' '}
                     {analyst && (l === 's1' || l === 's2') && (
                       <button
                         type="button"
@@ -195,14 +206,14 @@ export default function MarketSim({ lang }: { lang: Language }) {
                     className="ds-btn ds-btn--sm"
                     onClick={() => dispatch({ type: 'say', option: 'ask-app' })}
                   >
-                    {BR004.lines['y-app'][lang]}
+                    {scene.lines['y-app'][lang]}
                   </button>{' '}
                   <button
                     type="button"
                     className="ds-btn ds-btn--sm"
                     onClick={() => dispatch({ type: 'say', option: 'agree' })}
                   >
-                    {BR004.lines['y-agree'][lang]}
+                    {scene.lines['y-agree'][lang]}
                   </button>
                 </p>
               )}
@@ -220,7 +231,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
               {s.linkSheet && (
                 <div role="dialog" aria-label={x('Anteprima del collegamento', 'Link preview')} className="bw-pop">
                   <p>
-                    {x('Destinazione', 'Destination')}: <code>{BR004.linkHost}</code>
+                    {x('Destinazione', 'Destination')}: <code>{scene.linkHost}</code>
                   </p>
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
                     {x('Apri', 'Open')}
@@ -275,7 +286,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
               >
                 {x('Cerca la foto', 'Search the photo')}
               </button>
-              {s.evidence.includes('reverse') && <p role="status">{BR004.reverse[lang]}</p>}
+              {s.evidence.includes('reverse') && <p role="status">{scene.reverse[lang]}</p>}
             </>
           )}
         </div>
@@ -295,9 +306,9 @@ export default function MarketSim({ lang }: { lang: Language }) {
             <ul>
               {s.evidence.map((e) => (
                 <li key={e}>
-                  <strong>{BR004.inspect[e].title[lang]}:</strong> {BR004.inspect[e].observation[lang]}{' '}
+                  <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}{' '}
                   <small>
-                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {BR004.inspect[e].limit[lang]})
+                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {inspect[e].limit[lang]})
                   </small>
                 </li>
               ))}
