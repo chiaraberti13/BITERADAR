@@ -4,7 +4,10 @@ import type { Confidence, Hypothesis, SimMode, Tone } from './br001';
 /** BR-002 · Vishing (finta chiamata dell'antifrode). Dati sintetici: numeri fittizi, nessuna chiamata reale. */
 export type { Confidence, Hypothesis, SimMode, Tone };
 export type CallEvidence = 'callerid' | 'otp' | 'pressure' | 'app' | 'callback';
-export type CallDecision = 'code' | 'recall' | 'verify' | 'report' | 'dismiss';
+export type CallDecision = 'code' | 'recall' | 'verify' | 'report' | 'dismiss' | 'reject';
+/** The same call can be a vishing attempt or a genuine call from the bank's fraud team. */
+export type CallVariant = 'fraud' | 'genuine';
+type FraudDecision = Exclude<CallDecision, 'reject'>;
 export type LineId = 'c1' | 'c2' | 'y-ask' | 'y-code' | 'y-hangup';
 
 export const BR002 = {
@@ -156,9 +159,155 @@ export const BR002 = {
         'Doing nothing is prudent but incomplete: verify and report to protect others too.'
       )
     }
-  } satisfies Record<CallDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  } satisfies Record<FraudDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  /** Genuine twin: the bank really calls about a pending transfer, asks for no code and invites you to verify. */
+  genuine: {
+    callerNumber: '+00 555 0199',
+    lines: {
+      c1: bi(
+        'Buongiorno, sono dell’antifrode di Banca Demo. Risulta un bonifico da 480 euro in attesa verso un beneficiario nuovo. Le ho inviato una notifica: apra la sua app e lo confermi o lo rifiuti da lì. Non le chiederò codici né PIN.',
+        'Good morning, this is Banca Demo’s fraud team. A €480 transfer to a new beneficiary is pending. I sent you a notification: open your app and confirm or reject it from there. I will not ask you for codes or PINs.'
+      ),
+      c2: bi(
+        'Certamente, faccia pure: apra l’app o richiami il numero sul retro della carta. Il bonifico resta in attesa per un’ora.',
+        'Of course, go ahead: open the app or call the number on the back of your card. The transfer stays on hold for one hour.'
+      ),
+      'y-ask': bi('Come posso verificare che siate davvero la banca?', 'How can I check that you really are the bank?'),
+      'y-code': bi('(fornisce ciò che il chiamante chiede)', '(provides what the caller asks for)'),
+      'y-hangup': bi('Riattacco: verifico per conto mio.', 'I am hanging up: I will check by myself.')
+    } satisfies Record<LineId, Localized>,
+    inspect: {
+      callerid: {
+        title: bi('Caller ID', 'Caller ID'),
+        observation: bi(
+          'Il telefono mostra «Banca Demo · Antifrode» e il numero (+00 555 0199) coincide con quello salvato in Rubrica.',
+          'The phone shows “Banca Demo · Fraud team” and the number (+00 555 0199) matches the one saved in Contacts.'
+        ),
+        limit: bi(
+          'Il numero mostrato può essere falsificato: la corrispondenza è un buon indizio, non una prova.',
+          'The displayed number can be spoofed: a match is a good lead, not proof.'
+        )
+      },
+      otp: {
+        title: bi('Richieste del chiamante', 'Caller’s requests'),
+        observation: bi(
+          'Il chiamante non chiede codici né PIN e invita a confermare o rifiutare dall’app.',
+          'The caller asks for no codes or PINs and invites you to confirm or reject from the app.'
+        ),
+        limit: bi(
+          'Non chiedere codici è coerente con una chiamata ufficiale, ma un truffatore potrebbe cambiare tattica più avanti.',
+          'Asking for no codes is consistent with an official call, but a scammer could change tactic later.'
+        )
+      },
+      pressure: {
+        title: bi('Tempi concessi', 'Time allowed'),
+        observation: bi(
+          'Il chiamante concede tempo e invita a verificare con l’app o con il numero della carta.',
+          'The caller allows time and invites you to verify with the app or the number on the card.'
+        ),
+        limit: bi(
+          'Accettare la verifica è un buon segnale, non una prova.',
+          'Accepting verification is a good sign, not proof.'
+        )
+      },
+      app: {
+        title: bi('App della banca', 'Bank app'),
+        observation: bi(
+          'L’app ufficiale mostra un avviso: bonifico da 480 euro in attesa di conferma o rifiuto.',
+          'The official app shows an alert: a €480 transfer pending confirmation or rejection.'
+        ),
+        limit: bi(
+          'Conferma che esiste un’operazione in attesa, non l’identità di chi ha chiamato.',
+          'It confirms a pending operation exists, not who called.'
+        )
+      },
+      callback: {
+        title: bi('Richiamata al numero ufficiale', 'Call back on the official number'),
+        observation: bi(
+          'Chiamando il numero stampato sulla carta, l’operatore conferma l’avviso e la chiamata dell’antifrode.',
+          'Calling the number printed on the card, the operator confirms the alert and the fraud team’s call.'
+        ),
+        limit: bi(
+          'Conferma la chiamata ufficiale; l’azione sul bonifico si fa nell’app.',
+          'It confirms the official call; the action on the transfer is taken in the app.'
+        )
+      }
+    },
+    officialCallResult: bi(
+      'Operatore: «Sì, c’è un avviso su un bonifico da 480 euro in attesa e il nostro antifrode l’ha contattata. Non le chiederemo mai codici: può rifiutare l’operazione dall’app.»',
+      'Operator: “Yes, there is an alert on a pending €480 transfer and our fraud team contacted you. We will never ask for codes: you can reject the operation in the app.”'
+    ),
+    appScreen: bi(
+      'Avvisi di sicurezza: 1. Bonifico da 480 euro verso un beneficiario nuovo, in attesa di conferma o rifiuto.',
+      'Security alerts: 1. A €480 transfer to a new beneficiary, pending confirmation or rejection.'
+    ),
+    decisions: {
+      reject: {
+        tone: 'appropriate' as Tone,
+        consequence: bi(
+          'Simulazione: dopo aver controllato da un canale tuo, rifiuti il bonifico dall’app. L’operazione è annullata e la chiamata era autentica.',
+          'Simulation: after checking through a channel of your own, you reject the transfer in the app. The operation is cancelled and the call was genuine.'
+        ),
+        debrief: bi(
+          'Questa volta la chiamata era davvero della banca. Il metodo è lo stesso: verificare dal tuo canale e agire solo lì, mai su richiesta di chi chiama.',
+          'This time the call really was the bank’s. The method is the same: verify through your channel and act only there, never at the caller’s request.'
+        )
+      },
+      code: {
+        tone: 'risky' as Tone,
+        consequence: bi(
+          'Simulazione: fornisci al telefono ciò che ti viene chiesto senza averlo verificato. Anche con una chiamata autentica, i dati si danno solo nell’app o in filiale.',
+          'Simulation: you give the caller what is asked without verifying. Even on a genuine call, data is given only in the app or at a branch.'
+        ),
+        debrief: bi(
+          'Qui il chiamante era onesto, ma non potevi saperlo: la regola «nessun dato al telefono» protegge nel caso contrario.',
+          'The caller was honest here, but you could not know: the rule “no data over the phone” protects in the opposite case.'
+        )
+      },
+      recall: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: richiami il numero che ti ha chiamato. Questa volta risponde la banca, ma il metodo non è affidabile: il numero può essere falsificato.',
+          'Simulation: you call back the number that called. This time the bank answers, but the method is unreliable: the number can be spoofed.'
+        ),
+        debrief: bi(
+          'Esito buono, metodo non buono: usa il numero sulla carta o l’app, non quello che ha chiamato.',
+          'Good outcome, not a good method: use the number on the card or the app, not the one that called.'
+        )
+      },
+      report: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: segnali e blocchi il numero dell’antifrode. Il bonifico resta in attesa e scade senza che tu l’abbia rifiutato.',
+          'Simulation: you report and block the fraud team’s number. The transfer stays pending and expires without you rejecting it.'
+        ),
+        debrief: bi(
+          'Bloccare una chiamata autentica ti lascia senza l’avviso. Prima verifica: l’app mostrava l’operazione in attesa.',
+          'Blocking a genuine call leaves you without the warning. Verify first: the app showed the pending operation.'
+        )
+      },
+      dismiss: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: lasci perdere. L’operazione in attesa non viene gestita e potrebbe essere eseguita.',
+          'Simulation: you let it go. The pending operation is not handled and could be executed.'
+        ),
+        debrief: bi(
+          'Ignorare una chiamata che può essere autentica ha un costo: verifica dall’app e agisci lì.',
+          'Ignoring a call that may be genuine has a cost: verify in the app and act there.'
+        )
+      }
+    }
+  },
   concepts: bi(
     'vishing, social engineering, codice monouso, caller ID spoofing, verifica fuori banda',
     'vishing, social engineering, one-time code, caller ID spoofing, out-of-band verification'
   )
 };
+
+export const callScene = (variant: CallVariant) => (variant === 'genuine' ? BR002.genuine : BR002);
+
+export function callDecisionText(variant: CallVariant, decision: CallDecision) {
+  if (variant === 'genuine') return BR002.genuine.decisions[decision as Exclude<CallDecision, 'verify'>];
+  return BR002.decisions[decision as FraudDecision];
+}

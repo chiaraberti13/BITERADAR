@@ -1,6 +1,6 @@
 import { useReducer, useState } from 'react';
 import type { Language } from '../types';
-import { BR002, type Confidence, type Hypothesis, type LineId } from '../sim/br002';
+import { BR002, callDecisionText, callScene, type Confidence, type Hypothesis, type LineId } from '../sim/br002';
 import { canClose, decisionOfCall, initialCall, reduceCall, reviewCall } from '../sim/call';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
@@ -16,8 +16,9 @@ export default function CallSim({ lang }: { lang: Language }) {
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
   const analyst = s.mode === 'analyst';
   const decision = decisionOfCall(s);
-  const picked = decision ? BR002.decisions[decision] : null;
-  useRecordPractice('br-002', decision ? BR002.decisions[decision].tone : undefined, decision);
+  const scene = callScene(s.variant);
+  const picked = decision ? callDecisionText(s.variant, decision) : null;
+  useRecordPractice('br-002', picked?.tone, decision);
   const review = reviewCall(s);
   const locked = !!s.ending;
   const outcome = {
@@ -29,7 +30,7 @@ export default function CallSim({ lang }: { lang: Language }) {
   const callerBlock = (
     <>
       <p className="ph-callername">{BR002.callerName[lang]}</p>
-      <p>{BR002.callerNumber}</p>
+      <p>{scene.callerNumber}</p>
       <button
         type="button"
         className="ds-btn ds-btn--sm"
@@ -38,7 +39,7 @@ export default function CallSim({ lang }: { lang: Language }) {
       >
         {x('Info chiamante', 'Caller info')}
       </button>
-      {callerInfo && <p className="ph-info">{BR002.inspect.callerid.observation[lang]}</p>}
+      {callerInfo && <p className="ph-info">{scene.inspect.callerid.observation[lang]}</p>}
     </>
   );
   return (
@@ -117,7 +118,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 const caller = id.startsWith('c');
                 return (
                   <p key={i}>
-                    <strong>{caller ? x('Chiamante', 'Caller') : x('Tu', 'You')}:</strong> {BR002.lines[id][lang]}{' '}
+                    <strong>{caller ? x('Chiamante', 'Caller') : x('Tu', 'You')}:</strong> {scene.lines[id][lang]}{' '}
                     {analyst && caller && !locked && (
                       <button
                         type="button"
@@ -140,7 +141,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 onClick={() => dispatch({ type: 'say', option: 'code' })}
               >
-                {x('Leggo il codice ricevuto per SMS', 'I read out the code received by SMS')}
+                {x('Fornisco ciò che il chiamante chiede', 'I provide what the caller asks for')}
               </button>
               <button
                 type="button"
@@ -148,7 +149,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 disabled={locked || s.lines.includes('c2')}
                 onClick={() => dispatch({ type: 'say', option: 'ask' })}
               >
-                {BR002.lines['y-ask'][lang]}
+                {scene.lines['y-ask'][lang]}
               </button>
               <button
                 type="button"
@@ -210,7 +211,7 @@ export default function CallSim({ lang }: { lang: Language }) {
               <p>
                 <b>{BR002.callerName[lang]}</b>
                 <br />
-                <small>{BR002.callerNumber}</small>
+                <small>{scene.callerNumber}</small>
               </p>
               <button
                 type="button"
@@ -236,7 +237,7 @@ export default function CallSim({ lang }: { lang: Language }) {
               >
                 {x('Segnala e blocca', 'Report and block')}
               </button>
-              {callerInfo && <p className="ph-info">{BR002.inspect.callerid.observation[lang]}</p>}
+              {callerInfo && <p className="ph-info">{scene.inspect.callerid.observation[lang]}</p>}
             </div>
           </div>
         )}
@@ -260,7 +261,7 @@ export default function CallSim({ lang }: { lang: Language }) {
               </button>
               {s.officialCalled && (
                 <p role="status">
-                  {BR002.officialCallResult[lang]} <small>({BR002.inspect.callback.limit[lang]})</small>
+                  {scene.officialCallResult[lang]} <small>({scene.inspect.callback.limit[lang]})</small>
                 </p>
               )}
             </div>
@@ -270,8 +271,20 @@ export default function CallSim({ lang }: { lang: Language }) {
         {s.screen === 'bank' && (
           <div className="ph-pane">
             <h2>{BR002.bank}</h2>
-            <p role="status">{BR002.appScreen[lang]}</p>
-            <small>{BR002.inspect.app.limit[lang]}</small>
+            <p role="status">{scene.appScreen[lang]}</p>
+            <small>{scene.inspect.app.limit[lang]}</small>
+            {s.variant === 'genuine' && (
+              <p>
+                <button
+                  type="button"
+                  className="ds-btn ds-btn--sm"
+                  disabled={!canClose(s)}
+                  onClick={() => dispatch({ type: 'reject-transfer' })}
+                >
+                  {x('Rifiuta il bonifico', 'Reject the transfer')}
+                </button>
+              </p>
+            )}
           </div>
         )}
 
@@ -296,9 +309,9 @@ export default function CallSim({ lang }: { lang: Language }) {
             <ul>
               {s.evidence.map((e) => (
                 <li key={e}>
-                  <strong>{BR002.inspect[e].title[lang]}:</strong> {BR002.inspect[e].observation[lang]}{' '}
+                  <strong>{scene.inspect[e].title[lang]}:</strong> {scene.inspect[e].observation[lang]}{' '}
                   <small>
-                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {BR002.inspect[e].limit[lang]})
+                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {scene.inspect[e].limit[lang]})
                   </small>
                 </li>
               ))}

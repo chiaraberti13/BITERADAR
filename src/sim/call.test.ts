@@ -78,7 +78,34 @@ describe('BR-002 vishing engine', () => {
   });
   it('restarts on retry or mode change', () => {
     const s = run([{ type: 'decline' }, { type: 'dismiss' }]);
-    expect(reduceCall(s, { type: 'retry' })).toEqual(initialCall());
+    expect(reduceCall(s, { type: 'retry' })).toEqual(initialCall('citizen', 'genuine'));
     expect(reduceCall(s, { type: 'mode', mode: 'analyst' })).toEqual(initialCall('analyst'));
+  });
+});
+
+describe('BR-002 genuine twin', () => {
+  const g = (actions: CallAction[], mode: 'citizen' | 'analyst' = 'citizen') =>
+    actions.reduce(reduceCall, initialCall(mode, 'genuine'));
+  const toBank: CallAction[] = [{ type: 'answer' }, { type: 'say', option: 'hangup' }, { type: 'go', screen: 'bank' }];
+  it('rejecting the pending transfer in the app after verifying is appropriate; only in the genuine scene', () => {
+    expect(decisionOfCall(g([...toBank, { type: 'reject-transfer' }]))).toBe('reject');
+    expect(reduceCall(initialCall('citizen', 'fraud'), { type: 'reject-transfer' }).rejected).toBe(1);
+  });
+  it('code is risky, recall/report/dismiss are incomplete even after verifying', () => {
+    expect(decisionOfCall(g([{ type: 'answer' }, { type: 'say', option: 'code' }]))).toBe('code');
+    expect(decisionOfCall(g([...toBank, { type: 'go', screen: 'log' }, { type: 'report' }]))).toBe('report');
+    expect(decisionOfCall(g([...toBank, { type: 'go', screen: 'home' }, { type: 'dismiss' }]))).toBe('dismiss');
+    expect(
+      decisionOfCall(
+        g([{ type: 'answer' }, { type: 'say', option: 'hangup' }, { type: 'go', screen: 'log' }, { type: 'recall' }])
+      )
+    ).toBe('recall');
+  });
+  it('analyst expects legitimate/insufficient in the genuine scene', () => {
+    const s = g(
+      [...toBank, { type: 'hypothesize', hypothesis: 'legitimate', confidence: 'high' }, { type: 'reject-transfer' }],
+      'analyst'
+    );
+    expect(reviewCall(s)).toEqual({ calibrated: true, hypothesisOk: true, independent: true });
   });
 });

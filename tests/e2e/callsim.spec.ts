@@ -19,9 +19,9 @@ test('virtual phone BR-002 vishing: risky and independent-verification paths, an
   // Risky: read the code to the caller.
   await phone.getByRole('button', { name: 'Rispondi' }).click();
   await expect(phone.getByRole('log', { name: 'Trascrizione della chiamata' })).toContainText('antifrode');
-  await phone.getByRole('button', { name: /Leggo il codice/ }).click();
+  await phone.getByRole('button', { name: /Fornisco ciò che il chiamante chiede/ }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Appropriate: ask for proof (pressure rises), hang up, call the official number from Contacts, then report.
   await phone.getByRole('button', { name: 'Rispondi' }).click();
   await phone.getByRole('button', { name: /Come posso verificare/ }).click();
@@ -35,6 +35,16 @@ test('virtual phone BR-002 vishing: risky and independent-verification paths, an
   await phone.getByRole('button', { name: 'Segnala e blocca' }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Repeat alternates to the genuine twin: a real call about a pending transfer; verify in the app, then reject there.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await phone.getByRole('button', { name: 'Rispondi' }).click();
+  await expect(phone.getByRole('log')).toContainText('Non le chiederò codici');
+  await phone.getByRole('button', { name: 'Riattacca' }).click();
+  await phone.getByRole('button', { name: 'App della banca' }).click();
+  await expect(phone).toContainText('in attesa di conferma o rifiuto');
+  await phone.getByRole('button', { name: 'Rifiuta il bonifico' }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  await page.reload();
   // Analyst: only phrases actually heard can be noted; a hypothesis is required before closing.
   await page.getByRole('button', { name: 'Analista' }).click();
   await phone.getByRole('button', { name: 'Rispondi' }).click();

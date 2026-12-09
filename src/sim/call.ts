@@ -2,6 +2,7 @@ import {
   BR002,
   type CallDecision,
   type CallEvidence,
+  type CallVariant,
   type Confidence,
   type Hypothesis,
   type LineId,
@@ -13,10 +14,11 @@ import {
  * what was done. Nothing is dialled, sent or stored.
  */
 export type CallScreen = 'ringing' | 'call' | 'home' | 'contacts' | 'bank' | 'log';
-export type CallEnding = 'code' | 'recall' | 'report' | 'dismiss';
+export type CallEnding = 'code' | 'recall' | 'report' | 'dismiss' | 'reject';
 
 export interface CallState {
   mode: SimMode;
+  variant: CallVariant;
   screen: CallScreen;
   /** Lines spoken so far, in order (caller and user). */
   lines: LineId[];
@@ -38,14 +40,16 @@ export type CallAction =
   | { type: 'note'; line: LineId }
   | { type: 'go'; screen: 'home' | 'contacts' | 'bank' | 'log' }
   | { type: 'call-official' }
+  | { type: 'reject-transfer' }
   | { type: 'recall' }
   | { type: 'report' }
   | { type: 'dismiss' }
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
   | { type: 'retry' };
 
-export const initialCall = (mode: SimMode = 'citizen'): CallState => ({
+export const initialCall = (mode: SimMode = 'citizen', variant: CallVariant = 'fraud'): CallState => ({
   mode,
+  variant,
   screen: 'ringing',
   lines: [],
   hungUp: false,
@@ -61,8 +65,9 @@ export const canClose = (s: CallState) => !s.ending && (s.mode === 'citizen' || 
 
 export function reduceCall(s: CallState, a: CallAction): CallState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialCall(a.mode);
-  if (a.type === 'retry') return initialCall(s.mode);
+  if (a.type === 'mode') return initialCall(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialCall(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'answer':
@@ -87,6 +92,9 @@ export function reduceCall(s: CallState, a: CallAction): CallState {
       return a.screen === 'bank' ? add({ ...s, screen: 'bank' }, 'app') : { ...s, screen: a.screen };
     case 'call-official':
       return s.screen === 'contacts' && s.hungUp ? add({ ...s, officialCalled: true }, 'callback') : reject;
+    case 'reject-transfer':
+      // Only meaningful when the bank app actually shows a pending operation (genuine scene).
+      return s.screen === 'bank' && s.variant === 'genuine' && canClose(s) ? { ...s, ending: 'reject' } : reject;
     case 'recall':
       return s.screen === 'log' && canClose(s) ? { ...s, ending: 'recall' } : reject;
     case 'report':
@@ -104,15 +112,18 @@ export function reduceCall(s: CallState, a: CallAction): CallState {
 export const verifiedIndependently = (s: CallState) => s.evidence.includes('app') || s.evidence.includes('callback');
 
 export function decisionOfCall(s: CallState): CallDecision | null {
+  const genuine = s.variant === 'genuine';
   switch (s.ending) {
     case 'code':
       return 'code';
     case 'recall':
       return 'recall';
+    case 'reject':
+      return 'reject';
     case 'report':
-      return verifiedIndependently(s) ? 'verify' : 'report';
+      return !genuine && verifiedIndependently(s) ? 'verify' : 'report';
     case 'dismiss':
-      return verifiedIndependently(s) ? 'verify' : 'dismiss';
+      return !genuine && verifiedIndependently(s) ? 'verify' : 'dismiss';
     default:
       return null;
   }
@@ -121,8 +132,11 @@ export function decisionOfCall(s: CallState): CallDecision | null {
 export function reviewCall(s: CallState) {
   if (s.mode !== 'analyst' || !s.ending) return null;
   return {
-    calibrated: s.confidence !== 'high',
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    calibrated: s.confidence !== 'high' || (s.variant === 'genuine' && verifiedIndependently(s)),
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
     independent: verifiedIndependently(s)
   };
 }
