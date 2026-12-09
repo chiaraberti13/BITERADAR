@@ -35,6 +35,24 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
       .sort((a, b) => a.term.localeCompare(b.term, lang));
   }, [lang, query, level]);
   const count = entries.length;
+  const groups = useMemo(() => {
+    const map = new Map<string, typeof entries>();
+    for (const entry of entries) {
+      const first = entry.term
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .charAt(0)
+        .toUpperCase();
+      const letter = /[A-Z]/.test(first) ? first : '#';
+      map.set(letter, [...(map.get(letter) ?? []), entry]);
+    }
+    return map;
+  }, [entries]);
+  const jump = (letter: string) => {
+    const heading = document.getElementById('gl-letter-' + letter);
+    heading?.scrollIntoView({ block: 'start' });
+    heading?.focus({ preventScroll: true });
+  };
   return (
     <>
       <header className="intro">
@@ -79,44 +97,66 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
         <p role="status">
           {it ? `${count} ${count === 1 ? 'termine' : 'termini'}` : `${count} ${count === 1 ? 'term' : 'terms'}`}
         </p>
+        {count > 0 && (
+          <nav className="gl-alpha" aria-label={it ? 'Vai alla lettera' : 'Jump to letter'}>
+            {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((letter) =>
+              groups.has(letter) ? (
+                <button key={letter} type="button" className="ds-btn ds-btn--sm" onClick={() => jump(letter)}>
+                  {letter}
+                </button>
+              ) : (
+                <span key={letter} className="gl-alpha-off" aria-hidden="true">
+                  {letter}
+                </span>
+              )
+            )}
+          </nav>
+        )}
         {count === 0 ? (
           <p>{it ? 'Nessun termine corrisponde alla ricerca.' : 'No term matches the search.'}</p>
         ) : (
-          <dl className="glossary-list">
-            {entries.map((entry) => (
-              <div key={entry.id} id={'term-' + entry.id} aria-current={term === entry.id ? 'true' : undefined}>
-                <dt>
-                  <strong>{entry.term}</strong>
-                  {entry.name ? <span> — {entry.name}</span> : null}{' '}
-                  <small>({levelName[levelOf.get(entry.guide) ?? 'base'][lang]})</small>
-                </dt>
-                <dd>
-                  {entry.definition[lang]}{' '}
-                  {entry.differs ? (
-                    <span className="gl-extra">
-                      <em>{it ? 'Da non confondere' : 'Do not confuse'}:</em> {entry.differs[lang]}
-                    </span>
-                  ) : null}
-                  {entry.related?.length ? (
-                    <span className="gl-extra">
-                      <em>{it ? 'Vedi anche' : 'See also'}:</em>{' '}
-                      {entry.related.map((id, i) => (
-                        <span key={id}>
-                          {i > 0 ? ', ' : ''}
-                          <a href={'#glossary/' + id}>{termIndex.get(id)?.term ?? id}</a>
+          [...groups].map(([letter, items]) => (
+            <section key={letter} aria-labelledby={'gl-letter-' + letter}>
+              <h2 id={'gl-letter-' + letter} tabIndex={-1} className="gl-letter">
+                {letter}
+              </h2>
+              <dl className="glossary-list">
+                {items.map((entry) => (
+                  <div key={entry.id} id={'term-' + entry.id} aria-current={term === entry.id ? 'true' : undefined}>
+                    <dt>
+                      <strong>{entry.term}</strong>
+                      {entry.name ? <span> — {entry.name}</span> : null}{' '}
+                      <small>({levelName[levelOf.get(entry.guide) ?? 'base'][lang]})</small>
+                    </dt>
+                    <dd>
+                      {entry.definition[lang]}{' '}
+                      {entry.differs ? (
+                        <span className="gl-extra">
+                          <em>{it ? 'Da non confondere' : 'Do not confuse'}:</em> {entry.differs[lang]}
                         </span>
-                      ))}
-                    </span>
-                  ) : null}
-                  <span className="gl-extra">
-                    <a href={'#guide/' + entry.guide}>
-                      {it ? 'Guida' : 'Guide'}: {titles.get(entry.guide)?.[lang] ?? entry.guide}
-                    </a>
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+                      ) : null}
+                      {entry.related?.length ? (
+                        <span className="gl-extra">
+                          <em>{it ? 'Vedi anche' : 'See also'}:</em>{' '}
+                          {entry.related.map((id, i) => (
+                            <span key={id}>
+                              {i > 0 ? ', ' : ''}
+                              <a href={'#glossary/' + id}>{termIndex.get(id)?.term ?? id}</a>
+                            </span>
+                          ))}
+                        </span>
+                      ) : null}
+                      <span className="gl-extra">
+                        <a href={'#guide/' + entry.guide}>
+                          {it ? 'Guida' : 'Guide'}: {titles.get(entry.guide)?.[lang] ?? entry.guide}
+                        </a>
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))
         )}
       </section>
     </>

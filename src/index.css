@@ -3601,3 +3601,46 @@ fieldset > legend {
 .guide-plain h2 {
   margin-top: 0;
 }
+
+.back-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+@media print {
+  .back-top {
+    display: none;
+  }
+}
+
+.gl-alpha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+.gl-alpha .ds-btn {
+  min-width: 2.2rem;
+}
+.gl-alpha-off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  opacity: 0.4;
+}
+.gl-letter {
+  margin: 1.2rem 0 0.4rem;
+  scroll-margin-top: 5rem;
+}
+
+/* Breathing room between the logo and the main navigation (the kit stays untouched). */
+.ds-header .ds-header-nav {
+  margin-left: var(--ds-space-6);
+}

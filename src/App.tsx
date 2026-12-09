@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
+import { BackToTop } from './components/BackToTop';
 import { BookOpen, ClipboardCheck, Fish, LayoutDashboard, Library, ScanSearch, type LucideIcon } from 'lucide-react';
 import { AppHeader } from './ds';
 import { uiMessages } from './i18n';
@@ -151,6 +152,7 @@ export default function App() {
           )}
         </Suspense>
       </main>
+      <BackToTop lang={lang} onTop={() => content.current?.focus({ preventScroll: true })} />
       <footer>
         <span>{t.app.footer}</span>
         <a href="#privacy">Privacy</a>
