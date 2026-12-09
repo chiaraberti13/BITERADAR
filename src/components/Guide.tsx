@@ -387,8 +387,8 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
         <h2 id="lab-theory-heading">{it ? 'Teoria dei laboratori' : 'Labs theory'}</h2>
         <p>
           {it
-            ? 'Spiegazioni dei quattro laboratori (Trust, Link, DNS, Report): cosa misurano, come leggerli e dove sono i limiti.'
-            : 'Explanations of the four labs (Trust, Links, DNS, Report): what they measure, how to read them and where the limits are.'}
+            ? 'Spiegazioni dei sei laboratori (Trust, Link, DNS, Report, BEC, IOC): cosa misurano, come leggerli e dove sono i limiti.'
+            : 'Explanations of the six labs (Trust, Links, DNS, Report, BEC, IOC): what they measure, how to read them and where the limits are.'}
         </p>
         <a className="guide-cta" href="#study">
           {it ? 'Apri la teoria dei laboratori' : 'Open the labs theory'}

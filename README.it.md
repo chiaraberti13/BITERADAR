@@ -24,7 +24,7 @@
 L'header organizza il laboratorio in sette sezioni che seguono la catena didattica Guida → Strumento → Laboratorio → Simulazione → Verifica → Ripasso:
 
 - **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo) e una tabella di copertura onesta dei dodici domini (disponibile, parziale, pianificato).
-- **Guida** (`#guide`) — le 28 guide, più le spiegazioni dei quattro laboratori (`#study`) e la pagina privacy (`#privacy`).
+- **Guida** (`#guide`) — le 28 guide, più le spiegazioni dei sei laboratori (`#study`) e la pagina privacy (`#privacy`).
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. Un indirizzo vuoto apre ancora l'analizzatore.
 - **Laboratori** (`#labs`) — Trust, Link, DNS, Report e BEC (verifica di una richiesta di pagamento), tre casi sintetici ciascuno.
 - **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 78 scenari (inclusa la modalità Indagine BEC con sei casi), undici simulazioni interattive che imitano gli strumenti reali (`#sim`: telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat «nuovo numero», QR sul parcometro) e una postazione analista SOC (`#soc`: ticketing, email security, query SIEM, threat intel, playbook).
