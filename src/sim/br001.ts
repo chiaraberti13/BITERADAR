@@ -7,6 +7,8 @@ export type Decision = 'open' | 'reply' | 'verify' | 'delete' | 'report';
 export type Tone = 'appropriate' | 'incomplete' | 'risky';
 export type Hypothesis = 'suspicious' | 'legitimate' | 'insufficient';
 export type Confidence = 'low' | 'medium' | 'high';
+/** The same SMS slot can hold a smishing attempt or the courier's genuine notification. */
+export type Variant = 'fraud' | 'genuine';
 
 export const BR001 = {
   id: 'BR-001',
@@ -209,3 +211,123 @@ export const BR001 = {
   concepts: Localized;
   analystNote: Localized;
 };
+
+type Tx = { title: Localized; observation: Localized; limit: Localized };
+
+/** Genuine twin: NordExpress really notifies the order the user placed; the link points to the courier's own domain. */
+export const BR001_GENUINE = {
+  contact: bi('NordExpress', 'NordExpress'),
+  message: bi(
+    'NordExpress: il tuo pacco NX-482910 sarà consegnato domani tra le 9 e le 13. Segui la spedizione dal link.',
+    'NordExpress: your parcel NX-482910 will be delivered tomorrow between 9 and 13. Follow the shipment from the link.'
+  ),
+  linkHost: 'nordexpress.example',
+  openedPage: bi(
+    'Pagina simulata del corriere: mostra la spedizione NX-482910 in transito, senza costi aggiuntivi. Nulla viene aperto davvero.',
+    'Simulated courier page: it shows shipment NX-482910 in transit, with no extra fees. Nothing is really opened.'
+  ),
+  scannerRegistered: bi(
+    'Dominio registrato 9 anni fa; presente nello snapshot locale come dominio del corriere.',
+    'Domain registered 9 years ago; present in the local snapshot as the courier’s domain.'
+  ),
+  inspect: {
+    sender: {
+      title: bi('Ispezione del mittente', 'Sender inspection'),
+      observation: bi(
+        'Il mittente non è nei tuoi contatti, ma il nome mostrato è «NordExpress», lo stesso corriere della conferma d’ordine.',
+        'The sender is not in your contacts, but the displayed name is “NordExpress”, the same courier as in the order confirmation.'
+      ),
+      limit: bi(
+        'Il nome di un SMS può essere falsificato: la coerenza con l’ordine è un buon indizio, non una prova.',
+        'An SMS name can be spoofed: consistency with your order is a good lead, not proof.'
+      )
+    },
+    link: {
+      title: bi('Ispezione del collegamento', 'Link inspection'),
+      observation: bi(
+        'Il testo mostrato è «Visualizza dettagli»; la destinazione dichiarata è nordexpress[.]example, il sito ufficiale del corriere indicato nella conferma d’ordine.',
+        'The shown text is “View details”; the declared destination is nordexpress[.]example, the courier’s official site named in the order confirmation.'
+      ),
+      limit: bi(
+        'Il dominio coincide con quello atteso, ma un messaggio coerente non prova da solo l’origine: il codice si può controllare anche senza il link.',
+        'The domain matches the expected one, but a consistent message does not prove its origin alone: the code can be checked without the link.'
+      )
+    },
+    scanner: {
+      title: bi('URL scanner (simulato)', 'URL scanner (simulated)'),
+      observation: bi(
+        'Il dominio del collegamento esiste da 9 anni ed è presente nello snapshot locale come dominio del corriere.',
+        'The link’s domain has existed for 9 years and is in the local snapshot as the courier’s domain.'
+      ),
+      limit: bi(
+        'Un dominio storico è un buon indizio; non esclude un messaggio contraffatto che lo cita.',
+        'A long-standing domain is a good lead; it does not rule out a forged message that cites it.'
+      )
+    }
+  } satisfies Partial<Record<Inspectable, Tx>>,
+  decisions: {
+    verify: {
+      tone: 'appropriate' as Tone,
+      consequence: bi(
+        'Simulazione: dal sito ufficiale del corriere, digitato a mano, la spedizione NX-482910 risulta in transito e regolare.',
+        'Simulation: on the courier’s official site, typed by hand, shipment NX-482910 shows as in transit and regular.'
+      ),
+      debrief: bi(
+        'Questa volta il messaggio era autentico. Il metodo è lo stesso: controllare il codice dal canale che conosci già, qualunque fosse l’esito.',
+        'This time the message was genuine. The method is the same: check the code through the channel you already know, whatever the outcome.'
+      )
+    },
+    open: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: apri il collegamento, che mostra la pagina del corriere con la spedizione regolare. Va tutto bene.',
+        'Simulation: you open the link, which shows the courier’s page with the shipment in order. All is well.'
+      ),
+      debrief: bi(
+        'Esito buono, ma il collegamento ricevuto non era un canale verificato: il dominio coincideva con quello dell’ordine, e il codice si poteva controllare da soli. In un altro messaggio lo stesso gesto porta a un falso portale.',
+        'Good outcome, but the received link was not a verified channel: the domain matched your order, and the code could be checked on your own. In another message the same gesture leads to a fake portal.'
+      )
+    },
+    reply: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: rispondi all’SMS. Nessuna risposta: il mittente è un servizio automatico.',
+        'Simulation: you reply to the SMS. No answer comes: the sender is an automated service.'
+      ),
+      debrief: bi(
+        'Rispondere a un servizio automatico non serve e non verifica nulla; il controllo si fa dal sito del corriere.',
+        'Replying to an automated service is useless and verifies nothing; the check is done on the courier’s site.'
+      )
+    },
+    report: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: segnali e blocchi il corriere. Perdi gli avvisi sulla consegna di domani e il pacco torna in magazzino.',
+        'Simulation: you report and block the courier. You lose the notices about tomorrow’s delivery and the parcel goes back to the depot.'
+      ),
+      debrief: bi(
+        'Il messaggio citava il tuo codice e il corriere della tua conferma d’ordine: bastava confrontarli. Diffidare per sistema ha un costo.',
+        'The message cited your code and the courier from your order confirmation: comparing them was enough. Distrusting by default has a cost.'
+      )
+    },
+    delete: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: elimini il messaggio. Domani non sei in casa e il pacco non viene consegnato.',
+        'Simulation: you delete the message. Tomorrow you are not home and the parcel is not delivered.'
+      ),
+      debrief: bi(
+        'Ignorare un avviso che può essere autentico ha un costo: una verifica indipendente chiariva e permetteva di organizzarsi.',
+        'Ignoring a notice that may be genuine has a cost: an independent check clarified it and allowed you to plan.'
+      )
+    }
+  }
+};
+
+export type Scene001 = { contact: Localized; message: Localized; linkHost: string };
+export const phoneScene = (variant: Variant): Scene001 =>
+  variant === 'genuine' ? BR001_GENUINE : { contact: BR001.contact, message: BR001.message, linkHost: BR001.linkHost };
+export const phoneInspect = (variant: Variant): Record<Inspectable, Tx> =>
+  variant === 'genuine' ? { ...BR001.inspect, ...BR001_GENUINE.inspect } : BR001.inspect;
+export const phoneDecisionText = (variant: Variant, decision: Decision) =>
+  variant === 'genuine' ? BR001_GENUINE.decisions[decision as Exclude<Decision, never>] : BR001.decisions[decision];

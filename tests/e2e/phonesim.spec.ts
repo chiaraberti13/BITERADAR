@@ -16,7 +16,7 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   await expect(phone.getByRole('dialog')).toContainText('consegna-demo[.]example');
   await phone.getByRole('button', { name: 'Apri', exact: true }).click();
   await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Appropriate path: verify the order on the courier's official site, typed by hand, then report.
   await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
   await phone.getByRole('button', { name: /Home/ }).click();
@@ -38,6 +38,24 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   await phone.getByRole('button', { name: 'Segnala come spam e blocca' }).click();
   await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Repeat alternates to the genuine twin: the courier's own notification; verifying by hand, then closing, is appropriate.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
+  await expect(phone).toContainText('NX-482910');
+  await phone.getByRole('button', { name: 'Visualizza dettagli' }).click();
+  await expect(phone.getByRole('dialog')).toContainText('nordexpress[.]example');
+  await phone.getByRole('button', { name: 'Annulla' }).click();
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'Browser' }).click();
+  await phone.getByRole('textbox', { name: 'Indirizzo' }).fill('https://nordexpress.example');
+  await phone.getByRole('button', { name: 'Vai' }).click();
+  await phone.getByRole('textbox', { name: 'Codice di tracciamento' }).fill('NX-482910');
+  await phone.getByRole('button', { name: 'Cerca' }).click();
+  await phone.getByRole('button', { name: /Home/ }).click();
+  await phone.getByRole('button', { name: 'Messaggi' }).click();
+  await phone.getByRole('button', { name: 'Elimina conversazione' }).click();
+  await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
+  await page.reload();
   // Analyst: URL scanner exists only here, and a hypothesis is required before closing.
   await page.getByRole('button', { name: 'Analista' }).click();
   await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();

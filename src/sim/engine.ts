@@ -1,4 +1,13 @@
-import { BR001, type Confidence, type Decision, type Hypothesis, type Inspectable, type SimMode } from './br001';
+import {
+  BR001,
+  phoneScene,
+  type Confidence,
+  type Decision,
+  type Hypothesis,
+  type Inspectable,
+  type SimMode,
+  type Variant
+} from './br001';
 
 /**
  * Pure engine for BR-001. The user acts through the phone's own tools (Messages, Mail, Browser and, for
@@ -11,6 +20,7 @@ export type BrowserPage = 'blank' | 'tracking-form' | 'tracking-result' | 'track
 
 export interface SimState {
   mode: SimMode;
+  variant: Variant;
   screen: Screen;
   senderOpen: boolean;
   linkSheet: boolean;
@@ -40,8 +50,9 @@ export type SimAction =
   | { type: 'delete' }
   | { type: 'retry' };
 
-export const initialSim = (mode: SimMode = 'citizen'): SimState => ({
+export const initialSim = (mode: SimMode = 'citizen', variant: Variant = 'fraud'): SimState => ({
   mode,
+  variant,
   screen: 'lock',
   senderOpen: false,
   linkSheet: false,
@@ -67,8 +78,9 @@ const add = (s: SimState, e: Inspectable): SimState =>
 
 export function reduceSim(s: SimState, a: SimAction): SimState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialSim(a.mode);
-  if (a.type === 'retry') return initialSim(s.mode);
+  if (a.type === 'mode') return initialSim(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialSim(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'go':
@@ -82,13 +94,22 @@ export function reduceSim(s: SimState, a: SimAction): SimState {
     case 'close-sheet':
       return s.linkSheet ? { ...s, linkSheet: false } : reject;
     case 'open-link':
-      return s.linkSheet ? { ...s, linkSheet: false, screen: 'browser', page: 'fake', ending: 'open' } : reject;
+      return s.linkSheet
+        ? {
+            ...s,
+            linkSheet: false,
+            screen: 'browser',
+            // The genuine link leads to the courier's own page, not to a fake form.
+            page: s.variant === 'genuine' ? 'tracking-result' : 'fake',
+            ending: 'open'
+          }
+        : reject;
     case 'read-order':
       return s.screen === 'mail' ? add(s, 'order') : reject;
     case 'browse': {
       if (s.screen !== 'browser') return reject;
       const host = hostOf(a.url);
-      if (host === BR001.linkHost) return { ...s, page: 'fake', ending: 'open' };
+      if (s.variant === 'fraud' && host === BR001.linkHost) return { ...s, page: 'fake', ending: 'open' };
       return { ...s, page: host === BR001.courier.host ? 'tracking-form' : 'notfound' };
     }
     case 'track':
@@ -98,7 +119,9 @@ export function reduceSim(s: SimState, a: SimAction): SimState {
         : { ...s, page: 'tracking-none' };
     case 'scan':
       if (s.screen !== 'scanner' || s.mode !== 'analyst') return reject;
-      return hostOf(a.url) === BR001.linkHost ? add({ ...s, scanned: true }, 'scanner') : { ...s, scanned: false };
+      return hostOf(a.url) === phoneScene(s.variant).linkHost
+        ? add({ ...s, scanned: true }, 'scanner')
+        : { ...s, scanned: false };
     case 'hypothesize':
       return s.mode === 'analyst' && s.evidence.length > 0
         ? { ...s, hypothesis: a.hypothesis, confidence: a.confidence }
@@ -113,6 +136,13 @@ export function reduceSim(s: SimState, a: SimAction): SimState {
 /** Outcome shown in the debrief, derived from what the user did. Closing after an independent check is appropriate. */
 export function decisionOf(s: SimState): Decision | null {
   const verified = s.evidence.includes('tracking');
+  if (s.variant === 'genuine') {
+    if (s.ending === 'open' || s.ending === 'reply') return s.ending;
+    // Closing the matter after checking the code on the courier's site is appropriate; blocking the real courier is not.
+    if (s.ending === 'delete') return verified ? 'verify' : 'delete';
+    if (s.ending === 'report') return 'report';
+    return null;
+  }
   switch (s.ending) {
     case 'open':
       return 'open';
@@ -139,8 +169,11 @@ export interface AnalystReview {
 export function reviewAnalyst(s: SimState): AnalystReview | null {
   if (s.mode !== 'analyst' || !s.ending) return null;
   return {
-    calibrated: s.confidence !== 'high',
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    calibrated: s.confidence !== 'high' || (s.variant === 'genuine' && s.evidence.includes('tracking')),
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
     independent: s.evidence.includes('tracking')
   };
 }

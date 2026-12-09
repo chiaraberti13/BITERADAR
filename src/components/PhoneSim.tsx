@@ -1,6 +1,15 @@
 import { useReducer, useState } from 'react';
 import type { Language } from '../types';
-import { BR001, type Confidence, type Hypothesis } from '../sim/br001';
+import {
+  BR001,
+  BR001_GENUINE,
+  phoneDecisionText,
+  phoneInspect,
+  phoneScene,
+  type Confidence,
+  type Hypothesis,
+  type Inspectable
+} from '../sim/br001';
 import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen } from '../sim/engine';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
@@ -20,8 +29,10 @@ export default function PhoneSim({ lang }: { lang: Language }) {
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
   const analyst = s.mode === 'analyst';
   const decision = decisionOf(s);
-  const picked = decision ? BR001.decisions[decision] : null;
-  useRecordPractice('br-001', decision ? BR001.decisions[decision].tone : undefined, decision);
+  const scene = phoneScene(s.variant);
+  const inspect = phoneInspect(s.variant);
+  const picked = decision ? phoneDecisionText(s.variant, decision) : null;
+  useRecordPractice('br-001', picked?.tone, decision);
   const review = reviewAnalyst(s);
   const outcome = {
     appropriate: x('Decisione appropriata', 'Appropriate decision'),
@@ -36,7 +47,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
     { id: 'browser', label: 'Browser' },
     ...(analyst ? [{ id: 'scanner' as Screen, label: x('URL scanner', 'URL scanner') }] : [])
   ];
-  const notebookNote = (e: keyof typeof BR001.inspect) => BR001.inspect[e];
+  const notebookNote = (e: Inspectable) => inspect[e];
 
   return (
     <section className="mailmock phonesim" aria-labelledby="phonesim-title">
@@ -94,8 +105,8 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             </p>
             <button type="button" className="ph-notif" onClick={() => go('messages')}>
               <small>SMS · {BR001.time}</small>
-              <b>{BR001.contact[lang]}</b>
-              <span>{BR001.message[lang]}</span>
+              <b>{scene.contact[lang]}</b>
+              <span>{scene.message[lang]}</span>
               <span className="mm-sr"> — {x('tocca per aprire Messaggi', 'tap to open Messages')}</span>
             </button>
           </div>
@@ -125,7 +136,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 onClick={() => dispatch({ type: 'sender' })}
               >
-                <b>{BR001.contact[lang]}</b>
+                <b>{scene.contact[lang]}</b>
                 <small>{BR001.contactSub[lang]}</small>
                 <span className="mm-sr"> — {x('info contatto', 'contact info')}</span>
               </button>
@@ -133,9 +144,9 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             {s.senderOpen && (
               <div className="ph-info">
                 <p>
-                  <strong>{BR001.inspect.sender.title[lang]}</strong>
+                  <strong>{inspect.sender.title[lang]}</strong>
                 </p>
-                <p>{BR001.inspect.sender.observation[lang]}</p>
+                <p>{inspect.sender.observation[lang]}</p>
               </div>
             )}
             <div className="ph-body">
@@ -143,7 +154,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 {x('Oggi', 'Today')}, {BR001.time}
               </p>
               <div className="ph-msg ph-them">
-                <span>{BR001.message[lang]} </span>
+                <span>{scene.message[lang]} </span>
                 <button
                   type="button"
                   className="ph-link"
@@ -202,9 +213,9 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                   <strong>{x('Aprire questo collegamento?', 'Open this link?')}</strong>
                 </p>
                 <p>
-                  {x('Destinazione', 'Destination')}: <code>{BR001.linkHost.replace(/\./g, '[.]')}</code>
+                  {x('Destinazione', 'Destination')}: <code>{scene.linkHost.replace(/\./g, '[.]')}</code>
                 </p>
-                <p className="soc-note">{BR001.inspect.link.observation[lang]}</p>
+                <p className="soc-note">{inspect.link.observation[lang]}</p>
                 <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
                   {x('Apri', 'Open')}
                 </button>{' '}
@@ -281,6 +292,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             )}
             {s.page === 'notfound' && <p>{x('Pagina non trovata (simulata).', 'Page not found (simulated).')}</p>}
             {s.page === 'fake' && <p role="alert">{BR001.fakePage[lang]}</p>}
+            {s.variant === 'genuine' && s.ending === 'open' && <p role="status">{BR001_GENUINE.openedPage[lang]}</p>}
             {(s.page === 'tracking-form' || s.page === 'tracking-none') && (
               <form
                 onSubmit={(e) => {
@@ -341,7 +353,9 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             </form>
             {s.scanned ? (
               <div role="status">
-                <p>{BR001.scanner.registered[lang]}</p>
+                <p>
+                  {s.variant === 'genuine' ? BR001_GENUINE.scannerRegistered[lang] : BR001.scanner.registered[lang]}
+                </p>
                 <small>{BR001.scanner.limit[lang]}</small>
               </div>
             ) : (

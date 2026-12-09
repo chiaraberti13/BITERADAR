@@ -80,7 +80,52 @@ describe('BR-001 simulation engine', () => {
   });
   it('treats a mode change or retry as a restart', () => {
     const s = run([...toMessages, { type: 'delete' }]);
-    expect(reduceSim(s, { type: 'retry' })).toEqual(initialSim('citizen'));
+    expect(reduceSim(s, { type: 'retry' })).toEqual(initialSim('citizen', 'genuine'));
     expect(reduceSim(s, { type: 'mode', mode: 'analyst' })).toEqual(initialSim('analyst'));
+  });
+});
+
+describe('BR-001 genuine twin', () => {
+  const g = (actions: SimAction[], mode: 'citizen' | 'analyst' = 'citizen') =>
+    actions.reduce(reduceSim, initialSim(mode, 'genuine'));
+  const msg: SimAction[] = [{ type: 'go', screen: 'messages' }];
+  const check: SimAction[] = [
+    { type: 'go', screen: 'browser' },
+    { type: 'browse', url: 'https://nordexpress.example' },
+    { type: 'track', code: 'NX-482910' },
+    { type: 'go', screen: 'messages' }
+  ];
+  it('opening the courier link is incomplete (good outcome, unverified), leading to the courier page', () => {
+    const s = g([...msg, { type: 'preview-link' }, { type: 'open-link' }]);
+    expect(s.page).toBe('tracking-result');
+    expect(decisionOf(s)).toBe('open');
+  });
+  it('typing the courier host is not an ending in the genuine scene', () => {
+    expect(
+      g([...msg, { type: 'go', screen: 'browser' }, { type: 'browse', url: 'nordexpress.example' }]).ending
+    ).toBeUndefined();
+  });
+  it('deleting after checking is appropriate; blocking or deleting blind is incomplete', () => {
+    expect(decisionOfAfter([...check, { type: 'delete' }])).toBe('verify');
+    expect(decisionOf(g([...msg, { type: 'delete' }]))).toBe('delete');
+    expect(decisionOf(g([...check, { type: 'report' }]))).toBe('report');
+    function decisionOfAfter(a: SimAction[]) {
+      return decisionOf(g([...msg, ...a]));
+    }
+  });
+  it('analyst expects legitimate/insufficient and scans the courier domain', () => {
+    const s = g(
+      [
+        ...msg,
+        { type: 'go', screen: 'scanner' },
+        { type: 'scan', url: 'nordexpress.example' },
+        ...check,
+        { type: 'hypothesize', hypothesis: 'legitimate', confidence: 'high' },
+        { type: 'delete' }
+      ],
+      'analyst'
+    );
+    expect(s.evidence).toContain('scanner');
+    expect(reviewAnalyst(s)).toEqual({ calibrated: true, hypothesisOk: true, independent: true });
   });
 });
