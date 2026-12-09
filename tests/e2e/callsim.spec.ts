@@ -1,5 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
+async function restart(page: Page) {
+  const here = page.url();
+  await page.goto('about:blank');
+  await page.goto(here);
+}
 
 test('virtual phone BR-002 vishing: risky and independent-verification paths, analyst notes, EN, no network, axe', async ({
   page
@@ -21,7 +28,7 @@ test('virtual phone BR-002 vishing: risky and independent-verification paths, an
   await expect(phone.getByRole('log', { name: 'Trascrizione della chiamata' })).toContainText('antifrode');
   await phone.getByRole('button', { name: /Fornisco ciò che il chiamante chiede/ }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.reload();
+  await restart(page);
   // Appropriate: ask for proof (pressure rises), hang up, call the official number from Contacts, then report.
   await phone.getByRole('button', { name: 'Rispondi' }).click();
   await phone.getByRole('button', { name: /Come posso verificare/ }).click();
@@ -44,7 +51,7 @@ test('virtual phone BR-002 vishing: risky and independent-verification paths, an
   await expect(phone).toContainText('in attesa di conferma o rifiuto');
   await phone.getByRole('button', { name: 'Rifiuta il bonifico' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  await page.reload();
+  await restart(page);
   // Analyst: only phrases actually heard can be noted; a hypothesis is required before closing.
   await page.getByRole('button', { name: 'Analista' }).click();
   await phone.getByRole('button', { name: 'Rispondi' }).click();

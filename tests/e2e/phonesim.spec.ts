@@ -1,5 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
+async function restart(page: Page) {
+  const here = page.url();
+  await page.goto('about:blank');
+  await page.goto(here);
+}
 
 test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no network, axe', async ({ page }) => {
   const external: string[] = [];
@@ -16,7 +23,7 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   await expect(phone.getByRole('dialog')).toContainText('consegna-demo[.]example');
   await phone.getByRole('button', { name: 'Apri', exact: true }).click();
   await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
-  await page.reload();
+  await restart(page);
   // Appropriate path: verify the order on the courier's official site, typed by hand, then report.
   await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
   await phone.getByRole('button', { name: /Home/ }).click();
@@ -55,7 +62,7 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   await phone.getByRole('button', { name: 'Messaggi' }).click();
   await phone.getByRole('button', { name: 'Elimina conversazione' }).click();
   await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
-  await page.reload();
+  await restart(page);
   // Analyst: URL scanner exists only here, and a hypothesis is required before closing.
   await page.getByRole('button', { name: 'Analista' }).click();
   await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();

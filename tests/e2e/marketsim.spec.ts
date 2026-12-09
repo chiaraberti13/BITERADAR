@@ -1,5 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
+async function restart(page: Page) {
+  const here = page.url();
+  await page.goto('about:blank');
+  await page.goto(here);
+}
 
 test('marketplace BR-004: off-platform payment, link preview, protected payment, report, analyst gate, EN, no network, axe', async ({
   page
@@ -17,7 +24,7 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   await app.getByRole('button', { name: 'Chat', exact: true }).click();
   await app.getByRole('button', { name: 'Va bene, mandami l’IBAN.' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.reload();
+  await restart(page);
   // Risky: open the link from the preview.
   await app.getByRole('button', { name: 'Chat', exact: true }).click();
   await app.getByRole('button', { name: 'Preferisco usare il Pagamento Protetto dell’app.' }).click();
@@ -25,12 +32,12 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   await expect(app).toContainText('pagamento-sicuro-demo.example');
   await app.getByRole('button', { name: 'Apri', exact: true }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.reload();
+  await restart(page);
   // Appropriate: protected payment.
   await app.getByRole('button', { name: 'Acquista con Pagamento Protetto' }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.reload();
+  await restart(page);
   // Report after reading the platform rule.
   await app.getByRole('button', { name: 'Aiuto' }).click();
   await expect(app).toContainText('non chiede mai di pagare fuori dall’app');
@@ -45,7 +52,7 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   await expect(app).toContainText('mercatino-demo.example/aiuto');
   await app.getByRole('button', { name: 'Apri', exact: true }).click();
   await expect(result).toContainText('prudente, ma incompleta');
-  await page.reload();
+  await restart(page);
   await app.getByRole('button', { name: 'Acquista con Pagamento Protetto' }).click();
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await app.getByRole('button', { name: 'Venditore', exact: true }).click();
@@ -53,7 +60,7 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   await app.getByRole('button', { name: 'Annuncio' }).click();
   await app.getByRole('button', { name: 'Acquista con Pagamento Protetto' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  await page.reload();
+  await restart(page);
   // Analyst: image search and hypothesis gate.
   await page.getByRole('button', { name: 'Analista' }).click();
   await app.getByRole('button', { name: 'Ricerca immagine' }).click();

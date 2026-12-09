@@ -1,5 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
+async function restart(page: Page) {
+  const here = page.url();
+  await page.goto('about:blank');
+  await page.goto(here);
+}
 
 const watchNetwork = (page: import('@playwright/test').Page) => {
   const external: string[] = [];
@@ -24,7 +31,7 @@ test('chat BR-005: impersonation, transfer is risky, callback on the saved numbe
   await app.getByRole('button', { name: 'Apri l’app della banca' }).click();
   await app.getByRole('button', { name: 'Conferma bonifico' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.reload();
+  await restart(page);
   // Appropriate: call the saved number, then block and report.
   await app.getByRole('button', { name: 'Rubrica' }).click();
   await app.getByRole('button', { name: /^Chiama Mamma/ }).click();
@@ -33,7 +40,7 @@ test('chat BR-005: impersonation, transfer is risky, callback on the saved numbe
   await app.getByRole('button', { name: 'Blocca e segnala' }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.reload();
+  await restart(page);
   // Block without verifying is only incomplete.
   await app.getByRole('button', { name: 'Blocca e segnala' }).click();
   await expect(result).toContainText('prudente, ma incompleta');
@@ -50,7 +57,7 @@ test('chat BR-005: impersonation, transfer is risky, callback on the saved numbe
   await app.getByRole('button', { name: 'Apri l’app della banca' }).click();
   await app.getByRole('button', { name: 'Conferma bonifico' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  await page.reload();
+  await restart(page);
   // Analyst: hypothesis required before the safe closing.
   await page.getByRole('button', { name: 'Analista' }).click();
   await app.getByRole('button', { name: 'Scheda contatto' }).click();
@@ -79,13 +86,13 @@ test('QR BR-006: sticker, preview, risky open, official app, report, analyst, EN
   await expect(scene).toContainText('parcheggio-pagamenti-demo.example');
   await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.reload();
+  await restart(page);
   // Appropriate: official app.
   await scene.getByRole('button', { name: 'App ufficiale' }).click();
   await scene.getByRole('button', { name: 'Paga la sosta' }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.reload();
+  await restart(page);
   // Report after observing the scene.
   await scene.getByRole('button', { name: 'Tocca il QR' }).click();
   await expect(scene).toContainText('adesivo sovrapposto');
@@ -98,7 +105,7 @@ test('QR BR-006: sticker, preview, risky open, official app, report, analyst, EN
   await expect(scene).toContainText('esempark.example/pay');
   await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  await page.reload();
+  await restart(page);
   // Analyst: domain age only after the scan; hypothesis gate.
   await page.getByRole('button', { name: 'Analista' }).click();
   await scene.getByRole('button', { name: 'Lettore QR' }).click();

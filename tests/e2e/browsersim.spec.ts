@@ -1,5 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
+async function restart(page: Page) {
+  const here = page.url();
+  await page.goto('about:blank');
+  await page.goto(here);
+}
 
 test('virtual browser BR-003: ad to fake portal, independent verification, analyst lookup, EN, no network, axe', async ({
   page
@@ -24,7 +31,7 @@ test('virtual browser BR-003: ad to fake portal, independent verification, analy
   await expect(browser).toContainText('alcun accesso salvato');
   await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.reload();
+  await restart(page);
   // Appropriate: open the bookmark (independent channel), password manager matches, sign in.
   await browser.getByRole('button', { name: /★ Banca Demo/ }).click();
   await browser.getByRole('button', { name: 'Password' }).click();
@@ -40,7 +47,7 @@ test('virtual browser BR-003: ad to fake portal, independent verification, analy
   await browser.getByRole('button', { name: 'Password' }).click();
   await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(result).toContainText('Decisione appropriata');
-  await page.reload();
+  await restart(page);
   // Same site reached from the search result without any check is only "lucky".
   await browser.getByRole('button', { name: 'Banca Demo – sito ufficiale' }).click();
   await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
