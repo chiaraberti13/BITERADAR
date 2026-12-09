@@ -3422,7 +3422,7 @@ fieldset + .ds-btn {
   }
 }
 
-/* ---- UI audit: simulation stages and SOC workstation rhythm ---- */
+/* ---- UI audit: simulation stages rhythm ---- */
 .mailmock > h1 {
   margin: 0 0 0.75rem;
   font-size: clamp(24px, 3.2vw, 30px);
@@ -3482,7 +3482,7 @@ fieldset + .ds-btn {
   margin-top: 0.25rem;
 }
 
-/* Shared by the SOC workstation and the browser/phone/chat simulations (kept global so a fresh load of any
+/* Shared by the browser/phone/chat simulations (kept global so a fresh load of any
    simulation does not depend on the SOC chunk having been fetched). */
 .soc-row-sel {
   min-height: 44px;

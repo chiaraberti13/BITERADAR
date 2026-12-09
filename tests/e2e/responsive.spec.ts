@@ -18,7 +18,7 @@ const routes = [
   '#sim/br-006',
   '#sim/br-008',
   '#sim/br-011',
-  '#soc'
+  '#sim/br-012'
 ];
 const viewports = [
   { name: '320', width: 320, height: 700 },

@@ -20,9 +20,9 @@ describe('glossary catalog', () => {
 });
 
 describe('coverage matrix', () => {
-  it('lists twelve domains with unique ids and existing guides', () => {
-    expect(DOMAINS).toHaveLength(12);
-    expect(new Set(DOMAINS.map((d) => d.id)).size).toBe(12);
+  it('lists eleven domains with unique ids and existing guides', () => {
+    expect(DOMAINS).toHaveLength(11);
+    expect(new Set(DOMAINS.map((d) => d.id)).size).toBe(11);
     for (const d of DOMAINS) if (d.guide) expect(guideSlugs.has(d.guide), d.id).toBe(true);
   });
 

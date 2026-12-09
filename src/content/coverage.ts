@@ -1,7 +1,7 @@
 import { bi, type Localized } from '../types';
 
 /**
- * Honest coverage of the twelve learning domains: what exists today and what is only planned.
+ * Honest coverage of the eleven learning domains: what exists today and what is only planned.
  * Statuses are facts about this repository (guides in `guides.json`, labs in `labs/catalog`,
  * simulations in the game, exercises in `assessment/catalog`), verified by unit tests; a
  * planned domain is never presented as available.
@@ -108,14 +108,6 @@ export const DOMAINS: readonly Domain[] = [
     lab: 'D',
     simulation: 'PL',
     assessment: 'D'
-  },
-  {
-    id: 'soc',
-    name: bi('Operazioni SOC', 'SOC operations'),
-    tool: 'PL',
-    lab: 'PL',
-    simulation: 'P',
-    assessment: 'PL'
   },
   {
     id: 'incident-response',

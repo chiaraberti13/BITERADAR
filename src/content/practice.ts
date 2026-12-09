@@ -13,7 +13,7 @@ export const PRACTICE_IDS = [
   'br-009',
   'br-010',
   'br-011',
-  'soc'
+  'br-012'
 ] as const;
 export type PracticeId = (typeof PRACTICE_IDS)[number];
 export type PracticeTone = 'risky' | 'incomplete' | 'appropriate';
@@ -30,5 +30,5 @@ export const PRACTICE_INFO: Record<PracticeId, { href: string; title: Localized 
   'br-009': { href: '#sim/br-009', title: bi('Supporto sui social', 'Support on social media') },
   'br-010': { href: '#sim/br-010', title: bi('Nota vocale di un familiare', 'Voice note from a relative') },
   'br-011': { href: '#sim/br-011', title: bi('Chat di gruppo', 'Group chat') },
-  soc: { href: '#soc', title: bi('Postazione SOC (tre ticket)', 'SOC workstation (three tickets)') }
+  'br-012': { href: '#sim/br-012', title: bi('Fattura con nuovo IBAN', 'Invoice with a new IBAN') }
 };

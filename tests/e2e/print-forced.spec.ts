@@ -16,7 +16,7 @@ for (const route of pages)
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   });
 
-for (const route of [...pages, '#sim/br-006', '#soc'])
+for (const route of [...pages, '#sim/br-006'])
   test(`${route} stays usable in forced-colors mode`, async ({ page }) => {
     await page.setViewportSize({ width: 1100, height: 900 });
     await page.goto('/' + route);

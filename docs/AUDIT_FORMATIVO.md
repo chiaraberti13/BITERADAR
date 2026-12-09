@@ -39,7 +39,7 @@ L'esito OK indica soltanto ciò che ha un test o un controllo visivo registrato;
 | BR-009 Falso supporto      | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Impersonificazione di un’assistenza sui social: handle, canale ufficiale, codice a uso singolo                                                                                                               |
 | BR-010 Nota vocale         | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Voce clonata di un familiare: la voce non prova l’identità; richiamata su numero salvato, parola d’ordine                                                                                                    |
 | BR-011 Chat di gruppo      | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Account di un’amica rubato: mittente noto ≠ sicuro, codice di verifica, difesa collettiva                                                                                                                    |
-| Workspace SOC              | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | Livello avanzato                                                                                                                                                                                             |
+| BR-012 Fattura nuovo IBAN  | PARZ | OK   | OK   | PARZ | PARZ | N/A  | OK   | PARZ | PARZ | BEC su pagamenti: allegato falso, SPF/DKIM/DMARC «pass» sul dominio simile, verifica fuori banda; scena gemella con fornitore vero                                                                           |
 
 ## Difetti e azioni aperte
 

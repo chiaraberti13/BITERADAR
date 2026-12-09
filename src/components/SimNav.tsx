@@ -11,7 +11,8 @@ const ITEMS = [
   { id: 'br-008', href: '#sim/br-008', it: 'BR-008 · Conoscenza online', en: 'BR-008 · Online acquaintance' },
   { id: 'br-009', href: '#sim/br-009', it: 'BR-009 · Supporto sui social', en: 'BR-009 · Support on social media' },
   { id: 'br-010', href: '#sim/br-010', it: 'BR-010 · Nota vocale', en: 'BR-010 · Voice note' },
-  { id: 'br-011', href: '#sim/br-011', it: 'BR-011 · Chat di gruppo', en: 'BR-011 · Group chat' }
+  { id: 'br-011', href: '#sim/br-011', it: 'BR-011 · Chat di gruppo', en: 'BR-011 · Group chat' },
+  { id: 'br-012', href: '#sim/br-012', it: 'BR-012 · Fattura con nuovo IBAN', en: 'BR-012 · Invoice with a new IBAN' }
 ] as const;
 
 /** Switcher shared by the interactive simulations. */

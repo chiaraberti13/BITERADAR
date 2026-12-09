@@ -23,13 +23,13 @@ const MarketSim = lazy(() => import('./components/MarketSim'));
 const ChatSim = lazy(() => import('./components/ChatSim'));
 const QrSim = lazy(() => import('./components/QrSim'));
 const EmailQrSim = lazy(() => import('./components/EmailQrSim'));
+const MailSim = lazy(() => import('./components/MailSim'));
 const RomanceSim = lazy(() => import('./components/RomanceSim'));
 const SupportSim = lazy(() => import('./components/SupportSim'));
 const VoiceSim = lazy(() => import('./components/VoiceSim'));
 const GroupSim = lazy(() => import('./components/GroupSim'));
 const CallSim = lazy(() => import('./components/CallSim'));
 const PhoneSim = lazy(() => import('./components/PhoneSim'));
-const SocWorkspace = lazy(() => import('./components/SocWorkspace'));
 const Overview = lazy(() => import('./components/Overview').then((m) => ({ default: m.Overview })));
 const GlossaryPage = lazy(() => import('./components/GlossaryPage').then((m) => ({ default: m.GlossaryPage })));
 const Assessment = lazy(() => import('./components/Assessment').then((m) => ({ default: m.Assessment })));
@@ -122,7 +122,9 @@ export default function App() {
           {current === 'tools' ? null : current === 'overview' ? (
             <Overview lang={lang} />
           ) : parsed.kind === 'sim' ? (
-            parsed.item === 'br-011' ? (
+            parsed.item === 'br-012' ? (
+              <MailSim lang={lang} />
+            ) : parsed.item === 'br-011' ? (
               <GroupSim lang={lang} />
             ) : parsed.item === 'br-010' ? (
               <VoiceSim lang={lang} />
@@ -145,8 +147,6 @@ export default function App() {
             ) : (
               <PhoneSim lang={lang} />
             )
-          ) : parsed.kind === 'soc' ? (
-            <SocWorkspace lang={lang} />
           ) : current === 'simulations' ? (
             <Game lang={lang} />
           ) : current === 'labs' || parsed.kind === 'study' ? (

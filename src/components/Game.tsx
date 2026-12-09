@@ -237,12 +237,6 @@ export function Game({ lang }: { lang: Language }) {
               'Interactive simulations: SMS, calls, QR, chat and more, in citizen and analyst modes'
             )}
           </a>
-          <a className="ds-btn ds-btn--sm" href="#soc">
-            {t(
-              'Workspace SOC: triage di comunicazioni sospette (simulazione)',
-              'SOC workspace: suspicious-communication triage (simulation)'
-            )}
-          </a>
         </div>
         <button
           className="ds-btn ds-btn-primary help-toggle"

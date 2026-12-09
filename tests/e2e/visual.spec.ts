@@ -7,8 +7,8 @@ import { setScheme } from './helpers';
 //   npm run test:visual:update    regenerate them after an intentional visual change
 test.skip(!process.env.VISUAL, 'Visual regression runs on demand (VISUAL=1)');
 
-const mobile = ['#overview', '#guide', '#glossary', '#sim/br-004', '#sim/br-010', '#soc'];
-const desktop = ['#overview', '#sim/br-004', '#soc'];
+const mobile = ['#overview', '#guide', '#glossary', '#sim/br-004', '#sim/br-010'];
+const desktop = ['#overview', '#sim/br-004'];
 const shots = [
   ...mobile.map((route) => ({ route, width: 390, height: 844 })),
   ...desktop.map((route) => ({ route, width: 1280, height: 900 }))

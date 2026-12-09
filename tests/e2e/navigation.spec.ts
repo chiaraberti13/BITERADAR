@@ -46,7 +46,7 @@ test('overview shows an honest coverage table and links into the learning chain'
   await page.goto('/#overview');
   await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
   const table = page.getByRole('region', { name: 'Tabella di copertura' });
-  await expect(table.getByRole('row')).toHaveCount(13);
+  await expect(table.getByRole('row')).toHaveCount(12);
   await expect(table).toContainText('Pianificato');
   await table.getByRole('link', { name: /Apri la guida: SPF, DKIM, DMARC/ }).click();
   await expect(page).toHaveURL(/#guide\/authentication$/);

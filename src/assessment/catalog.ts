@@ -2,7 +2,7 @@ import { bi, type Localized } from '../types';
 import type { ExerciseId } from './ids';
 
 /**
- * Scenario-based assessment ("Verifica"). Each exercise belongs to one of the twelve domains,
+ * Scenario-based assessment ("Verifica"). Each exercise belongs to one of the eleven domains,
  * links to the guide that teaches it and explains EVERY option, so a wrong choice teaches as much
  * as the right one. Domains and addresses are synthetic (`.example`, RFC 5737).
  */

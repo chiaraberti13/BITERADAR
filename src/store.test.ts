@@ -45,8 +45,8 @@ describe('assessment progress store', () => {
     useStore.getState().recordPractice('br-005', 'appropriate');
     const entry = useStore.getState().practice['br-005'];
     expect(entry).toMatchObject({ first: 'risky', last: 'appropriate', attempts: 2 });
-    useStore.getState().recordPractice('soc', 'incomplete');
-    expect(useStore.getState().practice.soc).toMatchObject({ first: 'incomplete', attempts: 1 });
+    useStore.getState().recordPractice('br-011', 'incomplete');
+    expect(useStore.getState().practice['br-011']).toMatchObject({ first: 'incomplete', attempts: 1 });
     useStore.getState().recordAnswer('spf-scope', false);
     useStore.getState().recordAnswer('spf-scope', true);
     expect(useStore.getState().assessment['spf-scope']).toMatchObject({ correct: true, first: false });

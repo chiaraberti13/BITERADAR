@@ -21,7 +21,6 @@ const routes = opt('--routes')
       '#labs/trust',
       '#study',
       '#game',
-      '#soc',
       '#sim',
       '#sim/br-002',
       '#sim/br-003',
@@ -33,6 +32,7 @@ const routes = opt('--routes')
       '#sim/br-009',
       '#sim/br-010',
       '#sim/br-011',
+      '#sim/br-012',
       '#glossary',
       '#assessment',
       '#privacy'

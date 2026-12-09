@@ -32,8 +32,8 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
     section: 'simulations',
     title: ['Simulazioni', 'Simulations'],
     body: [
-      'Spot the Phish (78 scenari su webmail e smartphone simulati), più undici simulazioni interattive e la postazione SOC.',
-      'Spot the Phish (78 scenarios on simulated webmail and smartphone), plus eleven interactive simulations and the SOC workstation.'
+      'Spot the Phish (78 scenari su webmail e smartphone simulati), più dodici simulazioni interattive.',
+      'Spot the Phish (78 scenarios on simulated webmail and smartphone), plus twelve interactive simulations.'
     ]
   },
   {
@@ -63,8 +63,8 @@ export function Overview({ lang }: { lang: Language }) {
         <h1>{it ? 'Panoramica' : 'Overview'}</h1>
         <p className="lead">
           {it
-            ? 'BiteRadar è un laboratorio di email forensics e SOC su dati sintetici: impari a leggere i segnali, a pesarli e a dichiarare cosa non puoi concludere.'
-            : 'BiteRadar is an email forensics and SOC lab on synthetic data: you learn to read signals, weigh them and state what you cannot conclude.'}
+            ? 'BiteRadar è un laboratorio di sensibilizzazione e analisi delle minacce digitali su dati sintetici: impari a riconoscere i segnali, a pesarli e a dichiarare cosa non puoi concludere.'
+            : 'BiteRadar is a digital-threat awareness and analysis lab on synthetic data: you learn to recognise signals, weigh them and state what you cannot conclude.'}
         </p>
       </header>
       <Autonomy lang={lang} />
@@ -79,7 +79,7 @@ export function Overview({ lang }: { lang: Language }) {
         ))}
       </ol>
       <section className="card" aria-labelledby="overview-coverage">
-        <h2 id="overview-coverage">{it ? 'Copertura dei dodici domini' : 'Coverage of the twelve domains'}</h2>
+        <h2 id="overview-coverage">{it ? 'Copertura degli undici domini' : 'Coverage of the eleven domains'}</h2>
         <p>
           {it
             ? 'Stato reale di ciò che esiste oggi. Ciò che è pianificato non è presentato come disponibile.'
