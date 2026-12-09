@@ -2,6 +2,7 @@ import {
   BR003,
   type BrowserDecision,
   type BrowserEvidence,
+  type BrowserVariant,
   type Confidence,
   type Hypothesis,
   type SimMode
@@ -13,6 +14,7 @@ export type BrowserEnding = 'fake-login' | 'official-login' | 'leave' | 'report'
 
 export interface BrowserState {
   mode: SimMode;
+  variant: BrowserVariant;
   view: BrowserView;
   infoOpen: boolean;
   pwmOpen: boolean;
@@ -41,8 +43,9 @@ export type BrowserAction =
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
   | { type: 'retry' };
 
-export const initialBrowser = (mode: SimMode = 'citizen'): BrowserState => ({
+export const initialBrowser = (mode: SimMode = 'citizen', variant: BrowserVariant = 'fraud'): BrowserState => ({
   mode,
+  variant,
   view: 'serp',
   infoOpen: false,
   pwmOpen: false,
@@ -72,12 +75,14 @@ export const canClose = (s: BrowserState) => !s.ending && (s.mode === 'citizen' 
 
 export function reduceBrowser(s: BrowserState, a: BrowserAction): BrowserState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialBrowser(a.mode);
-  if (a.type === 'retry') return initialBrowser(s.mode);
+  if (a.type === 'mode') return initialBrowser(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialBrowser(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'open-ad':
-      return s.view === 'serp' ? go(s, 'fake') : reject;
+      // In the genuine scene the ad really leads to the bank's own domain.
+      return s.view === 'serp' ? go(s, s.variant === 'genuine' ? 'official' : 'fake') : reject;
     case 'open-organic':
       return s.view === 'serp' ? go(s, 'official') : reject;
     case 'open-bookmark':
@@ -93,13 +98,17 @@ export function reduceBrowser(s: BrowserState, a: BrowserAction): BrowserState {
       return s.view === 'serp' ? add(s, 'ad') : reject;
     case 'page-info':
       if (s.view !== 'fake' && s.view !== 'official') return reject;
-      return s.view === 'fake' ? add({ ...s, infoOpen: !s.infoOpen }, 'cert') : { ...s, infoOpen: !s.infoOpen };
+      return s.view === 'fake' || s.variant === 'genuine'
+        ? add({ ...s, infoOpen: !s.infoOpen }, 'cert')
+        : { ...s, infoOpen: !s.infoOpen };
     case 'password-manager':
       if (s.view !== 'fake' && s.view !== 'official') return reject;
       return add({ ...s, pwmOpen: !s.pwmOpen }, s.view === 'fake' ? 'pwm-nomatch' : 'pwm-match');
     case 'lookup':
       if (s.mode !== 'analyst' || (s.view !== 'fake' && s.view !== 'official')) return reject;
-      return s.view === 'fake' ? add({ ...s, lookedUp: true }, 'age') : { ...s, lookedUp: true };
+      return s.view === 'fake' || s.variant === 'genuine'
+        ? add({ ...s, lookedUp: true }, 'age')
+        : { ...s, lookedUp: true };
     case 'login':
       if (s.view === 'fake') return { ...s, ending: 'fake-login' };
       return s.view === 'official' && canClose(s) ? { ...s, ending: 'official-login' } : reject;
@@ -119,6 +128,7 @@ export const independentlyVerified = (s: BrowserState) =>
   ['bookmark', 'typed', 'pwm-match'].some((e) => s.evidence.includes(e as BrowserEvidence));
 
 export function decisionOfBrowser(s: BrowserState): BrowserDecision | null {
+  const genuine = s.variant === 'genuine';
   switch (s.ending) {
     case 'fake-login':
       return 'fake-login';
@@ -127,7 +137,7 @@ export function decisionOfBrowser(s: BrowserState): BrowserDecision | null {
     case 'leave':
       return 'leave';
     case 'report':
-      return independentlyVerified(s) ? 'verify' : 'report';
+      return !genuine && independentlyVerified(s) ? 'verify' : 'report';
     default:
       return null;
   }
@@ -136,8 +146,11 @@ export function decisionOfBrowser(s: BrowserState): BrowserDecision | null {
 export function reviewBrowser(s: BrowserState) {
   if (s.mode !== 'analyst' || !s.ending) return null;
   return {
-    calibrated: s.confidence !== 'high',
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    calibrated: s.confidence !== 'high' || (s.variant === 'genuine' && independentlyVerified(s)),
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
     independent: independentlyVerified(s)
   };
 }

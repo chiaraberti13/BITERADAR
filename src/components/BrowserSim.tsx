@@ -1,6 +1,6 @@
 import { useReducer, useState } from 'react';
 import type { Language } from '../types';
-import { BR003, type Confidence, type Hypothesis } from '../sim/br003';
+import { BR003, browserAd, browserDecisionText, browserInspect, type Confidence, type Hypothesis } from '../sim/br003';
 import { canClose, decisionOfBrowser, initialBrowser, reduceBrowser, reviewBrowser } from '../sim/browser';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
@@ -18,8 +18,10 @@ export default function BrowserSim({ lang }: { lang: Language }) {
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const decision = decisionOfBrowser(s);
-  const picked = decision ? BR003.decisions[decision] : null;
-  useRecordPractice('br-003', decision ? BR003.decisions[decision].tone : undefined, decision);
+  const picked = decision ? browserDecisionText(s.variant, decision) : null;
+  const ad = browserAd(s.variant);
+  const inspect = browserInspect(s.variant);
+  useRecordPractice('br-003', picked?.tone, decision);
   const review = reviewBrowser(s);
   const onPortal = s.view === 'fake' || s.view === 'official';
   const host =
@@ -180,10 +182,10 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'open-ad' })}
                 >
-                  {BR003.ad.title[lang]}
+                  {ad.title[lang]}
                 </button>
-                <small>{BR003.ad.shownUrl}</small>
-                <small>{BR003.ad.snippet[lang]}</small>
+                <small>{ad.shownUrl}</small>
+                <small>{ad.snippet[lang]}</small>
                 <button
                   type="button"
                   className="ds-btn ds-btn--sm"
@@ -192,7 +194,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                 >
                   {x('Perché vedo questo annuncio', 'Why am I seeing this ad')}
                 </button>
-                {s.evidence.includes('ad') && <p role="status">{BR003.ad.info[lang]}</p>}
+                {s.evidence.includes('ad') && <p role="status">{ad.info[lang]}</p>}
               </div>
               <div className="bw-result">
                 <button
@@ -295,9 +297,9 @@ export default function BrowserSim({ lang }: { lang: Language }) {
             <ul>
               {s.evidence.map((e) => (
                 <li key={e}>
-                  <strong>{BR003.inspect[e].title[lang]}:</strong> {BR003.inspect[e].observation[lang]}{' '}
+                  <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}{' '}
                   <small>
-                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {BR003.inspect[e].limit[lang]})
+                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {inspect[e].limit[lang]})
                   </small>
                 </li>
               ))}

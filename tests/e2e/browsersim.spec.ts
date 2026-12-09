@@ -24,7 +24,7 @@ test('virtual browser BR-003: ad to fake portal, independent verification, analy
   await expect(browser).toContainText('alcun accesso salvato');
   await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Appropriate: open the bookmark (independent channel), password manager matches, sign in.
   await browser.getByRole('button', { name: /★ Banca Demo/ }).click();
   await browser.getByRole('button', { name: 'Password' }).click();
@@ -32,8 +32,16 @@ test('virtual browser BR-003: ad to fake portal, independent verification, analy
   await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  // Same site reached from the search result without any check is only "lucky".
+  // Repeat alternates to the genuine twin: the ad really belongs to the bank and leads to its own domain.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await browser.getByRole('button', { name: 'Perché vedo questo annuncio' }).click();
+  await expect(browser).toContainText('account verificato');
+  await browser.getByRole('button', { name: 'Banca Demo – Accedi al tuo conto' }).click();
+  await browser.getByRole('button', { name: 'Password' }).click();
+  await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  await page.reload();
+  // Same site reached from the search result without any check is only "lucky".
   await browser.getByRole('button', { name: 'Banca Demo – sito ufficiale' }).click();
   await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(result).toContainText('non è affidabile');

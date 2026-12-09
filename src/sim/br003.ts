@@ -5,6 +5,8 @@ import type { Confidence, Hypothesis, SimMode, Tone } from './br001';
 export type { Confidence, Hypothesis, SimMode, Tone };
 export type BrowserEvidence = 'ad' | 'cert' | 'pwm-nomatch' | 'pwm-match' | 'age' | 'bookmark' | 'typed';
 export type BrowserDecision = 'fake-login' | 'leave' | 'report' | 'verify' | 'lucky';
+/** The same results page can hold a fraudulent sponsored ad or the bank's own genuine ad. */
+export type BrowserVariant = 'fraud' | 'genuine';
 
 export const BR003 = {
   id: 'BR-003',
@@ -192,8 +194,104 @@ export const BR003 = {
       )
     }
   } satisfies Record<BrowserDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  /** Genuine twin: the sponsored ad really belongs to the bank and leads to its official domain. */
+  genuine: {
+    ad: {
+      title: bi('Banca Demo – Accedi al tuo conto', 'Banca Demo – Sign in to your account'),
+      shownUrl: 'banca-demo.example',
+      snippet: bi('Accesso rapido e sicuro al tuo conto online.', 'Quick and secure access to your online account.'),
+      info: bi(
+        'Inserzionista: «Banca Demo S.p.A.», account verificato. L’indirizzo mostrato nell’annuncio coincide con la destinazione reale: banca-demo[.]example.',
+        'Advertiser: “Banca Demo S.p.A.”, verified account. The address shown in the ad matches the real destination: banca-demo[.]example.'
+      )
+    },
+    inspect: {
+      ad: {
+        title: bi('Informazioni sull’annuncio', 'Ad information'),
+        observation: bi(
+          'L’annuncio è sponsorizzato dall’inserzionista verificato della banca e l’indirizzo mostrato coincide con la destinazione.',
+          'The ad is sponsored by the bank’s verified advertiser and the shown address matches the destination.'
+        ),
+        limit: bi(
+          'Un annuncio coerente è un buon segnale, non una prova: anche gli account inserzionisti possono essere compromessi.',
+          'A consistent ad is a good sign, not proof: advertiser accounts can also be compromised.'
+        )
+      },
+      cert: {
+        title: bi('Informazioni sulla pagina', 'Page information'),
+        observation: bi(
+          'Certificato valido intestato a banca-demo[.]example, in uso da anni.',
+          'Valid certificate for banca-demo[.]example, in use for years.'
+        ),
+        limit: bi(
+          'Un certificato di lunga data è coerente con il sito ufficiale, ma da solo non dimostra l’affidabilità.',
+          'A long-standing certificate is consistent with the official site, but alone does not prove trustworthiness.'
+        )
+      },
+      age: {
+        title: bi('Età del dominio (simulata)', 'Domain age (simulated)'),
+        observation: bi('Dominio registrato da oltre 10 anni.', 'Domain registered over 10 years ago.'),
+        limit: bi('Un dominio vecchio è un indizio, non una prova.', 'An old domain is a lead, not proof.')
+      }
+    },
+    decisions: {
+      verify: {
+        tone: 'appropriate' as Tone,
+        consequence: bi(
+          'Simulazione: dopo aver controllato con il gestore di password o con un canale tuo, accedi al sito ufficiale. Tutto regolare.',
+          'Simulation: after checking with the password manager or a channel of your own, you sign in on the official site. All in order.'
+        ),
+        debrief: bi(
+          'Questa volta l’annuncio era autentico. Il metodo però è lo stesso: la verifica indipendente costa pochi secondi e vale in ogni caso.',
+          'This time the ad was genuine. The method is the same, though: independent verification takes seconds and works either way.'
+        )
+      },
+      lucky: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: sei sul sito giusto, ma lo hai raggiunto da un annuncio senza un controllo indipendente.',
+          'Simulation: you are on the right site, but you reached it from an ad without an independent check.'
+        ),
+        debrief: bi(
+          'Esito buono, decisione non buona: in un’altra scena lo stesso gesto porta a un falso portale. Gestore di password, segnalibro o indirizzo digitato danno la verifica.',
+          'Good outcome, not a good decision: in another scene the same gesture leads to a fake portal. Password manager, bookmark or typed address give the check.'
+        )
+      },
+      report: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: segnali l’annuncio. Viene riconosciuto come autentico e archiviato; nel frattempo non hai ancora acceduto al conto.',
+          'Simulation: you report the ad. It is recognised as genuine and dismissed; meanwhile you have not yet reached your account.'
+        ),
+        debrief: bi(
+          'Inserzionista verificato e indirizzo coerente non giustificavano la segnalazione. Diffidare per sistema ha un costo.',
+          'A verified advertiser and a consistent address did not justify the report. Distrusting by default has a cost.'
+        )
+      },
+      leave: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: chiudi la scheda senza accedere: non risolvi ciò per cui eri qui.',
+          'Simulation: you close the tab without signing in: you do not solve what you came for.'
+        ),
+        debrief: bi(
+          'Evitare non è sempre la scelta sicura: con una verifica indipendente potevi accedere in sicurezza.',
+          'Avoiding is not always the safe choice: with an independent check you could sign in safely.'
+        )
+      }
+    }
+  },
   concepts: bi(
     'malvertising, falso portale, HTTPS e fiducia, gestore di password, verifica fuori banda',
     'malvertising, fake portal, HTTPS and trust, password manager, out-of-band verification'
   )
 };
+
+export const browserAd = (variant: BrowserVariant) => (variant === 'genuine' ? BR003.genuine.ad : BR003.ad);
+export const browserInspect = (variant: BrowserVariant) =>
+  variant === 'genuine' ? { ...BR003.inspect, ...BR003.genuine.inspect } : BR003.inspect;
+
+export function browserDecisionText(variant: BrowserVariant, decision: BrowserDecision) {
+  if (variant === 'genuine') return BR003.genuine.decisions[decision as 'verify' | 'lucky' | 'report' | 'leave'];
+  return BR003.decisions[decision];
+}

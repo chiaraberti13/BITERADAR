@@ -70,7 +70,36 @@ describe('BR-003 browser engine', () => {
   });
   it('restarts on retry or mode change', () => {
     const s = run([{ type: 'leave' }]);
-    expect(reduceBrowser(s, { type: 'retry' })).toEqual(initialBrowser());
+    expect(reduceBrowser(s, { type: 'retry' })).toEqual(initialBrowser('citizen', 'genuine'));
     expect(reduceBrowser(s, { type: 'mode', mode: 'analyst' })).toEqual(initialBrowser('analyst'));
+  });
+});
+
+describe('BR-003 genuine twin', () => {
+  const g = (actions: BrowserAction[], mode: 'citizen' | 'analyst' = 'citizen') =>
+    actions.reduce(reduceBrowser, initialBrowser(mode, 'genuine'));
+  it('the ad leads to the official domain; signing in is appropriate only after an independent check', () => {
+    expect(g([{ type: 'open-ad' }]).view).toBe('official');
+    expect(decisionOfBrowser(g([{ type: 'open-ad' }, { type: 'login' }]))).toBe('lucky');
+    expect(decisionOfBrowser(g([{ type: 'open-ad' }, { type: 'password-manager' }, { type: 'login' }]))).toBe('verify');
+  });
+  it('reporting or closing is incomplete even after verifying', () => {
+    expect(decisionOfBrowser(g([{ type: 'open-bookmark' }, { type: 'back' }, { type: 'report' }]))).toBe('report');
+    expect(decisionOfBrowser(g([{ type: 'leave' }]))).toBe('leave');
+  });
+  it('analyst: page info and domain age become evidence; legitimate/insufficient expected', () => {
+    const s = g(
+      [
+        { type: 'open-ad' },
+        { type: 'page-info' },
+        { type: 'lookup' },
+        { type: 'password-manager' },
+        { type: 'hypothesize', hypothesis: 'legitimate', confidence: 'high' },
+        { type: 'login' }
+      ],
+      'analyst'
+    );
+    expect(s.evidence).toEqual(expect.arrayContaining(['cert', 'age', 'pwm-match']));
+    expect(reviewBrowser(s)).toEqual({ calibrated: true, hypothesisOk: true, independent: true });
   });
 });
