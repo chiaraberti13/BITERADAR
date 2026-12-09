@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('every guide opens with a plain-words box and links to a simulation (IT/EN, axe)', async ({ page }) => {
   await page.goto('/#guide/authentication');

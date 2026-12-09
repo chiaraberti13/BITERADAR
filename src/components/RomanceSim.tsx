@@ -12,12 +12,13 @@ import {
 } from '../sim/romance';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function RomanceSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceRomance, undefined, () => initialRomance());
+  const [s, dispatch] = useReducer(reduceRomance, undefined, () => initialRomance('citizen', startVariant('br-008')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const closable = canCloseRomance(s);
@@ -25,7 +26,12 @@ export default function RomanceSim({ lang }: { lang: Language }) {
   const scene = romanceScene(s.variant);
   const lines = romanceLines(s.variant);
   const genuine = s.variant === 'genuine';
-  useRecordPractice('br-008', decision ? romanceDecisionText(s.variant, decision).tone : undefined, decision);
+  useRecordPractice(
+    'br-008',
+    decision ? romanceDecisionText(s.variant, decision).tone : undefined,
+    decision,
+    s.variant
+  );
   const views: { id: RomanceView; label: string }[] = [
     { id: 'chat', label: x('Chat', 'Chat') },
     { id: 'profile', label: x('Profilo di Elena', 'Elena’s profile') },

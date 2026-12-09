@@ -4,19 +4,20 @@ import { BR005, chatDecisionText, chatInspect, chatScene, type ChatLine } from '
 import { canClose, decisionOfChat, initialChat, reduceChat, reviewChat, type ChatView } from '../sim/chatapp';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function ChatSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceChat, undefined, () => initialChat());
+  const [s, dispatch] = useReducer(reduceChat, undefined, () => initialChat('citizen', startVariant('br-005')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const closable = canClose(s);
   const asked = s.lines.includes('m2') || s.lines.includes('m3');
   const decision = decisionOfChat(s);
   const scene = chatScene(s.variant);
-  useRecordPractice('br-005', decision ? chatDecisionText(s.variant, decision).tone : undefined, decision);
+  useRecordPractice('br-005', decision ? chatDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: ChatView; label: string }[] = [
     { id: 'chat', label: x('Chat', 'Chat') },
     { id: 'info', label: x('Scheda contatto', 'Contact card') },

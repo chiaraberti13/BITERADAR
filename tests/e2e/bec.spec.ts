@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('dedicated BEC investigation starts at the supplier case and provides feedback', async ({ page }) => {
   await page.goto('/#game');

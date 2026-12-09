@@ -58,6 +58,47 @@ export function Overview({ lang }: { lang: Language }) {
             : 'BiteRadar is a digital-threat awareness and analysis lab on synthetic data: you learn to recognise signals, weigh them and state what you cannot conclude.'}
         </p>
       </header>
+      <section className="card" aria-labelledby="overview-doors">
+        <h2 id="overview-doors">{it ? 'Da dove vuoi partire?' : 'Where do you want to start?'}</h2>
+        <ul className="guide-list">
+          <li>
+            <a className="card guide-card" href="#hub">
+              <span className="guide-card-title">
+                {it ? 'Voglio imparare a riconoscere le truffe' : 'I want to learn to spot scams'}
+              </span>
+              <span className="guide-goal">
+                {it
+                  ? 'Scene realistiche di SMS, chiamate, chat e posta, con una versione truffa e una vera.'
+                  : 'Realistic scenes of texts, calls, chats and mail, each with a scam and a genuine version.'}
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="card guide-card" href="#guide/message-scam-field-guide">
+              <span className="guide-card-title">
+                {it ? 'Ho ricevuto un messaggio sospetto' : 'I received a suspicious message'}
+              </span>
+              <span className="guide-goal">
+                {it
+                  ? 'Nel frattempo non cliccare e non rispondere: verifica da un canale tuo, non da quello del messaggio. La guida spiega come riconoscerlo e che cosa fare.'
+                  : 'Meanwhile do not click or reply: verify through a channel of your own, not the message’s. The guide explains how to recognise it and what to do.'}
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="card guide-card" href="#analyzer">
+              <span className="guide-card-title">
+                {it ? 'Voglio analizzare un’email in modo tecnico' : 'I want to analyse an email technically'}
+              </span>
+              <span className="guide-goal">
+                {it
+                  ? 'Intestazioni, autenticazione, collegamenti e report, tutto nel browser.'
+                  : 'Headers, authentication, links and a report, all in the browser.'}
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
       <Autonomy lang={lang} />
       <ol className="guide-list">
         {cards.map((card) => (

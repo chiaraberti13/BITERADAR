@@ -184,19 +184,19 @@ export const startHere = {
   title: bi('Nuovo qui? Un percorso consigliato', 'New here? A suggested path'),
   steps: [
     {
-      href: '#analyzer',
-      label: bi('1 · Prova un esempio nell’Analizzatore', '1 · Try an example in the Analyzer'),
-      def: bi(
-        'Scegli un esempio sintetico e guarda che cosa prova, che cosa nasconde e che cosa resta da verificare.',
-        'Pick a synthetic example and see what it proves, what it hides and what is left to verify.'
-      )
-    },
-    {
       href: '#guide/what-is-phishing',
-      label: bi('2 · Leggi la prima guida', '2 · Read the first guide'),
+      label: bi('1 · Leggi la prima guida', '1 · Read the first guide'),
       def: bi(
         'Che cos’è il phishing e come si presenta, per email, SMS e chat: la base per capire tutto il resto.',
         'What phishing is and how it shows up by email, SMS and chat: the base for understanding everything else.'
+      )
+    },
+    {
+      href: '#hub',
+      label: bi('2 · Prova una simulazione', '2 · Try a simulation'),
+      def: bi(
+        'Scene realistiche di SMS, chiamate, chat e posta, ciascuna con una versione truffa e una vera: parti da quella che incontri più spesso.',
+        'Realistic scenes of texts, calls, chats and mail, each with a scam and a genuine version: start with the one you meet most often.'
       )
     },
     {
@@ -205,6 +205,14 @@ export const startHere = {
       def: bi(
         'Livello 1, modalità Allenamento: con la spiegazione dopo ogni caso.',
         'Level 1, Practice mode: with the explanation after every case.'
+      )
+    },
+    {
+      href: '#analyzer',
+      label: bi('4 · Se vuoi, analizza un’email nel dettaglio', '4 · If you like, analyse an email in detail'),
+      def: bi(
+        'Scegli un esempio sintetico nell’Analizzatore e guarda che cosa prova, che cosa nasconde e che cosa resta da verificare.',
+        'Pick a synthetic example in the Analyzer and see what it proves, what it hides and what is left to verify.'
       )
     }
   ]

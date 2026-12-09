@@ -1,11 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 test('local analysis, isolated body, redacted report and clearing', async ({ page }) => {
   const external: string[] = [];
   page.on('request', (r) => {
     if (/^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:4173/')) external.push(r.url());
   });
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.getByRole('button', { name: 'Testo', exact: true }).click();
   const message = [
     'Authentication-Results: in1-smtp.messagingengine.com; dmarc=fail header.from=riva.example',
@@ -49,7 +49,7 @@ test('daily result, bilingual controls and PNG', async ({ page }) => {
 for (const width of [390, 768, 1280])
   test('keyboard and axe at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
-    await page.goto('/');
+    await page.goto('/#analyzer');
     await page.waitForLoadState('networkidle');
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Vai al contenuto' })).toBeFocused();
@@ -61,7 +61,7 @@ for (const width of [390, 768, 1280])
 test('offline reload can analyse an Outlook message without storing it', async ({ page, context, browserName }) => {
   // Playwright's Firefox does not serve service-worker responses once the context is offline.
   test.skip(browserName !== 'chromium', 'setOffline + service worker is unsupported by Playwright Firefox/WebKit');
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller)
@@ -88,7 +88,7 @@ test('offline reload can analyse an Outlook message without storing it', async (
   ).toBe(true);
 });
 test('results, report and game expose accessible controls', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.getByRole('button', { name: /Conferma biblioteca/ }).click();
   const verdict = page.getByRole('heading', { name: 'Nessun segnale evidente rilevato' });
   await expect(verdict).toBeVisible();
@@ -113,7 +113,7 @@ test('results, report and game expose accessible controls', async ({ page }) => 
 });
 
 test('outcome and coverage update the existing live region and clear with the analysis', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#analyzer');
   const status = page.getByRole('status');
   await expect(status).toBeEmpty();
   await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
@@ -126,7 +126,7 @@ test('outcome and coverage update the existing live region and clear with the an
 
 test('mobile navigation follows the keyboard and returns focus when dismissed', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/#analyzer');
   const menu = page.getByRole('button', { name: 'Apri il menu' });
   await menu.focus();
   await page.keyboard.press('Enter');
@@ -149,7 +149,7 @@ test('mobile navigation follows the keyboard and returns focus when dismissed', 
 
 test('an unresponsive DNS lookup times out and can be retried', async ({ page }) => {
   await page.route('https://cloudflare-dns.com/dns-query?**', () => {});
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
   await page.getByRole('button', { name: 'IOC / DNS' }).click();
   await page.clock.install();
@@ -168,7 +168,7 @@ test.describe('analysis recovery', () => {
   test('a failed worker load is distinct from an incomplete message and can be retried', async ({ page }) => {
     const worker = '**/assets/parser.worker-*.js';
     await page.route(worker, (route) => route.abort(), { times: 1 });
-    await page.goto('/');
+    await page.goto('/#analyzer');
     await page.getByRole('button', { name: 'Estratto incompleto' }).click();
     await expect(page.getByRole('alert')).toContainText('Impossibile avviare l’analisi locale');
     const retry = page.getByRole('button', { name: 'Analizza messaggio' });
@@ -182,7 +182,7 @@ test.describe('analysis recovery', () => {
 
   test('an analysis timeout preserves the input and re-enables analysis', async ({ page }) => {
     await page.route('**/assets/parser.worker-*.js', () => {});
-    await page.goto('/');
+    await page.goto('/#analyzer');
     await page.clock.install();
     await page.getByRole('button', { name: 'Estratto incompleto' }).click();
     await expect(page.getByRole('button', { name: /Analisi in corso/ })).toBeDisabled();
@@ -238,7 +238,7 @@ test('DNS evidence distinguishes a missing name from a failed lookup and retains
       ? route.fulfill({ contentType: 'application/dns-json', body: JSON.stringify({ Status: 3 }) })
       : route.abort();
   });
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
   await page.getByRole('button', { name: 'IOC / DNS' }).click();
   await page.getByRole('button', { name: /Consulta DNS per/ }).click();

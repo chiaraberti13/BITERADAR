@@ -12,18 +12,24 @@ import {
 } from '../sim/support';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function SupportSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceSupport, undefined, () => initialSupport());
+  const [s, dispatch] = useReducer(reduceSupport, undefined, () => initialSupport('citizen', startVariant('br-009')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const closable = canCloseSupport(s);
   const decision = decisionOfSupport(s);
   const scene = supportScene(s.variant);
-  useRecordPractice('br-009', decision ? supportDecisionText(s.variant, decision).tone : undefined, decision);
+  useRecordPractice(
+    'br-009',
+    decision ? supportDecisionText(s.variant, decision).tone : undefined,
+    decision,
+    s.variant
+  );
   const views: { id: SupportView; label: string }[] = [
     { id: 'feed', label: x('Rete sociale', 'Social network') },
     { id: 'dm', label: x('Messaggi privati', 'Direct messages') },

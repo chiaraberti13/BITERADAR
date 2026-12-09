@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR002, callDecisionText, callScene, type Confidence, type Hypothesis, type LineId } from '../sim/br002';
 import { canClose, decisionOfCall, initialCall, reduceCall, reviewCall } from '../sim/call';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './PhoneSim.css';
@@ -12,13 +13,13 @@ const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function CallSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceCall, undefined, () => initialCall());
+  const [s, dispatch] = useReducer(reduceCall, undefined, () => initialCall('citizen', startVariant('br-002')));
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
   const analyst = s.mode === 'analyst';
   const decision = decisionOfCall(s);
   const scene = callScene(s.variant);
   const picked = decision ? callDecisionText(s.variant, decision) : null;
-  useRecordPractice('br-002', picked?.tone, decision);
+  useRecordPractice('br-002', picked?.tone, decision, s.variant);
   const review = reviewCall(s);
   const locked = !!s.ending;
   const outcome = {

@@ -19,6 +19,7 @@ import {
   type MarketView
 } from '../sim/market';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './BrowserSim.css';
@@ -28,7 +29,7 @@ const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function MarketSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceMarket, undefined, () => initialMarket());
+  const [s, dispatch] = useReducer(reduceMarket, undefined, () => initialMarket('citizen', startVariant('br-004')));
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
@@ -38,7 +39,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
   const inspect = marketInspect(s.variant);
   const prices = pricesOf(s.variant);
   const picked = decision ? marketDecisionText(s.variant, decision) : null;
-  useRecordPractice('br-004', picked?.tone, decision);
+  useRecordPractice('br-004', picked?.tone, decision, s.variant);
   const review = reviewMarket(s);
   const outcome = {
     appropriate: x('Decisione appropriata', 'Appropriate decision'),

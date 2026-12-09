@@ -1,9 +1,9 @@
 /**
- * Seven-section navigation (see docs/LEARNING_MODEL.md). BiteRadar keeps its hash routes:
+ * Six-section navigation (see docs/LEARNING_MODEL.md). BiteRadar keeps its hash routes:
  * every link that already existed (`#analyzer`, `#game`, `#guide/<slug>`, `#labs/<id>` (now the practice case under the guide),
  * `#study/<id>`, `#privacy`, `#analyzer/sample/<id>`) continues to work unchanged and is mapped
- * to one of the seven sections by `parseRoute`. An empty hash still opens the analyzer: the
- * app stays tool-first. Overview, Glossary and Assessment are new sections.
+ * to one of the six sections by `parseRoute`. An empty hash opens the overview, where the
+ * analyzer is one of three doors (`#analyzer` itself is unchanged). Overview, Glossary and Assessment are new sections.
  */
 export const SECTIONS = ['overview', 'guide', 'tools', 'simulations', 'glossary', 'assessment'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -57,12 +57,12 @@ function decode(value: string): string {
   }
 }
 
-/** Interpret a fragment (with or without the leading `#`). Never throws; unknown routes open the analyzer. */
+/** Interpret a fragment (with or without the leading `#`). Never throws; an empty or unknown route opens the overview (the three doors). */
 export function parseRoute(hash: string): Route {
   const clean = (hash.startsWith('#') ? hash.slice(1) : hash).replace(/^\//, '');
   const [first = '', second, third] = clean.split('/');
   const name = decode(first).toLowerCase();
-  const kind = (ROUTE_ALIASES[name] ?? (name in KIND_SECTION ? name : 'analyzer')) as RouteKind;
+  const kind = (ROUTE_ALIASES[name] ?? (name in KIND_SECTION ? name : 'overview')) as RouteKind;
   const raw = kind === 'analyzer' ? (second === 'sample' ? third : undefined) : second;
   const item = raw ? decode(raw) || undefined : undefined;
   return { section: KIND_SECTION[kind], kind, item };

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { setScheme } from './helpers';
 
@@ -20,8 +20,15 @@ test('the header exposes exactly the seven sections and no horizontal overflow a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('legacy routes keep working and the empty hash still opens the analyzer', async ({ page }) => {
+test('legacy routes keep working and the empty hash opens the overview with three doors', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
+  await expect(page.locator('section[aria-labelledby="overview-doors"]').getByRole('link')).toHaveCount(3);
+  await page
+    .locator('section[aria-labelledby="overview-doors"]')
+    .getByRole('link', { name: /analizzare un’email in modo tecnico/ })
+    .click();
+  await expect(page).toHaveURL(/#analyzer$/);
   await expect(page.getByRole('button', { name: 'Conferma biblioteca' })).toBeVisible();
   await page.goto('/#analyzer');
   await expect(page.getByRole('button', { name: 'Conferma biblioteca' })).toBeVisible();
@@ -156,7 +163,8 @@ test('overview has no learning-path list and shows autonomous recognition, not a
   const panel = page.locator('section[aria-labelledby="overview-autonomy"]');
   await expect(panel).toContainText('QR sul parcometro: Riconosciuto dopo 2 tentativi');
   await expect(panel).toContainText('Marketplace: Riconosciuto da solo al primo tentativo');
-  await expect(panel).toContainText('Simulazioni: 1 su 2 provate riconosciute da solo');
+  await expect(panel).toContainText('Truffe riconosciute da solo: 1 su 2');
+  await expect(panel).toContainText('Comunicazioni vere riconosciute da solo');
   const stored = await page.evaluate(() => localStorage.getItem('biteradar.preferences') ?? '');
   expect(stored).not.toMatch(/mail|password|IBAN/i);
   await panel.getByRole('button', { name: 'Azzera i progressi' }).click();

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('romance BR-008: days pass, deposit is risky, independent checks, analyst gate, EN, no network, axe', async ({
   page

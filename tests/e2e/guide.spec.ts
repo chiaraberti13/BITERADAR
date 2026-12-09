@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 
 test('guide practice reveals the local solution on demand in both languages', async ({ page }) => {
@@ -61,7 +61,7 @@ test('forensic exercise separates delivery evidence from today’s DNS in both g
 test('a guide opens its own synthetic example only after explicit replacement of the current report', async ({
   page
 }) => {
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.getByRole('button', { name: 'Conferma biblioteca' }).click();
   await page.getByRole('button', { name: 'Report', exact: true }).click();
   const preview = page.getByRole('textbox', { name: 'Anteprima modificabile' });

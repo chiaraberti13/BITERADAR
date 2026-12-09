@@ -23,7 +23,10 @@ export function Autonomy({ lang }: { lang: Language }) {
   const assessment = useStore((s) => s.assessment);
   const reset = useStore((s) => s.resetPractice);
   const tried = PRACTICE_IDS.filter((id) => practice[id]);
-  const alone = tried.filter((id) => practice[id]?.first === 'appropriate').length;
+  const triedFraud = tried.filter((id) => practice[id]?.firstVariant !== 'genuine');
+  const triedGenuine = tried.filter((id) => practice[id]?.firstVariant === 'genuine');
+  const aloneFraud = triedFraud.filter((id) => practice[id]?.first === 'appropriate').length;
+  const aloneGenuine = triedGenuine.filter((id) => practice[id]?.first === 'appropriate').length;
   const answered = EXERCISES.filter((e) => assessment[e.id]);
   const aloneAnswers = answered.filter((e) => assessment[e.id]?.first).length;
   return (
@@ -44,8 +47,13 @@ export function Autonomy({ lang }: { lang: Language }) {
         <ul>
           <li>
             {it
-              ? `Simulazioni: ${alone} su ${tried.length} provate riconosciute da solo (${PRACTICE_IDS.length} disponibili).`
-              : `Simulations: ${alone} of ${tried.length} tried recognized on your own (${PRACTICE_IDS.length} available).`}
+              ? `Truffe riconosciute da solo: ${aloneFraud} su ${triedFraud.length} (${PRACTICE_IDS.length} simulazioni disponibili).`
+              : `Scams recognized on your own: ${aloneFraud} of ${triedFraud.length} (${PRACTICE_IDS.length} simulations available).`}
+          </li>
+          <li>
+            {it
+              ? `Comunicazioni vere riconosciute da solo, senza scambiarle per truffe: ${aloneGenuine} su ${triedGenuine.length}.`
+              : `Genuine communications recognized on your own, without mistaking them for scams: ${aloneGenuine} of ${triedGenuine.length}.`}
           </li>
           <li>
             {it

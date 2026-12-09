@@ -12,19 +12,20 @@ import {
 } from '../sim/voice';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function VoiceSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceVoice, undefined, () => initialVoice());
+  const [s, dispatch] = useReducer(reduceVoice, undefined, () => initialVoice('citizen', startVariant('br-010')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const heard = s.evidence.includes('voice');
   const closable = canCloseVoice(s);
   const decision = decisionOfVoice(s);
   const scene = voiceScene(s.variant);
-  useRecordPractice('br-010', decision ? voiceDecisionText(s.variant, decision).tone : undefined, decision);
+  useRecordPractice('br-010', decision ? voiceDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: VoiceView; label: string }[] = [
     { id: 'chat', label: x('Chat', 'Chat') },
     { id: 'number', label: x('Scheda del numero', 'Number card') },

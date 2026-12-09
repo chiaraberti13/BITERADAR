@@ -12,18 +12,19 @@ import {
 } from '../sim/mailsim';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function MailSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceMail, undefined, () => initialMail());
+  const [s, dispatch] = useReducer(reduceMail, undefined, () => initialMail('citizen', startVariant('br-012')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const closable = canCloseMail(s);
   const decision = decisionOfMail(s);
   const scene = mailScene(s.variant);
-  useRecordPractice('br-012', decision ? mailDecisionText(s.variant, decision).tone : undefined, decision);
+  useRecordPractice('br-012', decision ? mailDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: MailView; label: string }[] = [
     { id: 'message', label: x('Messaggio', 'Message') },
     { id: 'headers', label: x('Intestazioni', 'Headers') },

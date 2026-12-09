@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { setScheme } from './helpers';
 
@@ -61,7 +61,7 @@ test('each simulated field says where to see it in a real mail client', async ({
 });
 
 test('the analyzer explanation sits above the input, not below the results', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#analyzer');
   const panel = page.locator('details.onboarding-panel');
   const input = page.locator('.input-card');
   const [p, i] = [await panel.boundingBox(), await input.boundingBox()];

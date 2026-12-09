@@ -12,18 +12,19 @@ import {
 } from '../sim/group';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function GroupSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceGroup, undefined, () => initialGroup());
+  const [s, dispatch] = useReducer(reduceGroup, undefined, () => initialGroup('citizen', startVariant('br-011')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const closable = canCloseGroup(s);
   const decision = decisionOfGroup(s);
   const scene = groupScene(s.variant);
-  useRecordPractice('br-011', decision ? groupDecisionText(s.variant, decision).tone : undefined, decision);
+  useRecordPractice('br-011', decision ? groupDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: GroupView; label: string }[] = [
     { id: 'chat', label: x('Gruppo', 'Group') },
     { id: 'member', label: x('Scheda di Giulia', 'Giulia’s card') },

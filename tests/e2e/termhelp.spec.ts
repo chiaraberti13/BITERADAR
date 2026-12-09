@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 const routes = ['#sim', ...Array.from({ length: 10 }, (_, i) => '#sim/br-' + String(i + 2).padStart(3, '0'))];
 

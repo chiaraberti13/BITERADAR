@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { setScheme } from './helpers';
 
 // DS-03: responsive matrix. Every main section and simulation must fit without horizontal overflow at the
@@ -52,7 +52,7 @@ for (const scheme of ['light', 'dark'] as const)
 test('text enlarged to 200% keeps the simulations usable without horizontal overflow', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
   const page = await ctx.newPage();
-  await page.goto('/');
+  await page.goto('/#analyzer');
   const bad: string[] = [];
   for (const route of ['#overview', '#sim', '#sim/br-004', '#sim/br-010', '#glossary']) {
     await page.goto('/' + route);

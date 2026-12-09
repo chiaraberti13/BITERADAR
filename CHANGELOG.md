@@ -12,6 +12,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 - Every guide now opens with an "In plain words" box and links to the simulations that practise it; four new glossary terms (invoice redirection fraud, Reply-To, double extension, domain age).
 - Added a "Back to top" button on every page once you have scrolled, and an A–Z jump bar in the glossary with terms grouped by initial letter.
 - Removed the development-status coverage table from the Overview (it described the project, not something a reader can use).
+- The first scene of each simulation (scam or genuine twin) now depends on the day instead of always being the scam, and the Overview counts "scams recognized" and "genuine communications recognized" separately; the Overview opens with three doors (learn, suspicious message, technical analysis) and an empty address opens it.
 - Added the Simulations hub (`#hub`): scenes grouped by channel with personal status.
 - Aggiunte dodici simulazioni interattive che imitano gli strumenti reali di ogni scenario (telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat «nuovo numero», QR sul parcometro, QR in un’email, truffa romantica e d’investimento in chat, falso supporto bancario sui social, nota vocale clonata, chat di gruppo con account rubato) e una postazione analista SOC (ticketing, email security, query SIEM, threat intelligence, playbook). Ogni decisione ha conseguenze simulate; i finali da analista richiedono ipotesi, livello di confidenza e verifica indipendente.
 

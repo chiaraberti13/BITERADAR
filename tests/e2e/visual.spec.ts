@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { setScheme } from './helpers';
 
 // DS-04: visual regression baselines, Light/Dark × IT/EN. Pixel output depends on the platform's fonts, so the

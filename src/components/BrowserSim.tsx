@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR003, browserAd, browserDecisionText, browserInspect, type Confidence, type Hypothesis } from '../sim/br003';
 import { canClose, decisionOfBrowser, initialBrowser, reduceBrowser, reviewBrowser } from '../sim/browser';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './BrowserSim.css';
@@ -12,7 +13,7 @@ const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function BrowserSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceBrowser, undefined, () => initialBrowser());
+  const [s, dispatch] = useReducer(reduceBrowser, undefined, () => initialBrowser('citizen', startVariant('br-003')));
   const [typed, setTyped] = useState('');
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
   const analyst = s.mode === 'analyst';
@@ -21,7 +22,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
   const picked = decision ? browserDecisionText(s.variant, decision) : null;
   const ad = browserAd(s.variant);
   const inspect = browserInspect(s.variant);
-  useRecordPractice('br-003', picked?.tone, decision);
+  useRecordPractice('br-003', picked?.tone, decision, s.variant);
   const review = reviewBrowser(s);
   const onPortal = s.view === 'fake' || s.view === 'official';
   const host =

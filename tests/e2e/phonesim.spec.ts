@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 
 /** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
 async function restart(page: Page) {

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('simulations hub groups scenes by channel, starts from the SMS and reaches every scene', async ({ page }) => {
   await page.goto('/#hub');

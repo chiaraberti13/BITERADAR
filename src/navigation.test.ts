@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { ROUTE_ALIASES, SECTIONS, SECTION_HASH, parseRoute } from './navigation';
 
 describe('navigation', () => {
-  it('opens the analyzer by default and for unknown routes (tool-first)', () => {
-    expect(parseRoute('')).toMatchObject({ section: 'tools', kind: 'analyzer' });
-    expect(parseRoute('#nonexistent').section).toBe('tools');
+  it('opens the overview by default and for unknown routes', () => {
+    expect(parseRoute('')).toMatchObject({ section: 'overview', kind: 'overview' });
+    expect(parseRoute('#nonexistent').section).toBe('overview');
   });
 
   it('keeps every previous route working and maps it to its section', () => {

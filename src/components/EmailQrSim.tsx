@@ -12,18 +12,24 @@ import {
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { QrArt } from './QrArt';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
 
 export default function EmailQrSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceEmailQr, undefined, () => initialEmailQr());
+  const [s, dispatch] = useReducer(reduceEmailQr, undefined, () => initialEmailQr('citizen', startVariant('br-007')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
   const closable = canCloseEmailQr(s);
   const decision = decisionOfEmailQr(s);
   const scene = emailQrScene(s.variant);
-  useRecordPractice('br-007', decision ? emailQrDecisionText(s.variant, decision).tone : undefined, decision);
+  useRecordPractice(
+    'br-007',
+    decision ? emailQrDecisionText(s.variant, decision).tone : undefined,
+    decision,
+    s.variant
+  );
   const views: { id: EmailQrView; label: string }[] = [
     { id: 'mail', label: x('Posta', 'Mail') },
     { id: 'phone', label: x('Telefono aziendale', 'Work phone') },

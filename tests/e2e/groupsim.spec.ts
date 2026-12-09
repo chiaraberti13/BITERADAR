@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('group BR-011: code on the page is risky, call back then alert is appropriate, analyst gate, EN, no network, axe', async ({
   page

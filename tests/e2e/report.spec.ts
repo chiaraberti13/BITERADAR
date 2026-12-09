@@ -1,10 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 
 test('HTML and printed PDF preserve the redacted preview', async ({ page }, info) => {
   test.skip(info.project.name !== 'chromium', 'page.pdf is Chromium-only');
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.getByRole('button', { name: 'Testo', exact: true }).click();
   await page
     .getByLabel('Email grezza o header originali')
@@ -61,7 +61,7 @@ test('HTML and printed PDF preserve the redacted preview', async ({ page }, info
 });
 
 test('IOC JSON has its own editable preview and downloads only reviewed bytes', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#analyzer');
   await page.getByRole('button', { name: 'Testo', exact: true }).click();
   await page
     .getByLabel('Email grezza o header originali')

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('voice BR-010: transfer is risky, call back on the saved number verifies, analyst gate, EN, no network, axe', async ({
   page

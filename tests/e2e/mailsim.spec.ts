@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('mail BR-012: paying new bank details is risky, verifying by phone is appropriate, genuine twin, analyst gate, EN, no network, axe', async ({
   page

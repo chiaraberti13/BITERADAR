@@ -12,6 +12,7 @@ import {
 } from '../sim/br001';
 import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen } from '../sim/engine';
 import { SimNav } from './SimNav';
+import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './PhoneSim.css';
@@ -21,7 +22,7 @@ const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function PhoneSim({ lang }: { lang: Language }) {
   const x = (it: string, en: string) => (lang === 'it' ? it : en);
-  const [s, dispatch] = useReducer(reduceSim, undefined, () => initialSim());
+  const [s, dispatch] = useReducer(reduceSim, undefined, () => initialSim('citizen', startVariant('br-001')));
   const [reply, setReply] = useState('');
   const [url, setUrl] = useState('');
   const [code, setCode] = useState('');
@@ -32,7 +33,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
   const scene = phoneScene(s.variant);
   const inspect = phoneInspect(s.variant);
   const picked = decision ? phoneDecisionText(s.variant, decision) : null;
-  useRecordPractice('br-001', picked?.tone, decision);
+  useRecordPractice('br-001', picked?.tone, decision, s.variant);
   const review = reviewAnalyst(s);
   const outcome = {
     appropriate: x('Decisione appropriata', 'Appropriate decision'),

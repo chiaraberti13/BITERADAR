@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('glossary has an A–Z jump bar and every page offers a back-to-top button', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 700 });

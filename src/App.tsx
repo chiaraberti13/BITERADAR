@@ -38,12 +38,12 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
 
 export default function App() {
   const { language: lang, setLanguage } = useStore();
-  const [route, setRoute] = useState(() => location.hash.slice(1) || 'analyzer');
+  const [route, setRoute] = useState(() => location.hash.slice(1) || 'overview');
   const [analyzerVisited, setAnalyzerVisited] = useState(() => parseRoute(route).section === 'tools');
   const content = useRef<HTMLElement>(null);
   useEffect(() => {
     const onHash = () => {
-      const next = location.hash.slice(1) || 'analyzer';
+      const next = location.hash.slice(1) || 'overview';
       setRoute(next);
       if (parseRoute(next).section === 'tools') setAnalyzerVisited(true);
     };
@@ -90,7 +90,7 @@ export default function App() {
             </svg>
           ),
           title: 'BiteRadar',
-          href: '#analyzer'
+          href: '#overview'
         }}
         items={SECTIONS.map((id) => ({
           id,

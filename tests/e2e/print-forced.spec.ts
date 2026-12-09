@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 // DS-05: print and forced-colors (Windows high contrast) behaviour of the shared surfaces.
 const pages = ['#guide/qr-codes-and-quishing', '#glossary', '#sim/br-004', '#overview'];

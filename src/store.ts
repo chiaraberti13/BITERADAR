@@ -29,6 +29,8 @@ export interface PracticeEntry {
   last: PracticeTone;
   attempts: number;
   at: string;
+  /** Twin scene shown at the first attempt; entries saved before this field existed were always a scam. */
+  firstVariant: 'fraud' | 'genuine';
 }
 
 const TONES: readonly PracticeTone[] = ['risky', 'incomplete', 'appropriate'];
@@ -62,7 +64,7 @@ function sanitizePractice(value: unknown): Preferences['practice'] {
   for (const id of PRACTICE_IDS) {
     const entry = (value as Record<string, unknown>)[id];
     if (typeof entry !== 'object' || entry === null) continue;
-    const { first, last, attempts, at } = entry as Record<string, unknown>;
+    const { first, last, attempts, at, firstVariant } = entry as Record<string, unknown>;
     if (
       TONES.includes(first as PracticeTone) &&
       TONES.includes(last as PracticeTone) &&
@@ -73,7 +75,13 @@ function sanitizePractice(value: unknown): Preferences['practice'] {
       typeof at === 'string' &&
       /^\d{4}-\d{2}-\d{2}$/.test(at)
     ) {
-      clean[id] = { first: first as PracticeTone, last: last as PracticeTone, attempts, at };
+      clean[id] = {
+        first: first as PracticeTone,
+        last: last as PracticeTone,
+        attempts,
+        at,
+        firstVariant: firstVariant === 'genuine' ? 'genuine' : 'fraud'
+      };
     }
   }
   return clean;
@@ -85,7 +93,7 @@ interface State extends Preferences {
   setLanguage: (language: Language) => void;
   setAnalysis: (analysis: AnalysisResult | null) => void;
   recordAnswer: (id: ExerciseId, correct: boolean) => void;
-  recordPractice: (id: PracticeId, tone: PracticeTone) => void;
+  recordPractice: (id: PracticeId, tone: PracticeTone, variant?: 'fraud' | 'genuine') => void;
   resetAssessment: () => void;
   resetPractice: () => void;
   clearAnalysis: () => void;
@@ -111,7 +119,7 @@ export const useStore = create<State>()(
             }
           }
         })),
-      recordPractice: (id, tone) =>
+      recordPractice: (id, tone, variant = 'fraud') =>
         set((state) => {
           const prev = state.practice[id];
           const at = new Date().toISOString().slice(0, 10);
@@ -120,7 +128,7 @@ export const useStore = create<State>()(
               ...state.practice,
               [id]: prev
                 ? { ...prev, last: tone, attempts: Math.min(prev.attempts + 1, 999), at }
-                : { first: tone, last: tone, attempts: 1, at }
+                : { first: tone, last: tone, attempts: 1, at, firstVariant: variant }
             }
           };
         }),

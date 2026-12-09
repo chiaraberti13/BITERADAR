@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 const cases = [
   ['Conferma biblioteca', 'Nessun segnale evidente rilevato'],
@@ -10,7 +10,7 @@ const cases = [
 
 for (const [sample, outcome] of cases) {
   test('simulazione guidata: ' + sample, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#analyzer');
     await page.getByRole('button', { name: sample, exact: true }).press('Enter');
     const result = page.getByRole('region', { name: 'Risultato' });
     await expect(result.getByRole('heading', { name: new RegExp(outcome) })).toBeVisible();

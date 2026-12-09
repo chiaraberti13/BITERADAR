@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { setScheme } from './helpers';
 
 // Every interactive simulation, in both themes and at phone/desktop widths: WCAG 2.2 AA via axe, no
