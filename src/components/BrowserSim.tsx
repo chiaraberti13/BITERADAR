@@ -4,7 +4,7 @@ import { BR003, type Confidence, type Hypothesis } from '../sim/br003';
 import { canClose, decisionOfBrowser, initialBrowser, reduceBrowser, reviewBrowser } from '../sim/browser';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
-import { GlossaryLinks } from './SimParts';
+import { GlossaryLinks, TermHelp } from './SimParts';
 import './BrowserSim.css';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
@@ -51,6 +51,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
         {BR003.tools[lang]}
       </p>
       <SimNav current="br-003" lang={lang} />
+      <TermHelp lang={lang} ids={['phishing', 'lookalike-domain']} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button

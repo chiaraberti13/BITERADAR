@@ -9,7 +9,7 @@ import {
   reviewEmailQr,
   type EmailQrView
 } from '../sim/emailqr';
-import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { QrArt } from './QrArt';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
@@ -44,6 +44,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
         {BR007.tools[lang]}
       </p>
       <SimNav current="br-007" lang={lang} />
+      <TermHelp lang={lang} ids={['quishing', 'display-name']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst

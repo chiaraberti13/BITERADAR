@@ -12,7 +12,7 @@ import {
 } from '../sim/market';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
-import { GlossaryLinks } from './SimParts';
+import { GlossaryLinks, TermHelp } from './SimParts';
 import './BrowserSim.css';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
@@ -57,6 +57,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
         {BR004.tools[lang]}
       </p>
       <SimNav current="br-004" lang={lang} />
+      <TermHelp lang={lang} ids={['marketplace-scam', 'off-platform-payment']} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button

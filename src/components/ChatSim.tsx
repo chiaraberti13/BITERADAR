@@ -2,7 +2,7 @@ import { useReducer } from 'react';
 import type { Language } from '../types';
 import { BR005, type ChatLine } from '../sim/br005';
 import { canClose, decisionOfChat, initialChat, reduceChat, reviewChat, type ChatView } from '../sim/chatapp';
-import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
@@ -37,6 +37,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
         {BR005.tools[lang]}
       </p>
       <SimNav current="br-005" lang={lang} />
+      <TermHelp lang={lang} ids={['impersonation', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst

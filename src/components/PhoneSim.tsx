@@ -4,7 +4,7 @@ import { BR001, type Confidence, type Hypothesis } from '../sim/br001';
 import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen } from '../sim/engine';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
-import { GlossaryLinks } from './SimParts';
+import { GlossaryLinks, TermHelp } from './SimParts';
 import './PhoneSim.css';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
@@ -54,6 +54,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
         {BR001.tools[lang]}
       </p>
       <SimNav current="br-001" lang={lang} />
+      <TermHelp lang={lang} ids={['smishing', 'url-shortener']} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button

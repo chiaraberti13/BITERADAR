@@ -3564,3 +3564,21 @@ fieldset > legend {
   display: block;
   margin: 0 auto 0.25rem;
 }
+
+.term-help {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.95rem;
+}
+.term-help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.term-help dl {
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 46rem;
+}
+.term-help dd {
+  margin: 0;
+}

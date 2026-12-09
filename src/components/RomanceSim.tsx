@@ -10,7 +10,7 @@ import {
   reviewRomance,
   type RomanceView
 } from '../sim/romance';
-import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
@@ -60,6 +60,7 @@ export default function RomanceSim({ lang }: { lang: Language }) {
         {BR008.tools[lang]}
       </p>
       <SimNav current="br-008" lang={lang} />
+      <TermHelp lang={lang} ids={['romance-scam', 'investment-scam']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst

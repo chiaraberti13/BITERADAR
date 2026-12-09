@@ -10,7 +10,7 @@ import {
   type VoiceAction,
   type VoiceView
 } from '../sim/voice';
-import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
@@ -55,6 +55,7 @@ export default function VoiceSim({ lang }: { lang: Language }) {
         {BR010.tools[lang]}
       </p>
       <SimNav current="br-010" lang={lang} />
+      <TermHelp lang={lang} ids={['voice-cloning', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst

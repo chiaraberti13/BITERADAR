@@ -25,6 +25,27 @@ export function GlossaryLinks({ lang, ids }: { lang: Language; ids: string[] }) 
   );
 }
 
+/** Terms for use while playing: what each is, never what to decide. Opens on demand so it does not steer the answer. */
+export function TermHelp({ lang, ids }: { lang: Language; ids: string[] }) {
+  const terms = ids.map((id) => GLOSSARY_TERMS.find((t) => t.id === id)).filter((t) => t !== undefined);
+  return (
+    <details className="term-help">
+      <summary>{lang === 'it' ? 'Termini utili in questa scena' : 'Useful terms in this scene'}</summary>
+      <dl>
+        {terms.map((t) => (
+          <div key={t.id}>
+            <dt>
+              <a href={'#glossary/' + t.id}>{t.term}</a>
+              {t.name ? <small> · {t.name}</small> : null}
+            </dt>
+            <dd>{t.definition[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}
+
 const tx = (lang: Language) => (it: string, en: string) => (lang === 'it' ? it : en);
 
 export function PerspectiveSwitch({

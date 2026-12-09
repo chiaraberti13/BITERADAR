@@ -2,7 +2,7 @@ import { useReducer } from 'react';
 import type { Language } from '../types';
 import { BR006 } from '../sim/br006';
 import { canClose, decisionOfQr, initialQr, reduceQr, reviewQr, type QrView } from '../sim/qrsim';
-import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
@@ -36,6 +36,7 @@ export default function QrSim({ lang }: { lang: Language }) {
         {BR006.tools[lang]}
       </p>
       <SimNav current="br-006" lang={lang} />
+      <TermHelp lang={lang} ids={['quishing', 'lookalike-domain']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst

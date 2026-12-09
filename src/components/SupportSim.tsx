@@ -10,7 +10,7 @@ import {
   type SupportAction,
   type SupportView
 } from '../sim/support';
-import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
@@ -54,6 +54,7 @@ export default function SupportSim({ lang }: { lang: Language }) {
         {BR009.tools[lang]}
       </p>
       <SimNav current="br-009" lang={lang} />
+      <TermHelp lang={lang} ids={['impersonation', 'otp']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst

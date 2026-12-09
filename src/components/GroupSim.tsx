@@ -10,7 +10,7 @@ import {
   type GroupAction,
   type GroupView
 } from '../sim/group';
-import { AnalystNotebook, OutcomeCard, PerspectiveSwitch } from './SimParts';
+import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
@@ -54,6 +54,7 @@ export default function GroupSim({ lang }: { lang: Language }) {
         {BR011.tools[lang]}
       </p>
       <SimNav current="br-011" lang={lang} />
+      <TermHelp lang={lang} ids={['account-takeover', 'otp']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst
