@@ -14,8 +14,8 @@ const run = (actions: GroupAction[], mode: 'citizen' | 'analyst' = 'citizen'): G
 
 describe('BR-011 group chat engine', () => {
   it('entering the code on the previewed page is risky and needs the preview first', () => {
-    expect(run([{ type: 'enter-code' }]).ending).toBeUndefined();
-    expect(decisionOfGroup(run([{ type: 'preview' }, { type: 'enter-code' }]))).toBe('follow');
+    expect(run([{ type: 'open-link' }]).ending).toBeUndefined();
+    expect(decisionOfGroup(run([{ type: 'preview' }, { type: 'open-link' }]))).toBe('follow');
   });
 
   it('alerting the admin is appropriate only after calling the member back', () => {
@@ -44,5 +44,28 @@ describe('BR-011 group chat engine', () => {
       type: 'alert'
     });
     expect(reviewGroup(end)).toEqual({ calibrated: false, hypothesisOk: true, independent: false });
+  });
+
+  it('the genuine twin: opening the previewed school link is appropriate, an unfounded alarm or leaving is incomplete', () => {
+    const genuine = (actions: GroupAction[]) =>
+      [{ type: 'retry' } as GroupAction, ...actions].reduce(reduceGroup, initialGroup());
+    expect(decisionOfGroup(genuine([{ type: 'preview' }, { type: 'open-link' }]))).toBe('vote');
+    expect(decisionOfGroup(genuine([{ type: 'alert' }]))).toBe('report');
+    expect(decisionOfGroup(genuine([{ type: 'leave' }]))).toBe('leave');
+    expect(reduceGroup(genuine([]), { type: 'retry' }).variant).toBe('fraud');
+  });
+
+  it('analysts in the genuine twin are expected to reach a legitimate or insufficient hypothesis', () => {
+    let s = [
+      { type: 'retry' },
+      { type: 'mode', mode: 'analyst' },
+      { type: 'go', view: 'member' },
+      { type: 'read-member' },
+      { type: 'go', view: 'chat' }
+    ].reduce((acc, a) => reduceGroup(acc, a as GroupAction), initialGroup());
+    s = reduceGroup(reduceGroup(s, { type: 'hypothesize', hypothesis: 'suspicious', confidence: 'low' }), {
+      type: 'alert'
+    });
+    expect(reviewGroup(s)).toEqual({ calibrated: true, hypothesisOk: false, independent: false });
   });
 });

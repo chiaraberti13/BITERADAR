@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR010, VOICE_INSPECT, voiceDecisionText, voiceScene } from '../sim/br010';
+import { BR010, voiceInspect, voiceDecisionText, voiceScene } from '../sim/br010';
 import {
   canCloseVoice,
   decisionOfVoice,
@@ -134,7 +134,7 @@ export default function VoiceSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={VOICE_INSPECT}
+          inspect={voiceInspect(s.variant)}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}

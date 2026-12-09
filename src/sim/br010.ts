@@ -245,11 +245,77 @@ export const BR010 = {
   )
 };
 
-/** Evidence cards, including the extra source of the genuine twin. */
-export const VOICE_INSPECT: Record<VoiceEvidence, { title: Localized; observation: Localized; limit: Localized }> = {
-  ...BR010.inspect,
-  relative: BR010.relativeCard
-};
+type Card = { title: Localized; observation: Localized; limit: Localized };
+const card = (title: Localized, observation: Localized, limit: Localized): Card => ({ title, observation, limit });
+
+/** Evidence cards for the analyst notebook, matching the scene being played. */
+export function voiceInspect(variant: VoiceVariant): Record<VoiceEvidence, Card> {
+  if (variant === 'fraud')
+    return {
+      ...BR010.inspect,
+      relative: card(
+        BR010.relativeCard.title,
+        bi(
+          'Il padre di Marco smentisce la storia: Marco è con lui e ha il suo telefono.',
+          'Marco’s father denies the story: Marco is with him and has his own phone.'
+        ),
+        BR010.relativeCard.limit
+      )
+    };
+  return {
+    voice: card(
+      BR010.inspect.voice.title,
+      bi(
+        'Chiede una cifra precisa fino a lunedì, non chiede segreto e rimanda al padre per la conferma.',
+        'Asks for a precise sum until Monday, does not ask for secrecy and points to his father for confirmation.'
+      ),
+      bi(
+        'Una richiesta di denaro resta da verificare anche se è plausibile: una voce familiare non prova l’identità.',
+        'A request for money still needs verifying even if plausible: a familiar voice does not prove identity.'
+      )
+    ),
+    number: card(
+      BR010.inspect.number.title,
+      bi(
+        'Numero nuovo, con il prefisso della città universitaria di Marco.',
+        'A new number with the area code of Marco’s university city.'
+      ),
+      bi('Una coerenza di contesto è un indizio, non una prova.', 'Consistency of context is a sign, not proof.')
+    ),
+    codeword: card(
+      BR010.inspect.codeword.title,
+      bi('Risposta corretta e naturale, senza fretta.', 'Correct and natural answer, without rush.'),
+      bi(
+        'Una parola può essere nota a chi ha spiato la famiglia: da sola non basta.',
+        'A word may be known to someone who spied on the family: on its own it is not enough.'
+      )
+    ),
+    callback: card(
+      BR010.inspect.callback.title,
+      bi(
+        'Il numero salvato non risponde: il telefono è probabilmente perso o rotto.',
+        'The saved number does not answer: the phone is probably lost or broken.'
+      ),
+      bi(
+        'Il silenzio non conferma né smentisce: serve un’altra fonte.',
+        'Silence neither confirms nor denies: another source is needed.'
+      )
+    ),
+    audio: card(
+      BR010.inspect.audio.title,
+      bi('Nessun artefatto evidente: risultato non conclusivo.', 'No obvious artifact: inconclusive result.'),
+      BR010.inspect.audio.limit
+    ),
+    relative: card(
+      BR010.relativeCard.title,
+      bi(
+        'Il padre di Marco conferma: gli ha scritto da un altro telefono e puoi aiutarlo.',
+        'Marco’s father confirms: Marco wrote to him from another phone and you can help.'
+      ),
+      BR010.relativeCard.limit
+    )
+  };
+}
 
 /** Texts of the scene for the given variant. */
 export const voiceScene = (variant: VoiceVariant) => (variant === 'genuine' ? BR010.genuine : BR010);

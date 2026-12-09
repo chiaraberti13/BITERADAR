@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR011 } from '../sim/br011';
+import { BR011, groupDecisionText, groupInspect, groupScene } from '../sim/br011';
 import {
   canCloseGroup,
   decisionOfGroup,
@@ -22,7 +22,8 @@ export default function GroupSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const closable = canCloseGroup(s);
   const decision = decisionOfGroup(s);
-  useRecordPractice('br-011', decision ? BR011.decisions[decision].tone : undefined, decision);
+  const scene = groupScene(s.variant);
+  useRecordPractice('br-011', decision ? groupDecisionText(s.variant, decision).tone : undefined, decision);
   const views: { id: GroupView; label: string }[] = [
     { id: 'chat', label: x('Gruppo', 'Group') },
     { id: 'member', label: x('Scheda di Giulia', 'Giulia’s card') },
@@ -85,8 +86,8 @@ export default function GroupSim({ lang }: { lang: Language }) {
           {s.view === 'chat' && (
             <>
               <div role="log" className="chat-log" aria-label={x('Conversazione di gruppo', 'Group conversation')}>
-                <p className="chat-bubble chat-in">{BR011.messages.group[lang]}</p>
-                <p className="chat-bubble chat-in">{BR011.messages.others[lang]}</p>
+                <p className="chat-bubble chat-in">{scene.messages.group[lang]}</p>
+                <p className="chat-bubble chat-in">{scene.messages.others[lang]}</p>
               </div>
               <p className="chat-replies">
                 {btn(x('Apri l’anteprima del collegamento', 'Open the link preview'), 'preview')}
@@ -94,12 +95,12 @@ export default function GroupSim({ lang }: { lang: Language }) {
               </p>
               {s.previewed && (
                 <div role="dialog" aria-label={x('Anteprima del collegamento', 'Link preview')} className="bw-pop">
-                  <p>{BR011.link[lang]}</p>
-                  {btn(x('Inserisci numero e codice', 'Enter number and code'), 'enter-code', false)}{' '}
+                  <p>{scene.link[lang]}</p>
+                  {btn(x('Apri il collegamento', 'Open the link'), 'open-link', false)}{' '}
                   {btn(x('Chiudi', 'Close'), 'close-preview', false)}
                 </div>
               )}
-              {s.evidence.includes('others') && <p role="status">{BR011.others[lang]}</p>}
+              {s.evidence.includes('others') && <p role="status">{scene.others[lang]}</p>}
               <p>
                 {btn(x('Avvisa l’amministratore e il gruppo', 'Alert the admin and the group'), 'alert', !closable)}{' '}
                 {btn(x('Esci dal gruppo', 'Leave the group'), 'leave', !closable)}
@@ -118,15 +119,15 @@ export default function GroupSim({ lang }: { lang: Language }) {
                     locked || !s.evidence.includes('member')
                   )}
               </p>
-              {s.evidence.includes('member') && <p role="status">{BR011.member[lang]}</p>}
-              {s.evidence.includes('age') && <p role="status">{BR011.age[lang]}</p>}
+              {s.evidence.includes('member') && <p role="status">{scene.member[lang]}</p>}
+              {s.evidence.includes('age') && <p role="status">{scene.age[lang]}</p>}
             </>
           )}
           {s.view === 'contacts' && (
             <>
               <h2>{x('Rubrica', 'Contacts')}</h2>
               <p>{btn(x('Chiama Giulia (numero salvato)', 'Call Giulia (saved number)'), 'call-saved')}</p>
-              {s.evidence.includes('callback') && <p role="status">{BR011.callback[lang]}</p>}
+              {s.evidence.includes('callback') && <p role="status">{scene.callback[lang]}</p>}
             </>
           )}
         </div>
@@ -136,7 +137,7 @@ export default function GroupSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={BR011.inspect}
+          inspect={groupInspect(s.variant)}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}
@@ -146,7 +147,7 @@ export default function GroupSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
-          decision={BR011.decisions[decision]}
+          decision={groupDecisionText(s.variant, decision)}
           concepts={BR011.concepts}
           terms={['account-takeover', 'otp', 'social-engineering', 'mfa']}
           review={reviewGroup(s)}

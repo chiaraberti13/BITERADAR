@@ -1,11 +1,19 @@
-import { type Confidence, type GroupDecision, type GroupEvidence, type Hypothesis, type SimMode } from './br011';
+import {
+  type Confidence,
+  type GroupDecision,
+  type GroupEvidence,
+  type GroupVariant,
+  type Hypothesis,
+  type SimMode
+} from './br011';
 
 /** Pure engine for BR-011: group chat, member card, link preview, saved number of the member, notice to the admin. */
 export type GroupView = 'chat' | 'member' | 'contacts';
-export type GroupEnding = 'follow' | 'alert' | 'leave';
+export type GroupEnding = 'open' | 'alert' | 'leave';
 
 export interface GroupState {
   mode: SimMode;
+  variant: GroupVariant;
   view: GroupView;
   previewed: boolean;
   evidence: GroupEvidence[];
@@ -20,7 +28,7 @@ export type GroupAction =
   | { type: 'go'; view: GroupView }
   | { type: 'preview' }
   | { type: 'close-preview' }
-  | { type: 'enter-code' }
+  | { type: 'open-link' }
   | { type: 'read-member' }
   | { type: 'read-others' }
   | { type: 'activity' }
@@ -30,8 +38,9 @@ export type GroupAction =
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
   | { type: 'retry' };
 
-export const initialGroup = (mode: SimMode = 'citizen'): GroupState => ({
+export const initialGroup = (mode: SimMode = 'citizen', variant: GroupVariant = 'fraud'): GroupState => ({
   mode,
+  variant,
   view: 'chat',
   previewed: false,
   evidence: [],
@@ -44,8 +53,9 @@ export const canCloseGroup = (s: GroupState) => !s.ending && (s.mode === 'citize
 
 export function reduceGroup(s: GroupState, a: GroupAction): GroupState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialGroup(a.mode);
-  if (a.type === 'retry') return initialGroup(s.mode);
+  if (a.type === 'mode') return initialGroup(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialGroup(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'go':
@@ -54,8 +64,8 @@ export function reduceGroup(s: GroupState, a: GroupAction): GroupState {
       return s.view === 'chat' ? add({ ...s, previewed: true }, 'link') : reject;
     case 'close-preview':
       return s.previewed ? { ...s, previewed: false } : reject;
-    case 'enter-code':
-      return s.previewed ? { ...s, previewed: false, ending: 'follow' } : reject;
+    case 'open-link':
+      return s.previewed ? { ...s, previewed: false, ending: 'open' } : reject;
     case 'read-member':
       return s.view === 'member' ? add(s, 'member') : reject;
     case 'activity':
@@ -76,9 +86,12 @@ export function reduceGroup(s: GroupState, a: GroupAction): GroupState {
 }
 
 export function decisionOfGroup(s: GroupState): GroupDecision | null {
-  if (s.ending === 'follow') return 'follow';
+  if (s.ending === 'open') return s.variant === 'genuine' ? 'vote' : 'follow';
   if (s.ending === 'leave') return 'leave';
-  if (s.ending === 'alert') return s.evidence.includes('callback') ? 'verify' : 'report';
+  if (s.ending === 'alert') {
+    if (s.variant === 'genuine') return 'report';
+    return s.evidence.includes('callback') ? 'verify' : 'report';
+  }
   return null;
 }
 
@@ -86,7 +99,10 @@ export function reviewGroup(s: GroupState) {
   if (s.mode !== 'analyst' || !s.ending) return null;
   return {
     calibrated: s.confidence !== 'high' || s.evidence.includes('callback'),
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
     independent: s.evidence.includes('callback')
   };
 }

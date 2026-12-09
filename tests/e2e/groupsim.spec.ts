@@ -15,8 +15,16 @@ test('group BR-011: code on the page is risky, call back then alert is appropria
   const result = page.getByRole('status').last();
   await scene.getByRole('button', { name: 'Apri l’anteprima del collegamento' }).click();
   await expect(scene).toContainText('non appartiene alla scuola');
-  await scene.getByRole('button', { name: 'Inserisci numero e codice' }).click();
+  await scene.getByRole('button', { name: 'Apri il collegamento', exact: true }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
+  // "Repeat" alternates the twin scene: a genuine school contest shared by the real Giulia.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await scene.getByRole('button', { name: 'Apri l’anteprima del collegamento' }).click();
+  await expect(scene).toContainText('lo stesso dominio del sito della scuola');
+  await scene.getByRole('button', { name: 'Apri il collegamento', exact: true }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Fraud scene again: call back, then alert.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Rubrica' }).click();
   await scene.getByRole('button', { name: /^Chiama Giulia/ }).click();
@@ -24,10 +32,11 @@ test('group BR-011: code on the page is risky, call back then alert is appropria
   await scene.getByRole('button', { name: 'Gruppo', exact: true }).click();
   await scene.getByRole('button', { name: 'Avvisa l’amministratore e il gruppo' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Genuine scene: raising the alarm without evidence is prudent but incomplete.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  await scene.getByRole('button', { name: 'Esci dal gruppo' }).click();
+  await scene.getByRole('button', { name: 'Avvisa l’amministratore e il gruppo' }).click();
   await expect(result).toContainText('prudente, ma incompleta');
+  // Fraud scene, analyst: a hypothesis is required.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await page.getByRole('button', { name: 'Analista' }).click();
   await scene.getByRole('button', { name: 'Scheda di Giulia' }).click();
