@@ -1,3 +1,4 @@
+import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useState } from 'react';
 import type { Language } from '../types';
 import guideData from '../content/guides.json';
@@ -97,6 +98,22 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           <h1>{selected.title[lang]}</h1>
           <p className="lead">{selected.goal[lang]}</p>
         </header>
+        <aside className="card guide-plain" aria-labelledby="g-plain">
+          <h2 id="g-plain">{it ? 'In parole semplici' : 'In plain words'}</h2>
+          <p>{selected.plain[lang]}</p>
+          <p>
+            {it ? 'Mettilo in pratica: ' : 'Try it in a simulation: '}
+            {selected.simulations.map((id, i) => {
+              const info = PRACTICE_INFO[id as PracticeId];
+              return (
+                <span key={id}>
+                  {i > 0 ? ' · ' : ''}
+                  <a href={info.href}>{info.title[lang]}</a>
+                </span>
+              );
+            })}
+          </p>
+        </aside>
 
         <nav className="guide-toc" aria-label={it ? 'In questa pagina' : 'On this page'}>
           <span className="guide-toc-title">{it ? 'In questa pagina' : 'On this page'}</span>

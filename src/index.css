@@ -3593,3 +3593,11 @@ fieldset > legend {
 .term-help dd {
   margin: 0;
 }
+
+.guide-plain {
+  border-left: 4px solid var(--accent);
+  margin: 0 0 1rem;
+}
+.guide-plain h2 {
+  margin-top: 0;
+}

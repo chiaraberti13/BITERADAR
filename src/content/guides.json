@@ -140,7 +140,12 @@
         "label": "NIST CSRC Glossary · Phishing",
         "url": "https://csrc.nist.gov/glossary/term/phishing"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Il phishing è un’esca: un messaggio che finge di essere qualcuno di fidato per farti fare qualcosa (cliccare, pagare, dare un codice). Conta cosa ti chiede, non quanto sembra vero.",
+      "en": "Phishing is bait: a message pretending to be someone you trust so you will do something (click, pay, hand over a code). What it asks of you matters more than how genuine it looks."
+    },
+    "simulations": ["br-001", "br-007"]
   },
   {
     "slug": "message-scam-field-guide",
@@ -313,7 +318,12 @@
         "label": "ENISA · Threat landscape",
         "url": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Le truffe cambiano canale e faccia ma ripetono pochi trucchi: fretta, paura, premio, autorità. Riconoscere il trucco serve più che ricordare i singoli casi.",
+      "en": "Scams change channel and face but repeat a few tricks: urgency, fear, prizes, authority. Spotting the trick helps more than remembering single cases."
+    },
+    "simulations": ["br-001", "br-005"]
   },
   {
     "slug": "sms-voice-and-messaging-scams",
@@ -449,7 +459,12 @@
         "label": "CSIRT Italia",
         "url": "https://www.csirt.gov.it/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "SMS e telefonate sfruttano la fiducia nel numero e la fretta del momento. Un numero o un nome mostrato si può imitare: richiama tu, da un recapito che avevi già.",
+      "en": "Texts and calls exploit trust in a number and the pressure of the moment. A displayed number or name can be imitated: call back yourself, on a contact you already had."
+    },
+    "simulations": ["br-001", "br-002", "br-010"]
   },
   {
     "slug": "whatsapp-and-messaging-app-scams",
@@ -637,7 +652,12 @@
         "label": "CISA · Recognize and report phishing",
         "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Nelle chat il messaggio sembra arrivare da una persona che conosci, ma l’account può essere stato rubato o essere nuovo. Chiedi conferma con un’altra via, per esempio una telefonata.",
+      "en": "In chats a message seems to come from someone you know, but the account may be stolen or new. Ask for confirmation another way, such as a phone call."
+    },
+    "simulations": ["br-005", "br-011"]
   },
   {
     "slug": "delivery-bank-and-authority-messages",
@@ -810,7 +830,12 @@
         "label": "NCSC · Phishing and scam messages",
         "url": "https://www.ncsc.gov.uk/collection/phishing-scams"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Pacchi, banca e autorità sono i travestimenti preferiti perché li conosci tutti. Il canale sicuro è sempre quello che apri tu: app, sito digitato a mano, numero sul retro della carta.",
+      "en": "Parcels, banks and authorities are favourite disguises because everyone knows them. The safe channel is always the one you open yourself: the app, a site you type by hand, the number on your card."
+    },
+    "simulations": ["br-001", "br-002"]
   },
   {
     "slug": "i-clicked-what-now",
@@ -983,7 +1008,12 @@
         "label": "Have I Been Pwned",
         "url": "https://haveibeenpwned.com/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Aver cliccato non è la fine: conta cosa fai subito dopo. Non inserire altro, cambia le password da un dispositivo pulito, avvisa la banca o l’IT.",
+      "en": "Having clicked is not the end: what you do next counts. Enter nothing more, change passwords from a clean device, tell your bank or IT."
+    },
+    "simulations": ["br-003", "br-001"]
   },
   {
     "slug": "social-media-and-marketplace-scams",
@@ -1156,7 +1186,12 @@
         "label": "Garante Privacy · Data breach",
         "url": "https://www.garanteprivacy.it/temi/databreach"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Annunci e profili possono essere finti, soprattutto se promettono affari o chiedono di pagare fuori dalla piattaforma. Resta dentro i canali di pagamento protetti.",
+      "en": "Ads and profiles can be fake, especially when they promise bargains or ask you to pay outside the platform. Stay inside protected payment channels."
+    },
+    "simulations": ["br-004", "br-009"]
   },
   {
     "slug": "job-investment-and-romance-scams",
@@ -1329,7 +1364,12 @@
         "label": "IC3 · Business email compromise",
         "url": "https://www.ic3.gov/CrimeInfo/BEC"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Queste truffe costruiscono un rapporto prima di chiedere soldi. Se qualcuno che non hai mai incontrato ti chiede denaro o criptovalute, fermati e parlane con una persona di fiducia.",
+      "en": "These scams build a relationship before asking for money. If someone you have never met asks for money or crypto, stop and talk to someone you trust."
+    },
+    "simulations": ["br-008"]
   },
   {
     "slug": "protecting-family-and-colleagues",
@@ -1502,7 +1542,12 @@
         "label": "ENISA · Threat landscape",
         "url": "https://www.enisa.europa.eu/topics/cyber-threats/threats-and-trends"
       }
-    ]
+    ],
+    "plain": {
+      "it": "La difesa funziona meglio in gruppo: accordi semplici (una parola in codice, un secondo canale per i soldi) proteggono chi è meno esperto.",
+      "en": "Defence works better as a group: simple agreements (a code word, a second channel for money) protect those who are less experienced."
+    },
+    "simulations": ["br-005", "br-010"]
   },
   {
     "slug": "headers",
@@ -1703,7 +1748,12 @@
         "label": "RFC 8601 · Authentication-Results",
         "url": "https://www.rfc-editor.org/rfc/rfc8601"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Le intestazioni sono il «timbro postale» dell’email: mostrano il percorso vero, non solo il nome in vista. Leggerle aiuta, ma da sole non provano che un messaggio sia sicuro.",
+      "en": "Headers are the email’s “postmark”: they show the real route, not just the visible name. Reading them helps, but alone they do not prove a message is safe."
+    },
+    "simulations": ["br-012"]
   },
   {
     "slug": "social-engineering",
@@ -1885,7 +1935,12 @@
         "label": "MITRE ATT&CK · T1534 Internal Spearphishing",
         "url": "https://attack.mitre.org/techniques/T1534/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "L’ingegneria sociale inganna le persone, non i computer: sfrutta fiducia, fretta e cortesia. Rallentare e verificare per un’altra via spegne quasi tutti questi attacchi.",
+      "en": "Social engineering fools people, not computers: it exploits trust, urgency and politeness. Slowing down and verifying another way defeats most of these attacks."
+    },
+    "simulations": ["br-002", "br-009"]
   },
   {
     "slug": "passwords-and-mfa",
@@ -2050,7 +2105,12 @@
         "label": "MITRE ATT&CK · T1557 Adversary-in-the-Middle",
         "url": "https://attack.mitre.org/techniques/T1557/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Una password lunga e unica per ogni servizio, più la verifica a due passaggi, limita il danno anche se una password viene rubata. Un codice non si dà mai a nessuno, nemmeno al «supporto».",
+      "en": "A long, unique password for each service, plus two-step verification, limits the damage if one password leaks. A code is never given to anyone, not even “support”."
+    },
+    "simulations": ["br-003", "br-002"]
   },
   {
     "slug": "incident-reporting",
@@ -2215,7 +2275,12 @@
         "label": "Regolamento (UE) 2016/679 (GDPR) · art. 33",
         "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Segnalare presto è un gesto utile, non una colpa: permette di proteggere anche gli altri. Annota cosa hai visto e cosa hai fatto, senza inoltrare il messaggio sospetto a caso.",
+      "en": "Reporting early is useful, not blameworthy: it lets others be protected too. Note what you saw and did, without forwarding the suspicious message around."
+    },
+    "simulations": ["br-007", "br-012"]
   },
   {
     "slug": "links-and-spoofing",
@@ -2409,7 +2474,12 @@
         "label": "Public Suffix List",
         "url": "https://publicsuffix.org/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Il testo di un link può dire una cosa e portare altrove. Guarda l’indirizzo vero (il dominio, cioè la parte prima della prima barra) prima di toccare, e nel dubbio digitalo a mano.",
+      "en": "A link’s text can say one thing and lead elsewhere. Look at the real address (the domain, the part before the first slash) before tapping, and if in doubt type it by hand."
+    },
+    "simulations": ["br-003", "br-001"]
   },
   {
     "slug": "payments",
@@ -2574,7 +2644,12 @@
         "label": "MITRE ATT&CK · T1566 Phishing",
         "url": "https://attack.mitre.org/techniques/T1566/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Un cambio di IBAN o una richiesta urgente di bonifico è il caso classico della truffa del falso fornitore. Conferma sempre con una chiamata al numero che avevi già.",
+      "en": "A change of IBAN or an urgent transfer request is the classic fake-supplier fraud. Always confirm with a call to the number you already had."
+    },
+    "simulations": ["br-012", "br-004"]
   },
   {
     "slug": "pec-and-legal-notices",
@@ -2739,7 +2814,12 @@
         "label": "Regolamento (UE) 910/2014 (eIDAS)",
         "url": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Anche un avviso «ufficiale» può essere falso: l’aspetto formale non prova nulla. Controlla il mittente e cerca la pratica dai canali ufficiali, non dal collegamento ricevuto.",
+      "en": "An “official” notice can be fake too: a formal look proves nothing. Check the sender and find the case through official channels, not the received link."
+    },
+    "simulations": ["br-012"]
   },
   {
     "slug": "oauth-and-cloud-phishing",
@@ -2904,7 +2984,12 @@
         "label": "MITRE ATT&CK · T1528 Steal Application Access Token",
         "url": "https://attack.mitre.org/techniques/T1528/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Alcune truffe chiedono di «autorizzare un’app» invece di darti una password: se accetti, l’app accede ai tuoi dati senza conoscerla. Leggi sempre cosa chiede il permesso.",
+      "en": "Some scams ask you to “authorise an app” instead of giving a password: if you agree, the app reaches your data without knowing it. Always read what the permission requests."
+    },
+    "simulations": ["br-003"]
   },
   {
     "slug": "authentication",
@@ -3080,7 +3165,12 @@
         "label": "RFC 8617 · Authenticated Received Chain",
         "url": "https://www.rfc-editor.org/rfc/rfc8617"
       }
-    ]
+    ],
+    "plain": {
+      "it": "SPF, DKIM e DMARC controllano se un dominio è stato falsificato, non se chi scrive è onesto: un truffatore può autenticare un dominio suo. «Pass» non vuol dire «sicuro».",
+      "en": "SPF, DKIM and DMARC check whether a domain was forged, not whether the writer is honest: a fraudster can authenticate a domain of their own. “Pass” does not mean “safe”."
+    },
+    "simulations": ["br-012"]
   },
   {
     "slug": "forensic-triage",
@@ -3252,7 +3342,12 @@
         "label": "MITRE ATT&CK · T1566 Phishing",
         "url": "https://attack.mitre.org/techniques/T1566/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Il triage è mettere in ordine: cosa so, cosa suppongo, cosa mi manca. Prima i fatti, poi le ipotesi, e dichiara quanto sei sicuro.",
+      "en": "Triage is putting things in order: what I know, what I suppose, what is missing. Facts first, then hypotheses, and state how sure you are."
+    },
+    "simulations": ["br-012", "br-007"]
   },
   {
     "slug": "attachment-and-container-analysis",
@@ -3424,7 +3519,12 @@
         "label": "MITRE ATT&CK · T1553.005 Mark-of-the-Web Bypass",
         "url": "https://attack.mitre.org/techniques/T1553/005/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Il nome di un allegato può mentire: «fattura.pdf.html» è una pagina web. Conta il tipo reale, e un file inatteso non si apre senza verificare.",
+      "en": "An attachment’s name can lie: “invoice.pdf.html” is a web page. The real type is what counts, and an unexpected file is not opened without checking."
+    },
+    "simulations": ["br-012"]
   },
   {
     "slug": "infrastructure-and-detection",
@@ -3601,7 +3701,12 @@
         "label": "RFC 8461 · SMTP MTA Strict Transport Security",
         "url": "https://www.rfc-editor.org/rfc/rfc8461"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Dietro un messaggio ci sono domini, server e indirizzi: confrontarli con ciò che sai già permette di riconoscere cosa non quadra. Un dato isolato è un indizio, non una prova.",
+      "en": "Behind a message there are domains, servers and addresses: comparing them with what you already know shows what does not fit. A single datum is a lead, not proof."
+    },
+    "simulations": ["br-012"]
   },
   {
     "slug": "html-email-tracking-and-hidden-content",
@@ -3737,7 +3842,12 @@
         "label": "RFC 8058 · Signaling One-Click Functionality for List Email Headers",
         "url": "https://www.rfc-editor.org/rfc/rfc8058"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Un’email può contenere elementi invisibili, come pixel che segnalano che l’hai aperta. Non aprire ciò che non ti aspetti, e disattiva il caricamento automatico delle immagini.",
+      "en": "An email can hold invisible elements, such as pixels reporting that you opened it. Do not open what you do not expect, and turn off automatic image loading."
+    },
+    "simulations": ["br-007"]
   },
   {
     "slug": "lookalike-domains-and-brand-impersonation",
@@ -3880,7 +3990,12 @@
         "label": "RFC 6962 · Certificate Transparency",
         "url": "https://www.rfc-editor.org/rfc/rfc6962"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Un dominio può somigliare a quello vero cambiando una lettera o aggiungendo una parola. Confrontalo carattere per carattere con quello che conosci.",
+      "en": "A domain can resemble the real one by changing a letter or adding a word. Compare it character by character with the one you know."
+    },
+    "simulations": ["br-012", "br-003"]
   },
   {
     "slug": "ai-generated-phishing-and-deepfakes",
@@ -4016,7 +4131,12 @@
         "label": "MITRE ATT&CK · T1598 Phishing for Information",
         "url": "https://attack.mitre.org/techniques/T1598/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "L’intelligenza artificiale rende i messaggi e le voci molto convincenti: non fidarti di come suona. Verifica con una domanda che solo la persona vera sa o con un secondo canale.",
+      "en": "Artificial intelligence makes messages and voices very convincing: do not trust how it sounds. Verify with a question only the real person can answer or a second channel."
+    },
+    "simulations": ["br-010", "br-002"]
   },
   {
     "slug": "qr-codes-and-quishing",
@@ -4127,7 +4247,12 @@
         "label": "NIST CSRC Glossary · Phishing",
         "url": "https://csrc.nist.gov/glossary/term/phishing"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Un codice QR è solo un indirizzo che non puoi leggere. Guarda l’anteprima prima di aprirlo e diffida di codici incollati sopra altri o arrivati per email.",
+      "en": "A QR code is just an address you cannot read. Look at the preview before opening and distrust codes stuck over others or received by email."
+    },
+    "simulations": ["br-006", "br-007"]
   },
   {
     "slug": "fake-updates-and-malicious-downloads",
@@ -4234,7 +4359,12 @@
         "label": "MITRE ATT&CK · T1204.002 Malicious File",
         "url": "https://attack.mitre.org/techniques/T1204/002/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Gli «aggiornamenti urgenti» che compaiono in una pagina web sono spesso falsi. Aggiorna dalle impostazioni del dispositivo o dallo store ufficiale.",
+      "en": "The “urgent updates” appearing on a web page are often fake. Update from your device settings or the official store."
+    },
+    "simulations": ["br-003"]
   },
   {
     "slug": "data-breaches-and-privacy",
@@ -4345,7 +4475,12 @@
         "label": "Have I Been Pwned",
         "url": "https://haveibeenpwned.com/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Se i tuoi dati sono finiti in una fuga, aspettati messaggi truffa più credibili. Cambia le password e fai attenzione a chi sa cose di te.",
+      "en": "If your data leaked, expect more convincing scam messages. Change passwords and be wary of anyone who knows things about you."
+    },
+    "simulations": ["br-008", "br-009"]
   },
   {
     "slug": "sim-swap-and-account-takeover",
@@ -4518,6 +4653,11 @@
         "label": "MITRE ATT&CK · T1557 Adversary-in-the-Middle",
         "url": "https://attack.mitre.org/techniques/T1557/"
       }
-    ]
+    ],
+    "plain": {
+      "it": "Chi prende il controllo del tuo numero o account può farsi passare per te. Se il telefono perde segnale all’improvviso, avvisa subito l’operatore e la banca.",
+      "en": "Whoever takes over your number or account can pass as you. If your phone suddenly loses signal, tell your carrier and bank right away."
+    },
+    "simulations": ["br-002", "br-005"]
   }
 ]

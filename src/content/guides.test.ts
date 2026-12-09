@@ -1,10 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import guides from './guides.json';
+import { PRACTICE_IDS } from './practice';
 
 type Loc = { it: string; en: string };
 const filled = (v: Loc) => v.it.trim().length > 0 && v.en.trim().length > 0;
 
 describe('guide content integrity', () => {
+  it('gives every guide a plain-words summary and valid simulation links', () => {
+    const ids = new Set(PRACTICE_IDS as readonly string[]);
+    for (const g of guides as unknown as { slug: string; plain: Loc; simulations: string[] }[]) {
+      expect(filled(g.plain), g.slug).toBe(true);
+      expect(g.simulations.length, g.slug).toBeGreaterThan(0);
+      for (const id of g.simulations) expect(ids.has(id), g.slug + ' ' + id).toBe(true);
+    }
+  });
+
   it('keeps both languages complete for every term, section, myth and example', () => {
     for (const g of guides) {
       expect(filled(g.title as Loc)).toBe(true);

@@ -754,5 +754,53 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'A written procedure that guides the response to a type of incident: who does what, in which order, when to escalate. It reduces improvisation under pressure.'
     ),
     related: ['soc', 'triage']
+  },
+  {
+    id: 'supplier-fraud',
+    term: 'Frode del falso fornitore',
+    name: 'Invoice redirection fraud',
+    guide: 'payments',
+    definition: bi(
+      'Un’email che sembra di un fornitore abituale chiede di pagare una fattura su un nuovo IBAN. Il pagamento va a chi ha scritto, non al fornitore: si ferma con una chiamata al numero che avevi già.',
+      'An email that looks like a regular supplier asks you to pay an invoice to a new IBAN. The payment goes to the writer, not the supplier: it is stopped with a call to the number you already had.'
+    ),
+    differs: bi(
+      'Il BEC è la famiglia (compromissione di email aziendali); questa è la variante sui pagamenti ai fornitori.',
+      'BEC is the family (business email compromise); this is the variant aimed at supplier payments.'
+    ),
+    related: ['bec', 'out-of-band']
+  },
+  {
+    id: 'reply-to',
+    term: 'Reply-To',
+    name: 'Indirizzo di risposta',
+    guide: 'headers',
+    definition: bi(
+      'Indirizzo a cui vanno le risposte, che può essere diverso da quello di chi scrive. Un Reply-To su un servizio diverso è un indizio, non una prova: esiste anche per usi legittimi.',
+      'The address replies go to, which may differ from the writer’s own. A Reply-To on a different service is a lead, not proof: it also exists for legitimate uses.'
+    ),
+    related: ['display-name', 'envelope-from']
+  },
+  {
+    id: 'double-extension',
+    term: 'Doppia estensione',
+    name: 'Double extension',
+    guide: 'attachment-and-container-analysis',
+    definition: bi(
+      'Un file chiamato «fattura.pdf.html» sembra un PDF ma è una pagina web. Conta il tipo reale del file, non il nome che vedi.',
+      'A file named “invoice.pdf.html” looks like a PDF but is a web page. What counts is the file’s real type, not the name you see.'
+    ),
+    related: ['macro', 'sandbox']
+  },
+  {
+    id: 'domain-age',
+    term: 'Età del dominio',
+    name: 'Domain age',
+    guide: 'lookalike-domains-and-brand-impersonation',
+    definition: bi(
+      'Da quanto tempo un dominio è registrato. Un dominio nato da pochi giorni che imita un fornitore è un indizio forte; uno vecchio non basta a fidarsi.',
+      'How long a domain has been registered. A days-old domain imitating a supplier is a strong lead; an old one is not enough to trust.'
+    ),
+    related: ['lookalike-domain', 'spoofing']
   }
 ];
