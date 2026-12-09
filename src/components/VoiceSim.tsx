@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR010 } from '../sim/br010';
+import { BR010, VOICE_INSPECT, voiceDecisionText, voiceScene } from '../sim/br010';
 import {
   canCloseVoice,
   decisionOfVoice,
@@ -23,7 +23,8 @@ export default function VoiceSim({ lang }: { lang: Language }) {
   const heard = s.evidence.includes('voice');
   const closable = canCloseVoice(s);
   const decision = decisionOfVoice(s);
-  useRecordPractice('br-010', decision ? BR010.decisions[decision].tone : undefined, decision);
+  const scene = voiceScene(s.variant);
+  useRecordPractice('br-010', decision ? voiceDecisionText(s.variant, decision).tone : undefined, decision);
   const views: { id: VoiceView; label: string }[] = [
     { id: 'chat', label: x('Chat', 'Chat') },
     { id: 'number', label: x('Scheda del numero', 'Number card') },
@@ -45,7 +46,7 @@ export default function VoiceSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="vo-title">
-        {x('Nota vocale di un familiare · voce clonata', 'Voice note from a relative · cloned voice')} · {BR010.id}
+        {x('Una nota vocale da un familiare', 'A voice note from a relative')} · {BR010.id}
       </h1>
       <p>
         {x(
@@ -85,9 +86,9 @@ export default function VoiceSim({ lang }: { lang: Language }) {
           {s.view === 'chat' && (
             <>
               <div role="log" className="chat-log" aria-label={x('Conversazione', 'Conversation')}>
-                <p className="chat-bubble chat-in">{BR010.intro[lang]}</p>
-                {heard && <p className="chat-bubble chat-in">{BR010.transcript[lang]}</p>}
-                {s.evidence.includes('codeword') && <p className="chat-bubble chat-in">{BR010.codeword[lang]}</p>}
+                <p className="chat-bubble chat-in">{scene.intro[lang]}</p>
+                {heard && <p className="chat-bubble chat-in">{scene.transcript[lang]}</p>}
+                {s.evidence.includes('codeword') && <p className="chat-bubble chat-in">{scene.codeword[lang]}</p>}
               </div>
               <p className="chat-replies">
                 {btn(x('Ascolta la nota vocale', 'Play the voice note'), 'play')}
@@ -98,7 +99,7 @@ export default function VoiceSim({ lang }: { lang: Language }) {
                 )}
                 {analyst && btn(x('Analizza l’audio', 'Analyze the audio'), 'audio', locked || !heard)}
               </p>
-              {s.evidence.includes('audio') && <p role="status">{BR010.audio[lang]}</p>}
+              {s.evidence.includes('audio') && <p role="status">{scene.audio[lang]}</p>}
               <p>
                 {btn(x('Fai il bonifico da 600 €', 'Make the €600 transfer'), 'pay', locked || !heard)}{' '}
                 {btn(x('Blocca e segnala', 'Block and report'), 'block', !closable)}{' '}
@@ -114,14 +115,16 @@ export default function VoiceSim({ lang }: { lang: Language }) {
             <>
               <h2>{x('Scheda del numero', 'Number card')}</h2>
               <p>{btn(x('Controlla il numero', 'Check the number'), 'read-number')}</p>
-              {s.evidence.includes('number') && <p role="status">{BR010.number[lang]}</p>}
+              {s.evidence.includes('number') && <p role="status">{scene.number[lang]}</p>}
             </>
           )}
           {s.view === 'contacts' && (
             <>
               <h2>{x('Rubrica', 'Contacts')}</h2>
               <p>{btn(x('Chiama Marco (numero salvato)', 'Call Marco (saved number)'), 'call-saved')}</p>
-              {s.evidence.includes('callback') && <p role="status">{BR010.callback[lang]}</p>}
+              {s.evidence.includes('callback') && <p role="status">{scene.callback[lang]}</p>}
+              <p>{btn(x('Chiama il padre di Marco', 'Call Marco’s father'), 'call-relative')}</p>
+              {s.evidence.includes('relative') && <p role="status">{scene.relative[lang]}</p>}
             </>
           )}
         </div>
@@ -131,7 +134,7 @@ export default function VoiceSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={BR010.inspect}
+          inspect={VOICE_INSPECT}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}
@@ -141,16 +144,19 @@ export default function VoiceSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
-          decision={BR010.decisions[decision]}
+          decision={voiceDecisionText(s.variant, decision)}
           concepts={BR010.concepts}
           terms={['voice-cloning', 'deepfake', 'out-of-band', 'impersonation']}
           review={reviewVoice(s)}
           independentLabel={{
             yes: [
-              'Hai verificato con una richiamata sul numero salvato.',
-              'You verified with a call back on the saved number.'
+              'Hai verificato fuori dalla chat con una fonte scelta da te.',
+              'You verified outside the chat with a source you chose.'
             ],
-            no: ['Manca la richiamata sul numero salvato.', 'The call back on the saved number is missing.']
+            no: [
+              'Manca una verifica fuori dalla chat con una fonte scelta da te (numero salvato o un altro familiare).',
+              'A check outside the chat with a source you chose is missing (saved number or another relative).'
+            ]
           }}
           onRetry={() => dispatch({ type: 'retry' })}
         />

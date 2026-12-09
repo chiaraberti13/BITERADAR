@@ -27,7 +27,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="ch-title">
-        {x('App di messaggistica · «ho cambiato numero»', 'Messaging app · “I changed number”')} · {BR005.id}
+        {x('App di messaggistica · un numero nuovo', 'Messaging app · a new number')} · {BR005.id}
       </h1>
       <p>
         {x(

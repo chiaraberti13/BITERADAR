@@ -46,11 +46,7 @@ export default function RomanceSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="rm-title">
-        {x(
-          'Una conoscenza online · truffa romantica e d’investimento',
-          'An online acquaintance · romance and investment scam'
-        )}{' '}
-        · {BR008.id}
+        {x('Una conoscenza online e una proposta', 'An online acquaintance and an offer')} · {BR008.id}
       </h1>
       <p>
         {x(

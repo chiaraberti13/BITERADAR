@@ -9,7 +9,7 @@ export type GroupDecision = 'follow' | 'verify' | 'report' | 'leave';
 export const BR011 = {
   id: 'BR-011',
   version: '1.0.0',
-  group: 'Genitori 3B',
+  group: bi('Genitori 3B', 'Parents 3B'),
   memberName: 'Giulia',
   linkHost: 'concorso-scuola-voto-demo.example',
   tools: bi(

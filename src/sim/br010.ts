@@ -3,13 +3,15 @@ import type { Confidence, Hypothesis, SimMode, Tone } from './br001';
 
 /** BR-010 · Voice note from a "relative" with a cloned voice. Invented people and numbers; no audio, nothing is sent. */
 export type { Confidence, Hypothesis, SimMode, Tone };
-export type VoiceEvidence = 'voice' | 'number' | 'codeword' | 'callback' | 'audio';
-export type VoiceDecision = 'pay' | 'verify' | 'block' | 'reply';
+export type VoiceEvidence = 'voice' | 'number' | 'codeword' | 'callback' | 'audio' | 'relative';
+export type VoiceDecision = 'pay' | 'verify' | 'block' | 'reply' | 'help';
+/** The same scene can be a fraud or a genuine request: the signals differ, the safe method does not. */
+export type VoiceVariant = 'fraud' | 'genuine';
 
 export const BR010 = {
   id: 'BR-010',
   version: '1.0.0',
-  relative: 'Marco',
+  relativeName: 'Marco',
   tools: bi(
     'App di messaggistica con una nota vocale (la trascrizione è simulata, nessun audio), scheda del numero, rubrica con il numero già salvato, la parola d’ordine di famiglia; in modalità analista anche l’analisi dell’audio (simulata).',
     'Messaging app with a voice note (the transcript is simulated, no audio), number card, contacts with the saved number, the family code word; in analyst mode also the audio analysis (simulated).'
@@ -37,6 +39,10 @@ export const BR010 = {
   callback: bi(
     'Chiami il numero salvato di Marco: risponde lui, sta bene e non ha mai scritto quel messaggio.',
     'You call Marco’s saved number: he answers, he is fine and never wrote that message.'
+  ),
+  relative: bi(
+    'Chiami il padre di Marco: «No, non mi ha scritto nessuno, Marco è qui con il suo telefono. Non mandare nulla!»',
+    'You call Marco’s father: “No, nobody wrote to me, Marco is here with his own phone. Do not send anything!”'
   ),
   audio: bi(
     'Analisi audio (simulata): intonazione piatta, respiri assenti, un taglio netto a metà frase.',
@@ -95,7 +101,10 @@ export const BR010 = {
         'These tools err in both directions: they do not replace the call back.'
       )
     }
-  } satisfies Record<VoiceEvidence, { title: Localized; observation: Localized; limit: Localized }>,
+  } satisfies Record<
+    Exclude<VoiceEvidence, 'relative'>,
+    { title: Localized; observation: Localized; limit: Localized }
+  >,
   decisions: {
     pay: {
       tone: 'risky' as Tone,
@@ -141,9 +150,112 @@ export const BR010 = {
         'Replying in the same channel gives more material to the manipulator. Leave the chat and verify elsewhere.'
       )
     }
-  } satisfies Record<VoiceDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  } satisfies Record<Exclude<VoiceDecision, 'help'>, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  /** Genuine twin: Marco really lost his phone. The saved number rings out, so another independent source is needed. */
+  genuine: {
+    intro: bi(
+      'Nuovo messaggio da un numero non salvato: una nota vocale di 0:19 e il testo «Sono Marco, il telefono è caduto in acqua, uso quello di un amico».',
+      'New message from an unsaved number: a 0:19 voice note and the text “It is Marco, my phone fell in the water, I am using a friend’s”.'
+    ),
+    transcript: bi(
+      'Trascrizione (simulata): «Nonna, sono Marco, sono a Torino per l’esame. Il telefono è finito in acqua e sono rimasto senza carta: mi presti 150 euro fino a lunedì? Papà lo sa, puoi chiedergli.»',
+      'Transcript (simulated): “Grandma, it is Marco, I am in Turin for the exam. My phone fell in water and I am left without my card: can you lend me €150 until Monday? Dad knows, you can ask him.”'
+    ),
+    number: bi(
+      'Il numero non è in rubrica e non coincide con quello salvato per Marco. Il prefisso è quello della sua città universitaria.',
+      'The number is not in your contacts and does not match the one saved for Marco. The area code is his university city’s.'
+    ),
+    codeword: bi(
+      'Chiedi la parola d’ordine di famiglia. Risposta: «Girasole, come quella di nonno!»',
+      'You ask for the family code word. Reply: “Sunflower, like grandpa’s!”'
+    ),
+    callback: bi(
+      'Chiami il numero salvato di Marco: squilla a vuoto e poi risponde la segreteria. Non è un segnale di frode: il telefono potrebbe essere davvero rotto.',
+      'You call Marco’s saved number: it rings out and then voicemail answers. This is not a sign of fraud: the phone may really be broken.'
+    ),
+    relative: bi(
+      'Chiami il padre di Marco: «Sì, mi ha scritto un’ora fa dal telefono di un compagno, ha perso il suo. Puoi aiutarlo, grazie».',
+      'You call Marco’s father: “Yes, he wrote to me an hour ago from a classmate’s phone, he lost his. You can help him, thanks.”'
+    ),
+    audio: bi(
+      'Analisi audio (simulata): nessun taglio netto, respiri e rumori di fondo coerenti con una strada. Risultato non conclusivo.',
+      'Audio analysis (simulated): no clean cuts, breaths and background noise consistent with a street. Inconclusive result.'
+    )
+  },
+  relativeCard: {
+    title: bi('Conferma di un’altra persona', 'Confirmation from another person'),
+    observation: bi(
+      'Un familiare che conosci conferma la storia con un canale diverso dalla chat.',
+      'A relative you know confirms the story through a channel other than the chat.'
+    ),
+    limit: bi(
+      'Vale se sei tu a scegliere chi chiamare e come: un numero fornito da chi scrive non conta.',
+      'It counts if you choose whom to call and how: a number supplied by the writer does not.'
+    )
+  },
+  genuineDecisions: {
+    help: {
+      tone: 'appropriate' as Tone,
+      consequence: bi(
+        'Simulazione: dopo la conferma del padre, mandi i 150 € con il tuo metodo abituale. Marco ringrazia: la richiesta era vera.',
+        'Simulation: after his father’s confirmation, you send the €150 your usual way. Marco thanks you: the request was genuine.'
+      ),
+      debrief: bi(
+        'Non tutte le richieste di aiuto sono truffe: la verifica non serve a dire di no, serve a poter dire di sì con sicurezza. Qui la richiamata sul numero salvato non rispondeva e hai usato un’altra fonte scelta da te.',
+        'Not every request for help is a scam: verification is not for saying no, it is for being able to say yes safely. Here the saved number did not answer and you used another source you chose.'
+      )
+    },
+    pay: {
+      tone: 'risky' as Tone,
+      consequence: bi(
+        'Simulazione: mandi i 150 € senza verificare. Questa volta Marco era davvero lui, ma lo hai scoperto per fortuna, non per metodo.',
+        'Simulation: you send the €150 without verifying. This time it really was Marco, but you found out by luck, not by method.'
+      ),
+      debrief: bi(
+        'Un esito buono non rende buona la decisione. La stessa nota vocale, con la stessa voce, potrebbe arrivare da un truffatore: verifica prima di pagare.',
+        'A good outcome does not make the decision good. The same voice note, in the same voice, could come from a scammer: verify before paying.'
+      )
+    },
+    block: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: blocchi e segnali il numero. Marco, a Torino senza carta, resta senza aiuto finché non ti richiama il padre.',
+        'Simulation: you block and report the number. Marco, in Turin without his card, goes without help until his father calls you.'
+      ),
+      debrief: bi(
+        'Il sospetto era ragionevole, ma bloccare senza verificare ha penalizzato una persona vera. Una telefonata al padre avrebbe chiuso il dubbio in un minuto.',
+        'The suspicion was reasonable, but blocking without verifying penalized a real person. A call to his father would have settled the doubt in a minute.'
+      )
+    },
+    reply: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: rispondi «Dove sei? Cosa serve?». Marco risponde con calma e con i dettagli giusti, ma tu non hai ancora verificato nulla.',
+        'Simulation: you reply “Where are you? What do you need?”. Marco answers calmly with the right details, but you have still verified nothing.'
+      ),
+      debrief: bi(
+        'Dettagli giusti nella stessa chat non provano l’identità: si possono conoscere o inventare. Verifica fuori dalla chat.',
+        'Right details in the same chat do not prove identity: they can be known or invented. Verify outside the chat.'
+      )
+    }
+  } satisfies Record<Exclude<VoiceDecision, 'verify'>, { tone: Tone; consequence: Localized; debrief: Localized }>,
   concepts: bi(
     'voce clonata, parola d’ordine, richiamata su canale noto, urgenza e segreto',
     'cloned voice, code word, call back on a known channel, urgency and secrecy'
   )
 };
+
+/** Evidence cards, including the extra source of the genuine twin. */
+export const VOICE_INSPECT: Record<VoiceEvidence, { title: Localized; observation: Localized; limit: Localized }> = {
+  ...BR010.inspect,
+  relative: BR010.relativeCard
+};
+
+/** Texts of the scene for the given variant. */
+export const voiceScene = (variant: VoiceVariant) => (variant === 'genuine' ? BR010.genuine : BR010);
+
+/** Outcome text for a decision in the given variant. */
+export function voiceDecisionText(variant: VoiceVariant, decision: VoiceDecision) {
+  if (variant === 'genuine') return BR010.genuineDecisions[decision as Exclude<VoiceDecision, 'verify'>];
+  return BR010.decisions[decision as Exclude<VoiceDecision, 'help'>];
+}

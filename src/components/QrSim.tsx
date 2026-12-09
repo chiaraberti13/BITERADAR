@@ -26,7 +26,7 @@ export default function QrSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="qr-title">
-        {x('QR sul parcometro · quishing', 'QR on the parking meter · quishing')} · {BR006.id}
+        {x('Un codice QR sul parcometro', 'A QR code on the parking meter')} · {BR006.id}
       </h1>
       <p>
         {x(

@@ -44,7 +44,7 @@ export default function GroupSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="gr-title">
-        {x('Chat di gruppo · account di un’amica rubato', 'Group chat · a friend’s hijacked account')} · {BR011.id}
+        {x('Un messaggio nel gruppo dei genitori', 'A message in the parents’ group')} · {BR011.id}
       </h1>
       <p>
         {x(
@@ -67,7 +67,7 @@ export default function GroupSim({ lang }: { lang: Language }) {
 
       <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
         <div className="bw-bar" role="group" aria-label={x('Sezioni', 'Sections')}>
-          <strong>{BR011.group}</strong>
+          <strong>{BR011.group[lang]}</strong>
           {views.map((v) => (
             <button
               key={v.id}

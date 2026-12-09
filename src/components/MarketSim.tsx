@@ -47,7 +47,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="mk-title">
-        {x('Marketplace · venditore sospetto', 'Marketplace · suspicious seller')} · {BR004.id}
+        {x('Marketplace · un annuncio e un venditore', 'Marketplace · a listing and a seller')} · {BR004.id}
       </h1>
       <p>
         {x(

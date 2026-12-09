@@ -44,7 +44,7 @@ export default function SupportSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="sp-title">
-        {x('Falso supporto sui social', 'Fake support on social media')} · {BR009.id}
+        {x('Supporto della banca sui social', 'Bank support on social media')} · {BR009.id}
       </h1>
       <p>
         {x(

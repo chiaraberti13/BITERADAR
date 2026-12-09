@@ -19,16 +19,16 @@ export type PracticeId = (typeof PRACTICE_IDS)[number];
 export type PracticeTone = 'risky' | 'incomplete' | 'appropriate';
 
 export const PRACTICE_INFO: Record<PracticeId, { href: string; title: Localized }> = {
-  'br-001': { href: '#sim', title: bi('SMS sospetto', 'Suspicious SMS') },
-  'br-002': { href: '#sim/br-002', title: bi('Telefonata della «banca»', 'Call from the “bank”') },
+  'br-001': { href: '#sim', title: bi('SMS di consegna', 'Delivery SMS') },
+  'br-002': { href: '#sim/br-002', title: bi('Telefonata della banca', 'Call from the bank') },
   'br-003': { href: '#sim/br-003', title: bi('Annuncio e portale', 'Ad and portal') },
   'br-004': { href: '#sim/br-004', title: bi('Marketplace', 'Marketplace') },
   'br-005': { href: '#sim/br-005', title: bi('Chat «nuovo numero»', 'Chat “new number”') },
   'br-006': { href: '#sim/br-006', title: bi('QR sul parcometro', 'QR on the parking meter') },
   'br-007': { href: '#sim/br-007', title: bi('QR in un’email', 'QR in an email') },
   'br-008': { href: '#sim/br-008', title: bi('Conoscenza online', 'Online acquaintance') },
-  'br-009': { href: '#sim/br-009', title: bi('Falso supporto sui social', 'Fake support on social media') },
-  'br-010': { href: '#sim/br-010', title: bi('Nota vocale clonata', 'Cloned voice note') },
+  'br-009': { href: '#sim/br-009', title: bi('Supporto sui social', 'Support on social media') },
+  'br-010': { href: '#sim/br-010', title: bi('Nota vocale di un familiare', 'Voice note from a relative') },
   'br-011': { href: '#sim/br-011', title: bi('Chat di gruppo', 'Group chat') },
   soc: { href: '#soc', title: bi('Postazione SOC (tre ticket)', 'SOC workstation (three tickets)') }
 };

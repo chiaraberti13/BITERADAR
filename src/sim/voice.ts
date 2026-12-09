@@ -1,4 +1,11 @@
-import { type Confidence, type Hypothesis, type SimMode, type VoiceDecision, type VoiceEvidence } from './br010';
+import {
+  type Confidence,
+  type Hypothesis,
+  type SimMode,
+  type VoiceDecision,
+  type VoiceEvidence,
+  type VoiceVariant
+} from './br010';
 
 /** Pure engine for BR-010: chat with a voice note, number card and the contacts' saved number. */
 export type VoiceView = 'chat' | 'number' | 'contacts';
@@ -6,6 +13,7 @@ export type VoiceEnding = 'pay' | 'block' | 'reply';
 
 export interface VoiceState {
   mode: SimMode;
+  variant: VoiceVariant;
   view: VoiceView;
   evidence: VoiceEvidence[];
   hypothesis?: Hypothesis;
@@ -22,14 +30,16 @@ export type VoiceAction =
   | { type: 'audio' }
   | { type: 'read-number' }
   | { type: 'call-saved' }
+  | { type: 'call-relative' }
   | { type: 'pay' }
   | { type: 'block' }
   | { type: 'reply' }
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
   | { type: 'retry' };
 
-export const initialVoice = (mode: SimMode = 'citizen'): VoiceState => ({
+export const initialVoice = (mode: SimMode = 'citizen', variant: VoiceVariant = 'fraud'): VoiceState => ({
   mode,
+  variant,
   view: 'chat',
   evidence: [],
   rejected: 0
@@ -42,8 +52,9 @@ export const canCloseVoice = (s: VoiceState) =>
 
 export function reduceVoice(s: VoiceState, a: VoiceAction): VoiceState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialVoice(a.mode);
-  if (a.type === 'retry') return initialVoice(s.mode);
+  if (a.type === 'mode') return initialVoice(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialVoice(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'go':
@@ -58,6 +69,8 @@ export function reduceVoice(s: VoiceState, a: VoiceAction): VoiceState {
       return s.view === 'number' ? add(s, 'number') : reject;
     case 'call-saved':
       return s.view === 'contacts' ? add(s, 'callback') : reject;
+    case 'call-relative':
+      return s.view === 'contacts' ? add(s, 'relative') : reject;
     case 'pay':
       return s.view === 'chat' && s.evidence.includes('voice') ? { ...s, ending: 'pay' } : reject;
     case 'block':
@@ -71,10 +84,22 @@ export function reduceVoice(s: VoiceState, a: VoiceAction): VoiceState {
   }
 }
 
-/** An independent check was made: the saved number answered or the code word was dodged. */
-export const verifiedVoice = (s: VoiceState) => s.evidence.includes('callback') || s.evidence.includes('codeword');
+/**
+ * An independent check settled the question. In the fraud scene the saved number answers (or the code word is
+ * dodged); in the genuine scene the saved number rings out, so only the code word or another relative settles it.
+ */
+export const verifiedVoice = (s: VoiceState) =>
+  s.variant === 'genuine'
+    ? s.evidence.includes('relative') || s.evidence.includes('codeword')
+    : s.evidence.includes('callback') || s.evidence.includes('codeword') || s.evidence.includes('relative');
 
 export function decisionOfVoice(s: VoiceState): VoiceDecision | null {
+  if (s.variant === 'genuine') {
+    if (s.ending === 'pay') return verifiedVoice(s) ? 'help' : 'pay';
+    if (s.ending === 'block') return 'block';
+    if (s.ending === 'reply') return 'reply';
+    return null;
+  }
   if (s.ending === 'pay') return 'pay';
   if (s.ending === 'reply') return 'reply';
   if (s.ending === 'block') return verifiedVoice(s) ? 'verify' : 'block';
@@ -83,9 +108,16 @@ export function decisionOfVoice(s: VoiceState): VoiceDecision | null {
 
 export function reviewVoice(s: VoiceState) {
   if (s.mode !== 'analyst' || !s.ending) return null;
+  const independent =
+    s.variant === 'genuine'
+      ? s.evidence.includes('relative')
+      : s.evidence.includes('callback') || s.evidence.includes('relative');
   return {
-    calibrated: s.confidence !== 'high' || s.evidence.includes('callback'),
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
-    independent: s.evidence.includes('callback')
+    calibrated: s.confidence !== 'high' || independent,
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    independent
   };
 }

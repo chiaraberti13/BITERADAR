@@ -34,7 +34,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
         {x('Simulazione', 'Simulation')}
       </p>
       <h1 id="eqr-title">
-        {x('QR in un’email · quishing', 'QR in an email · quishing')} · {BR007.id}
+        {x('Un’email con un codice QR', 'An email with a QR code')} · {BR007.id}
       </h1>
       <p>
         {x(
