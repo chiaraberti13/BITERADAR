@@ -42,14 +42,12 @@ test('section aliases (#tools, #simulations) resolve to the legacy views', async
   await expect(page.getByRole('button', { name: 'Legittima', exact: true })).toBeVisible();
 });
 
-test('overview shows an honest coverage table and links into the learning chain', async ({ page }) => {
+test('overview links into the learning chain and has no coverage table', async ({ page }) => {
   await page.goto('/#overview');
   await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
-  const table = page.getByRole('region', { name: 'Tabella di copertura' });
-  await expect(table.getByRole('row')).toHaveCount(12);
-  await expect(table).toContainText('Pianificato');
-  await table.getByRole('link', { name: /Apri la guida: SPF, DKIM, DMARC/ }).click();
-  await expect(page).toHaveURL(/#guide\/authentication$/);
+  await expect(page.getByRole('region', { name: 'Tabella di copertura' })).toHaveCount(0);
+  await page.getByRole('link', { name: /Guida/ }).last().click();
+  await expect(page).toHaveURL(/#guide$/);
 });
 
 test('glossary search filters terms and every term links to its guide', async ({ page }) => {

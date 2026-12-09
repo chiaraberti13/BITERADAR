@@ -23,7 +23,7 @@
 
 The header organises the lab in six sections that follow the learning chain Guide → Tool → Lab → Simulation → Assessment → Review:
 
-- **Overview** (`#overview`) — your autonomous-recognition progress (no score: what you recognised on your own, at the first attempt) and an honest coverage table of the twelve domains (available, partial, planned).
+- **Overview** (`#overview`) — your autonomous-recognition progress (no score: what you recognised on your own, at the first attempt).
 - **Guide** (`#guide`) — the 28 guides, plus six technical deep dives (`#study`, each with a practice case at `#labs/<id>`) and the privacy page (`#privacy`).
 - **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. An empty address still opens the analyzer.
 - **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 78 scenarios (including a six-case BEC investigation mode), twelve interactive simulations that imitate the real tools (`#sim`: SMS phone, vishing call, browser and portal, marketplace, "new number" chat, parking-meter QR).
@@ -140,4 +140,4 @@ redistribute the project while preserving the copyright and licence notice.
 
 ## Verification and materials
 
-[Project card (CV / portfolio)](docs/PORTFOLIO.md) · [Protocol and parser limitations](docs/VALIDATION.md) · [Workshop kit](public/awareness-kit.md) · [Design system](docs/DESIGN_SYSTEM.md)
+[Team analysis](docs/ANALISI_TEAM.md) · [Project card (CV / portfolio)](docs/PORTFOLIO.md) · [Protocol and parser limitations](docs/VALIDATION.md) · [Workshop kit](public/awareness-kit.md) · [Design system](docs/DESIGN_SYSTEM.md)

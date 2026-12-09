@@ -4,6 +4,7 @@ import { useStore } from '../store';
 
 interface Entry {
   id: PracticeId;
+  level: 'base' | 'intermediate';
   it: string;
   en: string;
 }
@@ -17,12 +18,19 @@ const GROUPS: { id: string; it: string; en: string; itBody: string; enBody: stri
     items: [
       {
         id: 'br-001',
+        level: 'base',
         it: 'Un SMS di consegna: pacco, codice e collegamento.',
         en: 'A delivery text: parcel, code and link.'
       },
-      { id: 'br-002', it: 'Una telefonata che dice di essere la banca.', en: 'A phone call claiming to be your bank.' },
+      {
+        id: 'br-002',
+        level: 'base',
+        it: 'Una telefonata che dice di essere la banca.',
+        en: 'A phone call claiming to be your bank.'
+      },
       {
         id: 'br-010',
+        level: 'base',
         it: 'Una nota vocale che sembra di un familiare.',
         en: 'A voice note that seems to be from a relative.'
       }
@@ -37,20 +45,28 @@ const GROUPS: { id: string; it: string; en: string; itBody: string; enBody: stri
     items: [
       {
         id: 'br-005',
+        level: 'base',
         it: 'Un messaggio «ho cambiato numero» con una richiesta di soldi.',
         en: 'A “new number” message asking for money.'
       },
       {
         id: 'br-011',
+        level: 'base',
         it: 'Un amico condivide un collegamento nel gruppo.',
         en: 'A friend shares a link in the group chat.'
       },
       {
         id: 'br-008',
+        level: 'base',
         it: 'Una conoscenza online che chiede sempre di più.',
         en: 'An online acquaintance who asks for more and more.'
       },
-      { id: 'br-009', it: 'Un finto supporto che risponde a un tuo post.', en: 'Fake support replying to your post.' }
+      {
+        id: 'br-009',
+        level: 'base',
+        it: 'Un finto supporto che risponde a un tuo post.',
+        en: 'Fake support replying to your post.'
+      }
     ]
   },
   {
@@ -60,13 +76,14 @@ const GROUPS: { id: string; it: string; en: string; itBody: string; enBody: stri
     itBody: 'Annunci, portali e codici da inquadrare: dove si decide se fidarsi di un indirizzo.',
     enBody: 'Ads, portals and codes to scan: where you decide whether to trust an address.',
     items: [
-      { id: 'br-003', it: 'Un annuncio e un portale di pagamento.', en: 'An ad and a payment portal.' },
+      { id: 'br-003', level: 'base', it: 'Un annuncio e un portale di pagamento.', en: 'An ad and a payment portal.' },
       {
         id: 'br-004',
+        level: 'base',
         it: 'Un marketplace: venditore, caparra e pagamenti.',
         en: 'A marketplace: seller, deposit and payments.'
       },
-      { id: 'br-006', it: 'Un codice QR sul parcometro.', en: 'A QR code on a parking meter.' }
+      { id: 'br-006', level: 'base', it: 'Un codice QR sul parcometro.', en: 'A QR code on a parking meter.' }
     ]
   },
   {
@@ -76,8 +93,18 @@ const GROUPS: { id: string; it: string; en: string; itBody: string; enBody: stri
     itBody: 'Il canale del lavoro: intestazioni, autenticazione, allegati e pagamenti.',
     enBody: 'The workplace channel: headers, authentication, attachments and payments.',
     items: [
-      { id: 'br-007', it: 'Un’email dell’IT con un codice QR.', en: 'An IT email with a QR code.' },
-      { id: 'br-012', it: 'Una fattura con nuove coordinate bancarie.', en: 'An invoice with new bank details.' }
+      {
+        id: 'br-007',
+        level: 'intermediate',
+        it: 'Un’email dell’IT con un codice QR.',
+        en: 'An IT email with a QR code.'
+      },
+      {
+        id: 'br-012',
+        level: 'intermediate',
+        it: 'Una fattura con nuove coordinate bancarie.',
+        en: 'An invoice with new bank details.'
+      }
     ]
   }
 ];
@@ -118,6 +145,9 @@ export function SimHub({ lang }: { lang: Language }) {
                     {e.id.toUpperCase()} · {PRACTICE_INFO[e.id].title[lang]}
                   </span>
                   <span className="guide-goal">{it ? e.it : e.en}</span>
+                  <span className={'level-badge level-' + (e.level === 'base' ? 'base' : 'intermediate')}>
+                    {e.level === 'base' ? (it ? 'Base' : 'Basic') : it ? 'Intermedio' : 'Intermediate'}
+                  </span>
                   <span className="guide-more">{status(e.id)}</span>
                 </a>
               </li>

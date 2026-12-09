@@ -1,5 +1,4 @@
 import type { Language } from '../types';
-import { DOMAINS, STATUS_LABEL } from '../content/coverage';
 import { SECTION_HASH, type Section } from '../navigation';
 import { Autonomy } from './Autonomy';
 
@@ -70,56 +69,6 @@ export function Overview({ lang }: { lang: Language }) {
           </li>
         ))}
       </ol>
-      <section className="card" aria-labelledby="overview-coverage">
-        <h2 id="overview-coverage">{it ? 'Copertura degli undici domini' : 'Coverage of the eleven domains'}</h2>
-        <p>
-          {it
-            ? 'Stato reale di ciò che esiste oggi. Ciò che è pianificato non è presentato come disponibile.'
-            : 'The real state of what exists today. Anything planned is not presented as available.'}
-        </p>
-        <div
-          className="coverage-scroll"
-          role="region"
-          aria-label={it ? 'Tabella di copertura' : 'Coverage table'}
-          tabIndex={0}
-        >
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{it ? 'Dominio' : 'Domain'}</th>
-                <th scope="col">{it ? 'Guida' : 'Guide'}</th>
-                <th scope="col">{it ? 'Strumento' : 'Tool'}</th>
-                <th scope="col">{it ? 'Laboratorio' : 'Lab'}</th>
-                <th scope="col">{it ? 'Simulazione' : 'Simulation'}</th>
-                <th scope="col">{it ? 'Verifica' : 'Assessment'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {DOMAINS.map((domain) => (
-                <tr key={domain.id}>
-                  <th scope="row">{domain.name[lang]}</th>
-                  <td>
-                    {domain.guide ? (
-                      <a
-                        href={'#guide/' + domain.guide}
-                        aria-label={(it ? 'Apri la guida: ' : 'Open the guide: ') + domain.name[lang]}
-                      >
-                        {it ? 'Apri' : 'Open'}
-                      </a>
-                    ) : (
-                      STATUS_LABEL.PL[lang]
-                    )}
-                  </td>
-                  <td>{STATUS_LABEL[domain.tool][lang]}</td>
-                  <td>{STATUS_LABEL[domain.lab][lang]}</td>
-                  <td>{STATUS_LABEL[domain.simulation][lang]}</td>
-                  <td>{STATUS_LABEL[domain.assessment][lang]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
     </>
   );
 }

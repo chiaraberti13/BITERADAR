@@ -11,6 +11,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 - The Labs section is folded into the Guide as six technical deep dives (theory at `#study/<id>`, practice case at `#labs/<id>`); the main navigation now has six sections. Migration table in `docs/COVERAGE_MATRIX.md`.
 - Every guide now opens with an "In plain words" box and links to the simulations that practise it; four new glossary terms (invoice redirection fraud, Reply-To, double extension, domain age).
 - Added a "Back to top" button on every page once you have scrolled, and an A–Z jump bar in the glossary with terms grouped by initial letter.
+- Removed the development-status coverage table from the Overview (it described the project, not something a reader can use).
 - Added the Simulations hub (`#hub`): scenes grouped by channel with personal status.
 - Aggiunte dodici simulazioni interattive che imitano gli strumenti reali di ogni scenario (telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat «nuovo numero», QR sul parcometro, QR in un’email, truffa romantica e d’investimento in chat, falso supporto bancario sui social, nota vocale clonata, chat di gruppo con account rubato) e una postazione analista SOC (ticketing, email security, query SIEM, threat intelligence, playbook). Ogni decisione ha conseguenze simulate; i finali da analista richiedono ipotesi, livello di confidenza e verifica indipendente.
 

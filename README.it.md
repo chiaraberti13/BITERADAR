@@ -23,7 +23,7 @@
 
 L'header organizza il laboratorio in sei sezioni che seguono la catena didattica Guida → Strumento → Simulazione → Verifica → Ripasso:
 
-- **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo) e una tabella di copertura onesta dei dodici domini (disponibile, parziale, pianificato).
+- **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo).
 - **Guida** (`#guide`) — le 28 guide, più sei approfondimenti tecnici (`#study`, ciascuno con un caso pratico su `#labs/<id>`) e la pagina privacy (`#privacy`).
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. Un indirizzo vuoto apre ancora l'analizzatore.
 - **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 78 scenari (inclusa la modalità Indagine BEC con sei casi), dodici simulazioni interattive che imitano gli strumenti reali (`#sim`: telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat «nuovo numero», QR sul parcometro).
@@ -140,4 +140,4 @@ studiato, modificato e ridistribuito mantenendo l'avviso di copyright e licenza.
 
 ## Verifica e materiali
 
-[Scheda progetto (CV / portfolio)](docs/PORTFOLIO.md) · [Protocollo e limiti dei parser](docs/VALIDATION.md) · [Kit per scuole e PMI](public/awareness-kit.md) · [Design system](docs/DESIGN_SYSTEM.md)
+[Analisi del team](docs/ANALISI_TEAM.md) · [Scheda progetto (CV / portfolio)](docs/PORTFOLIO.md) · [Protocollo e limiti dei parser](docs/VALIDATION.md) · [Kit per scuole e PMI](public/awareness-kit.md) · [Design system](docs/DESIGN_SYSTEM.md)
