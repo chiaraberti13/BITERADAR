@@ -105,11 +105,6 @@ export function SimHub({ lang }: { lang: Language }) {
             ? 'Scene finte con strumenti che imitano quelli veri: telefono, chat, browser, posta. Ogni scena ha una versione truffa e una autentica, e alterna la variante quando la ripeti. Nessuna comunicazione viene inviata e nessun collegamento si apre. Non sai da che parte inizi? Parti dall’SMS.'
             : 'Fake scenes with tools that imitate the real ones: phone, chat, browser, mail. Each scene has a scam and a genuine version, and alternates when you repeat it. Nothing is sent and no link opens. Not sure where to begin? Start with the text message.'}
         </p>
-        <p className="actions">
-          <a className="ds-btn ds-btn-primary" href="#sim">
-            {it ? 'Inizia da qui: SMS di consegna' : 'Start here: delivery text'}
-          </a>
-        </p>
       </header>
       {GROUPS.map((g) => (
         <section key={g.id} aria-labelledby={`hub-${g.id}`}>
