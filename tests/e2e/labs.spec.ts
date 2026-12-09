@@ -36,7 +36,7 @@ for (const width of [390, 1280])
           await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
           await audit(page);
         }
-        await page.getByRole('link', { name: 'Apri la simulazione' }).click();
+        await page.getByRole('link', { name: 'Passa al caso pratico' }).click();
         await expect(page).toHaveURL(new RegExp('#labs/' + id + '$'));
       }
     });
@@ -75,7 +75,7 @@ test('filters, parameters, keyboard glossary, language and theme operate in the 
   await page.getByRole('button', { name: 'Modalità scura' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: /EN · English/ }).click();
-  await page.getByRole('link', { name: 'Open the simulation' }).click();
+  await page.getByRole('link', { name: 'Go to the practice case' }).click();
   await page.getByRole('button', { name: 'Run simulation' }).click();
   await expect(page.getByText('What you CANNOT conclude', { exact: true })).toBeVisible();
   await page.goto('/#labs/links');

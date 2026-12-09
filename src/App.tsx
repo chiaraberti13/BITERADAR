@@ -1,15 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
-import {
-  BookOpen,
-  ClipboardCheck,
-  FlaskConical,
-  Fish,
-  LayoutDashboard,
-  Library,
-  ScanSearch,
-  type LucideIcon
-} from 'lucide-react';
+import { BookOpen, ClipboardCheck, Fish, LayoutDashboard, Library, ScanSearch, type LucideIcon } from 'lucide-react';
 import { AppHeader } from './ds';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
@@ -39,7 +30,6 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
   overview: LayoutDashboard,
   guide: BookOpen,
   tools: ScanSearch,
-  labs: FlaskConical,
   simulations: Fish,
   glossary: Library,
   assessment: ClipboardCheck
@@ -70,7 +60,6 @@ export default function App() {
     overview: t.nav.overview,
     guide: t.nav.guide,
     tools: t.nav.tools,
-    labs: t.nav.labs,
     simulations: t.nav.simulations,
     glossary: t.nav.glossary,
     assessment: t.nav.assessment
@@ -152,7 +141,7 @@ export default function App() {
             <SimHub lang={lang} />
           ) : current === 'simulations' ? (
             <Game lang={lang} />
-          ) : current === 'labs' || parsed.kind === 'study' ? (
+          ) : parsed.kind === 'labs' || parsed.kind === 'study' ? (
             <LabWorkspace lang={lang} section={parsed.kind === 'study' ? 'study' : 'labs'} id={parsed.item} />
           ) : current === 'glossary' ? (
             <GlossaryPage lang={lang} term={parsed.kind === 'glossary' ? parsed.item : undefined} />

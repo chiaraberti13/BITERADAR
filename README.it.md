@@ -19,23 +19,22 @@
 
 ## 🇮🇹 Italiano
 
-## Sette sezioni
+## Sei sezioni
 
-L'header organizza il laboratorio in sette sezioni che seguono la catena didattica Guida → Strumento → Laboratorio → Simulazione → Verifica → Ripasso:
+L'header organizza il laboratorio in sei sezioni che seguono la catena didattica Guida → Strumento → Simulazione → Verifica → Ripasso:
 
 - **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo) e una tabella di copertura onesta dei dodici domini (disponibile, parziale, pianificato).
-- **Guida** (`#guide`) — le 28 guide, più le spiegazioni dei sei laboratori (`#study`) e la pagina privacy (`#privacy`).
+- **Guida** (`#guide`) — le 28 guide, più sei approfondimenti tecnici (`#study`, ciascuno con un caso pratico su `#labs/<id>`) e la pagina privacy (`#privacy`).
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. Un indirizzo vuoto apre ancora l'analizzatore.
-- **Laboratori** (`#labs`) — Trust, Link, DNS, Report e BEC (verifica di una richiesta di pagamento), tre casi sintetici ciascuno.
 - **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 78 scenari (inclusa la modalità Indagine BEC con sei casi), dodici simulazioni interattive che imitano gli strumenti reali (`#sim`: telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat «nuovo numero», QR sul parcometro).
 - **Glossario** (`#glossary`) — 66 termini in ordine alfabetico con filtro per livello, note «da non confondere» e rimandi, ognuno collegato alla guida che lo insegna.
 - **Verifica** (`#assessment`) — 22 esercizi a scenario (anche legittimi e ambigui, con distrattori realistici) con ogni opzione spiegata. I progressi salvano nello storage locale solo l'id dell'esercizio, l'esito e il giorno; mai il contenuto di un messaggio.
 
 Tutti gli indirizzi precedenti continuano a funzionare. L'aggregazione dei quiz delle guide dentro Verifica è ancora parziale.
 
-## Laboratori e guida allo studio
+## Approfondimenti tecnici
 
-Apri i **Laboratori** per esaminare intestazioni sintetiche, confrontare un link con la destinazione, interpretare una risposta DNS registrata o preparare un rapporto. Ogni strumento propone tre casi. Cambia un parametro e confronta i risultati prima di decidere quale evidenza cercare. Il modulo di **studio** collegato offre percorso base, approfondimento avanzato, checklist e glossario. Gli esercizi usano dati preparati ed elaborati localmente.
+Apri un approfondimento nella **Guida** per esaminare intestazioni sintetiche, confrontare un link con la destinazione, interpretare una risposta DNS registrata o preparare un rapporto. Ogni strumento propone tre casi. Cambia un parametro e confronta i risultati prima di decidere quale evidenza cercare. Il modulo di teoria collegato offre percorso base, approfondimento avanzato, checklist e glossario. Gli esercizi usano dati preparati ed elaborati localmente.
 
 ## Panoramica
 

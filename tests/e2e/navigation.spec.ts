@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { setScheme } from './helpers';
 
-const SECTIONS = ['Panoramica', 'Guida', 'Strumenti', 'Laboratori', 'Simulazioni', 'Glossario', 'Verifica'];
+const SECTIONS = ['Panoramica', 'Guida', 'Strumenti', 'Simulazioni', 'Glossario', 'Verifica'];
 
 async function audit(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -88,7 +88,7 @@ test('the language switch translates the section names and keeps the route', asy
     .first()
     .click();
   const nav = page.locator('header.ds-header .ds-header-nav');
-  for (const name of ['Overview', 'Guide', 'Tools', 'Labs', 'Simulations', 'Glossary', 'Assessment'])
+  for (const name of ['Overview', 'Guide', 'Tools', 'Simulations', 'Glossary', 'Assessment'])
     await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
   await expect(page).toHaveURL(/#glossary$/);
 });

@@ -9,7 +9,7 @@ const routes = [
   '#guide',
   '#glossary',
   '#assessment',
-  '#labs',
+  '#labs/dns',
   '#tools',
   '#simulations',
   '#sim',

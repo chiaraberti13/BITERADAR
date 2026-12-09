@@ -9,7 +9,6 @@ export const en: UiMessages = {
     footer: 'Analysis assistant · © 2026 Chiara Berti'
   },
   nav: {
-    labs: 'Labs',
     study: 'Study guide',
     analyzer: 'Analyzer',
     game: 'Spot the Phish',

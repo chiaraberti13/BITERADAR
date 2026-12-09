@@ -1,11 +1,11 @@
 /**
  * Seven-section navigation (see docs/LEARNING_MODEL.md). BiteRadar keeps its hash routes:
- * every link that already existed (`#analyzer`, `#game`, `#guide/<slug>`, `#labs/<id>`,
+ * every link that already existed (`#analyzer`, `#game`, `#guide/<slug>`, `#labs/<id>` (now the practice case under the guide),
  * `#study/<id>`, `#privacy`, `#analyzer/sample/<id>`) continues to work unchanged and is mapped
  * to one of the seven sections by `parseRoute`. An empty hash still opens the analyzer: the
  * app stays tool-first. Overview, Glossary and Assessment are new sections.
  */
-export const SECTIONS = ['overview', 'guide', 'tools', 'labs', 'simulations', 'glossary', 'assessment'] as const;
+export const SECTIONS = ['overview', 'guide', 'tools', 'simulations', 'glossary', 'assessment'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** First hash segment as written in the URL (the previous route names are kept). */
@@ -24,7 +24,6 @@ export const SECTION_HASH: Record<Section, string> = {
   overview: '#overview',
   guide: '#guide',
   tools: '#analyzer',
-  labs: '#labs',
   simulations: '#hub',
   glossary: '#glossary',
   assessment: '#assessment'
@@ -42,7 +41,7 @@ const KIND_SECTION: Record<RouteKind, Section> = {
   privacy: 'guide',
   study: 'guide',
   analyzer: 'tools',
-  labs: 'labs',
+  labs: 'guide',
   game: 'simulations',
   sim: 'simulations',
   hub: 'simulations',

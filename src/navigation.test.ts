@@ -18,7 +18,7 @@ describe('navigation', () => {
     expect(parseRoute('#guide/authentication')).toMatchObject({ section: 'guide', item: 'authentication' });
     expect(parseRoute('#privacy')).toMatchObject({ section: 'guide', kind: 'privacy' });
     expect(parseRoute('#study/trust')).toMatchObject({ section: 'guide', kind: 'study', item: 'trust' });
-    expect(parseRoute('#labs/links')).toMatchObject({ section: 'labs', item: 'links' });
+    expect(parseRoute('#labs/links')).toMatchObject({ section: 'guide', kind: 'labs', item: 'links' });
   });
 
   it('accepts the new sections and the English aliases', () => {

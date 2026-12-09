@@ -131,7 +131,7 @@ export function SimHub({ lang }: { lang: Language }) {
         </section>
       ))}
       <section aria-labelledby="hub-more">
-        <h2 id="hub-more">{it ? 'Altri allenamenti' : 'More practice'}</h2>
+        <h2 id="hub-more">{it ? 'Altro allenamento' : 'More practice'}</h2>
         <ul className="guide-list">
           <li>
             <a className="card guide-card" href="#game">
@@ -140,16 +140,6 @@ export function SimHub({ lang }: { lang: Language }) {
                 {it
                   ? '78 scenari su webmail e smartphone simulati, con campagne e indagine BEC.'
                   : '78 scenarios on simulated webmail and smartphone, with campaigns and a BEC investigation.'}
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="card guide-card" href="#analyzer">
-              <span className="guide-card-title">{it ? 'Analizzatore di email' : 'Email analyzer'}</span>
-              <span className="guide-goal">
-                {it
-                  ? 'Incolla un’email o apri un esempio: intestazioni, autenticazione, link e report, tutto nel browser.'
-                  : 'Paste an email or open a sample: headers, authentication, links and report, all in the browser.'}
               </span>
             </a>
           </li>

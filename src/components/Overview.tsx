@@ -8,8 +8,8 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
     section: 'guide',
     title: ['Guida', 'Guide'],
     body: [
-      '28 guide con caso di pratica, più la teoria dei laboratori e la privacy.',
-      '28 guides with a practice case, plus the labs theory and the privacy page.'
+      '28 guide con caso di pratica, sei approfondimenti tecnici con un caso pratico ciascuno e la privacy.',
+      '28 guides with a practice case, six technical deep dives with a practice case each, and the privacy page.'
     ]
   },
   {
@@ -18,14 +18,6 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
     body: [
       'Analizzatore di email: header, autenticazione, link e report redatto, tutto nel browser.',
       'Email analyzer: headers, authentication, links and a redacted report, all in the browser.'
-    ]
-  },
-  {
-    section: 'labs',
-    title: ['Laboratori', 'Labs'],
-    body: [
-      'Sei laboratori (Trust, Link, DNS, Report, BEC, IOC) su casi legittimi, ambigui e problematici.',
-      'Six labs (Trust, Links, DNS, Report, BEC, IOC) on legitimate, ambiguous and problematic cases.'
     ]
   },
   {

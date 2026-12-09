@@ -53,3 +53,18 @@ Ambienti: Webmail/smartphone **D** (da potenziare) · Threat Intelligence Consol
 ## 5. Verifiche manuali
 
 Revisione tecnica/didattica e linguistica, prove con tecnologie assistive reali: **non svolte**.
+
+## 5. Migrazione dei laboratori (PR-03)
+
+La sezione «Laboratori» non è più nella navigazione principale. Ogni laboratorio resta raggiungibile come approfondimento tecnico sotto la Guida (`#study/<id>` teoria, `#labs/<id>` caso pratico; gli alias non cambiano). Dove una simulazione esercita già la stessa competenza, la tabella la indica.
+
+| Laboratorio | Competenza                                                            | Dove si esercita ora                                            | Stato                          |
+| ----------- | --------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------ |
+| Trust       | Attribuire un risultato di autenticazione al ricevente giusto         | BR-012 (SPF/DKIM/DMARC «pass» sul dominio simile), Analizzatore | approfondimento sotto la Guida |
+| Link        | Confrontare testo e destinazione di un collegamento                   | BR-001, BR-003, BR-007, BR-012 (anteprima del collegamento)     | approfondimento sotto la Guida |
+| DNS         | Leggere una fotografia DNS e distinguere assente da non interrogabile | Analizzatore (evidenze DNS), BR-012 analista (età del dominio)  | approfondimento sotto la Guida |
+| Report      | Preparare un estratto condivisibile e redatto                         | Analizzatore (report)                                           | approfondimento sotto la Guida |
+| BEC         | Verificare una richiesta di pagamento                                 | BR-012, Spot the Phish (Indagine BEC)                           | approfondimento sotto la Guida |
+| IOC         | Confrontare un indicatore con uno snapshot locale                     | Analizzatore                                                    | approfondimento sotto la Guida |
+
+Eliminazione del codice dei laboratori: rinviata finché i casi pratici non sono assorbiti nelle modalità analista (PR-03, PARTIAL).

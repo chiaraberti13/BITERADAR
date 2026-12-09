@@ -9,7 +9,6 @@ export const it = {
     footer: 'Assistente all’analisi · © 2026 Chiara Berti'
   },
   nav: {
-    labs: 'Laboratori',
     study: 'Guida allo studio',
     analyzer: 'Analizzatore',
     game: 'Spot the Phish',

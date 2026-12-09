@@ -19,23 +19,22 @@
 
 ## 🇬🇧 English
 
-## Seven sections
+## Six sections
 
-The header organises the lab in seven sections that follow the learning chain Guide → Tool → Lab → Simulation → Assessment → Review:
+The header organises the lab in six sections that follow the learning chain Guide → Tool → Lab → Simulation → Assessment → Review:
 
 - **Overview** (`#overview`) — your autonomous-recognition progress (no score: what you recognised on your own, at the first attempt) and an honest coverage table of the twelve domains (available, partial, planned).
-- **Guide** (`#guide`) — the 28 guides, plus the explanations of the six labs (`#study`) and the privacy page (`#privacy`).
+- **Guide** (`#guide`) — the 28 guides, plus six technical deep dives (`#study`, each with a practice case at `#labs/<id>`) and the privacy page (`#privacy`).
 - **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. An empty address still opens the analyzer.
-- **Labs** (`#labs`) — Trust, Links, DNS, Report and BEC (payment-request verification), three synthetic cases each.
 - **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 78 scenarios (including a six-case BEC investigation mode), twelve interactive simulations that imitate the real tools (`#sim`: SMS phone, vishing call, browser and portal, marketplace, "new number" chat, parking-meter QR).
 - **Glossary** (`#glossary`) — 66 terms in alphabetical order with level filter, "do not confuse with" notes and cross-references, each linked to the guide that teaches it.
 - **Assessment** (`#assessment`) — 22 scenario exercises (including legitimate and ambiguous ones, with realistic distractors) with every option explained. Progress stores only the exercise id, the outcome and the day in local storage; never any message content.
 
 All previous addresses keep working. Quiz aggregation from the guides into Assessment is still partial.
 
-## Guided practice and study
+## Technical deep dives
 
-Open **Labs** to inspect synthetic email headers, compare a displayed link with its destination, interpret a DNS snapshot, or prepare a report. Each tool offers three cases. Change a parameter and compare the results before deciding what evidence you would need next. The linked **Study** module provides a basic track, advanced interpretation, a checklist and a glossary. The exercises run locally with prepared data.
+Open a deep dive in the **Guide** to inspect synthetic email headers, compare a displayed link with its destination, interpret a DNS snapshot, or prepare a report. Each tool offers three cases. Change a parameter and compare the results before deciding what evidence you would need next. The linked theory module provides a basic track, advanced interpretation, a checklist and a glossary. The exercises run locally with prepared data.
 
 ## Overview
 
