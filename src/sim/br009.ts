@@ -4,7 +4,9 @@ import type { Confidence, Hypothesis, SimMode, Tone } from './br001';
 /** BR-009 · Fake customer support on a social network. Invented bank, handles and site; nothing is sent. */
 export type { Confidence, Hypothesis, SimMode, Tone };
 export type SupportEvidence = 'account' | 'official' | 'dm' | 'age';
-export type SupportDecision = 'code' | 'verify' | 'report' | 'ignore';
+export type SupportDecision = 'code' | 'verify' | 'report' | 'ignore' | 'official';
+/** The same scene can be a fraud or a genuine reply: the signals differ, the safe method does not. */
+export type SupportVariant = 'fraud' | 'genuine';
 
 export const BR009 = {
   id: 'BR-009',
@@ -127,9 +129,115 @@ export const BR009 = {
         'Ignoring protects you but not others: reporting the account is part of the response.'
       )
     }
-  } satisfies Record<SupportDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  } satisfies Record<Exclude<SupportDecision, 'official'>, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  /** Genuine twin: the reply comes from the bank's official, verified profile and asks for no data. */
+  genuine: {
+    reply: bi(
+      'Risposta di «Banca Demo Nord» (@bancademonord, con il simbolo di verifica): «Ci dispiace per il disagio. Non ti chiederemo mai codici né dati della carta. Per l’accesso usa «Password dimenticata» nell’app o chiama il numero che trovi nella pagina Contatti del sito.»',
+      'Reply from “Banca Demo Nord” (@bancademonord, with the verification badge): “Sorry for the trouble. We will never ask for codes or card data. For access use “Forgot password” in the app or call the number on the site’s Contact page.”'
+    ),
+    dmChat: bi(
+      'Messaggio privato: «Ciao! Nessun dato da inviarci qui: apri l’app e scegli «Password dimenticata». Se serve, il numero ufficiale è nella pagina Contatti.»',
+      'Direct message: “Hi! There is nothing to send us here: open the app and choose “Forgot password”. If needed, the official number is on the Contact page.”'
+    ),
+    account: bi(
+      'L’account è «@bancademonord», con il simbolo di verifica, migliaia di follower e lo stesso handle indicato dal sito ufficiale.',
+      'The account is “@bancademonord”, with the verification badge, thousands of followers and the same handle the official site lists.'
+    ),
+    age: bi('Account attivo da otto anni (simulato).', 'Account active for eight years (simulated).'),
+    inspect: {
+      account: {
+        title: bi('Scheda dell’account che risponde', 'Replying account card'),
+        observation: bi(
+          'Handle uguale a quello ufficiale, simbolo di verifica, storia lunga.',
+          'Handle equal to the official one, verification badge, long history.'
+        ),
+        limit: bi(
+          'Anche un account verificato può essere compromesso: conta soprattutto cosa chiede.',
+          'Even a verified account can be compromised: what it asks for matters most.'
+        )
+      },
+      official: {
+        title: bi('Pagina ufficiale dei contatti', 'Official contact page'),
+        observation: bi(
+          'Il sito indica proprio questo profilo come assistenza sui social e ribadisce che non chiede codici o dati carta.',
+          'The site names this very profile as social support and restates that it never asks for codes or card data.'
+        ),
+        limit: bi(
+          'Conferma il profilo, non ogni messaggio futuro: ogni richiesta va valutata.',
+          'It confirms the profile, not every future message: each request must be assessed.'
+        )
+      },
+      dm: {
+        title: bi('Contenuto del messaggio privato', 'Content of the direct message'),
+        observation: bi(
+          'Non chiede nessun dato: rimanda alla funzione ufficiale dell’app.',
+          'It asks for no data: it points to the app’s official function.'
+        ),
+        limit: bi(
+          'L’assenza di richieste rischiose è un buon segnale, non una garanzia per i messaggi successivi.',
+          'The absence of risky requests is a good sign, not a guarantee for later messages.'
+        )
+      },
+      age: {
+        title: bi('Età dell’account (simulata)', 'Account age (simulated)'),
+        observation: bi('Account attivo da otto anni.', 'Account active for eight years.'),
+        limit: bi('Un account vecchio è un indizio, non una prova.', 'An old account is a lead, not proof.')
+      }
+    }
+  },
+  genuineDecisions: {
+    official: {
+      tone: 'appropriate' as Tone,
+      consequence: bi(
+        'Simulazione: usi «Password dimenticata» nell’app, come indicato, e recuperi l’accesso senza dare dati a nessuno.',
+        'Simulation: you use “Forgot password” in the app, as indicated, and regain access without giving data to anyone.'
+      ),
+      debrief: bi(
+        'Questa volta la risposta era autentica: profilo ufficiale, nessuna richiesta di codici, istruzioni che passano dall’app. Non è sospetto tutto ciò che risponde: conta cosa chiede e dove ti manda.',
+        'This time the reply was genuine: official profile, no request for codes, instructions that go through the app. Not everything that replies is suspicious: what it asks and where it sends you matter.'
+      )
+    },
+    report: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: segnali l’account ufficiale. La segnalazione viene archiviata come infondata e il tuo problema di accesso resta.',
+        'Simulation: you report the official account. The report is filed as unfounded and your access problem remains.'
+      ),
+      debrief: bi(
+        'Il sospetto di principio ti ha tolto l’aiuto vero. Confronta handle e regole ufficiali prima di segnalare.',
+        'Suspicion on principle took away the real help. Compare the handle and official rules before reporting.'
+      )
+    },
+    ignore: {
+      tone: 'incomplete' as Tone,
+      consequence: bi(
+        'Simulazione: ignori la risposta. Non rischi nulla, ma resti senza accesso e senza l’aiuto che ti era stato offerto.',
+        'Simulation: you ignore the reply. You risk nothing, but you stay locked out and without the help that was offered.'
+      ),
+      debrief: bi(
+        'Ignorare è sicuro e inutile: la verifica serve anche a poter accettare un aiuto autentico.',
+        'Ignoring is safe and useless: verification also lets you accept genuine help.'
+      )
+    }
+  } satisfies Record<
+    Exclude<SupportDecision, 'code' | 'verify'>,
+    { tone: Tone; consequence: Localized; debrief: Localized }
+  >,
   concepts: bi(
     'falso supporto sui social, impersonificazione, codice a uso singolo, canale ufficiale',
     'fake support on social media, impersonation, one-time code, official channel'
   )
 };
+
+export const supportScene = (variant: SupportVariant) => (variant === 'genuine' ? BR009.genuine : BR009);
+
+/** Evidence cards for the analyst notebook, matching the scene being played. */
+export const supportInspect = (variant: SupportVariant) =>
+  variant === 'genuine' ? BR009.genuine.inspect : BR009.inspect;
+
+/** Outcome text for a decision in the given variant. */
+export function supportDecisionText(variant: SupportVariant, decision: SupportDecision) {
+  if (variant === 'genuine') return BR009.genuineDecisions[decision as Exclude<SupportDecision, 'code' | 'verify'>];
+  return BR009.decisions[decision as Exclude<SupportDecision, 'official'>];
+}

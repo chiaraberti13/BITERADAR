@@ -14,8 +14,16 @@ test('support BR-009: code is risky, official page then report is appropriate, a
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   await scene.getByRole('button', { name: 'Messaggi privati' }).click();
-  await scene.getByRole('button', { name: 'Invia codice e numero carta' }).click();
+  await scene.getByRole('button', { name: 'Segui le istruzioni del messaggio' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
+  // "Repeat" alternates the twin scene: the reply comes from the official, verified profile.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await scene.getByRole('button', { name: 'Messaggi privati' }).click();
+  await expect(scene).toContainText('Nessun dato da inviarci qui');
+  await scene.getByRole('button', { name: 'Segui le istruzioni del messaggio' }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Fraud scene again: compare with the official page, then report.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Sito ufficiale della banca' }).click();
   await scene.getByRole('button', { name: /Apri la pagina/ }).click();
@@ -23,10 +31,11 @@ test('support BR-009: code is risky, official page then report is appropriate, a
   await scene.getByRole('button', { name: 'Rete sociale' }).click();
   await scene.getByRole('button', { name: 'Segnala l’account' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Genuine scene: ignoring the official help is prudent but incomplete.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Ignora la risposta' }).click();
   await expect(result).toContainText('prudente, ma incompleta');
+  // Fraud scene, analyst: a hypothesis is required.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await page.getByRole('button', { name: 'Analista' }).click();
   await scene.getByRole('button', { name: 'Scheda dell’account che risponde' }).click();

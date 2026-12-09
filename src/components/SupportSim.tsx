@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR009 } from '../sim/br009';
+import { BR009, supportDecisionText, supportInspect, supportScene } from '../sim/br009';
 import {
   canCloseSupport,
   decisionOfSupport,
@@ -22,7 +22,8 @@ export default function SupportSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const closable = canCloseSupport(s);
   const decision = decisionOfSupport(s);
-  useRecordPractice('br-009', decision ? BR009.decisions[decision].tone : undefined, decision);
+  const scene = supportScene(s.variant);
+  useRecordPractice('br-009', decision ? supportDecisionText(s.variant, decision).tone : undefined, decision);
   const views: { id: SupportView; label: string }[] = [
     { id: 'feed', label: x('Rete sociale', 'Social network') },
     { id: 'dm', label: x('Messaggi privati', 'Direct messages') },
@@ -85,14 +86,14 @@ export default function SupportSim({ lang }: { lang: Language }) {
             <>
               <div role="log" className="chat-log" aria-label={x('Post e risposte', 'Post and replies')}>
                 <p className="chat-bubble chat-out">{BR009.post[lang]}</p>
-                <p className="chat-bubble chat-in">{BR009.reply[lang]}</p>
+                <p className="chat-bubble chat-in">{scene.reply[lang]}</p>
               </div>
               <p>
                 {btn(x('Scheda dell’account che risponde', 'Replying account card'), 'inspect-account')}{' '}
                 {analyst && btn(x('Età dell’account', 'Account age'), 'age')}
               </p>
-              {s.evidence.includes('account') && <p role="status">{BR009.account[lang]}</p>}
-              {s.evidence.includes('age') && <p role="status">{BR009.age[lang]}</p>}
+              {s.evidence.includes('account') && <p role="status">{scene.account[lang]}</p>}
+              {s.evidence.includes('age') && <p role="status">{scene.age[lang]}</p>}
               <p>
                 {btn(x('Segnala l’account', 'Report the account'), 'report', !closable)}{' '}
                 {btn(x('Ignora la risposta', 'Ignore the reply'), 'ignore', !closable)}
@@ -102,13 +103,13 @@ export default function SupportSim({ lang }: { lang: Language }) {
           {s.view === 'dm' && (
             <>
               <div role="log" className="chat-log" aria-label={x('Messaggi privati', 'Direct messages')}>
-                <p className="chat-bubble chat-in">{BR009.dmChat[lang]}</p>
+                <p className="chat-bubble chat-in">{scene.dmChat[lang]}</p>
               </div>
               <p>
                 {btn(x('Esamina la richiesta', 'Examine the request'), 'read-dm')}{' '}
-                {btn(x('Invia codice e numero carta', 'Send code and card number'), 'send-code')}
+                {btn(x('Segui le istruzioni del messaggio', 'Follow the message’s instructions'), 'follow')}
               </p>
-              {s.evidence.includes('dm') && <p role="status">{BR009.inspect.dm.observation[lang]}</p>}
+              {s.evidence.includes('dm') && <p role="status">{supportInspect(s.variant).dm.observation[lang]}</p>}
             </>
           )}
           {s.view === 'site' && (
@@ -127,7 +128,7 @@ export default function SupportSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={BR009.inspect}
+          inspect={supportInspect(s.variant)}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}
@@ -137,7 +138,7 @@ export default function SupportSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
-          decision={BR009.decisions[decision]}
+          decision={supportDecisionText(s.variant, decision)}
           concepts={BR009.concepts}
           terms={['impersonation', 'social-engineering', 'otp', 'account-takeover']}
           review={reviewSupport(s)}

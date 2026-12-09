@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR008 } from '../sim/br008';
+import { BR008, romanceDecisionText, romanceInspect, romanceLines, romanceScene } from '../sim/br008';
 import {
   canCloseRomance,
   decisionOfRomance,
@@ -22,7 +22,10 @@ export default function RomanceSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const closable = canCloseRomance(s);
   const decision = decisionOfRomance(s);
-  useRecordPractice('br-008', decision ? BR008.decisions[decision].tone : undefined, decision);
+  const scene = romanceScene(s.variant);
+  const lines = romanceLines(s.variant);
+  const genuine = s.variant === 'genuine';
+  useRecordPractice('br-008', decision ? romanceDecisionText(s.variant, decision).tone : undefined, decision);
   const views: { id: RomanceView; label: string }[] = [
     { id: 'chat', label: x('Chat', 'Chat') },
     { id: 'profile', label: x('Profilo di Elena', 'Elena’s profile') },
@@ -88,12 +91,22 @@ export default function RomanceSim({ lang }: { lang: Language }) {
               <div role="log" className="chat-log" aria-label={x('Conversazione', 'Conversation')}>
                 {s.lines.map((l) => (
                   <p key={l} className="chat-bubble chat-in">
-                    {BR008.lines[l][lang]}
+                    {lines[l][lang]}
                   </p>
                 ))}
               </div>
               <p className="chat-replies">
                 {btn(x('Passa al giorno dopo', 'Go to the next day'), 'next-day', locked || s.lines.length >= 4)}
+                {btn(
+                  x('Proponi una videochiamata', 'Propose a video call'),
+                  'video',
+                  locked || !s.lines.includes('d2')
+                )}
+                {btn(
+                  x('Continua a conoscerla, con prudenza', 'Keep getting to know her, carefully'),
+                  'continue',
+                  !closable
+                )}
                 {btn(x('Blocca e segnala', 'Block and report'), 'stop', !closable)}
                 {btn(
                   x('«Ci devo pensare», continuo a scrivere', '“I need to think”, keep chatting'),
@@ -101,32 +114,49 @@ export default function RomanceSim({ lang }: { lang: Language }) {
                   !closable
                 )}
               </p>
+              {s.evidence.includes('video') && <p role="status">{scene.video[lang]}</p>}
             </>
           )}
           {s.view === 'profile' && (
             <>
               <h2>{x('Profilo di Elena', 'Elena’s profile')}</h2>
               <p>
-                {x(
-                  'Foto di una donna sorridente su un ponte di nave. Iscritta all’app d’incontri.',
-                  'Photo of a smiling woman on a ship deck. Member of the dating app.'
-                )}
+                {genuine
+                  ? x(
+                      'Foto di una donna sorridente tra gli scaffali di una biblioteca. Iscritta all’app d’incontri.',
+                      'Photo of a smiling woman among library shelves. Member of the dating app.'
+                    )
+                  : x(
+                      'Foto di una donna sorridente su un ponte di nave. Iscritta all’app d’incontri.',
+                      'Photo of a smiling woman on a ship deck. Member of the dating app.'
+                    )}
               </p>
               <p>
                 {btn(x('Cerca l’immagine altrove', 'Search the image elsewhere'), 'photo')}{' '}
                 {analyst && btn(x('Età del profilo', 'Profile age'), 'age')}
               </p>
-              {s.evidence.includes('photo') && <p role="status">{BR008.photo[lang]}</p>}
-              {s.evidence.includes('age') && <p role="status">{BR008.age[lang]}</p>}
+              {s.evidence.includes('photo') && <p role="status">{scene.photo[lang]}</p>}
+              {s.evidence.includes('age') && <p role="status">{scene.age[lang]}</p>}
             </>
           )}
           {s.view === 'platform' && (
             <>
-              <h2>
-                {BR008.platform} <small>({BR008.platformHost})</small>
-              </h2>
-              <p>{BR008.platformPage[lang]}</p>
-              {btn(x('Deposita 250 €', 'Deposit €250'), 'deposit')}
+              {genuine ? (
+                <p>
+                  {x(
+                    'Nella conversazione nessuna piattaforma è stata nominata: non c’è nulla da aprire.',
+                    'No platform has been named in the conversation: there is nothing to open.'
+                  )}
+                </p>
+              ) : (
+                <>
+                  <h2>
+                    {BR008.platform} <small>({BR008.platformHost})</small>
+                  </h2>
+                  <p>{BR008.platformPage[lang]}</p>
+                  {btn(x('Deposita 250 €', 'Deposit €250'), 'deposit')}
+                </>
+              )}
             </>
           )}
           {s.view === 'register' && (
@@ -135,9 +165,13 @@ export default function RomanceSim({ lang }: { lang: Language }) {
                 {x('Registro pubblico degli intermediari autorizzati', 'Public register of authorized intermediaries')}
               </h2>
               <p>
-                {btn(x(`Cerca «${BR008.platform}»`, `Search “${BR008.platform}”`), 'registry', locked || !proposed(s))}
+                {btn(
+                  x('Cerca la piattaforma nominata', 'Search the named platform'),
+                  'registry',
+                  locked || !proposed(s) || genuine
+                )}
               </p>
-              {!proposed(s) && (
+              {(!proposed(s) || genuine) && (
                 <p>
                   <small>
                     {x(
@@ -160,7 +194,7 @@ export default function RomanceSim({ lang }: { lang: Language }) {
                   locked || !proposed(s)
                 )}
               </p>
-              {s.evidence.includes('friend') && <p role="status">{BR008.friend[lang]}</p>}
+              {s.evidence.includes('friend') && <p role="status">{scene.friend[lang]}</p>}
             </>
           )}
         </div>
@@ -170,7 +204,7 @@ export default function RomanceSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={BR008.inspect}
+          inspect={romanceInspect(s.variant)}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}
@@ -180,7 +214,7 @@ export default function RomanceSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
-          decision={BR008.decisions[decision]}
+          decision={romanceDecisionText(s.variant, decision)}
           concepts={BR008.concepts}
           terms={['romance-scam', 'investment-scam', 'social-engineering', 'impersonation']}
           review={reviewRomance(s)}

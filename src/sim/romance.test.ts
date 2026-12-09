@@ -55,4 +55,21 @@ describe('BR-008 romance and investment engine', () => {
     expect(s.view).toBe('platform');
     expect(s.rejected).toBe(1);
   });
+
+  it('the genuine twin: no deposit is possible; continuing after a check is appropriate, blindly or stopping is incomplete', () => {
+    const genuine = (actions: RomanceAction[]) =>
+      [{ type: 'retry' } as RomanceAction, ...actions].reduce(reduceRomance, initialRomance());
+    expect(genuine([...days(2), { type: 'go', view: 'platform' }, { type: 'deposit' }]).ending).toBeUndefined();
+    expect(genuine([...days(2), { type: 'go', view: 'register' }, { type: 'registry' }]).evidence).toEqual([]);
+    const checked = genuine([...days(2), { type: 'video' }, { type: 'continue' }]);
+    expect(decisionOfRomance(checked)).toBe('continue');
+    expect(decisionOfRomance(genuine([...days(2), { type: 'continue' }]))).toBe('pause');
+    expect(decisionOfRomance(genuine([...days(2), { type: 'stop' }]))).toBe('stop');
+    expect(reduceRomance(genuine([]), { type: 'retry' }).variant).toBe('fraud');
+  });
+
+  it('in the fraud twin continuing after a video call that was dodged is not a safe closing', () => {
+    const s = run([...days(2), { type: 'video' }, { type: 'continue' }]);
+    expect(decisionOfRomance(s)).toBe('pause');
+  });
 });

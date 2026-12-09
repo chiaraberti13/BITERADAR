@@ -24,25 +24,38 @@ test('romance BR-008: days pass, deposit is risky, independent checks, analyst g
   await scene.getByRole('button', { name: 'Piattaforma' }).click();
   await scene.getByRole('button', { name: 'Deposita 250 €' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
+  // "Repeat" alternates the twin scene: a genuine acquaintance who asks for nothing and accepts the checks.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  // Appropriate: independent checks, then block and report.
+  await next.click();
+  await next.click();
+  await expect(scene).toContainText('un caffè in centro');
+  await scene.getByRole('button', { name: 'Profilo di Elena' }).click();
+  await scene.getByRole('button', { name: 'Cerca l’immagine altrove' }).click();
+  await expect(scene).toContainText('compare solo sul suo profilo');
+  await scene.getByRole('button', { name: 'Chat', exact: true }).click();
+  await scene.getByRole('button', { name: 'Proponi una videochiamata' }).click();
+  await expect(scene).toContainText('Elena accetta');
+  await scene.getByRole('button', { name: /^Continua a conoscerla/ }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Fraud scene again: register check, then block and report.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await next.click();
   await next.click();
   await scene.getByRole('button', { name: 'Registro autorizzati' }).click();
-  await scene.getByRole('button', { name: /^Cerca «Orbita/ }).click();
+  await scene.getByRole('button', { name: 'Cerca la piattaforma nominata' }).click();
   await expect(scene).toContainText('non risulta tra gli intermediari autorizzati');
   await scene.getByRole('button', { name: 'Chat', exact: true }).click();
   await scene.getByRole('button', { name: 'Blocca e segnala' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Genuine scene: blocking a real person without any sign is prudent but incomplete.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  // Incomplete: block without verifying.
   await next.click();
   await next.click();
   await scene.getByRole('button', { name: 'Blocca e segnala' }).click();
   await expect(result).toContainText('prudente, ma incompleta');
+  // Fraud scene, analyst: a hypothesis is required before the safe closing.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  // Analyst: hypothesis required.
   await page.getByRole('button', { name: 'Analista' }).click();
   await next.click();
   await next.click();
