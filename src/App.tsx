@@ -89,7 +89,6 @@ export default function App() {
             </svg>
           ),
           title: 'BiteRadar',
-          subtitle: it ? 'Forense email nel browser' : 'In-browser email forensics',
           href: '#analyzer'
         }}
         items={SECTIONS.map((id) => ({
