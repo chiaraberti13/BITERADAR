@@ -50,4 +50,25 @@ describe('BR-007 QR-in-email engine', () => {
     );
     expect(reviewEmailQr(s)).toEqual({ calibrated: false, hypothesisOk: true, independent: false });
   });
+
+  it('the genuine twin: opening the official destination is appropriate, reporting or deleting is incomplete', () => {
+    const genuine = (actions: EmailQrAction[]) =>
+      [{ type: 'retry' } as EmailQrAction, ...actions].reduce(reduceEmailQr, initialEmailQr());
+    const scan: EmailQrAction[] = [{ type: 'go', view: 'phone' }, { type: 'scan' }, { type: 'open-link' }];
+    expect(decisionOfEmailQr(genuine(scan))).toBe('proceed');
+    expect(decisionOfEmailQr(genuine([{ type: 'report' }]))).toBe('report');
+    expect(decisionOfEmailQr(genuine([{ type: 'delete' }]))).toBe('delete');
+    expect(reduceEmailQr(genuine([]), { type: 'retry' }).variant).toBe('fraud');
+  });
+
+  it('analysts in the genuine twin are expected to reach a legitimate or insufficient hypothesis', () => {
+    let s = [{ type: 'retry' }, { type: 'mode', mode: 'analyst' }, { type: 'inspect-sender' }].reduce(
+      (acc, a) => reduceEmailQr(acc, a as EmailQrAction),
+      initialEmailQr()
+    );
+    s = reduceEmailQr(reduceEmailQr(s, { type: 'hypothesize', hypothesis: 'suspicious', confidence: 'low' }), {
+      type: 'report'
+    });
+    expect(reviewEmailQr(s)).toEqual({ calibrated: true, hypothesisOk: false, independent: false });
+  });
 });

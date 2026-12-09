@@ -26,23 +26,44 @@ test('QR in an email BR-007: image code, sender details, risky open, IT intranet
   await expect(scene).toContainText('northwind-demo-mfa-rinnovo.example');
   await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
+  // "Repeat" alternates the twin scene: a genuine IT campaign whose code leads to the official portal.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  // Appropriate: check on the official portal after reading the IT rule.
+  await scene.getByRole('button', { name: 'Telefono aziendale' }).click();
+  await scene.getByRole('button', { name: 'Inquadra il codice dello schermo' }).click();
+  await expect(scene).toContainText('accesso.northwind-demo.example/mfa');
+  await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Fraud scene again: check on the official portal after reading the IT rule.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Intranet IT' }).click();
   await scene.getByRole('button', { name: 'Leggi gli avvisi dell’IT' }).click();
   await expect(scene).toContainText('Non chiederemo mai di inquadrare codici QR');
   await scene.getByRole('button', { name: 'Controlla la verifica dal portale ufficiale' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Genuine scene: deleting a message that IT requested is prudent but incomplete.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  // Report without observing is incomplete; after observing the sender it is appropriate.
+  await scene.getByRole('button', { name: 'Elimina l’email' }).click();
+  await expect(result).toContainText('prudente, ma incompleta');
+  // Fraud scene: report without observing is incomplete.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Segnala phishing' }).click();
   await expect(result).toContainText('prudente, ma incompleta');
+  // Genuine scene: even after reading the sender, reporting an IT campaign is incomplete.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await scene.getByRole('button', { name: 'Dettagli del mittente' }).click();
+  await expect(scene).toContainText('il dominio dell’azienda');
+  await scene.getByRole('button', { name: 'Segnala phishing' }).click();
+  await expect(result).toContainText('prudente, ma incompleta');
+  // Fraud scene: after observing the sender, reporting is appropriate.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Dettagli del mittente' }).click();
   await expect(scene).toContainText('SPF, DKIM e DMARC');
   await scene.getByRole('button', { name: 'Segnala phishing' }).click();
   await expect(result).toContainText('Decisione appropriata');
+  // Close one genuine scene to come back to the fraud scene for the analyst part.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await scene.getByRole('button', { name: 'Elimina l’email' }).click();
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   // Analyst: domain age only after the scan; hypothesis gate; independent check missing.
   await page.getByRole('button', { name: 'Analista' }).click();

@@ -3,6 +3,7 @@ import {
   type Confidence,
   type EmailQrDecision,
   type EmailQrEvidence,
+  type EmailQrVariant,
   type Hypothesis,
   type SimMode
 } from './br007';
@@ -13,6 +14,7 @@ export type EmailQrEnding = 'open' | 'official' | 'report' | 'delete';
 
 export interface EmailQrState {
   mode: SimMode;
+  variant: EmailQrVariant;
   view: EmailQrView;
   scanned: boolean;
   evidence: EmailQrEvidence[];
@@ -38,8 +40,9 @@ export type EmailQrAction =
   | { type: 'hypothesize'; hypothesis: Hypothesis; confidence: Confidence }
   | { type: 'retry' };
 
-export const initialEmailQr = (mode: SimMode = 'citizen'): EmailQrState => ({
+export const initialEmailQr = (mode: SimMode = 'citizen', variant: EmailQrVariant = 'fraud'): EmailQrState => ({
   mode,
+  variant,
   view: 'mail',
   scanned: false,
   evidence: [],
@@ -52,8 +55,9 @@ export const canCloseEmailQr = (s: EmailQrState) => !s.ending && (s.mode === 'ci
 
 export function reduceEmailQr(s: EmailQrState, a: EmailQrAction): EmailQrState {
   const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialEmailQr(a.mode);
-  if (a.type === 'retry') return initialEmailQr(s.mode);
+  if (a.type === 'mode') return initialEmailQr(a.mode, s.variant);
+  // "Repeat" alternates the twin scene so the answer cannot be memorised.
+  if (a.type === 'retry') return initialEmailQr(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
   if (s.ending) return reject;
   switch (a.type) {
     case 'go':
@@ -90,6 +94,13 @@ export const observedMessage = (s: EmailQrState) =>
   s.evidence.includes('sender') || s.evidence.includes('qr') || s.evidence.includes('intranet');
 
 export function decisionOfEmailQr(s: EmailQrState): EmailQrDecision | null {
+  if (s.variant === 'genuine') {
+    if (s.ending === 'open') return 'proceed';
+    if (s.ending === 'official') return 'official';
+    if (s.ending === 'report') return 'report';
+    if (s.ending === 'delete') return 'delete';
+    return null;
+  }
   if (s.ending === 'open') return 'open';
   if (s.ending === 'official') return 'official';
   if (s.ending === 'report') return observedMessage(s) ? 'verify' : 'report';
@@ -101,7 +112,10 @@ export function reviewEmailQr(s: EmailQrState) {
   if (s.mode !== 'analyst' || !s.ending) return null;
   return {
     calibrated: s.confidence !== 'high' || s.evidence.includes('age'),
-    hypothesisOk: s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
+    hypothesisOk:
+      s.variant === 'genuine'
+        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
+        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
     independent: s.evidence.includes('intranet')
   };
 }

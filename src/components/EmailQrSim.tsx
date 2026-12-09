@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR007 } from '../sim/br007';
+import { BR007, emailQrDecisionText, emailQrInspect, emailQrScene } from '../sim/br007';
 import {
   canCloseEmailQr,
   decisionOfEmailQr,
@@ -22,7 +22,8 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
   const locked = !!s.ending;
   const closable = canCloseEmailQr(s);
   const decision = decisionOfEmailQr(s);
-  useRecordPractice('br-007', decision ? BR007.decisions[decision].tone : undefined, decision);
+  const scene = emailQrScene(s.variant);
+  useRecordPractice('br-007', decision ? emailQrDecisionText(s.variant, decision).tone : undefined, decision);
   const views: { id: EmailQrView; label: string }[] = [
     { id: 'mail', label: x('Posta', 'Mail') },
     { id: 'phone', label: x('Telefono aziendale', 'Work phone') },
@@ -50,8 +51,8 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
         {analyst
           ? BR007.analystNote[lang]
           : x(
-              'Modalità cittadino: sei un dipendente, è mattina e hai un’email dell’IT con un codice QR e una scadenza oggi.',
-              'Citizen mode: you are an employee, it is morning and you have an email from IT with a QR code and a deadline today.'
+              'Modalità cittadino: sei un dipendente, è mattina e hai un’email che sembra dell’IT, con un codice QR.',
+              'Citizen mode: you are an employee, it is morning and you have an email that looks like it is from IT, with a QR code.'
             )}
       </p>
 
@@ -74,11 +75,11 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
         <div className="bw-page">
           {s.view === 'mail' && (
             <>
-              <h2>{BR007.subject[lang]}</h2>
+              <h2>{scene.subject[lang]}</h2>
               <p>
-                <strong>{BR007.senderName}</strong> <small>({x('mittente', 'sender')})</small>
+                <strong>{scene.senderName}</strong> <small>({x('mittente', 'sender')})</small>
               </p>
-              <p>{BR007.body[lang]}</p>
+              <p>{scene.body[lang]}</p>
               <figure className="eqr-figure">
                 <QrArt className="mm-qr" />
                 <figcaption>
@@ -103,8 +104,8 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   {x('Esamina il codice', 'Examine the code')}
                 </button>
               </p>
-              {s.evidence.includes('sender') && <p role="status">{BR007.sender[lang]}</p>}
-              {s.evidence.includes('qr') && <p role="status">{BR007.qr[lang]}</p>}
+              {s.evidence.includes('sender') && <p role="status">{scene.sender[lang]}</p>}
+              {s.evidence.includes('qr') && <p role="status">{scene.qr[lang]}</p>}
               <p>
                 <button
                   type="button"
@@ -140,13 +141,13 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
               )}
               {s.scanned && (
                 <div role="dialog" aria-label={x('Anteprima dell’indirizzo', 'Address preview')} className="bw-pop">
-                  <p>{BR007.preview[lang]}</p>
+                  <p>{scene.preview[lang]}</p>
                   {analyst && (
                     <p>
                       <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'lookup' })}>
                         {x('Età dominio', 'Domain age')}
                       </button>
-                      {s.evidence.includes('age') && <span role="status"> {BR007.age[lang]}</span>}
+                      {s.evidence.includes('age') && <span role="status"> {scene.age[lang]}</span>}
                     </p>
                   )}
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
@@ -174,7 +175,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   {x('Leggi gli avvisi dell’IT', 'Read the IT notices')}
                 </button>
               </p>
-              {s.evidence.includes('intranet') && <p role="status">{BR007.intranet[lang]}</p>}
+              {s.evidence.includes('intranet') && <p role="status">{scene.intranet[lang]}</p>}
               <button
                 type="button"
                 className="ds-btn ds-btn-primary"
@@ -192,7 +193,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={BR007.inspect}
+          inspect={emailQrInspect(s.variant)}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}
@@ -202,7 +203,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
-          decision={BR007.decisions[decision]}
+          decision={emailQrDecisionText(s.variant, decision)}
           concepts={BR007.concepts}
           terms={['quishing', 'phishing', 'lookalike-domain', 'spf']}
           review={reviewEmailQr(s)}
