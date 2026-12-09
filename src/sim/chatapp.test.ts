@@ -59,7 +59,56 @@ describe('BR-005 messaging engine', () => {
   });
   it('retry and mode change restart', () => {
     const s = run([{ type: 'leave' }]);
-    expect(reduceChat(s, { type: 'retry' })).toEqual(initialChat());
+    expect(reduceChat(s, { type: 'retry' })).toEqual(initialChat('citizen', 'genuine'));
     expect(reduceChat(s, { type: 'mode', mode: 'analyst' })).toEqual(initialChat('analyst'));
+  });
+});
+
+describe('BR-005 genuine twin', () => {
+  const g = (a: ChatAction[], mode: 'citizen' | 'analyst' = 'citizen') =>
+    a.reduce(reduceChat, initialChat(mode, 'genuine'));
+  const ask: ChatAction[] = [{ type: 'say', option: 'ok' }];
+  const bank: ChatAction[] = [{ type: 'open-bank' }, { type: 'transfer' }];
+  it('paying is appropriate only after an independent check; calling the broken phone is inconclusive', () => {
+    expect(decisionOfChat(g([...ask, ...bank]))).toBe('payblind');
+    const viaSaved = g([
+      ...ask,
+      { type: 'go', view: 'contacts' },
+      { type: 'call-saved' },
+      { type: 'go', view: 'chat' },
+      ...bank
+    ]);
+    expect(decisionOfChat(viaSaved)).toBe('payblind');
+    const viaDad = g([
+      ...ask,
+      { type: 'go', view: 'contacts' },
+      { type: 'call-relative' },
+      { type: 'go', view: 'chat' },
+      ...bank
+    ]);
+    expect(decisionOfChat(viaDad)).toBe('pay');
+    expect(BR005.genuine.decisions.pay.tone).toBe('appropriate');
+    expect(BR005.genuine.decisions.payblind.tone).toBe('incomplete');
+  });
+  it('blocking or leaving is incomplete even after verifying', () => {
+    expect(decisionOfChat(g([{ type: 'report' }]))).toBe('report');
+    expect(decisionOfChat(g([{ type: 'leave' }]))).toBe('leave');
+  });
+  it('in the scam, a call to the relative also verifies; analyst expects legitimate/insufficient in the genuine scene', () => {
+    expect(decisionOfChat(run([{ type: 'go', view: 'contacts' }, { type: 'call-relative' }, { type: 'report' }]))).toBe(
+      'verify'
+    );
+    const s = g(
+      [
+        ...ask,
+        { type: 'go', view: 'contacts' },
+        { type: 'call-relative' },
+        { type: 'hypothesize', hypothesis: 'legitimate', confidence: 'high' },
+        { type: 'go', view: 'chat' },
+        ...bank
+      ],
+      'analyst'
+    );
+    expect(reviewChat(s)).toEqual({ calibrated: true, hypothesisOk: true, independent: true });
   });
 });

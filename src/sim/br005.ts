@@ -3,8 +3,10 @@ import type { Confidence, Hypothesis, SimMode, Tone } from './br001';
 
 /** BR-005 · Messaging app: "Mum, I changed number" impersonation. Invented app, numbers and names; no message or payment is real. */
 export type { Confidence, Hypothesis, SimMode, Tone };
-export type ChatEvidence = 'number' | 'saved' | 'callback' | 'newnumber' | 'urgency';
-export type ChatDecision = 'transfer' | 'verify' | 'report' | 'leave';
+export type ChatEvidence = 'number' | 'saved' | 'callback' | 'newnumber' | 'urgency' | 'relative';
+export type ChatDecision = 'transfer' | 'verify' | 'report' | 'leave' | 'pay' | 'payblind';
+/** The same conversation can be a scam or the real mother on a new number. */
+export type ChatVariant = 'fraud' | 'genuine';
 export type ChatLine = 'm1' | 'm2' | 'm3' | 'y-ok' | 'y-call';
 
 export const BR005 = {
@@ -14,6 +16,8 @@ export const BR005 = {
   newNumber: '+00 555 0142',
   savedName: 'Mamma',
   savedNumber: '+00 555 0100',
+  relativeName: bi('Papà', 'Dad'),
+  relativeNumber: '+00 555 0101',
   amount: '480 €',
   tools: bi(
     'Chat con scheda contatto (numero non in rubrica), rubrica con il contatto già salvato e chiamata al suo numero, schermata di bonifico della banca, «Blocca e segnala»; in modalità analista anche annotazioni sulle frasi.',
@@ -51,7 +55,26 @@ export const BR005 = {
     'Chiami +00 555 0100. Risponde tua madre: «Il telefono funziona, non ho cambiato numero e non ho scritto a nessuno».',
     'You call +00 555 0100. Your mother answers: “My phone works, I did not change number and I wrote to nobody.”'
   ),
+  relative: bi(
+    'Rubrica: «Papà» è salvato con il numero +00 555 0101.',
+    'Contacts: “Dad” is saved with the number +00 555 0101.'
+  ),
+  relativeCall: bi(
+    'Chiami +00 555 0101. Risponde tuo padre: «Mamma è qui con me e il suo telefono funziona. Non ha cambiato numero».',
+    'You call +00 555 0101. Your father answers: “Mum is here with me and her phone works. She did not change number.”'
+  ),
   inspect: {
+    relative: {
+      title: bi('Chiamata a un altro familiare', 'Call to another relative'),
+      observation: bi(
+        'Un altro familiare, sul suo numero già salvato, nega che la madre abbia cambiato numero.',
+        'Another relative, on their already saved number, denies the mother changed number.'
+      ),
+      limit: bi(
+        'È una fonte indipendente, ma testimonia solo ciò che sa.',
+        'It is an independent source, but only testifies to what they know.'
+      )
+    },
     number: {
       title: bi('Scheda contatto', 'Contact card'),
       observation: bi(
@@ -153,9 +176,130 @@ export const BR005 = {
         'Walking away is prudent but incomplete: warn the real person and report the number.'
       )
     }
-  } satisfies Record<ChatDecision, { tone: Tone; consequence: Localized; debrief: Localized }>,
+  } satisfies Record<
+    Exclude<ChatDecision, 'pay' | 'payblind'>,
+    { tone: Tone; consequence: Localized; debrief: Localized }
+  >,
+  /** Genuine twin: the real mother, new number after a broken phone, a small advance request she lets you verify. */
+  genuine: {
+    amount: '48 €',
+    lines: {
+      m1: bi(
+        'Ciao amore, ho rotto il telefono. Questo è il mio nuovo numero, puoi salvarlo?',
+        'Hi love, I broke my phone. This is my new number, can you save it?'
+      ),
+      'y-ok': bi('Certo, dimmi pure.', 'Sure, tell me.'),
+      m2: bi(
+        'Grazie! Sul telefono nuovo l’app della banca non si apre ancora. Puoi anticiparmi tu la bolletta della luce da 48 euro? Sabato te li do a pranzo.',
+        'Thanks! The bank app does not open yet on the new phone. Can you advance me the 48 euro electricity bill? I will give it back on Saturday at lunch.'
+      ),
+      'y-call': bi('Ti chiamo sul tuo numero di sempre.', 'I will call you on your usual number.'),
+      m3: bi(
+        'Sul vecchio numero non risponde nessuno, è rotto. Se vuoi chiedi pure a papà. Intanto puoi anticiparmi la bolletta da 48 euro? Sabato te li do a pranzo.',
+        'Nobody answers on the old number, it is broken. Ask Dad if you want. Meanwhile, can you advance me the 48 euro bill? I will give it back on Saturday at lunch.'
+      )
+    } satisfies Record<ChatLine, Localized>,
+    callback: bi(
+      'Chiami +00 555 0100. Squilla a vuoto, nessuno risponde.',
+      'You call +00 555 0100. It rings out, nobody answers.'
+    ),
+    relativeCall: bi(
+      'Chiami +00 555 0101. Risponde tuo padre: «Sì, mamma ha rotto il telefono ieri e ha preso un numero nuovo. Anticiparle la bolletta va bene, sabato pranza da noi».',
+      'You call +00 555 0101. Your father answers: “Yes, Mum broke her phone yesterday and got a new number. Advancing her the bill is fine, she is having lunch with us on Saturday.”'
+    ),
+    inspect: {
+      callback: {
+        title: bi('Chiamata al numero noto', 'Call to the known number'),
+        observation: bi(
+          'Il numero già in rubrica squilla a vuoto: nessuna risposta.',
+          'The number already in contacts rings out: no answer.'
+        ),
+        limit: bi(
+          'Un telefono che non risponde non conferma né smentisce: può essere rotto, spento o in mano a chi finge.',
+          'A phone that does not answer neither confirms nor denies: it may be broken, off or in the hands of an impostor.'
+        )
+      },
+      relative: {
+        title: bi('Chiamata a un altro familiare', 'Call to another relative'),
+        observation: bi(
+          'Un altro familiare, sul suo numero già salvato, conferma il telefono rotto e il numero nuovo.',
+          'Another relative, on their already saved number, confirms the broken phone and the new number.'
+        ),
+        limit: bi(
+          'È una fonte indipendente e concorde; resta una conferma di una persona, non una prova assoluta.',
+          'It is an independent, concordant source; still one person’s confirmation, not absolute proof.'
+        )
+      },
+      urgency: {
+        title: bi('Richiesta di denaro', 'Money request'),
+        observation: bi(
+          'Si chiede un anticipo di 48 euro con restituzione a pranzo; la verifica non viene rifiutata.',
+          'A 48 euro advance is asked with repayment at lunch; verification is not refused.'
+        ),
+        limit: bi(
+          'Una somma piccola e una verifica accettata sono un buon segnale, non una prova.',
+          'A small sum and accepted verification are a good sign, not proof.'
+        )
+      }
+    },
+    decisions: {
+      pay: {
+        tone: 'appropriate' as Tone,
+        consequence: bi(
+          'Simulazione: dopo aver sentito papà anticipi i 48 euro. Sabato a pranzo tua madre te li restituisce.',
+          'Simulation: after hearing Dad you advance the 48 euros. On Saturday at lunch your mother pays you back.'
+        ),
+        debrief: bi(
+          'Hai verificato su un altro canale conosciuto prima di pagare: qui la richiesta era vera, ma lo hai saputo solo dopo il controllo.',
+          'You verified on another known channel before paying: the request was genuine, but you only knew after the check.'
+        )
+      },
+      payblind: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: paghi 48 euro senza verificare. Questa volta era davvero tua madre e va tutto bene.',
+          'Simulation: you pay 48 euros without verifying. This time it really was your mother and all is well.'
+        ),
+        debrief: bi(
+          'Esito buono, decisione non buona: con un numero nuovo e una richiesta di denaro hai avuto fortuna. Lo stesso gesto, in un’altra scena, costa molto di più.',
+          'Good outcome, not a good decision: with a new number and a money request you were lucky. The same gesture, in another scene, costs far more.'
+        )
+      },
+      report: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: blocchi e segnali il numero di tua madre. Lei non riesce più a scriverti e ti chiama in ansia da un telefono di papà.',
+          'Simulation: you block and report your mother’s number. She can no longer write to you and calls anxiously from Dad’s phone.'
+        ),
+        debrief: bi(
+          'Un numero nuovo e una richiesta di denaro giustificano un controllo, non un blocco immediato: papà era raggiungibile.',
+          'A new number and a money request justify a check, not an immediate block: Dad was reachable.'
+        )
+      },
+      leave: {
+        tone: 'incomplete' as Tone,
+        consequence: bi(
+          'Simulazione: lasci la conversazione. Tua madre resta senza il tuo aiuto e senza capire perché non rispondi.',
+          'Simulation: you leave the conversation. Your mother is left without your help and without understanding why you do not reply.'
+        ),
+        debrief: bi(
+          'Andarsene evita il rischio ma ha un costo: verificare su un altro canale permetteva di aiutare in sicurezza.',
+          'Walking away avoids the risk but has a cost: verifying on another channel allowed helping safely.'
+        )
+      }
+    }
+  },
   concepts: bi(
     'impersonificazione, urgenza, verifica fuori banda, richiesta di denaro',
     'impersonation, urgency, out-of-band verification, money request'
   )
 };
+
+export const chatScene = (variant: ChatVariant) => (variant === 'genuine' ? BR005.genuine : BR005);
+export const chatInspect = (variant: ChatVariant) =>
+  variant === 'genuine' ? { ...BR005.inspect, ...BR005.genuine.inspect } : BR005.inspect;
+
+export function chatDecisionText(variant: ChatVariant, decision: ChatDecision) {
+  if (variant === 'genuine') return BR005.genuine.decisions[decision as 'pay' | 'payblind' | 'report' | 'leave'];
+  return BR005.decisions[decision as Exclude<ChatDecision, 'pay' | 'payblind'>];
+}

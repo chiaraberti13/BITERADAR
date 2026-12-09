@@ -24,7 +24,7 @@ test('chat BR-005: impersonation, transfer is risky, callback on the saved numbe
   await app.getByRole('button', { name: 'Apri l’app della banca' }).click();
   await app.getByRole('button', { name: 'Conferma bonifico' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Appropriate: call the saved number, then block and report.
   await app.getByRole('button', { name: 'Rubrica' }).click();
   await app.getByRole('button', { name: /^Chiama Mamma/ }).click();
@@ -33,10 +33,24 @@ test('chat BR-005: impersonation, transfer is risky, callback on the saved numbe
   await app.getByRole('button', { name: 'Blocca e segnala' }).click();
   await expect(result).toContainText('Decisione appropriata');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await page.reload();
   // Block without verifying is only incomplete.
   await app.getByRole('button', { name: 'Blocca e segnala' }).click();
   await expect(result).toContainText('prudente, ma incompleta');
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  // Repeat alternates to the genuine twin: the real mother; verifying with Dad, then advancing is appropriate.
+  await app.getByRole('button', { name: 'Certo, dimmi pure.' }).click();
+  await expect(app).toContainText('bolletta della luce da 48 euro');
+  await app.getByRole('button', { name: 'Rubrica' }).click();
+  await app.getByRole('button', { name: /^Chiama Mamma/ }).click();
+  await expect(app).toContainText('Squilla a vuoto');
+  await app.getByRole('button', { name: /^Chiama Papà/ }).click();
+  await expect(app).toContainText('ha rotto il telefono ieri');
+  await app.getByRole('button', { name: 'Chat', exact: true }).click();
+  await app.getByRole('button', { name: 'Apri l’app della banca' }).click();
+  await app.getByRole('button', { name: 'Conferma bonifico' }).click();
+  await expect(result).toContainText('Decisione appropriata');
+  await page.reload();
   // Analyst: hypothesis required before the safe closing.
   await page.getByRole('button', { name: 'Analista' }).click();
   await app.getByRole('button', { name: 'Scheda contatto' }).click();

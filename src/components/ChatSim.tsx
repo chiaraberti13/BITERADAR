@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import type { Language } from '../types';
-import { BR005, type ChatLine } from '../sim/br005';
+import { BR005, chatDecisionText, chatInspect, chatScene, type ChatLine } from '../sim/br005';
 import { canClose, decisionOfChat, initialChat, reduceChat, reviewChat, type ChatView } from '../sim/chatapp';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { SimNav } from './SimNav';
@@ -15,7 +15,8 @@ export default function ChatSim({ lang }: { lang: Language }) {
   const closable = canClose(s);
   const asked = s.lines.includes('m2') || s.lines.includes('m3');
   const decision = decisionOfChat(s);
-  useRecordPractice('br-005', decision ? BR005.decisions[decision].tone : undefined, decision);
+  const scene = chatScene(s.variant);
+  useRecordPractice('br-005', decision ? chatDecisionText(s.variant, decision).tone : undefined, decision);
   const views: { id: ChatView; label: string }[] = [
     { id: 'chat', label: x('Chat', 'Chat') },
     { id: 'info', label: x('Scheda contatto', 'Contact card') },
@@ -77,7 +78,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
               <div role="log" className="chat-log" aria-label={x('Conversazione', 'Conversation')}>
                 {s.lines.map((l: ChatLine) => (
                   <p key={l} className={l.startsWith('m') ? 'chat-bubble chat-in' : 'chat-bubble chat-out'}>
-                    <strong>{l.startsWith('m') ? BR005.newNumber : x('Tu', 'You')}:</strong> {BR005.lines[l][lang]}{' '}
+                    <strong>{l.startsWith('m') ? BR005.newNumber : x('Tu', 'You')}:</strong> {scene.lines[l][lang]}{' '}
                     {analyst && l.startsWith('m') && (
                       <button
                         type="button"
@@ -98,14 +99,14 @@ export default function ChatSim({ lang }: { lang: Language }) {
                     className="ds-btn ds-btn--sm"
                     onClick={() => dispatch({ type: 'say', option: 'ok' })}
                   >
-                    {BR005.lines['y-ok'][lang]}
+                    {scene.lines['y-ok'][lang]}
                   </button>{' '}
                   <button
                     type="button"
                     className="ds-btn ds-btn--sm"
                     onClick={() => dispatch({ type: 'say', option: 'call' })}
                   >
-                    {BR005.lines['y-call'][lang]}
+                    {scene.lines['y-call'][lang]}
                   </button>
                 </p>
               )}
@@ -119,7 +120,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
               {s.bank && (
                 <div role="dialog" aria-label={x('Bonifico', 'Transfer')} className="bw-pop">
                   <p>
-                    {x('Bonifico a', 'Transfer to')} <code>{BR005.newNumber}</code>: {BR005.amount}
+                    {x('Bonifico a', 'Transfer to')} <code>{BR005.newNumber}</code>: {scene.amount}
                   </p>
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'transfer' })}>
                     {x('Conferma bonifico', 'Confirm transfer')}
@@ -167,7 +168,17 @@ export default function ChatSim({ lang }: { lang: Language }) {
               >
                 {x('Chiama', 'Call')} {BR005.savedName} ({BR005.savedNumber})
               </button>
-              {s.evidence.includes('callback') && <p role="status">{BR005.callback[lang]}</p>}
+              {s.evidence.includes('callback') && <p role="status">{scene.callback[lang]}</p>}
+              <p>{BR005.relative[lang]}</p>
+              <button
+                type="button"
+                className="ds-btn ds-btn--sm"
+                disabled={locked}
+                onClick={() => dispatch({ type: 'call-relative' })}
+              >
+                {x('Chiama', 'Call')} {BR005.relativeName[lang]} ({BR005.relativeNumber})
+              </button>
+              {s.evidence.includes('relative') && <p role="status">{scene.relativeCall[lang]}</p>}
             </>
           )}
         </div>
@@ -177,7 +188,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
         <AnalystNotebook
           lang={lang}
           evidence={s.evidence}
-          inspect={BR005.inspect}
+          inspect={chatInspect(s.variant)}
           hypothesis={s.hypothesis}
           confidence={s.confidence}
           ended={locked}
@@ -187,7 +198,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
-          decision={BR005.decisions[decision]}
+          decision={chatDecisionText(s.variant, decision)}
           concepts={BR005.concepts}
           terms={['impersonation', 'out-of-band', 'social-engineering']}
           review={reviewChat(s)}
