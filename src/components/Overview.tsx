@@ -2,6 +2,7 @@ import type { Language } from '../types';
 import { SECTION_HASH, type Section } from '../navigation';
 import { Autonomy } from './Autonomy';
 import { useStore } from '../store';
+import { HelpNow } from './HelpNow';
 import { Paths } from './Paths';
 import { Skills } from './Skills';
 import { NextUp } from './NextUp';
@@ -64,6 +65,7 @@ export function Overview({ lang }: { lang: Language }) {
             : 'BiteRadar is a digital-threat awareness and analysis lab on synthetic data: you learn to recognise signals, weigh them and state what you cannot conclude.'}
         </p>
       </header>
+      <HelpNow lang={lang} />
       <section className="card" aria-labelledby="overview-doors">
         <h2 id="overview-doors">{it ? 'Da dove vuoi partire?' : 'Where do you want to start?'}</h2>
         <ul className="guide-list">

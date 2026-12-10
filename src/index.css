@@ -685,6 +685,7 @@ iframe {
 
 footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   border-top: 1px solid var(--line);

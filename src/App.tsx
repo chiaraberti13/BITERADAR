@@ -159,6 +159,7 @@ export default function App() {
       <BackToTop lang={lang} onTop={() => content.current?.focus({ preventScroll: true })} />
       <footer>
         <span>{t.app.footer}</span>
+        <a href="#guide/i-clicked-what-now">{it ? 'Ho già cliccato: che fare' : 'I already clicked: what now'}</a>
         <a href="#privacy">Privacy</a>
       </footer>
     </>

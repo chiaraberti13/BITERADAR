@@ -1,6 +1,7 @@
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useState } from 'react';
 import type { Language } from '../types';
+import { HelpNow } from './HelpNow';
 import guideData from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
 import { startHere } from '../content/onboarding';
@@ -348,6 +349,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             ? 'Parti dalle basi oppure scegli un tema di triage avanzato. Ogni guida propone un caso sintetico con una domanda e una soluzione da confrontare con il tuo ragionamento.'
             : 'Start with the basics or explore an advanced triage topic. Each guide includes a synthetic case, a question and a worked answer to compare with your reasoning.'}
         </p>
+        <HelpNow lang={lang} />
         <div className="guide-filters" role="group" aria-label={it ? 'Filtra per livello' : 'Filter by level'}>
           {(
             [

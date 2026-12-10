@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
-import { setScheme } from './helpers';
+import { audit as axeAudit, setScheme } from './helpers';
 
 const SECTIONS = ['Panoramica', 'Guida', 'Strumenti', 'Simulazioni', 'Glossario', 'Verifica'];
 
@@ -173,4 +173,24 @@ test('overview has no learning-path list and shows autonomous recognition, not a
   // With nothing tried the progress panels give way to the doors and the paths.
   await expect(panel).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Percorsi per te' })).toBeVisible();
+});
+
+test('"I already clicked: what now" is reachable from the overview, the guide list and every footer (AN-37)', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  for (const route of ['#overview', '#guide']) {
+    await page.goto('/' + route);
+    const help = page.getByRole('complementary', { name: 'Aiuto subito' });
+    await expect(help).toBeVisible();
+    await expect(help).toContainText('Hai già cliccato, risposto o pagato?');
+    expect((await axeAudit(page)).violations).toEqual([]);
+  }
+  await page.goto('/#sim/br-005');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Ho già cliccato: che fare' }).click();
+  await expect(page).toHaveURL(/#guide\/i-clicked-what-now$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'EN' }).first().click();
+  await page.goto('/#overview');
+  await expect(page.getByRole('link', { name: 'I already clicked: what now' }).first()).toBeVisible();
 });

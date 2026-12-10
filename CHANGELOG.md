@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Added an always-reachable “I already clicked: what now” entry: a calm box in the Overview and at the top of the guide list, and a link in every page footer.
 - Analyst mode asks for written reasoning (optional, kept only on the page) and, after the decision, lets you compare it with every observation the scene offered and shows what you had not checked.
 - Role paths now show four levels (recognise, verify, read the signals, investigate) with the level reached, and end with a closing check made of written cases from the Assessment (`#assessment/path-<id>`).
 - Simulations now lead with the situation: the internal code (BR-xxx) moved from the title to a small label, the list of imitated tools is a closed note after the scene together with the scene navigation, and the perspective switch reads “In the scene” / “Look like an analyst”.
