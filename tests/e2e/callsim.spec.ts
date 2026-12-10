@@ -17,7 +17,7 @@ test('virtual phone BR-002 vishing: risky and independent-verification paths, an
   });
   await page.setViewportSize({ width: 1100, height: 1000 });
   await page.goto('/#sim/br-002');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-002');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-002');
   const phone = page.getByRole('group', { name: 'Telefono simulato' });
   const result = page.getByRole('status').last();
   // The caller ID can be spoofed: it is inspectable and its limit is stated in the notebook (analyst).
@@ -53,7 +53,7 @@ test('virtual phone BR-002 vishing: risky and independent-verification paths, an
   await expect(result).toContainText('Decisione appropriata');
   await restart(page);
   // Analyst: only phrases actually heard can be noted; a hypothesis is required before closing.
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await phone.getByRole('button', { name: 'Rispondi' }).click();
   await phone.getByRole('button', { name: 'Annota' }).click();
   await phone.getByRole('button', { name: 'Riattacca' }).click();

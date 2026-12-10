@@ -171,9 +171,7 @@ export function SimHub({ lang }: { lang: Language }) {
             {g.items.map((e) => (
               <li key={e.id}>
                 <a className="card guide-card" href={PRACTICE_INFO[e.id].href}>
-                  <span className="guide-card-title">
-                    {e.id.toUpperCase()} · {PRACTICE_INFO[e.id].title[lang]}
-                  </span>
+                  <span className="guide-card-title">{PRACTICE_INFO[e.id].title[lang]}</span>
                   <span className="guide-goal">{it ? e.it : e.en}</span>
                   <span className={'level-badge level-' + (e.level === 'base' ? 'base' : 'intermediate')}>
                     {e.level === 'base' ? (it ? 'Base' : 'Basic') : it ? 'Intermedio' : 'Intermediate'}

@@ -10,6 +10,7 @@ import {
   type ScenarioDef
 } from '../sim/scenario';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -43,19 +44,15 @@ export default function ScenarioSim({ lang, def }: { lang: Language; def: Scenar
   return (
     <section className="mailmock phonesim" aria-labelledby="scn-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {def.code}
       </p>
-      <h1 id="scn-title">
-        {def.title[lang]} · {def.code}
-      </h1>
+      <h1 id="scn-title">{def.title[lang]}</h1>
       <p>
         {x(
-          'Una scena finta con persone, aziende e indirizzi inventati: non si paga, non si invia e non si apre nulla. Strumenti imitati: ',
-          'A fake scene with invented people, companies and addresses: nothing is paid, sent or opened. Tools imitated: '
+          'Una scena finta con persone, aziende e indirizzi inventati: non si paga, non si invia e non si apre nulla.',
+          'A fake scene with invented people, companies and addresses: nothing is paid, sent or opened.'
         )}
-        {def.tools[lang]}
       </p>
-      <SimNav current={def.id} lang={lang} />
       <TermHelp lang={lang} ids={def.helpTerms} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>{analyst ? def.analystNote[lang] : def.intro[lang]}</p>
@@ -147,6 +144,8 @@ export default function ScenarioSim({ lang, def }: { lang: Language; def: Scenar
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={def.tools[lang]} />
+      <SimNav current={def.id} lang={lang} />
     </section>
   );
 }

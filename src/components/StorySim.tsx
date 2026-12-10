@@ -6,6 +6,7 @@ import { startVariant, type SceneVariant } from '../sim/variant';
 import type { Tone } from '../sim/br001';
 import { StoryPlayer } from './StoryPlayer';
 import { NextSteps } from './NextSteps';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { TermHelp, GlossaryLinks } from './SimParts';
 import { useRecordPractice } from './useRecordPractice';
@@ -31,17 +32,15 @@ export default function StorySim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="story-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · BR-017
       </p>
-      <h1 id="story-title">{TITLE[lang]} · BR-017</h1>
+      <h1 id="story-title">{TITLE[lang]}</h1>
       <p>
         {x(
-          'Una scena finta con corriere, negozio e numeri inventati. Una truffa raramente è un solo messaggio: qui SMS, telefonata ed email si rafforzano a vicenda. Strumenti imitati: ',
-          'A fake scene with an invented courier, shop and numbers. A scam is rarely a single message: here a text, a call and an email reinforce each other. Tools imitated: '
+          'Una scena finta con corriere, negozio e numeri inventati. Una truffa raramente è un solo messaggio: qui SMS, telefonata ed email si rafforzano a vicenda.',
+          'A fake scene with an invented courier, shop and numbers. A scam is rarely a single message: here a text, a call and an email reinforce each other.'
         )}
-        {TOOLS[lang]}
       </p>
-      <SimNav current="br-017" lang={lang} />
       <TermHelp lang={lang} ids={['social-engineering', 'out-of-band']} />
       <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
         <div className="bw-page">
@@ -92,6 +91,8 @@ export default function StorySim({ lang }: { lang: Language }) {
           </p>
         </div>
       )}
+      <SimAbout lang={lang} tools={TOOLS[lang]} />
+      <SimNav current="br-017" lang={lang} />
     </section>
   );
 }

@@ -16,8 +16,8 @@ export const BR014: ScenarioDef = {
     'You have some savings and would like to make them grow. A message reaches your phone: look, check with the tools, then decide.'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
   ),
   concepts: bi(
     'truffa degli investimenti, rendimenti garantiti, prove sociali costruite, registro degli operatori autorizzati, verifica con una fonte tua',

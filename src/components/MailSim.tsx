@@ -11,6 +11,7 @@ import {
   type MailView
 } from '../sim/mailsim';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -47,19 +48,15 @@ export default function MailSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="mail-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR012.id}
       </p>
-      <h1 id="mail-title">
-        {x('Una fattura con nuove coordinate bancarie', 'An invoice with new bank details')} · {BR012.id}
-      </h1>
+      <h1 id="mail-title">{x('Una fattura con nuove coordinate bancarie', 'An invoice with new bank details')}</h1>
       <p>
         {x(
-          'Una scena finta con azienda, fornitore, domini e IBAN inventati: non si paga, non si invia e non si apre nulla. Strumenti imitati: ',
-          'A fake scene with an invented company, supplier, domains and IBAN: nothing is paid, sent or opened. Tools imitated: '
+          'Una scena finta con azienda, fornitore, domini e IBAN inventati: non si paga, non si invia e non si apre nulla.',
+          'A fake scene with an invented company, supplier, domains and IBAN: nothing is paid, sent or opened.'
         )}
-        {BR012.tools[lang]}
       </p>
-      <SimNav current="br-012" lang={lang} />
       <TermHelp lang={lang} ids={['bec', 'dmarc', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>{analyst ? BR012.analystNote[lang] : BR012.intro[lang]}</p>
@@ -183,6 +180,8 @@ export default function MailSim({ lang }: { lang: Language }) {
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={BR012.tools[lang]} />
+      <SimNav current="br-012" lang={lang} />
     </section>
   );
 }

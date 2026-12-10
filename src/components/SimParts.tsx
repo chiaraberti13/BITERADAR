@@ -72,7 +72,7 @@ export function PerspectiveSwitch({
           aria-pressed={mode === m}
           onClick={() => onChange(m)}
         >
-          {m === 'citizen' ? x('Cittadino', 'Citizen') : x('Analista', 'Analyst')}
+          {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
         </button>
       ))}
     </div>

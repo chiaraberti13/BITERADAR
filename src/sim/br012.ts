@@ -26,8 +26,8 @@ export const BR012 = {
     'Mail client with the message, the link (destination preview), the technical headers with the SPF/DKIM/DMARC results, the attachment with its real type, the correspondence archive, the address book with the supplier’s saved number and the actions “Pay”, “Hold and verify”, “Report”; in analyst mode also a DNS lookup (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
   ),
   intro: bi(
     'Sei addetto ai pagamenti di Northwind Demo. È venerdì pomeriggio e nella posta arriva una fattura di un fornitore abituale.',

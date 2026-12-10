@@ -22,7 +22,7 @@ test('chat BR-005: impersonation, transfer is risky, callback on the saved numbe
   const external = watchNetwork(page);
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-005');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-005');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-005');
   const app = page.getByRole('group', { name: 'App di messaggistica simulata' });
   const result = page.getByRole('status').last();
   // Risky: reply, open the bank app and transfer.
@@ -59,7 +59,7 @@ test('chat BR-005: impersonation, transfer is risky, callback on the saved numbe
   await expect(result).toContainText('Decisione appropriata');
   await restart(page);
   // Analyst: hypothesis required before the safe closing.
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await app.getByRole('button', { name: 'Scheda contatto' }).click();
   await app.getByRole('button', { name: 'Chat', exact: true }).click();
   await expect(app.getByRole('button', { name: 'Blocca e segnala' })).toBeDisabled();
@@ -77,7 +77,7 @@ test('QR BR-006: sticker, preview, risky open, official app, report, analyst, EN
   const external = watchNetwork(page);
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-006');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-006');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-006');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   // Risky: scan and open the previewed address.
@@ -107,7 +107,7 @@ test('QR BR-006: sticker, preview, risky open, official app, report, analyst, EN
   await expect(result).toContainText('Decisione appropriata');
   await restart(page);
   // Analyst: domain age only after the scan; hypothesis gate.
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await scene.getByRole('button', { name: 'Lettore QR' }).click();
   await scene.getByRole('button', { name: 'Inquadra il QR del parcometro' }).click();
   await scene.getByRole('button', { name: 'Età dominio' }).click();

@@ -11,6 +11,7 @@ import {
   type SupportView
 } from '../sim/support';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -48,27 +49,23 @@ export default function SupportSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="sp-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR009.id}
       </p>
-      <h1 id="sp-title">
-        {x('Supporto della banca sui social', 'Bank support on social media')} · {BR009.id}
-      </h1>
+      <h1 id="sp-title">{x('Supporto della banca sui social', 'Bank support on social media')}</h1>
       <p>
         {x(
-          'Una scena finta con banca, account e sito inventati: nessun messaggio parte e nessun pagamento avviene. Strumenti imitati: ',
-          'A fake scene with an invented bank, accounts and site: no message is sent and no payment happens. Tools imitated: '
+          'Una scena finta con banca, account e sito inventati: nessun messaggio parte e nessun pagamento avviene.',
+          'A fake scene with an invented bank, accounts and site: no message is sent and no payment happens.'
         )}
-        {BR009.tools[lang]}
       </p>
-      <SimNav current="br-009" lang={lang} />
       <TermHelp lang={lang} ids={['impersonation', 'otp']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst
           ? BR009.analystNote[lang]
           : x(
-              'Modalità cittadino: hai un problema con l’app della banca e lo hai scritto pubblicamente; qualcuno ti ha già risposto.',
-              'Citizen mode: you have a problem with the bank app and posted about it publicly; someone has already replied.'
+              'Nella scena: hai un problema con l’app della banca e lo hai scritto pubblicamente; qualcuno ti ha già risposto.',
+              'In the scene: you have a problem with the bank app and posted about it publicly; someone has already replied.'
             )}
       </p>
 
@@ -163,6 +160,8 @@ export default function SupportSim({ lang }: { lang: Language }) {
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={BR009.tools[lang]} />
+      <SimNav current="br-009" lang={lang} />
     </section>
   );
 }

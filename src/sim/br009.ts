@@ -20,8 +20,8 @@ export const BR009 = {
     'Social network with your post and the replies, the replying account’s card, direct messages, the “Contact us” page of the bank’s official site, the “Report account” button; in analyst mode also the account age (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: separa ciò che osservi da ciò che l’account afferma, confronta con la fonte ufficiale e dichiara la confidenza prima di decidere.',
-    'Analyst mode: separate what you observe from what the account claims, compare with the official source and state your confidence before deciding.'
+    'Come un analista: separa ciò che osservi da ciò che l’account afferma, confronta con la fonte ufficiale e dichiara la confidenza prima di decidere.',
+    'As an analyst: separate what you observe from what the account claims, compare with the official source and state your confidence before deciding.'
   ),
   post: bi(
     'Il tuo post: «Da stamattina non riesco ad accedere all’app di Banca Demo Nord, qualcuno sa dirmi cosa succede?»',

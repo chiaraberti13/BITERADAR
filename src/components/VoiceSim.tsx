@@ -11,6 +11,7 @@ import {
   type VoiceView
 } from '../sim/voice';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -44,27 +45,23 @@ export default function VoiceSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="vo-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR010.id}
       </p>
-      <h1 id="vo-title">
-        {x('Una nota vocale da un familiare', 'A voice note from a relative')} · {BR010.id}
-      </h1>
+      <h1 id="vo-title">{x('Una nota vocale da un familiare', 'A voice note from a relative')}</h1>
       <p>
         {x(
-          'Una scena finta con persone e numeri inventati: nessun audio viene riprodotto, nessun messaggio parte e nessun pagamento avviene. Strumenti imitati: ',
-          'A fake scene with invented people and numbers: no audio is played, no message is sent and no payment happens. Tools imitated: '
+          'Una scena finta con persone e numeri inventati: nessun audio viene riprodotto, nessun messaggio parte e nessun pagamento avviene.',
+          'A fake scene with invented people and numbers: no audio is played, no message is sent and no payment happens.'
         )}
-        {BR010.tools[lang]}
       </p>
-      <SimNav current="br-010" lang={lang} />
       <TermHelp lang={lang} ids={['voice-cloning', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst
           ? BR010.analystNote[lang]
           : x(
-              'Modalità cittadino: sei la nonna di Marco e ricevi una nota vocale con la sua voce da un numero che non conosci.',
-              'Citizen mode: you are Marco’s grandmother and you receive a voice note in his voice from a number you do not know.'
+              'Nella scena: sei la nonna di Marco e ricevi una nota vocale con la sua voce da un numero che non conosci.',
+              'In the scene: you are Marco’s grandmother and you receive a voice note in his voice from a number you do not know.'
             )}
       </p>
 
@@ -164,6 +161,8 @@ export default function VoiceSim({ lang }: { lang: Language }) {
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={BR010.tools[lang]} />
+      <SimNav current="br-010" lang={lang} />
     </section>
   );
 }

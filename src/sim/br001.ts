@@ -187,8 +187,8 @@ export const BR001 = {
     'smishing, social engineering, out-of-band verification, domain, risk management'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect observations, separate facts from hypotheses and state your confidence before deciding.'
   )
 } satisfies {
   id: string;

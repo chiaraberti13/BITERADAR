@@ -22,8 +22,8 @@ export const BR002 = {
     'Incoming call with transcript, call log (report/block, call back), Contacts with the number on the card, the bank app; in analyst mode also a notebook for the call’s phrases.'
   ),
   analystNote: bi(
-    'Modalità analista: annota le frasi chiave, separa i fatti dalle ipotesi e dichiara la confidenza prima di chiudere.',
-    'Analyst mode: note the key phrases, separate facts from hypotheses and state your confidence before closing.'
+    'Come un analista: annota le frasi chiave, separa i fatti dalle ipotesi e dichiara la confidenza prima di chiudere.',
+    'As an analyst: note the key phrases, separate facts from hypotheses and state your confidence before closing.'
   ),
   lines: {
     c1: bi(

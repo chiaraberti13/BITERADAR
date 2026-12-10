@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Simulations now lead with the situation: the internal code (BR-xxx) moved from the title to a small label, the list of imitated tools is a closed note after the scene together with the scene navigation, and the perspective switch reads “In the scene” / “Look like an analyst”.
 - Reduced the first-load JavaScript of the Overview and simulations by about a third (the Overview no longer loads the whole guide corpus just for titles) and added `npm run test:weight`, which checks per-route gzip budgets.
 - Added four role paths in the Overview (family, office and payments, calmly without rushing, starting in cybersecurity): ordered scenes, guides and glossary terms, with progress counted only from scenes tried on this device (`src/content/paths.ts`, `Paths.tsx`).
 - Removed the SOC analyst workstation (`#soc`): the product focuses on awareness and recognition of digital threats for everyone, with technical depth for people entering cybersecurity; SOC tooling is covered by other apps. The analyst mode inside the simulations stays. Coverage is now eleven domains.

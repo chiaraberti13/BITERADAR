@@ -10,7 +10,7 @@ test('support BR-009: code is risky, official page then report is appropriate, a
   });
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-009');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-009');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-009');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   await scene.getByRole('button', { name: 'Messaggi privati' }).click();
@@ -37,7 +37,7 @@ test('support BR-009: code is risky, official page then report is appropriate, a
   await expect(result).toContainText('prudente, ma incompleta');
   // Fraud scene, analyst: a hypothesis is required.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await scene.getByRole('button', { name: 'Scheda dell’account che risponde' }).click();
   await scene.getByRole('button', { name: 'Età dell’account' }).click();
   await expect(scene.getByRole('button', { name: 'Segnala l’account' })).toBeDisabled();

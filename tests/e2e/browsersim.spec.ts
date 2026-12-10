@@ -17,7 +17,7 @@ test('virtual browser BR-003: ad to fake portal, independent verification, analy
   });
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-003');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-003');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-003');
   const browser = page.getByRole('group', { name: 'Browser simulato' });
   const result = page.getByRole('status').last();
   // The ad shows one address but leads elsewhere; the advertiser is not the bank.
@@ -53,7 +53,7 @@ test('virtual browser BR-003: ad to fake portal, independent verification, analy
   await browser.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(result).toContainText('non è affidabile');
   // Analyst: domain-age lookup exists only here; a hypothesis is required before reporting.
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await browser.getByRole('button', { name: 'Perché vedo questo annuncio' }).click();
   await expect(browser.getByRole('button', { name: 'Segnala annuncio' })).toBeDisabled();
   await page.getByRole('button', { name: 'Registra l’ipotesi' }).click();

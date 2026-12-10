@@ -17,7 +17,7 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   });
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-004');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-004');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-004');
   const app = page.getByRole('group', { name: 'App marketplace simulata' });
   const result = page.getByRole('status').last();
   // Risky: agree to pay outside the app.
@@ -62,7 +62,7 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   await expect(result).toContainText('Decisione appropriata');
   await restart(page);
   // Analyst: image search and hypothesis gate.
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await app.getByRole('button', { name: 'Ricerca immagine' }).click();
   await app.getByRole('button', { name: 'Cerca la foto' }).click();
   await expect(app).toContainText('già usata|stessa foto'.split('|')[1]);

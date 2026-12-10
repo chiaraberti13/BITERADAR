@@ -20,8 +20,8 @@ export const BR003 = {
     'Search results page with ads (“Why am I seeing this ad”), address bar with lock and page information, bookmarks, password manager; in analyst mode also a domain-age lookup (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di accedere o chiudere.',
-    'Analyst mode: collect observations, separate facts from hypotheses and state your confidence before signing in or closing.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di accedere o chiudere.',
+    'As an analyst: collect observations, separate facts from hypotheses and state your confidence before signing in or closing.'
   ),
   ad: {
     title: bi('Banca Demo – Accedi al tuo conto', 'Banca Demo – Sign in to your account'),

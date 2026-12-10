@@ -11,6 +11,7 @@ import {
 } from '../sim/emailqr';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
 import { QrArt } from './QrArt';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -38,27 +39,23 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="eqr-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR007.id}
       </p>
-      <h1 id="eqr-title">
-        {x('Un’email con un codice QR', 'An email with a QR code')} · {BR007.id}
-      </h1>
+      <h1 id="eqr-title">{x('Un’email con un codice QR', 'An email with a QR code')}</h1>
       <p>
         {x(
-          'Una scena finta con azienda, mittenti e domini inventati: nessun codice viene letto davvero e nessun collegamento si apre. Strumenti imitati: ',
-          'A fake scene with an invented company, senders and domains: no code is really read and no link opens. Tools imitated: '
+          'Una scena finta con azienda, mittenti e domini inventati: nessun codice viene letto davvero e nessun collegamento si apre.',
+          'A fake scene with an invented company, senders and domains: no code is really read and no link opens.'
         )}
-        {BR007.tools[lang]}
       </p>
-      <SimNav current="br-007" lang={lang} />
       <TermHelp lang={lang} ids={['quishing', 'display-name']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst
           ? BR007.analystNote[lang]
           : x(
-              'Modalità cittadino: sei un dipendente, è mattina e hai un’email che sembra dell’IT, con un codice QR.',
-              'Citizen mode: you are an employee, it is morning and you have an email that looks like it is from IT, with a QR code.'
+              'Nella scena: sei un dipendente, è mattina e hai un’email che sembra dell’IT, con un codice QR.',
+              'In the scene: you are an employee, it is morning and you have an email that looks like it is from IT, with a QR code.'
             )}
       </p>
 
@@ -228,6 +225,8 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={BR007.tools[lang]} />
+      <SimNav current="br-007" lang={lang} />
     </section>
   );
 }

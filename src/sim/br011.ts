@@ -19,8 +19,8 @@ export const BR011 = {
     'Messaging app with a group, member card, link preview (inert), contacts with Giulia’s saved number, notice to the group admin; in analyst mode also the activity time and age (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: un mittente conosciuto non è un’evidenza di sicurezza; cerca verifiche indipendenti e dichiara la confidenza prima di decidere.',
-    'Analyst mode: a known sender is not evidence of safety; look for independent checks and state your confidence before deciding.'
+    'Come un analista: un mittente conosciuto non è un’evidenza di sicurezza; cerca verifiche indipendenti e dichiara la confidenza prima di decidere.',
+    'As an analyst: a known sender is not evidence of safety; look for independent checks and state your confidence before deciding.'
   ),
   messages: {
     group: bi(

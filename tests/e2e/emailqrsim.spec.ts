@@ -15,7 +15,7 @@ test('QR in an email BR-007: image code, sender details, risky open, IT intranet
   const external = watchNetwork(page);
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-007');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-007');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-007');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   // The message looks credible and offers no link: only an image code.
@@ -66,7 +66,7 @@ test('QR in an email BR-007: image code, sender details, risky open, IT intranet
   await scene.getByRole('button', { name: 'Elimina l’email' }).click();
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   // Analyst: domain age only after the scan; hypothesis gate; independent check missing.
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await scene.getByRole('button', { name: 'Telefono aziendale' }).click();
   await scene.getByRole('button', { name: 'Inquadra il codice dello schermo' }).click();
   await scene.getByRole('button', { name: 'Età dominio' }).click();

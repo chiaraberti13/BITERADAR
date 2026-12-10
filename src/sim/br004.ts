@@ -26,8 +26,8 @@ export const BR004 = {
     'Listing with price comparison, seller profile, the app’s chat (link preview), Protected Payment, help centre, “Report”; in analyst mode also a reverse image search (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: annota le frasi del venditore, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: note the seller’s phrases, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: annota le frasi del venditore, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: note the seller’s phrases, separate facts from hypotheses and state your confidence before deciding.'
   ),
   lines: {
     s1: bi(

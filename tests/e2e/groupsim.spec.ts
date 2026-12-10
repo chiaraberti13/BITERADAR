@@ -10,7 +10,7 @@ test('group BR-011: code on the page is risky, call back then alert is appropria
   });
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-011');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-011');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-011');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   await scene.getByRole('button', { name: 'Apri l’anteprima del collegamento' }).click();
@@ -38,7 +38,7 @@ test('group BR-011: code on the page is risky, call back then alert is appropria
   await expect(result).toContainText('prudente, ma incompleta');
   // Fraud scene, analyst: a hypothesis is required.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await scene.getByRole('button', { name: 'Scheda di Giulia' }).click();
   await scene.getByRole('button', { name: 'Esamina il messaggio' }).click();
   await scene.getByRole('button', { name: 'Orario e dispositivo' }).click();

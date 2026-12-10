@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR005, chatDecisionText, chatInspect, chatScene, type ChatLine } from '../sim/br005';
 import { canClose, decisionOfChat, initialChat, reduceChat, reviewChat, type ChatView } from '../sim/chatapp';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -26,27 +27,23 @@ export default function ChatSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="ch-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR005.id}
       </p>
-      <h1 id="ch-title">
-        {x('App di messaggistica · un numero nuovo', 'Messaging app · a new number')} · {BR005.id}
-      </h1>
+      <h1 id="ch-title">{x('App di messaggistica · un numero nuovo', 'Messaging app · a new number')}</h1>
       <p>
         {x(
-          'Un’app di chat finta con numeri e nomi inventati: nessun messaggio, chiamata o bonifico è reale. Strumenti imitati: ',
-          'A fake chat app with invented numbers and names: no message, call or transfer is real. Tools imitated: '
+          'Un’app di chat finta con numeri e nomi inventati: nessun messaggio, chiamata o bonifico è reale.',
+          'A fake chat app with invented numbers and names: no message, call or transfer is real.'
         )}
-        {BR005.tools[lang]}
       </p>
-      <SimNav current="br-005" lang={lang} />
       <TermHelp lang={lang} ids={['impersonation', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst
           ? BR005.analystNote[lang]
           : x(
-              'Modalità cittadino: ricevi un messaggio da un numero nuovo che si presenta come tua madre.',
-              'Citizen mode: you receive a message from a new number presenting itself as your mother.'
+              'Nella scena: ricevi un messaggio da un numero nuovo che si presenta come tua madre.',
+              'In the scene: you receive a message from a new number presenting itself as your mother.'
             )}
       </p>
 
@@ -215,6 +212,8 @@ export default function ChatSim({ lang }: { lang: Language }) {
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={BR005.tools[lang]} />
+      <SimNav current="br-005" lang={lang} />
     </section>
   );
 }

@@ -11,6 +11,7 @@ import {
   type GroupView
 } from '../sim/group';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -43,27 +44,23 @@ export default function GroupSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="gr-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR011.id}
       </p>
-      <h1 id="gr-title">
-        {x('Un messaggio nel gruppo dei genitori', 'A message in the parents’ group')} · {BR011.id}
-      </h1>
+      <h1 id="gr-title">{x('Un messaggio nel gruppo dei genitori', 'A message in the parents’ group')}</h1>
       <p>
         {x(
-          'Una scena finta con persone e domini inventati: nessun messaggio parte e nessun collegamento si apre. Strumenti imitati: ',
-          'A fake scene with invented people and domains: no message is sent and no link opens. Tools imitated: '
+          'Una scena finta con persone e domini inventati: nessun messaggio parte e nessun collegamento si apre.',
+          'A fake scene with invented people and domains: no message is sent and no link opens.'
         )}
-        {BR011.tools[lang]}
       </p>
-      <SimNav current="br-011" lang={lang} />
       <TermHelp lang={lang} ids={['account-takeover', 'otp']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst
           ? BR011.analystNote[lang]
           : x(
-              'Modalità cittadino: nel gruppo dei genitori una persona che conosci chiede un voto e un codice.',
-              'Citizen mode: in the parents’ group someone you know asks for a vote and a code.'
+              'Nella scena: nel gruppo dei genitori una persona che conosci chiede un voto e un codice.',
+              'In the scene: in the parents’ group someone you know asks for a vote and a code.'
             )}
       </p>
 
@@ -167,6 +164,8 @@ export default function GroupSim({ lang }: { lang: Language }) {
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={BR011.tools[lang]} />
+      <SimNav current="br-011" lang={lang} />
     </section>
   );
 }

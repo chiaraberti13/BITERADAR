@@ -20,8 +20,8 @@ export const BR008 = {
     'Messaging app with the first days of the conversation, profile card with reverse image search (simulated), an invented investment platform, public register of authorized intermediaries (simulated), message to a trusted person; in analyst mode also the profile age.'
   ),
   analystNote: bi(
-    'Modalità analista: separa ciò che osservi da ciò che ti viene raccontato, verifica fuori dalla conversazione e dichiara la confidenza prima di decidere.',
-    'Analyst mode: separate what you observe from what you are told, verify outside the conversation and state your confidence before deciding.'
+    'Come un analista: separa ciò che osservi da ciò che ti viene raccontato, verifica fuori dalla conversazione e dichiara la confidenza prima di decidere.',
+    'As an analyst: separate what you observe from what you are told, verify outside the conversation and state your confidence before deciding.'
   ),
   lines: {
     d1: bi(

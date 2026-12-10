@@ -15,7 +15,7 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   });
   await page.setViewportSize({ width: 1100, height: 1000 });
   await page.goto('/#sim');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-001');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-001');
   const phone = page.getByRole('group', { name: 'Telefono simulato' });
   // Risky path: tap the notification, preview the link (shows the destination), open it.
   await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
@@ -64,7 +64,7 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
   await restart(page);
   // Analyst: URL scanner exists only here, and a hypothesis is required before closing.
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();
   await phone.getByRole('button', { name: /info contatto/ }).click();
   await phone.getByRole('button', { name: /Home/ }).click();

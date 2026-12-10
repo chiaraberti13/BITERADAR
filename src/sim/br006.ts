@@ -20,8 +20,8 @@ export const BR006 = {
     'Parking meter with a sticker, the camera’s QR reader with address preview, official signage, the city’s official app, reporting; in analyst mode also the domain age (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
   ),
   sticker: bi(
     'Sul parcometro c’è un QR «Paga qui con il telefono». Sfiorandolo si nota che è un adesivo sovrapposto, con un bordo che si solleva sopra il codice stampato.',

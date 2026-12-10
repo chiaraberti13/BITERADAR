@@ -50,7 +50,7 @@ for (const scheme of ['light', 'dark'] as const)
     };
     // BR-004 analyst: notebook, hypothesis, outcome with analyst review.
     await page.goto('/#sim/br-004');
-    await page.getByRole('button', { name: 'Analista' }).click();
+    await page.getByRole('button', { name: 'Guarda come un analista' }).click();
     const app = page.getByRole('group', { name: 'App marketplace simulata' });
     await app.getByRole('button', { name: 'Aiuto' }).click();
     await page.getByRole('button', { name: 'Registra l’ipotesi' }).click();

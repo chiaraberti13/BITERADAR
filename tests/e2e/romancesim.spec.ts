@@ -10,7 +10,7 @@ test('romance BR-008: days pass, deposit is risky, independent checks, analyst g
   });
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-008');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-008');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-008');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   // Before the proposal nothing can be decided and the platform is closed.
@@ -56,7 +56,7 @@ test('romance BR-008: days pass, deposit is risky, independent checks, analyst g
   await expect(result).toContainText('prudente, ma incompleta');
   // Fraud scene, analyst: a hypothesis is required before the safe closing.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await next.click();
   await next.click();
   await scene.getByRole('button', { name: 'Profilo di Elena' }).click();

@@ -17,8 +17,8 @@ export const BR010 = {
     'Messaging app with a voice note (the transcript is simulated, no audio), number card, contacts with the saved number, the family code word; in analyst mode also the audio analysis (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: la voce non è un’evidenza di identità; cerca verifiche indipendenti e dichiara la confidenza prima di decidere.',
-    'Analyst mode: a voice is not evidence of identity; look for independent checks and state your confidence before deciding.'
+    'Come un analista: la voce non è un’evidenza di identità; cerca verifiche indipendenti e dichiara la confidenza prima di decidere.',
+    'As an analyst: a voice is not evidence of identity; look for independent checks and state your confidence before deciding.'
   ),
   intro: bi(
     'Nuovo messaggio da un numero non salvato: una nota vocale di 0:23 e il testo «Sono Marco, ho cambiato telefono».',

@@ -16,8 +16,8 @@ export const BR013: ScenarioDef = {
     'You are reading a recipe on your home laptop. Suddenly something appears on the screen: look around, use the tools, then decide what to do.'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
   ),
   concepts: bi(
     'finto supporto tecnico, scareware, assistenza remota, fretta indotta, verifica con una fonte tua',

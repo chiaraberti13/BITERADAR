@@ -16,8 +16,8 @@ export const BR016: ScenarioDef = {
     'You work in the finance office of Northwind Demo and prepare payments. It is afternoon and a message arrives from someone with more authority than you: look, check with the tools, then decide.'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
   ),
   concepts: bi(
     'truffa del falso direttore (CEO fraud), impersonificazione, urgenza e segretezza, procedura di pagamento, verifica fuori banda',

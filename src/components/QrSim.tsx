@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BR006, qrDecisionText, qrInspect, qrScene } from '../sim/br006';
 import { canClose, decisionOfQr, initialQr, reduceQr, reviewQr, type QrView } from '../sim/qrsim';
 import { AnalystNotebook, OutcomeCard, PerspectiveSwitch, TermHelp } from './SimParts';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
@@ -25,27 +26,23 @@ export default function QrSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="qr-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR006.id}
       </p>
-      <h1 id="qr-title">
-        {x('Un codice QR sul parcometro', 'A QR code on the parking meter')} · {BR006.id}
-      </h1>
+      <h1 id="qr-title">{x('Un codice QR sul parcometro', 'A QR code on the parking meter')}</h1>
       <p>
         {x(
-          'Una scena finta con città, app e domini inventati: nessun codice viene letto davvero e nessun collegamento si apre. Strumenti imitati: ',
-          'A fake scene with an invented city, app and domains: no code is really read and no link opens. Tools imitated: '
+          'Una scena finta con città, app e domini inventati: nessun codice viene letto davvero e nessun collegamento si apre.',
+          'A fake scene with an invented city, app and domains: no code is really read and no link opens.'
         )}
-        {BR006.tools[lang]}
       </p>
-      <SimNav current="br-006" lang={lang} />
       <TermHelp lang={lang} ids={['quishing', 'lookalike-domain']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>
         {analyst
           ? BR006.analystNote[lang]
           : x(
-              'Modalità cittadino: devi pagare la sosta e sul parcometro c’è un QR.',
-              'Citizen mode: you must pay for parking and there is a QR on the meter.'
+              'Nella scena: devi pagare la sosta e sul parcometro c’è un QR.',
+              'In the scene: you must pay for parking and there is a QR on the meter.'
             )}
       </p>
 
@@ -206,6 +203,8 @@ export default function QrSim({ lang }: { lang: Language }) {
           onRetry={() => dispatch({ type: 'retry' })}
         />
       )}
+      <SimAbout lang={lang} tools={BR006.tools[lang]} />
+      <SimNav current="br-006" lang={lang} />
     </section>
   );
 }

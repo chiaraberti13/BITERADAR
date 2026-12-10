@@ -10,7 +10,7 @@ test('mail BR-012: paying new bank details is risky, verifying by phone is appro
   });
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-012');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-012');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-012');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   await scene.getByRole('button', { name: 'Esamina l’allegato' }).click();
@@ -48,7 +48,7 @@ test('mail BR-012: paying new bank details is risky, verifying by phone is appro
   // Fraud, analyst: a hypothesis is required before closing.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await page
-    .getByRole('button', { name: /Analista/ })
+    .getByRole('button', { name: /Guarda come un analista/ })
     .first()
     .click();
   await expect(scene.getByRole('button', { name: 'Elimina l’email' })).toBeDisabled();

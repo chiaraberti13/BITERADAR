@@ -2,6 +2,7 @@ import { useReducer, useState } from 'react';
 import type { Language } from '../types';
 import { BR002, callDecisionText, callScene, type Confidence, type Hypothesis, type LineId } from '../sim/br002';
 import { canClose, decisionOfCall, initialCall, reduceCall, reviewCall } from '../sim/call';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { NextSteps } from './NextSteps';
@@ -47,19 +48,15 @@ export default function CallSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="callsim-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR002.id}
       </p>
-      <h1 id="callsim-title">
-        {x('Telefono virtuale · chiamata dell’antifrode', 'Virtual phone · fraud-team call')} · {BR002.id}
-      </h1>
+      <h1 id="callsim-title">{x('Telefono virtuale · chiamata dell’antifrode', 'Virtual phone · fraud-team call')}</h1>
       <p>
         {x(
-          'Un telefono finto con numeri inventati: nessuna chiamata parte davvero. Strumenti imitati: ',
-          'A fake phone with invented numbers: no call is ever placed. Tools imitated: '
+          'Un telefono finto con numeri inventati: nessuna chiamata parte davvero.',
+          'A fake phone with invented numbers: no call is ever placed.'
         )}
-        {BR002.tools[lang]}
       </p>
-      <SimNav current="br-002" lang={lang} />
       <TermHelp lang={lang} ids={['vishing', 'out-of-band']} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
@@ -70,7 +67,7 @@ export default function CallSim({ lang }: { lang: Language }) {
             aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {m === 'citizen' ? x('Cittadino', 'Citizen') : x('Analista', 'Analyst')}
+            {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
           </button>
         ))}
       </div>
@@ -78,8 +75,8 @@ export default function CallSim({ lang }: { lang: Language }) {
         {analyst
           ? BR002.analystNote[lang]
           : x(
-              'Modalità cittadino: riconosci il rischio e scegli come comportarti.',
-              'Citizen mode: recognise the risk and choose how to behave.'
+              'Nella scena: riconosci il rischio e scegli come comportarti.',
+              'In the scene: recognise the risk and choose how to behave.'
             )}
       </p>
 
@@ -404,6 +401,8 @@ export default function CallSim({ lang }: { lang: Language }) {
           </p>
         </div>
       )}
+      <SimAbout lang={lang} tools={BR002.tools[lang]} />
+      <SimNav current="br-002" lang={lang} />
     </section>
   );
 }

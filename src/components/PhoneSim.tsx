@@ -11,6 +11,7 @@ import {
   type Inspectable
 } from '../sim/br001';
 import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen } from '../sim/engine';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { NextSteps } from './NextSteps';
@@ -55,19 +56,15 @@ export default function PhoneSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="phonesim-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR001.id}
       </p>
-      <h1 id="phonesim-title">
-        {x('Telefono virtuale · SMS di consegna', 'Virtual phone · delivery SMS')} · {BR001.id}
-      </h1>
+      <h1 id="phonesim-title">{x('Telefono virtuale · SMS di consegna', 'Virtual phone · delivery SMS')}</h1>
       <p>
         {x(
-          'Un telefono finto con dati inventati: usa le sue app come faresti davvero. Nulla viene aperto, inviato o salvato. Strumenti imitati: ',
-          'A fake phone with invented data: use its apps as you really would. Nothing is opened, sent or saved. Tools imitated: '
+          'Un telefono finto con dati inventati: usa le sue app come faresti davvero. Nulla viene aperto, inviato o salvato.',
+          'A fake phone with invented data: use its apps as you really would. Nothing is opened, sent or saved.'
         )}
-        {BR001.tools[lang]}
       </p>
-      <SimNav current="br-001" lang={lang} />
       <TermHelp lang={lang} ids={['smishing', 'url-shortener']} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
@@ -78,7 +75,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {m === 'citizen' ? x('Cittadino', 'Citizen') : x('Analista', 'Analyst')}
+            {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
           </button>
         ))}
       </div>
@@ -86,8 +83,8 @@ export default function PhoneSim({ lang }: { lang: Language }) {
         {analyst
           ? BR001.analystNote[lang]
           : x(
-              'Modalità cittadino: riconosci il rischio e scegli come comportarti.',
-              'Citizen mode: recognise the risk and choose how to behave.'
+              'Nella scena: riconosci il rischio e scegli come comportarti.',
+              'In the scene: recognise the risk and choose how to behave.'
             )}
       </p>
 
@@ -487,6 +484,8 @@ export default function PhoneSim({ lang }: { lang: Language }) {
           </p>
         </div>
       )}
+      <SimAbout lang={lang} tools={BR001.tools[lang]} />
+      <SimNav current="br-001" lang={lang} />
     </section>
   );
 }

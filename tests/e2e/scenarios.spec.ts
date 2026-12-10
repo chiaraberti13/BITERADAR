@@ -119,7 +119,7 @@ for (const c of CASES) {
     // Analyst: a hypothesis is required before deciding.
     await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
     await page
-      .getByRole('button', { name: /Analista/ })
+      .getByRole('button', { name: /Guarda come un analista/ })
       .first()
       .click();
     await expect(act.getByRole('button', { name: c.comply })).toBeDisabled();

@@ -24,8 +24,8 @@ export const BR005 = {
     'Chat with contact card (number not in contacts), contacts with the already saved contact and a call to its number, the bank’s transfer screen, “Block and report”; in analyst mode also annotations on the phrases.'
   ),
   analystNote: bi(
-    'Modalità analista: annota le frasi, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: note the phrases, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: annota le frasi, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: note the phrases, separate facts from hypotheses and state your confidence before deciding.'
   ),
   lines: {
     m1: bi(

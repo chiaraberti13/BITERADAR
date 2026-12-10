@@ -10,7 +10,7 @@ test('voice BR-010: transfer is risky, call back on the saved number verifies, a
   });
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#sim/br-010');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-010');
+  await expect(page.locator('.mm-ribbon')).toContainText('BR-010');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   const result = page.getByRole('status').last();
   await expect(scene.getByRole('button', { name: 'Fai il bonifico da 600 €' })).toBeDisabled();
@@ -48,7 +48,7 @@ test('voice BR-010: transfer is risky, call back on the saved number verifies, a
   await expect(result).toContainText('prudente, ma incompleta');
   // Fraud scene, analyst: a hypothesis is required, and the audio analysis is not a verification.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
-  await page.getByRole('button', { name: 'Analista' }).click();
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
   await scene.getByRole('button', { name: 'Ascolta la nota vocale' }).click();
   await scene.getByRole('button', { name: 'Analizza l’audio' }).click();
   await expect(scene.getByRole('button', { name: 'Blocca e segnala' })).toBeDisabled();

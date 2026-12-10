@@ -21,8 +21,8 @@ export const BR007 = {
     'Mail client with the message and sender details, the work phone’s QR reader with address preview, the IT intranet, the “Report phishing” button; in analyst mode also the domain age (simulated).'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
   ),
   subject: bi(
     'Azione richiesta: la tua verifica in due passaggi scade oggi',

@@ -16,8 +16,8 @@ export const BR015: ScenarioDef = {
     'You are looking for a job and have put your profile online. A message arrives about a position: read, check with the tools, then decide.'
   ),
   analystNote: bi(
-    'Modalità analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
-    'Analyst mode: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
+    'Come un analista: raccogli le osservazioni, separa i fatti dalle ipotesi e dichiara la confidenza prima di decidere.',
+    'As an analyst: collect the observations, separate facts from hypotheses and state your confidence before deciding.'
   ),
   concepts: bi(
     'offerte di lavoro false, anticipi richiesti, prestanome (money mule), furto di documenti, registro delle imprese, canale ufficiale',

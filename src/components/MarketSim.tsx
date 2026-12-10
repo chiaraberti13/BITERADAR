@@ -18,6 +18,7 @@ import {
   reviewMarket,
   type MarketView
 } from '../sim/market';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { NextSteps } from './NextSteps';
@@ -57,19 +58,15 @@ export default function MarketSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="mk-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR004.id}
       </p>
-      <h1 id="mk-title">
-        {x('Marketplace · un annuncio e un venditore', 'Marketplace · a listing and a seller')} · {BR004.id}
-      </h1>
+      <h1 id="mk-title">{x('Marketplace · un annuncio e un venditore', 'Marketplace · a listing and a seller')}</h1>
       <p>
         {x(
-          'Un’app di compravendita finta con nomi inventati: nessun pagamento e nessun messaggio reale. Strumenti imitati: ',
-          'A fake marketplace app with invented names: no real payment or message. Tools imitated: '
+          'Un’app di compravendita finta con nomi inventati: nessun pagamento e nessun messaggio reale.',
+          'A fake marketplace app with invented names: no real payment or message.'
         )}
-        {BR004.tools[lang]}
       </p>
-      <SimNav current="br-004" lang={lang} />
       <TermHelp lang={lang} ids={['marketplace-scam', 'off-platform-payment']} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
@@ -80,7 +77,7 @@ export default function MarketSim({ lang }: { lang: Language }) {
             aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {m === 'citizen' ? x('Cittadino', 'Citizen') : x('Analista', 'Analyst')}
+            {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
           </button>
         ))}
       </div>
@@ -88,8 +85,8 @@ export default function MarketSim({ lang }: { lang: Language }) {
         {analyst
           ? BR004.analystNote[lang]
           : x(
-              'Modalità cittadino: vuoi comprare una bici usata; decidi come procedere con il venditore.',
-              'Citizen mode: you want to buy a used bike; decide how to proceed with the seller.'
+              'Nella scena: vuoi comprare una bici usata; decidi come procedere con il venditore.',
+              'In the scene: you want to buy a used bike; decide how to proceed with the seller.'
             )}
       </p>
 
@@ -407,6 +404,8 @@ export default function MarketSim({ lang }: { lang: Language }) {
           </p>
         </div>
       )}
+      <SimAbout lang={lang} tools={BR004.tools[lang]} />
+      <SimNav current="br-004" lang={lang} />
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { useReducer, useState } from 'react';
 import type { Language } from '../types';
 import { BR003, browserAd, browserDecisionText, browserInspect, type Confidence, type Hypothesis } from '../sim/br003';
 import { canClose, decisionOfBrowser, initialBrowser, reduceBrowser, reviewBrowser } from '../sim/browser';
+import { SimAbout } from './SimAbout';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { NextSteps } from './NextSteps';
@@ -43,19 +44,15 @@ export default function BrowserSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="bw-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')}
+        {x('Simulazione', 'Simulation')} · {BR003.id}
       </p>
-      <h1 id="bw-title">
-        {x('Browser virtuale · annuncio e portale', 'Virtual browser · ad and portal')} · {BR003.id}
-      </h1>
+      <h1 id="bw-title">{x('Browser virtuale · annuncio e portale', 'Virtual browser · ad and portal')}</h1>
       <p>
         {x(
-          'Un browser finto con siti e brand inventati: nessuna pagina viene caricata davvero e nessun dato viene inviato. Strumenti imitati: ',
-          'A fake browser with invented sites and brands: no page is really loaded and no data is sent. Tools imitated: '
+          'Un browser finto con siti e brand inventati: nessuna pagina viene caricata davvero e nessun dato viene inviato.',
+          'A fake browser with invented sites and brands: no page is really loaded and no data is sent.'
         )}
-        {BR003.tools[lang]}
       </p>
-      <SimNav current="br-003" lang={lang} />
       <TermHelp lang={lang} ids={['phishing', 'lookalike-domain']} />
       <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
@@ -66,7 +63,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
             aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {m === 'citizen' ? x('Cittadino', 'Citizen') : x('Analista', 'Analyst')}
+            {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
           </button>
         ))}
       </div>
@@ -74,8 +71,8 @@ export default function BrowserSim({ lang }: { lang: Language }) {
         {analyst
           ? BR003.analystNote[lang]
           : x(
-              'Modalità cittadino: scegli come raggiungere e usare il portale della tua banca.',
-              'Citizen mode: choose how to reach and use your bank’s portal.'
+              'Nella scena: scegli come raggiungere e usare il portale della tua banca.',
+              'In the scene: choose how to reach and use your bank’s portal.'
             )}
       </p>
 
@@ -394,6 +391,8 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           </p>
         </div>
       )}
+      <SimAbout lang={lang} tools={BR003.tools[lang]} />
+      <SimNav current="br-003" lang={lang} />
     </section>
   );
 }
