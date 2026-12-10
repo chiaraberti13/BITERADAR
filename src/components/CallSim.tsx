@@ -4,6 +4,7 @@ import { BR002, callDecisionText, callScene, type Confidence, type Hypothesis, t
 import { canClose, decisionOfCall, initialCall, reduceCall, reviewCall } from '../sim/call';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
+import { NextSteps } from './NextSteps';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './PhoneSim.css';
@@ -363,6 +364,7 @@ export default function CallSim({ lang }: { lang: Language }) {
           <h2>{outcome[picked.tone]}</h2>
           <p>{picked.consequence[lang]}</p>
           <p>{picked.debrief[lang]}</p>
+          <NextSteps id="br-002" tone={picked.tone} variant={s.variant} lang={lang} />
           {review && (
             <>
               <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>

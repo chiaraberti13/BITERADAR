@@ -148,6 +148,8 @@ export default function GroupSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-011"
+          variant={s.variant}
           decision={groupDecisionText(s.variant, decision)}
           concepts={BR011.concepts}
           terms={['account-takeover', 'otp', 'social-engineering', 'mfa']}

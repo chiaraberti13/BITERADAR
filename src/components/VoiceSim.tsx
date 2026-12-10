@@ -145,6 +145,8 @@ export default function VoiceSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-010"
+          variant={s.variant}
           decision={voiceDecisionText(s.variant, decision)}
           concepts={BR010.concepts}
           terms={['voice-cloning', 'deepfake', 'out-of-band', 'impersonation']}

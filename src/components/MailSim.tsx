@@ -163,6 +163,8 @@ export default function MailSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-012"
+          variant={s.variant}
           decision={mailDecisionText(s.variant, decision)}
           concepts={BR012.concepts}
           terms={['bec', 'spf', 'dkim', 'dmarc', 'out-of-band']}

@@ -5,6 +5,9 @@ import type { Confidence, Hypothesis, SimMode, Tone } from '../sim/br001';
 /** Parts shared by the interactive simulations: perspective switch, analyst notebook, outcome card. */
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
+import { NextSteps } from './NextSteps';
+import type { PracticeId } from '../content/practice';
+import type { SceneVariant } from '../sim/variant';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 
 /** Contextual glossary: links from a simulation to the terms it exercises. */
@@ -156,6 +159,8 @@ export function AnalystNotebook<E extends string>({
 
 export function OutcomeCard({
   lang,
+  simId,
+  variant,
   decision,
   concepts,
   terms,
@@ -164,6 +169,8 @@ export function OutcomeCard({
   onRetry
 }: {
   lang: Language;
+  simId: PracticeId;
+  variant: SceneVariant;
   decision: { tone: Tone; consequence: Record<Language, string>; debrief: Record<Language, string> };
   concepts: Record<Language, string>;
   terms: string[];
@@ -183,6 +190,7 @@ export function OutcomeCard({
       <h2>{outcome[decision.tone]}</h2>
       <p>{decision.consequence[lang]}</p>
       <p>{decision.debrief[lang]}</p>
+      <NextSteps id={simId} tone={decision.tone} variant={variant} lang={lang} />
       {review && (
         <>
           <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>

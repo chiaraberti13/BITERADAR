@@ -187,6 +187,8 @@ export default function QrSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-006"
+          variant={s.variant}
           decision={qrDecisionText(s.variant, decision)}
           concepts={BR006.concepts}
           terms={['quishing', 'phishing', 'lookalike-domain']}

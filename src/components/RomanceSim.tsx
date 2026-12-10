@@ -220,6 +220,8 @@ export default function RomanceSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-008"
+          variant={s.variant}
           decision={romanceDecisionText(s.variant, decision)}
           concepts={BR008.concepts}
           terms={['romance-scam', 'investment-scam', 'social-engineering', 'impersonation']}

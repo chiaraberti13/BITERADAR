@@ -4,6 +4,7 @@ import { BR003, browserAd, browserDecisionText, browserInspect, type Confidence,
 import { canClose, decisionOfBrowser, initialBrowser, reduceBrowser, reviewBrowser } from '../sim/browser';
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
+import { NextSteps } from './NextSteps';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './BrowserSim.css';
@@ -351,6 +352,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           <h2>{outcome[picked.tone]}</h2>
           <p>{picked.consequence[lang]}</p>
           <p>{picked.debrief[lang]}</p>
+          <NextSteps id="br-003" tone={picked.tone} variant={s.variant} lang={lang} />
           {review && (
             <>
               <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>

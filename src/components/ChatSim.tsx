@@ -199,6 +199,8 @@ export default function ChatSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-005"
+          variant={s.variant}
           decision={chatDecisionText(s.variant, decision)}
           concepts={BR005.concepts}
           terms={['impersonation', 'out-of-band', 'social-engineering']}

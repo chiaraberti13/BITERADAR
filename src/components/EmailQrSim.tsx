@@ -209,6 +209,8 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-007"
+          variant={s.variant}
           decision={emailQrDecisionText(s.variant, decision)}
           concepts={BR007.concepts}
           terms={['quishing', 'phishing', 'lookalike-domain', 'spf']}

@@ -144,6 +144,8 @@ export default function SupportSim({ lang }: { lang: Language }) {
       {decision && (
         <OutcomeCard
           lang={lang}
+          simId="br-009"
+          variant={s.variant}
           decision={supportDecisionText(s.variant, decision)}
           concepts={BR009.concepts}
           terms={['impersonation', 'social-engineering', 'otp', 'account-takeover']}

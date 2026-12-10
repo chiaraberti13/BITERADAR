@@ -17,12 +17,21 @@ test('mail BR-012: paying new bank details is risky, verifying by phone is appro
   await expect(scene).toContainText('pagina HTML con uno script');
   await scene.getByRole('button', { name: 'Paga la fattura' }).click();
   await expect(result).toContainText('potenzialmente rischiosa');
+  // After a risky outcome in a fraud scene: an operational plan, with the guide linked.
+  const next = page.getByRole('region', { name: 'Cosa fare adesso' });
+  await expect(next).toContainText('richiamo');
+  await expect(next.getByRole('link', { name: /Ho cliccato, e adesso/ })).toHaveAttribute(
+    'href',
+    '#guide/i-clicked-what-now'
+  );
   // "Repeat" alternates the twin scene: the genuine invoice. Paying without a check is not a good decision.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Esamina l’allegato' }).click();
   await expect(scene).toContainText('documento PDF senza script');
   await scene.getByRole('button', { name: 'Paga la fattura' }).click();
   await expect(result).toContainText('Esito buono, decisione non buona');
+  // The genuine twin never shows a fraud recovery plan.
+  await expect(page.getByRole('region', { name: 'Cosa fare adesso' })).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   // Fraud again: call the saved number, then hold and verify.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
