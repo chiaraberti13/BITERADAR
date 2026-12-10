@@ -164,6 +164,7 @@ export default function MailSim({ lang }: { lang: Language }) {
         <OutcomeCard
           lang={lang}
           simId="br-012"
+          decisionKey={decision}
           variant={s.variant}
           decision={mailDecisionText(s.variant, decision)}
           concepts={BR012.concepts}

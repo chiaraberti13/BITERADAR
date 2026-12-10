@@ -33,6 +33,12 @@ export const GROUPS: { id: string; it: string; en: string; itBody: string; enBod
         level: 'base',
         it: 'Una nota vocale che sembra di un familiare.',
         en: 'A voice note that seems to be from a relative.'
+      },
+      {
+        id: 'br-017',
+        level: 'intermediate',
+        it: 'Un SMS, poi una telefonata, poi un’email: la stessa truffa su tre canali.',
+        en: 'A text, then a call, then an email: the same scam on three channels.'
       }
     ]
   },

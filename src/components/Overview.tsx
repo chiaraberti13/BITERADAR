@@ -1,6 +1,7 @@
 import type { Language } from '../types';
 import { SECTION_HASH, type Section } from '../navigation';
 import { Autonomy } from './Autonomy';
+import { Skills } from './Skills';
 
 const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; body: [string, string] }[] = [
   {
@@ -23,8 +24,8 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
     section: 'simulations',
     title: ['Simulazioni', 'Simulations'],
     body: [
-      'Spot the Phish (78 scenari su webmail e smartphone simulati), più sedici simulazioni interattive.',
-      'Spot the Phish (78 scenarios on simulated webmail and smartphone), plus sixteen interactive simulations.'
+      'Spot the Phish (78 scenari su webmail e smartphone simulati), più diciassette simulazioni interattive.',
+      'Spot the Phish (78 scenarios on simulated webmail and smartphone), plus seventeen interactive simulations.'
     ]
   },
   {
@@ -100,6 +101,7 @@ export function Overview({ lang }: { lang: Language }) {
         </ul>
       </section>
       <Autonomy lang={lang} />
+      <Skills lang={lang} />
       <ol className="guide-list">
         {cards.map((card) => (
           <li key={card.section}>

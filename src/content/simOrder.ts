@@ -5,6 +5,7 @@ export const SIM_ORDER: readonly PracticeId[] = [
   'br-001',
   'br-002',
   'br-010',
+  'br-017',
   'br-005',
   'br-011',
   'br-008',

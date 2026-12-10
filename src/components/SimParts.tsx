@@ -6,6 +6,7 @@ import type { Confidence, Hypothesis, SimMode, Tone } from '../sim/br001';
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
 import { NextSteps } from './NextSteps';
+import { Continuation } from './Continuation';
 import type { PracticeId } from '../content/practice';
 import type { SceneVariant } from '../sim/variant';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
@@ -161,6 +162,7 @@ export function OutcomeCard({
   lang,
   simId,
   variant,
+  decisionKey,
   decision,
   concepts,
   terms,
@@ -171,6 +173,8 @@ export function OutcomeCard({
   lang: Language;
   simId: PracticeId;
   variant: SceneVariant;
+  /** The first decision, so a scam scene can continue with its chain of consequences. */
+  decisionKey?: string | null;
   decision: { tone: Tone; consequence: Record<Language, string>; debrief: Record<Language, string> };
   concepts: Record<Language, string>;
   terms: string[];
@@ -190,6 +194,7 @@ export function OutcomeCard({
       <h2>{outcome[decision.tone]}</h2>
       <p>{decision.consequence[lang]}</p>
       <p>{decision.debrief[lang]}</p>
+      <Continuation id={simId} decision={decisionKey} variant={variant} lang={lang} />
       <NextSteps id={simId} tone={decision.tone} variant={variant} lang={lang} />
       {review && (
         <>

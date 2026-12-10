@@ -19,6 +19,7 @@ const QrSim = lazy(() => import('./components/QrSim'));
 const EmailQrSim = lazy(() => import('./components/EmailQrSim'));
 const SimHub = lazy(() => import('./components/SimHub').then((m) => ({ default: m.SimHub })));
 const ScenarioSim = lazy(() => import('./components/ScenarioSim'));
+const StorySim = lazy(() => import('./components/StorySim'));
 const MailSim = lazy(() => import('./components/MailSim'));
 const RomanceSim = lazy(() => import('./components/RomanceSim'));
 const SupportSim = lazy(() => import('./components/SupportSim'));
@@ -114,7 +115,9 @@ export default function App() {
           {current === 'tools' ? null : current === 'overview' ? (
             <Overview lang={lang} />
           ) : parsed.kind === 'sim' ? (
-            scenarioById(parsed.item) ? (
+            parsed.item === 'br-017' ? (
+              <StorySim lang={lang} />
+            ) : scenarioById(parsed.item) ? (
               <ScenarioSim lang={lang} def={scenarioById(parsed.item)!} />
             ) : parsed.item === 'br-012' ? (
               <MailSim lang={lang} />

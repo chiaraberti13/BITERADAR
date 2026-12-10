@@ -17,7 +17,8 @@ export const PRACTICE_IDS = [
   'br-013',
   'br-014',
   'br-015',
-  'br-016'
+  'br-016',
+  'br-017'
 ] as const;
 export type PracticeId = (typeof PRACTICE_IDS)[number];
 export type PracticeTone = 'risky' | 'incomplete' | 'appropriate';
@@ -38,5 +39,6 @@ export const PRACTICE_INFO: Record<PracticeId, { href: string; title: Localized 
   'br-013': { href: '#sim/br-013', title: bi('Avviso «computer infetto»', '“Infected computer” warning') },
   'br-014': { href: '#sim/br-014', title: bi('Gruppo di investimenti', 'Investment group') },
   'br-015': { href: '#sim/br-015', title: bi('Offerta di lavoro', 'Job offer') },
-  'br-016': { href: '#sim/br-016', title: bi('Il direttore in chat', 'The director in chat') }
+  'br-016': { href: '#sim/br-016', title: bi('Il direttore in chat', 'The director in chat') },
+  'br-017': { href: '#sim/br-017', title: bi('Campagna su più canali', 'Campaign across channels') }
 };

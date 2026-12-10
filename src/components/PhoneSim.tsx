@@ -14,6 +14,7 @@ import { canEnd, decisionOf, initialSim, reduceSim, reviewAnalyst, type Screen }
 import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { NextSteps } from './NextSteps';
+import { Continuation } from './Continuation';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './PhoneSim.css';
@@ -445,6 +446,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
           <h2>{outcome[picked.tone]}</h2>
           <p>{picked.consequence[lang]}</p>
           <p>{picked.debrief[lang]}</p>
+          <Continuation id="br-001" decision={decision} variant={s.variant} lang={lang} />
           <NextSteps id="br-001" tone={picked.tone} variant={s.variant} lang={lang} />
           {review && (
             <>

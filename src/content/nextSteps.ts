@@ -362,5 +362,24 @@ export const NEXT_STEPS: Record<PracticeId, NextSteps> = {
       ),
       REPORT
     ]
+  },
+  'br-017': {
+    situation: bi(
+      'Hai aperto il collegamento, ceduto un codice o aperto l’allegato di una campagna su più canali.',
+      'You opened the link, gave a code or opened the attachment of a campaign across several channels.'
+    ),
+    steps: [
+      bi(
+        'Se hai letto un codice a chi chiamava, recupera subito l’accesso all’account coinvolto dal sito ufficiale e cambia la password.',
+        'If you read a code to the caller, recover access to the account involved from the official site right away and change the password.'
+      ),
+      CARD,
+      PASSWORD,
+      bi(
+        'Collega i messaggi: conserva SMS, numero chiamante ed email insieme, perché mostrano che era un’unica campagna.',
+        'Link the messages: keep the text, caller number and email together, because they show it was a single campaign.'
+      ),
+      REPORT
+    ]
   }
 };
