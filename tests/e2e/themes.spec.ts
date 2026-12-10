@@ -44,6 +44,8 @@ for (const scheme of ['light', 'dark'] as const)
     // Audit from the top of the page: the sticky header would otherwise overlap what a scrolled view shows.
     const run = async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
+      // Colours animate when the active tab changes: measure only once transitions have settled.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
       return new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     };
     // BR-004 analyst: notebook, hypothesis, outcome with analyst review.
