@@ -1,3 +1,4 @@
+import { Overview } from './components/Overview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { BackToTop } from './components/BackToTop';
@@ -23,7 +24,6 @@ const VoiceSim = lazy(() => import('./components/VoiceSim'));
 const GroupSim = lazy(() => import('./components/GroupSim'));
 const CallSim = lazy(() => import('./components/CallSim'));
 const PhoneSim = lazy(() => import('./components/PhoneSim'));
-const Overview = lazy(() => import('./components/Overview').then((m) => ({ default: m.Overview })));
 const GlossaryPage = lazy(() => import('./components/GlossaryPage').then((m) => ({ default: m.GlossaryPage })));
 const Assessment = lazy(() => import('./components/Assessment').then((m) => ({ default: m.Assessment })));
 
