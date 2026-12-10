@@ -25,8 +25,8 @@ const CASES: Case[] = [
     fraudText: 'il computer è infetto',
     genuineText: 'scansione completata',
     comply: 'Fai quello che chiede l’avviso',
-    hold: 'Fermati e verifica',
-    report: 'Segnala la pagina'
+    hold: 'Controlla dal sito ufficiale',
+    report: 'Segnala la pagina come sospetta'
   },
   {
     id: 'br-014',
@@ -37,8 +37,8 @@ const CASES: Case[] = [
     fraudText: 'garantito dal nostro algoritmo',
     genuineText: 'nessun rendimento è garantito',
     comply: 'Aderisci subito alla proposta',
-    hold: 'Fermati e verifica',
-    report: 'Segnala il contatto'
+    hold: 'Cerca il consulente per conto tuo',
+    report: 'Segnala il contatto alla piattaforma'
   },
   {
     id: 'br-015',
@@ -49,8 +49,8 @@ const CASES: Case[] = [
     fraudText: 'deposito di 50 euro',
     genuineText: 'Non chiediamo mai denaro',
     comply: 'Accetta e fai quanto richiesto',
-    hold: 'Fermati e verifica',
-    report: 'Segnala il contatto'
+    hold: 'Verifica con un canale tuo',
+    report: 'Segnala il contatto alla piattaforma'
   },
   {
     id: 'br-016',
@@ -60,9 +60,9 @@ const CASES: Case[] = [
     check: 'Chiama il numero salvato',
     fraudText: 'riunione riservata',
     genuineText: 'seconda autorizzazione',
-    comply: 'Esegui il bonifico',
-    hold: 'Sospendi e verifica',
-    report: 'Segnala alla sicurezza'
+    comply: 'Esegui il bonifico richiesto',
+    hold: 'Sospendi e richiama il numero noto',
+    report: 'Segnala il messaggio alla sicurezza'
   }
 ];
 

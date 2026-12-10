@@ -69,8 +69,8 @@ export const BR013: ScenarioDef = {
   endings: {
     comply: bi('Fai quello che chiede l’avviso', 'Do what the warning asks'),
     engage: bi('Clicca il pulsante dell’avviso', 'Click the warning’s button'),
-    hold: bi('Fermati e verifica', 'Stop and verify'),
-    report: bi('Segnala la pagina', 'Report the page'),
+    hold: bi('Controlla dal sito ufficiale', 'Check on the official site'),
+    report: bi('Segnala la pagina come sospetta', 'Report the page as suspicious'),
     ignore: bi('Chiudi tutto e continua', 'Close everything and carry on')
   },
   terms: ['social-engineering', 'out-of-band', 'phishing'],

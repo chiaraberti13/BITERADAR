@@ -60,8 +60,8 @@ export const BR014: ScenarioDef = {
   endings: {
     comply: bi('Aderisci subito alla proposta', 'Take up the offer right away'),
     engage: bi('Scrivi in privato al consulente', 'Message the adviser privately'),
-    hold: bi('Fermati e verifica', 'Stop and verify'),
-    report: bi('Segnala il contatto', 'Report the contact'),
+    hold: bi('Cerca il consulente per conto tuo', 'Look the adviser up yourself'),
+    report: bi('Segnala il contatto alla piattaforma', 'Report the contact to the platform'),
     ignore: bi('Esci dalla conversazione', 'Leave the conversation')
   },
   terms: ['social-engineering', 'out-of-band', 'phishing'],

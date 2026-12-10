@@ -69,9 +69,9 @@ export const BR015: ScenarioDef = {
   endings: {
     comply: bi('Accetta e fai quanto richiesto', 'Accept and do what is asked'),
     engage: bi('Rispondi e prosegui in privato', 'Reply and continue privately'),
-    hold: bi('Fermati e verifica', 'Stop and verify'),
-    report: bi('Segnala il contatto', 'Report the contact'),
-    ignore: bi('Rifiuta e blocca', 'Decline and block')
+    hold: bi('Verifica con un canale tuo', 'Check through a channel of your own'),
+    report: bi('Segnala il contatto alla piattaforma', 'Report the contact to the platform'),
+    ignore: bi('Rifiuta e blocca il contatto', 'Decline and block the contact')
   },
   terms: ['social-engineering', 'out-of-band', 'impersonation'],
   helpTerms: ['social-engineering', 'out-of-band'],

@@ -67,11 +67,11 @@ export const BR016: ScenarioDef = {
     }
   },
   endings: {
-    comply: bi('Esegui il bonifico', 'Make the transfer'),
+    comply: bi('Esegui il bonifico richiesto', 'Make the requested transfer'),
     engage: bi('Rispondi e chiedi dettagli', 'Reply and ask for details'),
-    hold: bi('Sospendi e verifica', 'Hold and verify'),
-    report: bi('Segnala alla sicurezza', 'Report to security'),
-    ignore: bi('Non rispondere', 'Do not reply')
+    hold: bi('Sospendi e richiama il numero noto', 'Hold and call back a known number'),
+    report: bi('Segnala il messaggio alla sicurezza', 'Report the message to security'),
+    ignore: bi('Non rispondere e passa oltre', 'Do not reply and move on')
   },
   terms: ['bec', 'impersonation', 'out-of-band', 'social-engineering'],
   helpTerms: ['bec', 'impersonation', 'out-of-band'],
