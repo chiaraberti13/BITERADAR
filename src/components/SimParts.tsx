@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Language } from '../types';
 import type { Confidence, Hypothesis, SimMode, Tone } from '../sim/br001';
 
@@ -107,12 +107,15 @@ export function AnalystNotebook<E extends string>({
   // Written reasoning: kept only in this component's memory, never stored or sent.
   const [note, setNote] = useState('');
   const [cited, setCited] = useState<string[]>([]);
-  useEffect(() => {
+  // A retry empties the evidence: reset the note while rendering (no effect needed).
+  const [hadEvidence, setHadEvidence] = useState(false);
+  if (hadEvidence !== evidence.length > 0) {
+    setHadEvidence(evidence.length > 0);
     if (evidence.length === 0) {
       setNote('');
       setCited([]);
     }
-  }, [evidence.length]);
+  }
   const all = Object.keys(inspect) as E[];
   const missed = all.filter((e) => !evidence.includes(e));
   return (

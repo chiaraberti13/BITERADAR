@@ -146,5 +146,9 @@ test('analyst reasoning (AN-36): written note is compared with the observations,
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));
   expect(stored).not.toContain('mamma');
   expect((await audit(page)).violations).toEqual([]);
+  // A retry starts a clean page: the note is gone.
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await app.getByRole('button', { name: 'Scheda contatto' }).click();
+  await expect(page.getByLabel(/Perché\? Scrivi in due righe/)).toHaveValue('');
   expect(external).toEqual([]);
 });
