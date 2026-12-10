@@ -1,5 +1,6 @@
 {
-  "name": "BiteRadar — Phishing Forensics",
+  "name": "BiteRadar — Riconosci le truffe digitali",
+  "description": "Simulazioni interattive per riconoscere phishing e truffe digitali, con guida, glossario e un analizzatore di email. Tutto nel browser, su dati inventati.",
   "short_name": "BiteRadar",
   "id": "/",
   "start_url": "/",

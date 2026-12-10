@@ -8,7 +8,7 @@ interface Entry {
   it: string;
   en: string;
 }
-const GROUPS: { id: string; it: string; en: string; itBody: string; enBody: string; items: Entry[] }[] = [
+export const GROUPS: { id: string; it: string; en: string; itBody: string; enBody: string; items: Entry[] }[] = [
   {
     id: 'phone',
     it: 'Telefono e chiamate',

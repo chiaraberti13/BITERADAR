@@ -18,3 +18,18 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   await page.getByRole('link', { name: /^BR-001 ·/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('BR-001');
 });
+
+test('each simulation has back, previous and next links instead of a bar of twelve scenes', async ({ page }) => {
+  await page.goto('/#sim');
+  const nav = page.getByRole('navigation', { name: 'Simulazioni interattive' });
+  await expect(nav.getByRole('link')).toHaveCount(2);
+  await expect(nav.getByRole('link', { name: /Successiva: Telefonata della banca/ })).toBeVisible();
+  await nav.getByRole('link', { name: /Successiva/ }).click();
+  await expect(page).toHaveURL(/#sim\/br-002$/);
+  await expect(nav.getByRole('link', { name: /Precedente: SMS di consegna/ })).toBeVisible();
+  await page.goto('/#sim/br-012');
+  await expect(nav.getByRole('link')).toHaveCount(2);
+  await expect(nav.getByRole('link', { name: /Precedente: QR in un’email/ })).toBeVisible();
+  await nav.getByRole('link', { name: 'Tutte le simulazioni' }).click();
+  await expect(page).toHaveURL(/#hub$/);
+});

@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/licence-GPL--3.0-2EA043?style=flat-square" alt="GPL-3.0">
 </p>
 
-> Capisci cosa un'email dimostra, cosa nasconde e cosa devi verificare — senza caricarla su un server.
+> Impara a riconoscere truffe e minacce digitali con simulazioni realistiche, una guida in parole semplici e un glossario — e, se vuoi approfondire, analizza un'email senza caricarla su un server.
 
 <p align="center"><a href="https://biteradar-h8xa.vercel.app/"><strong>Demo live</strong></a> · <a href="SECURITY.md">Sicurezza</a> · <a href="CONTRIBUTING.md">Come contribuire</a> · <a href="LICENSE">Licenza</a></p>
 
@@ -38,12 +38,13 @@ Apri un approfondimento nella **Guida** per esaminare intestazioni sintetiche, c
 
 ## Panoramica
 
-**BiteRadar** è un **assistente all'analisi** forense delle email, non un motore di verdetti. Incolli un'email grezza (`.eml`, `.msg` o i soli header) e BiteRadar mostra le evidenze, dichiara cosa non ha potuto verificare e suggerisce l'azione sicura — tutto deterministico e **100% lato client**. L'email contiene dati personali e **non lascia mai il browser**: nessun backend, nessun upload, nessuna AI.
+**BiteRadar** è un laboratorio di sensibilizzazione e analisi delle minacce digitali: aiuta chiunque, a prescindere dalle conoscenze tecniche, a riconoscere phishing, smishing, vishing, quishing, compromissione delle email aziendali (BEC) e altre truffe, a capire perché funzionano e a scegliere un comportamento sicuro. È anche un punto di ingresso per chi inizia con la cybersecurity: la guida spiega i termini tecnici in parole semplici e l'analizzatore mostra cosa un'email dimostra e cosa nasconde. Tutto è deterministico e **100% lato client**: dati inventati, nessun backend, nessun upload, nessuna AI, e nulla di ciò che scrivi o incolli lascia il browser.
 
-Ha due anime complementari:
+Ha tre parti complementari:
 
-1. **Analizzatore forense.** Chi dichiara di aver inviato il messaggio e da dove arriva davvero; cosa riportano **SPF, DKIM e DMARC**, se sono **allineati** e se quell'header è attendibile; i link estratti e resi non cliccabili ("defanged"); gli indizi trovati, ciascuno con il proprio _perché_ e i propri _limiti_; e, soprattutto, **cosa non è stato possibile controllare**.
-2. **Gioco "Spot the Phish".** Scenari realistici in cui la risposta può essere _legittima_, _phishing_ o _"non posso stabilirlo: verifico tramite un altro canale"_, con una **Sfida del giorno** dal risultato condivisibile senza spoiler.
+1. **Simulazioni interattive e Spot the Phish.** Dodici simulazioni che imitano gli strumenti di ogni canale (telefono, chat, browser, marketplace, posta), ciascuna con una versione truffa e una vera; e un gioco con scenari realistici in cui la risposta può essere _legittima_, _phishing_ o _"non posso stabilirlo: verifico tramite un altro canale"_, con una **Sfida del giorno** dal risultato condivisibile senza spoiler.
+2. **Guida e glossario.** 28 guide per livello, ciascuna con un riquadro «in parole semplici», e un glossario con acronimi estesi e note «da non confondere».
+3. **Analizzatore di email.** Chi dichiara di aver inviato il messaggio e da dove arriva davvero; cosa riportano **SPF, DKIM e DMARC**, se sono **allineati** e se quell'header è attendibile; i link estratti e resi non cliccabili ("defanged"); gli indizi trovati, ciascuno con il proprio _perché_ e i propri _limiti_; e, soprattutto, **cosa non è stato possibile controllare**.
 
 BiteRadar è onesto sui propri limiti per costruzione: **non esiste un esito verde**. Un'analisi pulita significa "nessun segnale evidente con i dati disponibili", mai "questa email è sicura".
 
