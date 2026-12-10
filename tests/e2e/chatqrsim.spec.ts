@@ -121,3 +121,30 @@ test('QR BR-006: sticker, preview, risky open, official app, report, analyst, EN
   await expect(page.getByRole('button', { name: 'Repeat simulation' })).toBeVisible();
   expect(external).toEqual([]);
 });
+
+test('analyst reasoning (AN-36): written note is compared with the observations, never stored or sent', async ({
+  page
+}) => {
+  const external = watchNetwork(page);
+  await page.setViewportSize({ width: 1100, height: 1100 });
+  await page.goto('/#sim/br-005');
+  await page.getByRole('button', { name: 'Guarda come un analista' }).click();
+  const app = page.getByRole('group', { name: 'App di messaggistica simulata' });
+  await app.getByRole('button', { name: 'Scheda contatto' }).click();
+  const secret = 'Il numero non è in rubrica quindi chiamo mamma sul vecchio numero';
+  await page.getByLabel(/Perché\? Scrivi in due righe/).fill(secret);
+  await page.getByRole('button', { name: 'Registra l’ipotesi' }).click();
+  await app.getByRole('button', { name: 'Chat', exact: true }).click();
+  await app.getByRole('button', { name: 'Blocca e segnala' }).click();
+  const compare = page.getByRole('region', { name: 'Confronta il tuo ragionamento' });
+  await expect(compare).toContainText(secret);
+  await expect(compare).toContainText('Non c’è un punteggio');
+  await compare.getByRole('checkbox').first().check();
+  await expect(compare.getByRole('status')).toContainText('Hai citato 1 osservazione su');
+  await expect(compare.getByRole('heading', { name: 'Che cosa non avevi controllato' })).toBeVisible();
+  // Nothing of the free text reaches storage or the network.
+  const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));
+  expect(stored).not.toContain('mamma');
+  expect((await audit(page)).violations).toEqual([]);
+  expect(external).toEqual([]);
+});

@@ -3699,3 +3699,16 @@ fieldset > legend {
   font-size: 1rem;
   margin: 0.8rem 0 0.2rem;
 }
+
+.analyst-note {
+  width: 100%;
+  display: block;
+  margin-top: 0.4rem;
+}
+.compare-list {
+  list-style: none;
+  padding-left: 0;
+}
+.compare-list li {
+  margin: 0.5rem 0;
+}

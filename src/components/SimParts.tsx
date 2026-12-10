@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Language } from '../types';
 import type { Confidence, Hypothesis, SimMode, Tone } from '../sim/br001';
 
@@ -104,6 +104,17 @@ export function AnalystNotebook<E extends string>({
 }) {
   const x = tx(lang);
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
+  // Written reasoning: kept only in this component's memory, never stored or sent.
+  const [note, setNote] = useState('');
+  const [cited, setCited] = useState<string[]>([]);
+  useEffect(() => {
+    if (evidence.length === 0) {
+      setNote('');
+      setCited([]);
+    }
+  }, [evidence.length]);
+  const all = Object.keys(inspect) as E[];
+  const missed = all.filter((e) => !evidence.includes(e));
   return (
     <div className="card">
       <h2>{x('Taccuino delle evidenze', 'Evidence notebook')}</h2>
@@ -144,6 +155,22 @@ export function AnalystNotebook<E extends string>({
               ))}
             </select>
           </label>{' '}
+          <p>
+            <label htmlFor="analyst-note">
+              {x(
+                'Perché? Scrivi in due righe che cosa hai osservato, che cosa non prova e come lo verificheresti (facoltativo: resta solo in questa pagina, non viene salvato né inviato).',
+                'Why? Write two lines on what you observed, what it does not prove and how you would verify it (optional: it stays on this page only, it is neither saved nor sent).'
+              )}
+            </label>
+            <textarea
+              id="analyst-note"
+              className="ds-textarea analyst-note"
+              rows={3}
+              maxLength={400}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          </p>
           <button type="button" className="ds-btn ds-btn--sm" onClick={() => onHypothesis(draft.h, draft.c)}>
             {x('Registra l’ipotesi', 'Record the hypothesis')}
           </button>
@@ -153,6 +180,64 @@ export function AnalystNotebook<E extends string>({
             </p>
           )}
         </fieldset>
+      )}
+      {ended && evidence.length > 0 && (
+        <section aria-labelledby="analyst-compare">
+          <h3 id="analyst-compare">{x('Confronta il tuo ragionamento', 'Compare your reasoning')}</h3>
+          {note.trim() ? (
+            <>
+              <blockquote>{note}</blockquote>
+              <p>
+                {x(
+                  'Spunta le osservazioni che il tuo testo già citava. Non c’è un punteggio: serve a vedere che cosa mancava.',
+                  'Tick the observations your text already mentioned. There is no score: it shows what was missing.'
+                )}
+              </p>
+              <ul className="compare-list">
+                {all.map((e) => (
+                  <li key={e}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={cited.includes(e)}
+                        onChange={() => setCited(cited.includes(e) ? cited.filter((c) => c !== e) : [...cited, e])}
+                      />{' '}
+                      <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}{' '}
+                      <small>
+                        ({x('non prova', 'does not prove')}: {inspect[e].limit[lang]})
+                      </small>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              <p role="status">
+                {x(
+                  `Hai citato ${cited.length} ${cited.length === 1 ? 'osservazione' : 'osservazioni'} su ${all.length}. Un buon ragionamento contiene un fatto osservato, ciò che non prova e una verifica indipendente.`,
+                  `You cited ${cited.length} of ${all.length} ${all.length === 1 ? 'observation' : 'observations'}. A good reasoning has an observed fact, what it does not prove and an independent check.`
+                )}
+              </p>
+            </>
+          ) : (
+            <p>
+              {x(
+                'Non hai scritto il ragionamento: la prossima volta provaci, anche con due righe. Scrivere obbliga a separare i fatti dalle supposizioni.',
+                'You did not write your reasoning: next time try, even with two lines. Writing forces you to separate facts from assumptions.'
+              )}
+            </p>
+          )}
+          {missed.length > 0 && (
+            <>
+              <h4>{x('Che cosa non avevi controllato', 'What you had not checked')}</h4>
+              <ul>
+                {missed.map((e) => (
+                  <li key={e}>
+                    <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
       )}
     </div>
   );

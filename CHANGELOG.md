@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Analyst mode asks for written reasoning (optional, kept only on the page) and, after the decision, lets you compare it with every observation the scene offered and shows what you had not checked.
 - Role paths now show four levels (recognise, verify, read the signals, investigate) with the level reached, and end with a closing check made of written cases from the Assessment (`#assessment/path-<id>`).
 - Simulations now lead with the situation: the internal code (BR-xxx) moved from the title to a small label, the list of imitated tools is a closed note after the scene together with the scene navigation, and the perspective switch reads “In the scene” / “Look like an analyst”.
 - Reduced the first-load JavaScript of the Overview and simulations by about a third (the Overview no longer loads the whole guide corpus just for titles) and added `npm run test:weight`, which checks per-route gzip budgets.
