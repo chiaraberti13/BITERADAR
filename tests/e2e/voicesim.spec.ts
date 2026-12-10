@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 test('voice BR-010: transfer is risky, call back on the saved number verifies, analyst gate, EN, no network, axe', async ({
   page
@@ -30,7 +30,7 @@ test('voice BR-010: transfer is risky, call back on the saved number verifies, a
   await scene.getByRole('button', { name: 'Chat', exact: true }).click();
   await scene.getByRole('button', { name: /^Fai il bonifico/ }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Back to the fraud scene: the saved number answers and denies.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Ascolta la nota vocale' }).click();

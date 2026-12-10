@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 const routes = ['#sim', ...Array.from({ length: 10 }, (_, i) => '#sim/br-' + String(i + 2).padStart(3, '0'))];
 
@@ -16,7 +16,7 @@ test('every simulation offers glossary terms on demand, collapsed by default, in
     await expect(help.locator('dt a').first(), route).toBeVisible();
     await expect(help.locator('dd').first(), route).not.toBeEmpty();
     if (route === '#sim/br-008') {
-      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      expect((await audit(page)).violations).toEqual([]);
       await page.getByRole('button', { name: 'EN' }).first().click();
       await expect(help.locator('summary')).toHaveText('Useful terms in this scene');
       await page.getByRole('button', { name: 'IT' }).first().click();

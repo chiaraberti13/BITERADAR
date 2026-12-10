@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 interface Case {
   id: string;
@@ -93,7 +93,7 @@ for (const c of CASES) {
     await act.getByRole('button', { name: c.comply }).click();
     await expect(result).toContainText('incompleta');
     await expect(next).toHaveCount(0);
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    expect((await audit(page)).violations).toEqual([]);
     // Scam again: hold after an independent check is appropriate.
     await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
     await expect(scene).toContainText(c.fraudText);

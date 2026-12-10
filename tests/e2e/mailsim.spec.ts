@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 test('mail BR-012: paying new bank details is risky, verifying by phone is appropriate, genuine twin, analyst gate, EN, no network, axe', async ({
   page
@@ -32,7 +32,7 @@ test('mail BR-012: paying new bank details is risky, verifying by phone is appro
   await expect(result).toContainText('Esito buono, decisione non buona');
   // The genuine twin never shows a fraud recovery plan.
   await expect(page.getByRole('region', { name: 'Cosa fare adesso' })).toHaveCount(0);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Fraud again: call the saved number, then hold and verify.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Rubrica e telefono' }).click();

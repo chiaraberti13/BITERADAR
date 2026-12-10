@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 test('glossary has an A–Z jump bar and every page offers a back-to-top button', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 700 });
@@ -11,7 +11,7 @@ test('glossary has an A–Z jump bar and every page offers a back-to-top button'
   await expect(page.getByRole('heading', { level: 2, name: 'S', exact: true })).toBeInViewport();
   const top = page.getByRole('button', { name: 'Torna su' });
   await expect(top).toBeVisible();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   await top.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.getByRole('button', { name: 'Torna su' })).toHaveCount(0);

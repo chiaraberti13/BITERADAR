@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 const watchNetwork = (page: import('@playwright/test').Page) => {
   const external: string[] = [];
@@ -33,7 +33,7 @@ test('QR in an email BR-007: image code, sender details, risky open, IT intranet
   await expect(scene).toContainText('accesso.northwind-demo.example/mfa');
   await scene.getByRole('button', { name: 'Apri il collegamento' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Fraud scene again: check on the official portal after reading the IT rule.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Intranet IT' }).click();

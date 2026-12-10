@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from './fixtures';
+import { audit } from './helpers';
 
 /** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
 async function restart(page: Page) {
@@ -36,7 +36,7 @@ test('marketplace BR-004: off-platform payment, link preview, protected payment,
   // Appropriate: protected payment.
   await app.getByRole('button', { name: 'Acquista con Pagamento Protetto' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   await restart(page);
   // Report after reading the platform rule.
   await app.getByRole('button', { name: 'Aiuto' }).click();

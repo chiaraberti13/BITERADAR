@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 test('romance BR-008: days pass, deposit is risky, independent checks, analyst gate, EN, no network, axe', async ({
   page
@@ -37,7 +37,7 @@ test('romance BR-008: days pass, deposit is risky, independent checks, analyst g
   await expect(scene).toContainText('Elena accetta');
   await scene.getByRole('button', { name: /^Continua a conoscerla/ }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Fraud scene again: register check, then block and report.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await next.click();

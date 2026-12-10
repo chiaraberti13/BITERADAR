@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 test('support BR-009: code is risky, official page then report is appropriate, analyst gate, EN, no network, axe', async ({
   page
@@ -22,7 +22,7 @@ test('support BR-009: code is risky, official page then report is appropriate, a
   await expect(scene).toContainText('Nessun dato da inviarci qui');
   await scene.getByRole('button', { name: 'Segui le istruzioni del messaggio' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Fraud scene again: compare with the official page, then report.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Sito ufficiale della banca' }).click();

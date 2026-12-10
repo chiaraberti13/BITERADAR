@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 test('a risky first decision in a scam scene continues with chained choices, never in the genuine twin', async ({
   page
@@ -17,7 +17,7 @@ test('a risky first decision in a scam scene continues with chained choices, nev
   await expect(more).toContainText('Fine del seguito');
   // The recovery plan follows the chain.
   await expect(page.getByRole('region', { name: 'Cosa fare adesso' })).toBeVisible();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // The genuine twin has no continuation.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Apri allegato o portale' }).click();
@@ -46,7 +46,7 @@ test('BR-017: a campaign across SMS, call and email, twin scene, EN, no network,
   await scene.getByRole('button', { name: /^Controllo nel mio account/ }).click();
   const result = page.getByRole('status').last();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Genuine campaign: acting on the text is a good outcome but not a good decision.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await expect(scene).toContainText('ordine 8841');
@@ -62,7 +62,7 @@ test('BR-017: a campaign across SMS, call and email, twin scene, EN, no network,
   await expect(skills.locator('li', { hasText: 'Verifica fuori banda' })).toContainText(
     '1 riconosciute da solo su 1 provate'
   );
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   expect(external).toEqual([]);
   await page.goto('/#sim/br-017');
   await page.getByRole('button', { name: 'EN' }).first().click();

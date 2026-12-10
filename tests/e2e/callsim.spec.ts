@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from './fixtures';
+import { audit } from './helpers';
 
 /** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
 async function restart(page: Page) {
@@ -41,7 +41,7 @@ test('virtual phone BR-002 vishing: risky and independent-verification paths, an
   await phone.getByRole('button', { name: 'Registro chiamate' }).click();
   await phone.getByRole('button', { name: 'Segnala e blocca' }).click();
   await expect(result).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Repeat alternates to the genuine twin: a real call about a pending transfer; verify in the app, then reject there.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await phone.getByRole('button', { name: 'Rispondi' }).click();

@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from './fixtures';
+import { audit } from './helpers';
 
 /** Fresh state without page.reload(), which never settles on a hash-only URL in Firefox. */
 async function restart(page: Page) {
@@ -44,7 +44,7 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   await phone.getByRole('button', { name: 'Messaggi' }).click();
   await phone.getByRole('button', { name: 'Segnala come spam e blocca' }).click();
   await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   // Repeat alternates to the genuine twin: the courier's own notification; verifying by hand, then closing, is appropriate.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await phone.getByRole('button', { name: /tocca per aprire Messaggi/ }).click();

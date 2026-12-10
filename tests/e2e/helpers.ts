@@ -11,3 +11,13 @@ export async function setScheme(page: Page, scheme: 'light' | 'dark') {
   await page.emulateMedia({ colorScheme: scheme });
   await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
 }
+
+/**
+ * Run axe once CSS transitions have settled: the active tab's colour animates when the route changes,
+ * and a mid-transition frame can measure a contrast just under the threshold.
+ */
+export async function audit(page: Page) {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  return new AxeBuilder({ page }).analyze();
+}

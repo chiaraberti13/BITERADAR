@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
+import { audit } from './helpers';
 
 test('simulations hub groups scenes by channel, starts from the SMS and reaches every scene', async ({ page }) => {
   await page.goto('/#hub');
@@ -9,7 +9,7 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   await expect(page.getByRole('link', { name: /^BR-\d{3} ·/ })).toHaveCount(17);
   await expect(page.locator('.level-badge', { hasText: 'Intermedio' })).toHaveCount(4);
   await expect(page.locator('.level-badge', { hasText: 'Base' })).toHaveCount(13);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect((await audit(page)).violations).toEqual([]);
   await page.getByRole('link', { name: /BR-012/ }).click();
   await expect(page).toHaveURL(/#sim\/br-012$/);
   await page.getByRole('link', { name: 'Tutte le simulazioni' }).click();
