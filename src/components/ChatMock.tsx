@@ -3,6 +3,8 @@ import { chatMock, type ChatPart } from '../content/onboarding';
 import type { Scenario } from '../content/dailyChallenge';
 import type { Language } from '../types';
 import { CheckIcon, CircleIcon, PauseIcon, PlayIcon, SendIcon } from './icons';
+import { simText } from '../i18n/simText';
+import { CHAT_MOCK_TEXT, CHAT_MOCK_FMT } from '../i18n/ui/chatMock';
 
 const hostOf = (href: string) => /^https?:\/\/([^/]+)/.exec(href)?.[1] ?? href;
 
@@ -51,7 +53,7 @@ export function ChatMock({ scenario, lang }: Props) {
     };
   }, []);
   if (!chat) return null;
-  const t = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(CHAT_MOCK_TEXT, lang);
   const link = chat.messages.find((m) => m.link)?.link;
   const voice = chat.messages.find((m) => m.voice)?.voice;
   const parts: ChatPart[] = [
@@ -63,9 +65,7 @@ export function ChatMock({ scenario, lang }: Props) {
     'context'
   ];
   const name = chat.group ? chat.group.name[lang] : chat.sender.name[lang];
-  const sub = chat.group
-    ? t(`${chat.group.members} partecipanti`, `${chat.group.members} participants`)
-    : chat.sender.number;
+  const sub = chat.group ? CHAT_MOCK_FMT.participants(chat.group.members)[lang] : chat.sender.number;
   const pick = (p: ChatPart) => {
     setActive(p);
     setSeen((s) => new Set(s).add(p));
@@ -79,21 +79,12 @@ export function ChatMock({ scenario, lang }: Props) {
     sender: chat.sender.facts.map((f) => f[lang]).join(' '),
     link: link
       ? link.short
-        ? t(
-            `Il link è accorciato (${hostOf(link.href)}): la destinazione vera non si vede finché non lo apri. È già un motivo per fermarsi.`,
-            `The link is shortened (${hostOf(link.href)}): the real destination is hidden until you open it. That alone is a reason to stop.`
-          )
-        : t(
-            `Il link porta a ${hostOf(link.href)}. Confronta questo nome con il sito che conosci: è lo stesso?`,
-            `The link goes to ${hostOf(link.href)}. Compare this name with the site you know: is it the same?`
-          )
+        ? CHAT_MOCK_FMT.theLinkIsShortened(hostOf(link.href))[lang]
+        : CHAT_MOCK_FMT.theLinkGoesTo(hostOf(link.href))[lang]
       : '',
     voice: voice ? voice.transcript[lang] : '',
     reply: chat.replyNote[lang],
-    report: t(
-      'Qui «Segnala e blocca» sarebbe una mossa sensata se il messaggio ti sembra sospetto. In questa simulazione non parte nulla.',
-      'Here “Report and block” would be a sensible move if the message looks suspicious. Nothing is sent in this simulation.'
-    ),
+    report: t('here-report-and-block-would-be'),
     context: chat.context[lang]
   };
   const hint = (p: ChatPart) => (hints && !seen.has(p) ? ' is-hint' : '');
@@ -104,17 +95,17 @@ export function ChatMock({ scenario, lang }: Props) {
       <div className={'mm-coach mm-coach-' + p} role="status">
         <h4>{info.tag[lang]}</h4>
         <p>
-          <strong>{t('Che cos’è: ', 'What it is: ')}</strong>
+          <strong>{t('what-it-is')}</strong>
           {info.where[lang]}
         </p>
         {verdict[p] && (
           <p>
-            <strong>{t('In questa chat: ', 'In this chat: ')}</strong>
+            <strong>{t('in-this-chat')}</strong>
             {verdict[p]}
           </p>
         )}
         <p>
-          <strong>{t('Che cosa fai: ', 'What you do: ')}</strong>
+          <strong>{t('what-you-do')}</strong>
           {info.how[lang]}
         </p>
       </div>
@@ -123,12 +114,12 @@ export function ChatMock({ scenario, lang }: Props) {
   const initial = (name.replace(/[^\p{L}\p{N}+]/gu, '')[0] ?? '?').toUpperCase();
   const decor = (it: string, en: string) => () => {
     setMenuOpen(false);
-    setToast(t(`${it}: nel telefono simulato non fa nulla.`, `${en}: does nothing in the simulated phone.`));
+    setToast(CHAT_MOCK_FMT.doesNothingInThe(it, en)[lang]);
   };
   return (
     <section className="mailmock chatmock" aria-labelledby={uid + '-title'}>
       <p className="mm-ribbon" aria-hidden="true">
-        {t('Simulazione', 'Simulation')}
+        {t('simulation')}
       </p>
       <h3 id={uid + '-title'}>{chatMock.title[lang]}</h3>
       <p>{chatMock.intro[lang]}</p>
@@ -147,27 +138,23 @@ export function ChatMock({ scenario, lang }: Props) {
                 {seen.has(p) ? <CheckIcon className="icon" /> : <CircleIcon className="icon" />}
               </span>{' '}
               {chatMock.todo[p][lang]}
-              <span className="mm-sr">{seen.has(p) ? t(' (fatto)', ' (done)') : ''}</span>
+              <span className="mm-sr">{seen.has(p) ? t('done') : ''}</span>
             </li>
           ))}
         </ul>
         <p className="mm-progress">{chatMock.progress(seen.size, parts.length)[lang]}</p>
       </div>
-      <div
-        className={'phone ds-theme-day phone-' + chat.channel}
-        role="group"
-        aria-label={t('Telefono simulato', 'Simulated phone')}
-      >
+      <div className={'phone ds-theme-day phone-' + chat.channel} role="group" aria-label={t('simulated-phone')}>
         <div className="ph-status" aria-hidden="true">
           <span>9:41</span>
           <span>
             {chat.channel === 'sms'
               ? 'SMS'
               : chat.channel === 'messenger'
-                ? 'Messenger · ' + t('simulato', 'simulated')
+                ? 'Messenger · ' + t('simulated')
                 : chat.channel === 'telegram'
-                  ? 'Telegram · ' + t('simulato', 'simulated')
-                  : t('Chat · simulata', 'Chat · simulated')}
+                  ? 'Telegram · ' + t('simulated')
+                  : t('chat-simulated')}
           </span>
         </div>
         <div className="ph-head">
@@ -190,7 +177,7 @@ export function ChatMock({ scenario, lang }: Props) {
             <button
               type="button"
               className={'mm-btn ph-more' + hint('report')}
-              aria-label={t('Altro', 'More')}
+              aria-label={t('more')}
               aria-expanded={menuOpen}
               onClick={() => {
                 setMenuOpen(!menuOpen);
@@ -202,16 +189,16 @@ export function ChatMock({ scenario, lang }: Props) {
             {menuOpen && (
               <span className="mm-menu" role="menu">
                 <button type="button" role="menuitem" onClick={() => pick('sender')}>
-                  {t('Info contatto', 'Contact info')}
+                  {t('contact-info')}
                 </button>
                 <button type="button" role="menuitem" onClick={() => pick('report')}>
-                  {t('Segnala e blocca', 'Report and block')}
+                  {t('report-and-block')}
                 </button>
                 <button type="button" role="menuitem" onClick={decor('Cerca', 'Search')}>
-                  {t('Cerca', 'Search')}
+                  {t('search')}
                 </button>
                 <button type="button" role="menuitem" onClick={decor('Silenzia', 'Mute')}>
-                  {t('Silenzia', 'Mute')}
+                  {t('mute')}
                 </button>
               </span>
             )}
@@ -223,11 +210,7 @@ export function ChatMock({ scenario, lang }: Props) {
               <strong>{chat.sender.name[lang]}</strong>
               {chat.sender.name[lang] !== chat.sender.number ? ' · ' + chat.sender.number : ''}
             </p>
-            <p>
-              {chat.sender.saved
-                ? t('Salvato nei tuoi contatti.', 'Saved in your contacts.')
-                : t('Non è nei tuoi contatti.', 'Not in your contacts.')}
-            </p>
+            <p>{chat.sender.saved ? t('saved-in-your-contacts') : t('not-in-your-contacts')}</p>
             <ul>
               {chat.sender.facts.map((f, i) => (
                 <li key={i}>{f[lang]}</li>
@@ -251,7 +234,7 @@ export function ChatMock({ scenario, lang }: Props) {
                     }}
                   >
                     {played ? <PauseIcon className="icon" /> : <PlayIcon className="icon" />}{' '}
-                    {played ? t('Nascondi', 'Hide') : t('Ascolta', 'Play')} · {m.voice.length}
+                    {played ? t('hide') : t('play')} · {m.voice.length}
                   </button>
                   {played && <span className="ph-transcript">{m.voice.transcript[lang]}</span>}
                 </>
@@ -280,14 +263,12 @@ export function ChatMock({ scenario, lang }: Props) {
         </div>
         {link && (
           <div className={'ph-urlbar' + (hoverLink ? ' is-on' : '')} aria-live="polite">
-            {hoverLink
-              ? t('Destinazione: ', 'Destination: ') + hoverLink
-              : t('Tocca un link per vedere dove porta', 'Tap a link to see where it goes')}
+            {hoverLink ? t('destination') + hoverLink : t('tap-a-link-to-see-where')}
           </div>
         )}
         {showDraft && (
           <div className="ph-draft" aria-hidden="true">
-            {t('Stai per rispondere a questo contatto…', 'You are about to reply to this contact…')}
+            {t('you-are-about-to-reply-to')}
           </div>
         )}
         <div className="ph-input">
@@ -297,9 +278,7 @@ export function ChatMock({ scenario, lang }: Props) {
             aria-expanded={showDraft}
             onClick={() => pick('reply')}
           >
-            {chat.channel === 'sms'
-              ? t('Messaggio di testo', 'Text message')
-              : t('Scrivi un messaggio', 'Type a message')}
+            {chat.channel === 'sms' ? t('text-message') : t('type-a-message')}
           </button>
           <span className="ph-send" aria-hidden="true">
             <SendIcon className="icon" />

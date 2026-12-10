@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import type { Language } from '../types';
+import { simText } from '../i18n/simText';
+import { SHELL_TEXT } from '../i18n/ui/shell';
 
 /** Floating "back to top" button, shown after the reader has scrolled a screen or so. */
 export function BackToTop({ lang, onTop }: { lang: Language; onTop: () => void }) {
@@ -12,7 +14,7 @@ export function BackToTop({ lang, onTop }: { lang: Language; onTop: () => void }
     return () => window.removeEventListener('scroll', update);
   }, []);
   if (!visible) return null;
-  const label = lang === 'it' ? 'Torna su' : 'Back to top';
+  const label = simText(SHELL_TEXT, lang)('back-to-top');
   return (
     <button
       type="button"

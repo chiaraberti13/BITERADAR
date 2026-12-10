@@ -17,11 +17,13 @@ import {
   ArrowRightIcon,
   ExternalIcon
 } from './icons';
+import { simText } from '../i18n/simText';
+import { ANALYZER_TEXT } from '../i18n/ui/analyzer';
 const Results = lazy(() => import('./Results').then((m) => ({ default: m.Results })));
 const max = 5 * 1024 * 1024;
 type AnalysisError = keyof ReturnType<typeof uiMessages>['analysisErrors'];
 export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string }) {
-  const t = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(ANALYZER_TEXT, lang);
   const [raw, setRaw] = useState(''),
     [file, setFile] = useState<File | null>(null),
     [receiver, setReceiver] = useState(''),
@@ -145,30 +147,26 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
         {result &&
           [
             outcomes[result.outcome][lang],
-            result.coverage.hasFullHeaders
-              ? t('From e Received presenti.', 'From and Received present.')
-              : t('From o Received mancanti.', 'From or Received missing.'),
+            result.coverage.hasFullHeaders ? t('from-and-received-present') : t('from-or-received-missing'),
             result.coverage.recipientAuthResults
-              ? t('Autenticazione del ricevente disponibile.', 'Receiver authentication available.')
-              : t('Autenticazione del ricevente non disponibile.', 'Receiver authentication unavailable.')
+              ? t('receiver-authentication-available')
+              : t('receiver-authentication-unavailable')
           ].join(' ')}
       </p>
       <header className="intro">
-        <h1>{t('Analizza un’email', 'Analyze an email')}</h1>
+        <h1>{t('analyze-an-email')}</h1>
         <p className="lead">{uiMessages(lang).app.tagline}</p>
-        <ul className="chips" aria-label={t('Come funziona il progetto', 'Key properties')}>
-          <li>{t('100% nel tuo browser', '100% in your browser')}</li>
-          <li>{t('Nessun upload, nessun backend', 'No upload, no backend')}</li>
-          <li>{t('Esito deterministico', 'Deterministic result')}</li>
-          <li>{t('Nessun semaforo verde', 'No green light')}</li>
+        <ul className="chips" aria-label={t('key-properties')}>
+          <li>{t('100-in-your-browser')}</li>
+          <li>{t('no-upload-no-backend')}</li>
+          <li>{t('deterministic-result')}</li>
+          <li>{t('no-green-light')}</li>
         </ul>
       </header>
       <details className="card onboarding onboarding-panel">
-        <summary>
-          {t('Come funziona in tre passi e legenda degli esiti', 'How it works in three steps and outcome legend')}
-        </summary>
+        <summary>{t('how-it-works-in-three-steps')}</summary>
         <section aria-labelledby="how-it-works">
-          <h2 id="how-it-works">{t('Come funziona, in tre passi', 'How it works, in three steps')}</h2>
+          <h2 id="how-it-works">{t('how-it-works-in-three-steps-2')}</h2>
           <ol className="steps">
             <li>
               <span className="step-icon" aria-hidden="true">
@@ -179,14 +177,9 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
                   <span className="step-index" aria-hidden="true">
                     1
                   </span>
-                  {t('Apri o incolla', 'Open or paste')}
+                  {t('open-or-paste')}
                 </strong>
-                <p>
-                  {t(
-                    'Carica un file .eml o .msg, oppure incolla le intestazioni originali del messaggio.',
-                    'Load an .eml or .msg file, or paste the message’s original headers.'
-                  )}
-                </p>
+                <p>{t('load-an-eml-or-msg-file')}</p>
               </div>
             </li>
             <li>
@@ -198,14 +191,9 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
                   <span className="step-index" aria-hidden="true">
                     2
                   </span>
-                  {t('Leggi le evidenze', 'Read the evidence')}
+                  {t('read-the-evidence')}
                 </strong>
-                <p>
-                  {t(
-                    'Ogni indizio spiega cosa significa, quanto è affidabile e cosa non riesce a dimostrare.',
-                    'Each clue explains what it means, how reliable it is and what it cannot prove.'
-                  )}
-                </p>
+                <p>{t('each-clue-explains-what-it-means')}</p>
               </div>
             </li>
             <li>
@@ -217,60 +205,41 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
                   <span className="step-index" aria-hidden="true">
                     3
                   </span>
-                  {t('Verifica prima di agire', 'Verify before acting')}
+                  {t('verify-before-acting')}
                 </strong>
-                <p>
-                  {t(
-                    'Nel dubbio, contatta il mittente con un recapito che conosci già: non fidarti del messaggio stesso.',
-                    'When in doubt, reach the sender through a channel you already know — never trust the message itself.'
-                  )}
-                </p>
+                <p>{t('when-in-doubt-reach-the-sender')}</p>
               </div>
             </li>
           </ol>
-          <h3>{t('Come leggere gli esiti', 'How to read the outcomes')}</h3>
+          <h3>{t('how-to-read-the-outcomes')}</h3>
           <ul className="outcome-legend">
             <li className="o-risk">
               <span className="ico" aria-hidden="true">
                 <RiskIcon />
               </span>
-              <span className="lbl">{t('Segnali forti di rischio', 'Strong risk signals')}</span>
-              <span className="mean">
-                {t('Più indizi concordano: trattalo come pericoloso.', 'Several clues agree: treat it as dangerous.')}
-              </span>
+              <span className="lbl">{t('strong-risk-signals')}</span>
+              <span className="mean">{t('several-clues-agree-treat-it-as')}</span>
             </li>
             <li className="o-susp">
               <span className="ico" aria-hidden="true">
                 <SuspiciousIcon />
               </span>
-              <span className="lbl">{t('Elementi sospetti', 'Suspicious elements')}</span>
-              <span className="mean">
-                {t('Qualcosa non torna: verifica prima di fidarti.', 'Something is off: verify before trusting.')}
-              </span>
+              <span className="lbl">{t('suspicious-elements')}</span>
+              <span className="mean">{t('something-is-off-verify-before-trusting')}</span>
             </li>
             <li className="o-none">
               <span className="ico" aria-hidden="true">
                 <NeutralIcon />
               </span>
-              <span className="lbl">{t('Nessun segnale evidente', 'No obvious signal')}</span>
-              <span className="mean">
-                {t(
-                  'Nessun indizio chiaro, ma non è una garanzia di autenticità.',
-                  'No clear clue — but not a guarantee of authenticity.'
-                )}
-              </span>
+              <span className="lbl">{t('no-obvious-signal')}</span>
+              <span className="mean">{t('no-clear-clue-but-not-a')}</span>
             </li>
             <li className="o-insuff">
               <span className="ico" aria-hidden="true">
                 <UnknownIcon />
               </span>
-              <span className="lbl">{t('Dati insufficienti', 'Insufficient data')}</span>
-              <span className="mean">
-                {t(
-                  'Mancano intestazioni: serve il messaggio originale completo.',
-                  'Headers are missing: the full original message is needed.'
-                )}
-              </span>
+              <span className="lbl">{t('insufficient-data')}</span>
+              <span className="mean">{t('headers-are-missing-the-full-original')}</span>
             </li>
           </ul>
         </section>
@@ -301,11 +270,11 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
       )}
       <div className="workspace">
         <section className="card input-card">
-          <h2>{t('Messaggio da esaminare', 'Message to inspect')}</h2>
+          <h2>{t('message-to-inspect')}</h2>
           <div className="tabs">
             {[
-              ['file', t('File', 'File')],
-              ['paste', t('Testo', 'Text')]
+              ['file', t('file')],
+              ['paste', t('text')]
             ].map(([k, v]) => (
               <button
                 className="ds-btn"
@@ -337,17 +306,17 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
               <span aria-hidden="true" className="mail-icon">
                 <MailIcon />
               </span>
-              <strong>{file?.name ?? t('Trascina qui il messaggio', 'Drop your message here')}</strong>
+              <strong>{file?.name ?? t('drop-your-message-here')}</strong>
               <small>.EML / .MSG · 5 MiB max</small>
               <button className="ds-btn" onClick={() => picker.current?.click()}>
-                {t('Scegli file', 'Choose file')}
+                {t('choose-file')}
               </button>
               <input
                 hidden
                 ref={picker}
                 type="file"
                 accept=".eml,.msg"
-                aria-label={t('File email', 'Email file')}
+                aria-label={t('email-file')}
                 onChange={(e) => {
                   choose(e.target.files?.[0]);
                   e.target.value = '';
@@ -356,7 +325,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
             </div>
           ) : (
             <label>
-              {t('Email grezza o header originali', 'Raw email or original headers')}
+              {t('raw-email-or-original-headers')}
               <textarea
                 rows={7}
                 maxLength={max}
@@ -370,15 +339,10 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
             </label>
           )}
           <details>
-            <summary>{t('Servizio di ricezione e guida agli header', 'Receiving service and header guide')}</summary>
-            <p>
-              {t(
-                'Outlook: Visualizza dettagli messaggio. Thunderbird: Visualizza sorgente. Copia le intestazioni nell’ordine originale.',
-                'Outlook: View message details. Thunderbird: View source. Copy the headers in their original order.'
-              )}
-            </p>
+            <summary>{t('receiving-service-and-header-guide')}</summary>
+            <p>{t('outlook-view-message-details-thunderbird-view')}</p>
             <label>
-              {t('Server del tuo servizio di posta (facoltativo)', 'Your mail service hostname (optional)')}
+              {t('your-mail-service-hostname-optional')}
               <input
                 value={receiver}
                 maxLength={253}
@@ -389,9 +353,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
                 }}
               />
             </label>
-            <p>
-              {t('Usa un nome fornito dal tuo amministratore.', 'Use a hostname supplied by your mail administrator.')}
-            </p>
+            <p>{t('use-a-hostname-supplied-by-your')}</p>
           </details>
           <div className="actions">
             <button
@@ -399,8 +361,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
               disabled={status === 'busy' || !(mode === 'file' ? file : raw.trim())}
               onClick={() => void run(mode === 'file' ? file! : raw)}
             >
-              {status === 'busy' ? t('Analisi in corso…', 'Analyzing…') : t('Analizza messaggio', 'Analyze message')}{' '}
-              <ArrowRightIcon className="icon" />
+              {status === 'busy' ? t('analyzing') : t('analyze-message')} <ArrowRightIcon className="icon" />
             </button>
             <button
               className="ds-btn"
@@ -411,19 +372,14 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
                 setReceiver('');
               }}
             >
-              {t('Cancella analisi', 'Clear analysis')}
+              {t('clear-analysis')}
             </button>
           </div>
           {status && status !== 'busy' && <p role="alert">{uiMessages(lang).analysisErrors[status]}</p>}
         </section>
         <aside className="card examples">
-          <h2>{t('Prova un esempio', 'Try a sample')}</h2>
-          <p>
-            {t(
-              'Apri un caso sintetico per vedere come si leggono le evidenze.',
-              'Open a synthetic case to explore its evidence.'
-            )}
-          </p>
+          <h2>{t('try-a-sample')}</h2>
+          <p>{t('open-a-synthetic-case-to-explore')}</p>
           {examples.map((ex, i) => (
             <div className="example-item" key={i}>
               <button

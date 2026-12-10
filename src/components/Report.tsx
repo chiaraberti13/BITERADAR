@@ -5,8 +5,10 @@ import { reportText, asMarkdown, asHtml, iocJson, DEFAULT_FIELDS, DEFAULT_REDACT
 
 import { download } from '../report/download';
 import { DownloadIcon } from './icons';
+import { simText } from '../i18n/simText';
+import { REPORT_TEXT } from '../i18n/ui/report';
 export function Report({ result, lang, active }: { result: AnalysisResult; lang: Language; active: boolean }) {
-  const t = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(REPORT_TEXT, lang);
   const messages = uiMessages(lang).report;
   const [fields, setFields] = useState(DEFAULT_FIELDS),
     [redact, setRedact] = useState(true);
@@ -34,15 +36,10 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
   }
   return (
     <section className="card">
-      <h2>{t('Anteprima del report', 'Report preview')}</h2>
-      <p>
-        {t(
-          'Controlla nomi, indirizzi e numeri di pratica. L’oscuramento automatico può lasciare dati personali.',
-          'Check names, addresses and case IDs. Automatic redaction can leave personal details.'
-        )}
-      </p>
+      <h2>{t('report-preview')}</h2>
+      <p>{t('check-names-addresses-and-case-ids')}</p>
       <fieldset disabled={locked}>
-        <legend>{t('Campi inclusi', 'Included fields')}</legend>
+        <legend>{t('included-fields')}</legend>
         {(Object.keys(fields) as (keyof typeof fields)[]).map((k, i) => (
           <label key={k}>
             <input
@@ -52,13 +49,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
                 setFields({ ...fields, [k]: e.target.checked });
               }}
             />
-            {
-              [
-                t('Mittente, oggetto e destinatari', 'Sender, subject and recipients'),
-                t('Traccia di consegna', 'Delivery trace'),
-                t('Indicatori', 'Indicators')
-              ][i]
-            }
+            {[t('sender-subject-and-recipients'), t('delivery-trace'), t('indicators')][i]}
           </label>
         ))}
       </fieldset>
@@ -71,7 +62,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
             setRedact(e.target.checked);
           }}
         />
-        {t('Oscura i dati personali', 'Redact personal data')}
+        {t('redact-personal-data')}
       </label>
       {manual && (
         <div className="report-draft">
@@ -91,7 +82,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
         </div>
       )}
       <textarea
-        aria-label={t('Anteprima modificabile', 'Editable preview')}
+        aria-label={t('editable-preview')}
         ref={area}
         lang={reportLanguage}
         value={text}
@@ -113,7 +104,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
               });
           }}
         >
-          {t('Oscura selezione', 'Redact selection')}
+          {t('redact-selection')}
         </button>
         <button
           className="ds-btn"
@@ -131,7 +122,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
           {jsonOpen ? messages.hideIoc : messages.previewIoc}
         </button>
         <button className="ds-btn" onClick={() => window.print()}>
-          {t('Stampa / PDF', 'Print / PDF')}
+          {t('print-pdf')}
         </button>
       </div>
       {jsonManual !== null && !jsonOpen && <p role="status">{messages.jsonDraftProtected}</p>}

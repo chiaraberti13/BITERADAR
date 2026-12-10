@@ -10,6 +10,8 @@ import { buildSource } from '../lib/mailSource';
 import { resolveMail } from '../content/mailBodies';
 import type { Language } from '../types';
 import { ArrowRightIcon, CheckIcon, DiamondIcon, DownloadIcon } from './icons';
+import { simText } from '../i18n/simText';
+import { GAME_TEXT, GAME_FMT } from '../i18n/ui/game';
 
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
 const actions = ['proceed', 'report', 'verify'] as const;
@@ -34,7 +36,7 @@ function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
 const isQr = (s: Scenario) => s.guideSlug === 'qr-codes-and-quishing' || !!resolveMail(s).qr;
 
 export function Game({ lang }: { lang: Language }) {
-  const t = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(GAME_TEXT, lang);
   const game = uiMessages(lang).game;
   const [helpOpen, setHelpOpen] = useState(false);
   const [mode, setMode] = useState('practice'),
@@ -110,41 +112,20 @@ export function Game({ lang }: { lang: Language }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [complete, picked, index]);
 
-  const labels = [t('Legittima', 'Legitimate'), t('Phishing', 'Phishing'), game.insufficient];
+  const labels = [t('legitimate'), t('phishing'), game.insufficient];
 
   const modeNotes: Record<string, string> = {
-    practice: t(
-      'Allenamento per livello (1 Base → 3 Avanzato) con telemetria email, scorciatoie tasti 1–3 e spiegazione immediata.',
-      'Level-based practice (1 Beginner → 3 Advanced) with email telemetry, 1–3 keyboard shortcuts and immediate reasoning.'
-    ),
-    daily: t(
-      'Un caso comune al giorno sincronizzato in UTC, ideale per un rapido controllo quotidiano in team.',
-      'One shared daily case synced in UTC — ideal for a quick daily team check-in.'
-    ),
-    campaign: t(
-      'Protocollo a 9 casi: Pre-test (1–3 senza feedback), Allenamento guidato (4–6) e Post-test (7–9 senza feedback) per confrontare i punteggi.',
-      '9-case awareness protocol: blind Pre-test (1–3), guided Practice (4–6) and blind Post-test (7–9) to compare scores.'
-    ),
-    bec: t(
-      'Indaga le richieste di pagamento: valuta le evidenze, scegli una misura prudente e verifica fuori banda.',
-      'Investigate payment requests: assess evidence, choose a safe action and verify out of band.'
-    ),
+    practice: t('level-based-practice-1-beginner-3'),
+    daily: t('one-shared-daily-case-synced-in'),
+    campaign: t('9-case-awareness-protocol-blind-pre'),
+    bec: t('investigate-payment-requests-assess-evidence-choose'),
     retry: game.retryDescription
   };
 
   const levelDescriptions: Record<number, string> = {
-    1: t(
-      'Livello 1 · Fondamenta (link, IBAN, OTP, conferme)',
-      'Level 1 · Foundations (links, IBAN, OTP, confirmations)'
-    ),
-    2: t(
-      'Livello 2 · Contesto (BEC, mailing list, inoltri, allegati)',
-      'Level 2 · Context (BEC, mailing lists, forwarding, files)'
-    ),
-    3: t(
-      'Livello 3 · Tecnico (IDN Punycode, ARC, trust boundary)',
-      'Level 3 · Technical (IDN Punycode, ARC, trust boundary)'
-    )
+    1: t('level-1-foundations-links-iban-otp'),
+    2: t('level-2-context-bec-mailing-lists'),
+    3: t('level-3-technical-idn-punycode-arc')
   };
 
   const actionLabels = [game.proceed, game.report, game.verify];
@@ -190,7 +171,7 @@ export function Game({ lang }: { lang: Language }) {
         if (b) download(b, 'biteradar-score.png');
       }, 'image/png');
     } catch {
-      setNotice(t('Immagine non disponibile.', 'Image unavailable.'));
+      setNotice(t('image-unavailable'));
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -208,10 +189,10 @@ export function Game({ lang }: { lang: Language }) {
             correct: items.filter((x) => x.ok).length,
             label:
               cat === 'auth'
-                ? t('Header, Auth & Triage', 'Headers, Auth & Triage')
+                ? t('headers-auth-triage')
                 : cat === 'bec'
-                  ? t('BEC, Pagamenti & PEC', 'BEC, Payments & Certified Mail')
-                  : t('Link, IDN & Allegati', 'Links, IDN & Attachments'),
+                  ? t('bec-payments-certified-mail')
+                  : t('links-idn-attachments'),
             slug: cat === 'auth' ? 'authentication' : cat === 'bec' ? 'payments' : 'links-and-spoofing'
           };
         })
@@ -224,18 +205,10 @@ export function Game({ lang }: { lang: Language }) {
     <>
       <header className="intro">
         <h1>Spot the Phish</h1>
-        <p>
-          {t(
-            'Allenati a riconoscere una truffa in email, SMS o chat: osserva gli indizi, decidi che cosa fare e confronta il tuo ragionamento con la spiegazione.',
-            'Practise spotting a scam in email, SMS or chat: look at the clues, decide what to do and compare your reasoning with the explanation.'
-          )}
-        </p>
-        <div className="actions game-more" role="group" aria-label={t('Altre simulazioni', 'More simulations')}>
+        <p>{t('practise-spotting-a-scam-in-email')}</p>
+        <div className="actions game-more" role="group" aria-label={t('more-simulations')}>
           <a className="ds-btn ds-btn--sm" href="#hub">
-            {t(
-              'Simulazioni interattive: SMS, chiamate, QR, chat e altre, in modalità cittadino e analista',
-              'Interactive simulations: SMS, calls, QR, chat and more, in citizen and analyst modes'
-            )}
+            {t('interactive-simulations-sms-calls-qr-chat')}
           </a>
         </div>
         <button
@@ -245,13 +218,13 @@ export function Game({ lang }: { lang: Language }) {
           aria-controls="game-help"
           onClick={() => setHelpOpen(!helpOpen)}
         >
-          {helpOpen ? t('Chiudi la spiegazione', 'Close the explanation') : t('Come funziona?', 'How does it work?')}
+          {helpOpen ? t('close-the-explanation') : t('how-does-it-work')}
         </button>
       </header>
       <section id="game-help" className="card help-panel" hidden={!helpOpen} aria-label={gameHelp.title[lang]}>
         <h2>{gameHelp.title[lang]}</h2>
         <p>{gameHelp.intro[lang]}</p>
-        <HelpList items={gameHelp.steps} lang={lang} label={t('I quattro passi', 'The four steps')} />
+        <HelpList items={gameHelp.steps} lang={lang} label={t('the-four-steps')} />
         <p>{gameHelp.scoring[lang]}</p>
         <p className="help-example">{gameHelp.example[lang]}</p>
         <h3>{gameHelp.modesTitle[lang]}</h3>
@@ -259,12 +232,12 @@ export function Game({ lang }: { lang: Language }) {
       </section>
       <div className="game-layout">
         <aside className="card">
-          <h2>{t('Modalità', 'Mode')}</h2>
+          <h2>{t('mode')}</h2>
           {[
-            ['practice', t('Allenamento', 'Practice')],
-            ['daily', t('Sfida', 'Challenge')],
-            ['campaign', t('Campagna', 'Campaign')],
-            ['bec', t('Indagine BEC', 'BEC investigation')]
+            ['practice', t('practice')],
+            ['daily', t('challenge')],
+            ['campaign', t('campaign')],
+            ['bec', t('bec-investigation')]
           ].map(([k, v]) => (
             <button
               className="ds-btn ds-btn--block choice"
@@ -278,7 +251,7 @@ export function Game({ lang }: { lang: Language }) {
           <p className="mode-note">{modeNotes[mode]}</p>
           {mode === 'practice' && (
             <label>
-              {t('Tipo di messaggio', 'Message type')}
+              {t('message-type')}
               <select
                 value={channel}
                 onChange={(e) => {
@@ -286,19 +259,19 @@ export function Game({ lang }: { lang: Language }) {
                   restart('practice');
                 }}
               >
-                <option value="all">{t('Tutti (email, SMS, chat)', 'All (email, SMS, chat)')}</option>
-                <option value="email">{t('Solo email (webmail)', 'Email only (webmail)')}</option>
-                <option value="sms">{t('Solo SMS (telefono)', 'SMS only (phone)')}</option>
-                <option value="whatsapp">{t('Solo WhatsApp (telefono)', 'WhatsApp only (phone)')}</option>
-                <option value="messenger">{t('Solo Messenger (telefono)', 'Messenger only (phone)')}</option>
-                <option value="qr">{t('Solo QR code (tutti i livelli)', 'QR codes only (all levels)')}</option>
-                <option value="telegram">{t('Solo Telegram (telefono)', 'Telegram only (phone)')}</option>
+                <option value="all">{t('all-email-sms-chat')}</option>
+                <option value="email">{t('email-only-webmail')}</option>
+                <option value="sms">{t('sms-only-phone')}</option>
+                <option value="whatsapp">{t('whatsapp-only-phone')}</option>
+                <option value="messenger">{t('messenger-only-phone')}</option>
+                <option value="qr">{t('qr-codes-only-all-levels')}</option>
+                <option value="telegram">{t('telegram-only-phone')}</option>
               </select>
             </label>
           )}
           {mode === 'practice' && (
             <label>
-              {t('Difficoltà', 'Difficulty')}
+              {t('difficulty')}
               <select value={level} onChange={(e) => restart(mode, +e.target.value)}>
                 {[1, 2, 3].map((n) => (
                   <option key={n} value={n}>
@@ -313,12 +286,12 @@ export function Game({ lang }: { lang: Language }) {
           {complete ? (
             <>
               <h2 ref={heading} tabIndex={-1}>
-                {t('Sessione completata', 'Session complete')}
+                {t('session-complete')}
               </h2>
               <p className="score">{formatScore(score, pool.length)}</p>
               {mode === 'campaign' && (
                 <p>
-                  {t('Badge · Campagna completata', 'Badge · Campaign complete')}
+                  {t('badge-campaign-complete')}
                   <br />
                   {game.pre}: {formatScore(counts(0, 3), 3)}
                   <br />
@@ -338,7 +311,7 @@ export function Game({ lang }: { lang: Language }) {
                       </strong>
                       {b.correct < b.total && (
                         <a href={'#guide/' + b.slug}>
-                          {t('Ripassa', 'Review')} <ArrowRightIcon className="icon" />
+                          {t('review')} <ArrowRightIcon className="icon" />
                         </a>
                       )}
                     </li>
@@ -346,7 +319,7 @@ export function Game({ lang }: { lang: Language }) {
                 </ul>
               )}
               <details className="game-review">
-                <summary>{t('Rivedi i casi della sessione', 'Review session cases')}</summary>
+                <summary>{t('review-session-cases')}</summary>
                 <ul>
                   {pool.map((item, idx) => {
                     const ok = graded[idx]?.judgment && graded[idx]?.action;
@@ -358,40 +331,35 @@ export function Game({ lang }: { lang: Language }) {
                         <div className="review-body">
                           <strong>{item.title[lang]}</strong>
                           <span>
-                            {t('Tua risposta', 'Your pick')}: {labels[answers.indexOf(picks[idx].answer)]} ·{' '}
-                            {t('Criterio', 'Criterion')}: {labels[answers.indexOf(item.answer)]}
+                            {t('your-pick')}: {labels[answers.indexOf(picks[idx].answer)]} · {t('criterion')}:{' '}
+                            {labels[answers.indexOf(item.answer)]}
                           </span>
                           <span>
                             {game.yourAction}: {actionLabels[actions.indexOf(picks[idx].action!)]} ·{' '}
                             {game.expectedAction}: {actionLabels[actions.indexOf(expectedAction(item))]}
                           </span>
                           <p>
-                            <strong>{t('Perché conta: ', 'Why it matters: ')}</strong>
+                            <strong>{t('why-it-matters')}</strong>
                             {item.whyItMatters[lang]}
                           </p>
                           <p>
-                            <strong>{t('Limite dell’evidenza: ', 'Evidence limit: ')}</strong>
+                            <strong>{t('evidence-limit')}</strong>
                             {item.whatYouCannotConclude[lang]}
                           </p>
                           <p>
-                            <strong>{t('Azione sicura: ', 'Safe action: ')}</strong>
+                            <strong>{t('safe-action')}</strong>
                             {item.safeAction[lang]}
                           </p>
                           {item.reassess && (
                             <p>
-                              <strong>
-                                {t(
-                                  'Quale riscontro cambierebbe il prossimo passo? ',
-                                  'What finding would change the next step? '
-                                )}
-                              </strong>
+                              <strong>{t('what-finding-would-change-the-next')}</strong>
                               {item.reassess[lang]}
                             </p>
                           )}
                         </div>
                         {!ok && item.guideSlug && (
                           <a href={'#guide/' + item.guideSlug}>
-                            {t('Guida', 'Guide')} <ArrowRightIcon className="icon" />
+                            {t('guide')} <ArrowRightIcon className="icon" />
                           </a>
                         )}
                       </li>
@@ -412,11 +380,11 @@ export function Game({ lang }: { lang: Language }) {
                   </button>
                 )}
                 <button className="ds-btn" onClick={() => restart(mode)}>
-                  {t('Ricomincia', 'Restart')}
+                  {t('restart')}
                 </button>
                 {mode === 'practice' && level < 3 && (
                   <button className="ds-btn ds-btn-primary" onClick={() => restart('practice', level + 1)}>
-                    {t('Passa al livello ', 'Advance to level ') + (level + 1)} <ArrowRightIcon className="icon" />
+                    {t('advance-to-level') + (level + 1)} <ArrowRightIcon className="icon" />
                   </button>
                 )}
               </div>
@@ -427,8 +395,8 @@ export function Game({ lang }: { lang: Language }) {
                 {mode === 'daily'
                   ? day.toISOString().slice(0, 10)
                   : mode === 'campaign'
-                    ? ['Pre-test', t('Allenamento', 'Practice'), 'Post-test'][Math.floor(index / 3)]
-                    : t('Scenario', 'Scenario')}{' '}
+                    ? ['Pre-test', t('practice'), 'Post-test'][Math.floor(index / 3)]
+                    : t('scenario')}{' '}
                 · {index + 1}/{pool.length}
               </small>
               <div className="game-progress" aria-hidden="true">
@@ -453,23 +421,13 @@ export function Game({ lang }: { lang: Language }) {
                 <>
                   <MailMock key={s.id} scenario={s} lang={lang} rawHeader={simulatedRawHeader ?? ''} />
                   <details className="game-table-wrap">
-                    <summary>
-                      {t('Riepilogo dei dati in tabella (facoltativo)', 'Data summary table (optional)')}
-                    </summary>
-                    <dl
-                      className="game-telemetry"
-                      aria-label={t('Telemetria simulata del messaggio', 'Simulated message telemetry')}
-                    >
+                    <summary>{t('data-summary-table-optional')}</summary>
+                    <dl className="game-telemetry" aria-label={t('simulated-message-telemetry')}>
                       <div>
                         <dt>From</dt>
                         <dd>
                           <code>{s.clues.from}</code>
-                          <span className="where">
-                            {t(
-                              'Nel messaggio: in cima, accanto all’oggetto. Spesso vedi solo il nome; per l’indirizzo tocca il nome o passaci il mouse.',
-                              'In the message: at the top, next to the subject. You often see only the name; tap or hover the name to see the address.'
-                            )}
-                          </span>
+                          <span className="where">{t('in-the-message-at-the-top')}</span>
                         </dd>
                       </div>
                       {s.clues.replyTo && (
@@ -477,12 +435,7 @@ export function Game({ lang }: { lang: Language }) {
                           <dt>Reply-To</dt>
                           <dd>
                             <code>{s.clues.replyTo}</code>
-                            <span className="where">
-                              {t(
-                                'Quasi invisibile: compare solo quando premi «Rispondi» (l’indirizzo nel campo destinatario) o nel sorgente.',
-                                'Almost invisible: it appears only when you press “Reply” (the address in the recipient field) or in the source.'
-                              )}
-                            </span>
+                            <span className="where">{t('almost-invisible-it-appears-only-when')}</span>
                           </dd>
                         </div>
                       )}
@@ -491,25 +444,15 @@ export function Game({ lang }: { lang: Language }) {
                           <dt>Return-Path</dt>
                           <dd>
                             <code>{s.clues.returnPath}</code>
-                            <span className="where">
-                              {t(
-                                'Solo nel sorgente (Mostra originale / Visualizza sorgente).',
-                                'Only in the source (Show original / View source).'
-                              )}
-                            </span>
+                            <span className="where">{t('only-in-the-source-show-original')}</span>
                           </dd>
                         </div>
                       )}
                       <div>
-                        <dt>{t('Auth (riepilogo)', 'Auth (summary)')}</dt>
+                        <dt>{t('auth-summary')}</dt>
                         <dd>
                           <code>{s.clues.auth}</code>
-                          <span className="where">
-                            {t(
-                              'Solo nel sorgente: riga «Authentication-Results». Gmail la riassume in «Mostra originale» con SPF/DKIM/DMARC PASS o FAIL.',
-                              'Only in the source: the “Authentication-Results” line. Gmail summarises it in “Show original” as SPF/DKIM/DMARC PASS or FAIL.'
-                            )}
-                          </span>
+                          <span className="where">{t('only-in-the-source-the-authentication')}</span>
                         </dd>
                       </div>
                       {s.clues.link && (
@@ -517,39 +460,24 @@ export function Game({ lang }: { lang: Language }) {
                           <dt>URL</dt>
                           <dd>
                             <code>{s.clues.link}</code>
-                            <span className="where">
-                              {t(
-                                'Passa il mouse sul link (senza cliccare): l’indirizzo vero appare in basso a sinistra. Da telefono, tieni premuto il link.',
-                                'Hover the link (without clicking): the real address shows at the bottom left. On a phone, long-press the link.'
-                              )}
-                            </span>
+                            <span className="where">{t('hover-the-link-without-clicking-the')}</span>
                           </dd>
                         </div>
                       )}
                       {s.clues.attachment && (
                         <div>
-                          <dt>{t('Allegato', 'Attachment')}</dt>
+                          <dt>{t('attachment')}</dt>
                           <dd>
                             <code>{s.clues.attachment}</code>
-                            <span className="where">
-                              {t(
-                                'Nel messaggio: elenco degli allegati sotto il testo, con nome e dimensione.',
-                                'In the message: the attachment list under the text, with name and size.'
-                              )}
-                            </span>
+                            <span className="where">{t('in-the-message-the-attachment-list')}</span>
                           </dd>
                         </div>
                       )}
                       <div>
-                        <dt>{t('Contesto', 'Context')}</dt>
+                        <dt>{t('context')}</dt>
                         <dd>
                           {s.clues.context[lang]}
-                          <span className="where">
-                            {t(
-                              'Non è scritto nel messaggio: lo sai tu (hai richiesto tu l’operazione? conosci questa persona?).',
-                              'Not written in the message: you know it (did you start this? do you know this person?).'
-                            )}
-                          </span>
+                          <span className="where">{t('not-written-in-the-message-you')}</span>
                         </dd>
                       </div>
                     </dl>
@@ -586,20 +514,11 @@ export function Game({ lang }: { lang: Language }) {
               ))}
               {!picked && (
                 <details className="help-inline">
-                  <summary>
-                    {t('Che differenza c’è tra le tre risposte?', 'What is the difference between the three answers?')}
-                  </summary>
+                  <summary>{t('what-is-the-difference-between-the')}</summary>
                   <HelpList items={answerHelp.judgments} lang={lang} label={game.judgmentQuestion} />
                 </details>
               )}
-              {!picked && (
-                <p className="shortcut-hint">
-                  {t(
-                    'Tasti rapidi: 1 Legittima · 2 Phishing · 3 Dati insufficienti',
-                    'Shortcuts: 1 Legitimate · 2 Phishing · 3 Insufficient evidence'
-                  )}
-                </p>
-              )}
+              {!picked && <p className="shortcut-hint">{t('shortcuts-1-legitimate-2-phishing-3')}</p>}
               {picked && (
                 <>
                   <h3 ref={actionHeading} tabIndex={-1}>
@@ -607,7 +526,7 @@ export function Game({ lang }: { lang: Language }) {
                   </h3>
                   {!picked.action && (
                     <details className="help-inline">
-                      <summary>{t('Che cosa significano questi passi?', 'What do these steps mean?')}</summary>
+                      <summary>{t('what-do-these-steps-mean')}</summary>
                       <HelpList items={answerHelp.actions} lang={lang} label={game.actionQuestion} />
                     </details>
                   )}
@@ -629,7 +548,7 @@ export function Game({ lang }: { lang: Language }) {
                   (showFeedback ? (
                     <h3>
                       {picked.answer === s.answer ? <CheckIcon className="icon" /> : <DiamondIcon className="icon" />}{' '}
-                      {t('Risposta motivata', 'Reasoned answer')}· {labels[answers.indexOf(s.answer)]}
+                      {t('reasoned-answer')}· {labels[answers.indexOf(s.answer)]}
                     </h3>
                   ) : (
                     <span className="sr-only">{game.answerRecorded}</span>
@@ -641,15 +560,8 @@ export function Game({ lang }: { lang: Language }) {
                     <div className="game-feedback">
                       <p className="feedback-verdict">
                         {picked.answer === s.answer
-                          ? t('Valutazione allineata al criterio forense.', 'Decision aligned with forensic criteria.')
-                          : t(
-                              'La tua scelta differiva (' +
-                                labels[answers.indexOf(picked.answer)] +
-                                '): confronta le evidenze qui sotto.',
-                              'Your pick differed (' +
-                                labels[answers.indexOf(picked.answer)] +
-                                '): review the evidence below.'
-                            )}
+                          ? t('decision-aligned-with-forensic-criteria')
+                          : GAME_FMT.pickDiffered(labels[answers.indexOf(picked.answer)] ?? '')[lang]}
                       </p>
                       <p>
                         <strong>{game.expectedAction}: </strong>
@@ -658,25 +570,20 @@ export function Game({ lang }: { lang: Language }) {
                         {picked.action === expectedAction(s) ? game.actionAligned : game.actionDiffers}
                       </p>
                       <p>
-                        <strong>{t('Perché conta: ', 'Why it matters: ')}</strong>
+                        <strong>{t('why-it-matters')}</strong>
                         {s.whyItMatters[lang]}
                       </p>
                       <p>
-                        <strong>{t('Limite dell’evidenza: ', 'Evidence limit: ')}</strong>
+                        <strong>{t('evidence-limit')}</strong>
                         {s.whatYouCannotConclude[lang]}
                       </p>
                       <p>
-                        <strong>{t('Azione sicura: ', 'Safe action: ')}</strong>
+                        <strong>{t('safe-action')}</strong>
                         {s.safeAction[lang]}
                       </p>
                       {s.reassess && (
                         <p>
-                          <strong>
-                            {t(
-                              'Quale riscontro cambierebbe il prossimo passo? ',
-                              'What finding would change the next step? '
-                            )}
-                          </strong>
+                          <strong>{t('what-finding-would-change-the-next')}</strong>
                           {s.reassess[lang]}
                         </p>
                       )}
@@ -689,14 +596,12 @@ export function Game({ lang }: { lang: Language }) {
                       setIndex(index + 1);
                     }}
                   >
-                    {index + 1 === pool.length ? t('Vedi risultato', 'View result') : t('Prossimo caso', 'Next case')}{' '}
-                    <ArrowRightIcon className="icon" />
+                    {index + 1 === pool.length ? t('view-result') : t('next-case')} <ArrowRightIcon className="icon" />
                   </button>
                   {showFeedback && s.guideSlug && (
                     <p className="game-guide-link">
                       <a href={'#guide/' + s.guideSlug}>
-                        {t('Approfondisci nella guida tecnica', 'Deep dive in the technical guide')}{' '}
-                        <ArrowRightIcon className="icon" />
+                        {t('deep-dive-in-the-technical-guide')} <ArrowRightIcon className="icon" />
                       </a>
                     </p>
                   )}
@@ -713,13 +618,13 @@ export function Game({ lang }: { lang: Language }) {
                   onClick={async () => {
                     try {
                       await navigator.clipboard.writeText(share);
-                      setNotice(t('Copiato', 'Copied'));
+                      setNotice(t('copied'));
                     } catch {
-                      setNotice(t('Copia il testo qui sopra.', 'Copy the text above.'));
+                      setNotice(t('copy-the-text-above'));
                     }
                   }}
                 >
-                  {t('Copia risultato', 'Copy result')}
+                  {t('copy-result')}
                 </button>
                 <button className="ds-btn" onClick={() => void card()}>
                   PNG <DownloadIcon className="icon" />

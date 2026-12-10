@@ -19,6 +19,8 @@ import {
   TriangleIcon,
   UnknownIcon
 } from './icons';
+import { simText } from '../i18n/simText';
+import { RESULTS_TEXT } from '../i18n/ui/results';
 
 export function Results({
   result: r,
@@ -29,7 +31,7 @@ export function Results({
   lang: Language;
   onInspectNested?: (bytes: Uint8Array, name: string) => void;
 }) {
-  const t = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(RESULTS_TEXT, lang);
   const [tab, setTab] = useState('evidence'),
     [html, setHtml] = useState(false),
     [dns, setDns] = useState<
@@ -75,23 +77,17 @@ export function Results({
     )
   ].map(defang);
   const tabs = [
-    ['evidence', t('Evidenze', 'Evidence')],
-    ['message', t('Messaggio', 'Message')],
+    ['evidence', t('evidence')],
+    ['message', t('message')],
     ['indicators', 'IOC / DNS'],
     ['report', 'Report']
   ];
   const action =
     r.outcome === 'insufficient-data'
-      ? t(
-          'Apri il messaggio originale e copia gli header completi.',
-          'Open the original message and copy the full headers.'
-        )
-      : t(
-          'Prima di rispondere o pagare, contatta il mittente con un recapito già noto.',
-          'Before replying or paying, contact the sender using a previously known channel.'
-        );
+      ? t('open-the-original-message-and-copy')
+      : t('before-replying-or-paying-contact-the');
   return (
-    <section className="result" aria-label={t('Risultato', 'Result')}>
+    <section className="result" aria-label={t('result')}>
       <div className={'verdict ' + r.outcome}>
         <h2>
           {
@@ -105,27 +101,22 @@ export function Results({
           {outcomes[r.outcome][lang]}
         </h2>
         <p>{action}</p>
-        <p>
-          {t(
-            'L’assenza di segnali evidenti non garantisce l’autenticità.',
-            'An absence of obvious signals does not guarantee authenticity.'
-          )}
-        </p>
+        <p>{t('an-absence-of-obvious-signals-does')}</p>
       </div>
       <section className="card">
-        <h3>{t('Copertura dell’analisi', 'Analysis coverage')}</h3>
+        <h3>{t('analysis-coverage')}</h3>
         <ul className="coverage">
           {[
             [c.hasFullHeaders, 'From + Received'],
-            [c.recipientAuthResults, t('Autenticazione del ricevente', 'Receiver authentication')],
-            [c.hasHtmlBody, t('Corpo HTML', 'HTML body')],
-            [c.attachmentsAnalyzed, t('Metadati allegati', 'Attachment metadata')],
+            [c.recipientAuthResults, t('receiver-authentication')],
+            [c.hasHtmlBody, t('html-body')],
+            [c.attachmentsAnalyzed, t('attachment-metadata')],
             [!!c.extractedLinks, 'URL · ' + c.extractedLinks],
             [
               [dns, posture].some(
                 (check) => check.status === 'success' && check.records.some((row) => row.status !== 'unavailable')
               ),
-              t('Consultazione DNS', 'DNS lookup')
+              t('dns-lookup')
             ]
           ].map(([ok, label]) => (
             <li key={String(label)}>
@@ -135,7 +126,7 @@ export function Results({
         </ul>
         <Glossary lang={lang} />
       </section>
-      <nav className="tabs" aria-label={t('Dettagli dell’analisi', 'Analysis details')}>
+      <nav className="tabs" aria-label={t('analysis-details')}>
         {tabs.map(([key, label]) => (
           <button className="ds-btn" aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>
             {label}
@@ -145,9 +136,9 @@ export function Results({
       {tab === 'evidence' && (
         <section className="card">
           <h2>
-            {t('Evidenze', 'Evidence')} <small>{r.signals.length}</small>
+            {t('evidence')} <small>{r.signals.length}</small>
           </h2>
-          {!r.signals.length && <p>{t('Nessuna regola attivata.', 'No rule triggered.')}</p>}
+          {!r.signals.length && <p>{t('no-rule-triggered')}</p>}
           {r.signals.map((s) => (
             <details key={s.rule.id}>
               <summary>{s.rule.evidence[lang]}</summary>
@@ -155,16 +146,8 @@ export function Results({
               <code>{defang(s.detail)}</code>
               <p>
                 {s.evidenceQuality === 'verified'
-                  ? [
-                      <CheckIcon key="i" className="icon" />,
-                      ' ',
-                      t('Riportato dal ricevente identificato', 'Reported by the identified receiver')
-                    ]
-                  : [
-                      <EyeIcon key="i" className="icon" />,
-                      ' ',
-                      t('Osservato nel messaggio', 'Observed in the message')
-                    ]}
+                  ? [<CheckIcon key="i" className="icon" />, ' ', t('reported-by-the-identified-receiver')]
+                  : [<EyeIcon key="i" className="icon" />, ' ', t('observed-in-the-message')]}
               </p>
               <p>
                 {s.rule.limits[lang]} {s.rule.legitimateExplanations[lang].join(' ')}
@@ -173,8 +156,7 @@ export function Results({
                 <a href={'#guide/' + ruleGuideSlug(s.rule.id)}>
                   {
                     <>
-                      {t('Approfondisci nella guida tecnica', 'Deep dive in the technical guide')}{' '}
-                      <ArrowRightIcon className="icon" />
+                      {t('deep-dive-in-the-technical-guide')} <ArrowRightIcon className="icon" />
                     </>
                   }
                 </a>
@@ -182,32 +164,28 @@ export function Results({
             </details>
           ))}
           <details>
-            <summary>{t('Dettagli di autenticazione e inoltro', 'Authentication and forwarding details')}</summary>
+            <summary>{t('authentication-and-forwarding-details')}</summary>
             <p>
-              {t('Ricevente', 'Receiver')} · {r.boundary ?? '—'}
+              {t('receiver')} · {r.boundary ?? '—'}
             </p>
             {r.arcContext && (
               <p className="arc-context-note">
-                <strong>{t('Contesto lista / ARC: ', 'List / ARC context: ')}</strong>
+                <strong>{t('list-arc-context')}</strong>
                 {r.arcContext.cvPass && 'ARC-Seal cv=pass'}
                 {r.arcContext.cvPass && r.arcContext.hasListId ? ' · ' : ''}
-                {r.arcContext.hasListId &&
-                  t(
-                    'List-Id presente (possibile modifica legittima del corpo/oggetto).',
-                    'List-Id present (mailing list may legitimately alter body/subject).'
-                  )}
+                {r.arcContext.hasListId && t('list-id-present-mailing-list-may')}
               </p>
             )}
             {r.auth.map((a, i) => (
               <p key={i}>
-                <strong>{a.trusted ? t('Ricevente', 'Receiver') : t('Non verificabile', 'Unverified')}</strong>
+                <strong>{a.trusted ? t('receiver') : t('unverified')}</strong>
                 <br />
                 <code>{a.raw}</code>
               </p>
             ))}
             {r.hops && r.hops.length > 0 && (
               <>
-                <h3>{t('Percorso di consegna (origine → ricevente)', 'Delivery timeline (origin → receiver)')}</h3>
+                <h3>{t('delivery-timeline-origin-receiver')}</h3>
                 <ol className="hop-timeline">
                   {r.hops.map((hop, idx) => (
                     <li key={idx}>
@@ -237,18 +215,13 @@ export function Results({
                   </code>
                 </p>
               ))}
-            <p>
-              {t(
-                'Gli header ARC e di lista sono contesto. Le firme non sono ricalcolate.',
-                'ARC and list headers supply context. Signatures are not recalculated.'
-              )}
-            </p>
+            <p>{t('arc-and-list-headers-supply-context')}</p>
           </details>
         </section>
       )}
       {tab === 'message' && (
         <section className="card">
-          <h2>{e.subject || t('Senza oggetto', 'No subject')}</h2>
+          <h2>{e.subject || t('no-subject')}</h2>
           <dl>
             {[
               ['From', e.displayName + ' ' + e.from],
@@ -264,13 +237,13 @@ export function Results({
           </dl>
           {e.safeHtml && (
             <button className="ds-btn ds-btn--sm" aria-pressed={html} onClick={() => setHtml(!html)}>
-              {html ? t('Vista testo', 'Text view') : t('Vista HTML isolata', 'Isolated HTML view')}
+              {html ? t('text-view') : t('isolated-html-view')}
             </button>
           )}
           {html ? (
             <iframe
               sandbox=""
-              title={t('Corpo email isolato', 'Isolated email body')}
+              title={t('isolated-email-body')}
               srcDoc={
                 '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; form-action \'none\'">' +
                 DOMPurify.sanitize(e.safeHtml, {
@@ -303,13 +276,13 @@ export function Results({
               }
             />
           ) : (
-            <pre>{defang(e.textBody) || t('Corpo assente', 'Body absent')}</pre>
+            <pre>{defang(e.textBody) || t('body-absent')}</pre>
           )}
         </section>
       )}
       {tab === 'indicators' && (
         <section className="card">
-          <h2>{t('Indicatori osservati', 'Observed indicators')}</h2>
+          <h2>{t('observed-indicators')}</h2>
           <pre>{indicators.join('\n') || '—'}</pre>
           <button
             className="ds-btn"
@@ -317,38 +290,35 @@ export function Results({
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(indicators.join('\n'));
-                setCopied(t('Copiati', 'Copied'));
+                setCopied(t('copied'));
               } catch {
-                setCopied(t('Seleziona e copia il testo.', 'Select and copy the text.'));
+                setCopied(t('select-and-copy-the-text'));
               }
             }}
           >
-            {t('Copia indicatori', 'Copy indicators')}
+            {t('copy-indicators')}
           </button>{' '}
           <span role="status">{copied}</span>
-          <h3>{t('Destinazioni dei link', 'Link destinations')}</h3>
+          <h3>{t('link-destinations')}</h3>
           {e.links.map((l, i) => (
             <p key={i}>
               <code>
                 {defang(l.label)} → {defang(l.target)}
-                {l.nestedHost ? ` [${t('redirect verso', 'redirects to')} ${defang(l.nestedHost)}]` : ''}
+                {l.nestedHost ? ` [${t('redirects-to')} ${defang(l.nestedHost)}]` : ''}
               </code>
             </p>
           ))}
           {e.dangerousUris && e.dangerousUris.length > 0 && (
             <p>
-              <strong>{t('Schemi URI non HTTP rimossi: ', 'Non-HTTP URI schemes stripped: ')}</strong>
+              <strong>{t('non-http-uri-schemes-stripped')}</strong>
               <code>{e.dangerousUris.join(', ')}</code>
             </p>
           )}
-          <h3>{t('Allegati', 'Attachments')}</h3>
+          <h3>{t('attachments')}</h3>
           {e.attachments.map((a, i) => (
             <div className="attachment-row" key={i}>
               <p>
-                {a.name ||
-                  (a.type.toLowerCase() === 'message/rfc822'
-                    ? 'nested-message.eml'
-                    : t('allegato senza nome', 'unnamed attachment'))}{' '}
+                {a.name || (a.type.toLowerCase() === 'message/rfc822' ? 'nested-message.eml' : t('unnamed-attachment'))}{' '}
                 · {a.size} B · {a.type} · {a.signature} {a.flags.join(', ')}
                 <br />
                 <code>{a.sha256}</code>
@@ -361,7 +331,7 @@ export function Results({
                 >
                   {
                     <>
-                      {t('Analizza messaggio annidato', 'Inspect nested message')} <ArrowRightIcon className="icon" />
+                      {t('inspect-nested-message')} <ArrowRightIcon className="icon" />
                     </>
                   }
                 </button>
@@ -369,12 +339,7 @@ export function Results({
             </div>
           ))}
           <h3>DNS over HTTPS</h3>
-          <p>
-            {t(
-              'Su richiesta, Cloudflare DNS riceve il dominio del mittente e vede il tuo IP. Il controllo esteso può inviare anche il dominio di firma e il selettore DKIM. I record di oggi non provano cosa fosse pubblicato all’invio.',
-              'On request, Cloudflare DNS receives the sender domain and sees your IP. The extended check can also send the DKIM signing domain and selector. Today’s records do not establish what was published at delivery.'
-            )}
-          </p>
+          <p>{t('on-request-cloudflare-dns-receives-the')}</p>
           <div className="actions">
             <button
               className="ds-btn"
@@ -398,7 +363,7 @@ export function Results({
                 }
               }}
             >
-              {t('Consulta DNS per ', 'Look up DNS for ') + defang(e.fromDomain)}
+              {t('look-up-dns-for') + defang(e.fromDomain)}
             </button>
             <button
               className="ds-btn"
@@ -422,7 +387,7 @@ export function Results({
                 }
               }}
             >
-              {t('Verifica MX · MTA-STS · BIMI · DKIM', 'Check MX · MTA-STS · BIMI · DKIM')}
+              {t('check-mx-mta-sts-bimi-dkim')}
             </button>
           </div>
           <div role="status">
