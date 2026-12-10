@@ -967,6 +967,53 @@
         }
       ],
       "relatedGuide": "forensic-triage"
+    },
+    "reconstructing-a-mail-incident": {
+      "scenario": {
+        "it": "Dopo la segnalazione di un collega che «forse ha cliccato», trovi due righe: il proxy registra una pagina di accesso appena creata alle 09:19 (ora locale, UTC+1) e il gateway registra l’invio a 26 destinatari alle 08:31 (UTC).",
+        "en": "After a colleague reports he “maybe clicked”, you find two rows: the proxy logs a newly created sign-in page at 09:19 (local time, UTC+1) and the gateway logs sending to 26 recipients at 08:31 (UTC)."
+      },
+      "question": {
+        "it": "Cosa fai prima di scrivere «il clic ha causato l’invio», e come etichetti quella frase?",
+        "en": "What do you do before writing “the click caused the sending”, and how do you label that sentence?"
+      },
+      "solution": {
+        "it": "Allinei gli orari: 09:19 locale equivale a 08:19 UTC, quindi il clic precede l’invio di 12 minuti, non lo segue. Resta però un’inferenza (confidenza media): fra i due eventi ci sono un accesso da Praga e una nuova regola di inoltro che vanno verificati nei registri dell’identità. Prima di agire copi la configurazione della regola e conservi l’email originale con le intestazioni.",
+        "en": "You align the clocks: 09:19 local is 08:19 UTC, so the click comes 12 minutes before the sending, not after it. It is still an inference (medium confidence): between the two events there is a sign-in from Prague and a new forwarding rule to check in the identity logs. Before acting you copy the rule’s configuration and keep the original email with headers."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Proxy",
+            "en": "Proxy"
+          },
+          "value": {
+            "it": "09:19 (ora locale, UTC+1)",
+            "en": "09:19 (local time, UTC+1)"
+          }
+        },
+        {
+          "label": {
+            "it": "Gateway",
+            "en": "Gateway"
+          },
+          "value": {
+            "it": "08:31 (UTC)",
+            "en": "08:31 (UTC)"
+          }
+        },
+        {
+          "label": {
+            "it": "Cosa manca",
+            "en": "What is missing"
+          },
+          "value": {
+            "it": "Esito dell’allegato, regola di inoltro",
+            "en": "Outcome of the attachment, forwarding rule"
+          }
+        }
+      ],
+      "relatedGuide": "from-alert-to-incident-soc-cases"
     }
   }
 }

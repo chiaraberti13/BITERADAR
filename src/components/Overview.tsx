@@ -12,8 +12,8 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
     section: 'guide',
     title: ['Guida', 'Guide'],
     body: [
-      '31 guide per livello, ciascuna con un caso di pratica, e la pagina privacy.',
-      '31 guides by level, each with a practice case, and the privacy page.'
+      '32 guide per livello, ciascuna con un caso di pratica, e la pagina privacy.',
+      '32 guides by level, each with a practice case, and the privacy page.'
     ]
   },
   {

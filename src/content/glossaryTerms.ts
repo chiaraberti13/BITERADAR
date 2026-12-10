@@ -1574,5 +1574,41 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'An antivirus looks for known files; an EDR watches what the computer does and records it to reconstruct what happened.'
     ),
     related: ['antivirus', 'log', 'alert']
+  },
+  {
+    id: 'timeline',
+    term: 'Cronologia (timeline)',
+    name: 'Timeline',
+    guide: 'reconstructing-a-mail-incident',
+    level: 'advanced',
+    definition: bi(
+      'Elenco ordinato nel tempo di eventi provenienti da fonti diverse (posta, proxy, accessi, assistenza). Serve a vedere cause ed effetti; è affidabile solo se gli orari sono stati resi coerenti e se ogni riga indica la sua fonte.',
+      'An ordered-in-time list of events from different sources (mail, proxy, sign-ins, help desk). It shows causes and effects; it is reliable only if the clocks have been made consistent and every row names its source.'
+    ),
+    related: ['log', 'incident']
+  },
+  {
+    id: 'chain-of-custody',
+    term: 'Catena di custodia',
+    name: 'Chain of custody',
+    guide: 'reconstructing-a-mail-incident',
+    level: 'advanced',
+    definition: bi(
+      'Registro di chi ha avuto un’evidenza, quando, da dove l’ha presa e cosa ne ha fatto, con un’impronta (hash) che dimostri che non è cambiata. Senza di esso anche una prova autentica può diventare contestabile.',
+      'A record of who held a piece of evidence, when, where it came from and what was done with it, with a fingerprint (hash) showing it did not change. Without it even authentic proof can become disputable.'
+    ),
+    related: ['hash', 'log']
+  },
+  {
+    id: 'utc',
+    term: 'UTC',
+    name: 'Coordinated Universal Time',
+    guide: 'reconstructing-a-mail-incident',
+    level: 'intermediate',
+    definition: bi(
+      'Orario di riferimento mondiale, senza fusi né ora legale. Molti sistemi registrano in UTC; prima di confrontare due registri si annota il fuso di ciascuno, perché un’ora di scarto può rovesciare l’ordine degli eventi.',
+      'The world reference time, without time zones or daylight saving. Many systems log in UTC; before comparing two logs you note each one’s zone, because an hour’s offset can reverse the order of events.'
+    ),
+    related: ['log', 'timeline']
   }
 ];

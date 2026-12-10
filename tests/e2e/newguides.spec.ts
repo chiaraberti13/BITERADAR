@@ -5,7 +5,8 @@ import { audit } from './helpers';
 const guides: [string, string, string][] = [
   ['malware-and-device-hygiene', 'Virus, trojan, spyware', 'Trojan'],
   ['blackmail-money-mules-and-identity-theft', 'Ricatti online, prestanome', 'Sextortion'],
-  ['from-alert-to-incident-soc-cases', 'Dal segnale all’incidente', 'Escalation']
+  ['from-alert-to-incident-soc-cases', 'Dal segnale all’incidente', 'Escalation'],
+  ['reconstructing-a-mail-incident', 'Ricostruire un incidente di posta', 'Catena di custodia']
 ];
 
 for (const [slug, title, term] of guides) {

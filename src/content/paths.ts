@@ -114,7 +114,8 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
       'authentication',
       'headers',
       'forensic-triage',
-      'from-alert-to-incident-soc-cases'
+      'from-alert-to-incident-soc-cases',
+      'reconstructing-a-mail-incident'
     ],
     terms: ['spf', 'dkim', 'dmarc', 'alignment', 'lookalike-domain', 'ioc', 'alert', 'log', 'escalation'],
     synthesis: ['dmarc-alignment', 'forwarding', 'punycode-link', 'insufficient-data']

@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Added an advanced guide on reconstructing a mail incident (aligning clocks, fact / inference / gap labels, preserving evidence and chain of custody, containing without destroying proof) with a synthetic four-source log and a practice case, plus three glossary terms (timeline, chain of custody, UTC; 104 terms, 32 guides).
 - Every basic guide now ends with an “An everyday scene” section: a short, jargon-free example of the safe gesture in ordinary life (16 guides, IT/EN).
 - Glossary: every basic term now has a plain one-sentence explanation, the technical definition and an everyday example; added hacker, dark web, MITRE ATT&CK, TTP and EDR (101 terms).
 - Added three guides (malware and device hygiene; online blackmail, money mules and identity theft; from alert to incident with two workplace cases) and fourteen glossary terms that point to them (trojan, spyware, keylogger, botnet, patch, firewall, backup, sextortion, money mule, identity theft, VPN, alert, log, escalation, CVE, zero-day).

@@ -5310,5 +5310,195 @@
       }
     ],
     "simulations": ["br-012", "br-016"]
+  },
+  {
+    "slug": "reconstructing-a-mail-incident",
+    "level": "advanced",
+    "readingTime": {
+      "it": "11 min",
+      "en": "11 min"
+    },
+    "audience": {
+      "it": "Chi vuole capire come si ricostruisce un incidente di posta · Cronologia, evidenze, catena di custodia",
+      "en": "For people who want to understand how a mail incident is reconstructed · Timeline, evidence, chain of custody"
+    },
+    "sourceLabel": "NIST · Guide to Integrating Forensic Techniques into Incident Response (SP 800-86)",
+    "source": "https://csrc.nist.gov/pubs/sp/800/86/final",
+    "title": {
+      "it": "Ricostruire un incidente di posta: cronologia, evidenze e catena di custodia",
+      "en": "Reconstructing a mail incident: timeline, evidence and chain of custody"
+    },
+    "goal": {
+      "it": "Imparare a ordinare eventi sparsi in una cronologia affidabile, a distinguere ciò che i registri provano da ciò che suggeriscono e a conservare le evidenze in modo che restino utilizzabili.",
+      "en": "Learn to put scattered events into a reliable timeline, to tell what logs prove from what they only suggest, and to keep evidence so that it stays usable."
+    },
+    "plain": {
+      "it": "Quando qualcosa va storto, la prima domanda non è «chi è stato?» ma «in che ordine è successo?». Una cronologia costruita con calma, con orari allineati e fonti dichiarate, evita di accusare le persone sbagliate e di perdere le prove.",
+      "en": "When something goes wrong, the first question is not “who did it?” but “in what order did it happen?”. A timeline built calmly, with aligned clocks and declared sources, avoids blaming the wrong people and losing the proof."
+    },
+    "keyTerms": [
+      {
+        "term": "Cronologia (timeline)",
+        "def": {
+          "it": "Elenco ordinato nel tempo di eventi provenienti da fonti diverse (posta, proxy, accessi, assistenza). Serve a vedere cause ed effetti; è affidabile solo se gli orari sono stati resi coerenti.",
+          "en": "An ordered-in-time list of events from different sources (mail, proxy, sign-ins, help desk). It shows causes and effects; it is reliable only if the clocks have been made consistent."
+        }
+      },
+      {
+        "term": "Fuso orario e sincronizzazione",
+        "def": {
+          "it": "Ogni sistema registra l’ora a modo suo (UTC o locale, con orologi più o meno precisi). Prima di confrontare due registri si annota il fuso di ciascuno e lo scarto noto.",
+          "en": "Every system records time its own way (UTC or local, with clocks more or less accurate). Before comparing two logs you note each one’s time zone and the known offset."
+        }
+      },
+      {
+        "term": "Catena di custodia",
+        "def": {
+          "it": "Registro di chi ha avuto un’evidenza, quando, da dove l’ha presa e cosa ne ha fatto. Senza, anche una prova autentica può diventare contestabile.",
+          "en": "A record of who held a piece of evidence, when, where it came from and what was done with it. Without it, even authentic proof can become disputable."
+        }
+      },
+      {
+        "term": "Fatto, inferenza, lacuna",
+        "def": {
+          "it": "Tre etichette per ogni riga della cronologia: ciò che il registro dice (fatto), ciò che ne deduciamo (inferenza) e ciò che non sappiamo ancora (lacuna).",
+          "en": "Three labels for every line of the timeline: what the log says (fact), what we deduce from it (inference) and what we do not yet know (gap)."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Perché prima la cronologia e poi le conclusioni",
+          "en": "1. Why the timeline comes before the conclusions"
+        },
+        "it": "Chi arriva su un incidente di posta ha davanti frammenti: un’email arrivata, un utente che dice «ho cliccato forse», un accesso strano, una regola di inoltro. Tentare subito una spiegazione porta a due errori tipici: attribuire all’ultimo evento ciò che è cominciato prima, e fermarsi alla prima ipotesi comoda. Una cronologia mette gli eventi in fila, rende visibili i buchi e permette di dire con precisione cosa si sa. Non serve uno strumento sofisticato: un foglio con colonne ora, fonte, evento e una nota basta, purché ogni riga indichi da quale registro proviene.",
+        "en": "Whoever arrives at a mail incident faces fragments: a delivered email, a user saying “I clicked, maybe”, an odd sign-in, a forwarding rule. Trying to explain at once leads to two typical errors: blaming the last event for what started earlier, and stopping at the first comfortable hypothesis. A timeline puts events in a row, makes the gaps visible and lets you say precisely what is known. No sophisticated tool is needed: a sheet with columns time, source, event and a note is enough, as long as every row says which log it comes from."
+      },
+      {
+        "heading": {
+          "it": "2. Allineare gli orari prima di tutto",
+          "en": "2. Align the clocks first"
+        },
+        "it": "Due registri con orari diversi producono storie sbagliate. Il gateway di posta può scrivere in UTC, il proxy in ora locale, un servizio cloud in un altro fuso ancora. Prima di mettere due righe una accanto all’altra si annota il fuso di ogni fonte e, se si conosce, lo scarto dell’orologio. Se non si può stabilire, la riga resta nella cronologia ma con la dicitura «ordine incerto»: dichiarare un’incertezza è più professionale che nasconderla. Un errore di un’ora può trasformare «ha cliccato e poi è stato violato» in «è stato violato e poi ha cliccato», cioè in un’altra storia.",
+        "en": "Two logs with different clocks produce wrong stories. The mail gateway may write in UTC, the proxy in local time, a cloud service in yet another zone. Before putting two rows side by side you note each source’s time zone and, if known, the clock offset. If it cannot be established, the row stays in the timeline but marked “order uncertain”: declaring an uncertainty is more professional than hiding it. A one-hour error can turn “he clicked and then was breached” into “he was breached and then clicked”, which is a different story."
+      },
+      {
+        "heading": {
+          "it": "3. Un caso: la fattura che parte da un collega",
+          "en": "3. A case: the invoice that goes out from a colleague"
+        },
+        "it": "Luca Rossi segnala di avere «forse cliccato» su una fattura. Nel frattempo ventisei clienti ricevono la stessa fattura da lui. Il registro sotto raccoglie quattro fonti con dati sintetici. Gli orari del gateway sono in UTC, quelli del proxy in ora locale (UTC+1): se non li allinei, il clic (09:19) sembra avvenire un’ora dopo l’invio (08:31) e la storia si capovolge. Allineati, la sequenza è: recapito, apertura dell’allegato, pagina di accesso appena registrata, accesso da Praga, nuova regola di inoltro, invio a ventisei destinatari, e solo dopo la segnalazione. Il fatto che l’accesso dall’estero non richieda un secondo fattore è una lacuna del controllo, non una colpa di Luca.",
+        "en": "Luca Rossi reports he “maybe clicked” an invoice. Meanwhile twenty-six customers receive the same invoice from him. The log below gathers four sources with synthetic data. Gateway times are UTC, proxy times are local (UTC+1): if you do not align them, the click (09:19) seems to happen an hour after the sending (08:31) and the story flips. Aligned, the sequence is: delivery, attachment opened, newly registered sign-in page, sign-in from Prague, new forwarding rule, sending to twenty-six recipients, and only then the report. That the sign-in from abroad needed no second factor is a gap in the control, not Luca’s fault.",
+        "example": {
+          "title": {
+            "it": "Registri di quattro fonti (dati sintetici)",
+            "en": "Logs from four sources (synthetic data)"
+          },
+          "code": "08:12:44 mail-gw   delivered  to=l.rossi  from=billing@supplier-example.test  subj=\"Invoice 4471\"  att=invoice.html\n09:19:03 proxy     GET         user=l.rossi  host=docs-login.example.test  cat=newly-registered   (local time, UTC+1)\n08:19:41 idp       signin ok   user=l.rossi  ip=198.51.100.9  loc=Prague  mfa=not-required\n08:24:10 mail-srv  rule new    user=l.rossi  name=\".\"  action=forward-to=ext@example.test\n08:31:27 mail-gw   sent        user=l.rossi  to=26 recipients  subj=\"Invoice 4471\"\n08:36:52 helpdesk  ticket      user=l.rossi  \"I clicked on an invoice, maybe\"\n(mail-gw, idp, mail-srv, helpdesk: UTC. proxy: local time UTC+1, to be aligned)",
+          "note": {
+            "it": "Ogni riga va etichettata come fatto, inferenza o lacuna: «accesso da Praga» è un fatto; «l’attaccante è a Praga» è un’inferenza (può usare un’altra rete); «cosa c’era nell’allegato» è una lacuna finché non lo si analizza in un ambiente isolato.",
+            "en": "Each row should be labelled fact, inference or gap: “sign-in from Prague” is a fact; “the attacker is in Prague” is an inference (they can use another network); “what the attachment contained” is a gap until it is analysed in an isolated environment."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "4. Fatti, inferenze, lacune",
+          "en": "4. Facts, inferences, gaps"
+        },
+        "it": "Ogni riga della cronologia riceve un’etichetta. Fatto: il registro lo dice e la fonte è nota. Inferenza: ne deduciamo qualcosa, con una confidenza (bassa, media, alta) e almeno un’ipotesi alternativa. Lacuna: ciò che manca e come lo si potrebbe ottenere. Nel caso di Luca: la regola di inoltro creata cinque minuti dopo l’accesso è un fatto; che la crei lo stesso autore dell’accesso è un’inferenza di confidenza alta ma non certa; quali messaggi siano già stati inoltrati è una lacuna. Questa disciplina evita rapporti che mescolano ciò che si è visto con ciò che si è immaginato.",
+        "en": "Every timeline row receives a label. Fact: the log says it and the source is known. Inference: we deduce something, with a confidence (low, medium, high) and at least one alternative hypothesis. Gap: what is missing and how it could be obtained. In Luca’s case: the forwarding rule created five minutes after the sign-in is a fact; that the same actor created it is an inference of high but not certain confidence; which messages were already forwarded is a gap. This discipline avoids reports that mix what was seen with what was imagined."
+      },
+      {
+        "heading": {
+          "it": "5. Conservare le evidenze e la catena di custodia",
+          "en": "5. Preserving evidence and the chain of custody"
+        },
+        "it": "Prima di agire si conserva ciò che potrebbe sparire: l’email originale con le intestazioni complete (non un inoltro, che le cambia), l’allegato in una copia che nessuno possa aprire per sbaglio, gli estratti dei registri con l’intervallo di tempo e la fonte. Per ogni elemento si annota chi l’ha preso, quando, da dove, e un’impronta (hash) che permetta di dimostrare che non è stato modificato. Conservare non significa bloccare il lavoro: significa decidere l’ordine. Spesso si revocano le sessioni e si rimuove la regola di inoltro dopo aver copiato come era configurata, perché cancellarla senza copia distrugge la prova di cosa faceva.",
+        "en": "Before acting you preserve what might disappear: the original email with full headers (not a forward, which changes them), the attachment in a copy nobody can open by mistake, log extracts with the time range and source. For each item you note who took it, when, from where, and a fingerprint (hash) that lets you show it was not altered. Preserving does not mean stopping work: it means choosing the order. Often you revoke sessions and remove the forwarding rule after copying how it was configured, because deleting it without a copy destroys the proof of what it did."
+      },
+      {
+        "heading": {
+          "it": "6. Contenere senza distruggere, e comunicare",
+          "en": "6. Contain without destroying, and communicate"
+        },
+        "it": "Il contenimento ha un costo: ogni azione cambia lo stato che si sta studiando. Si privilegiano misure reversibili e proporzionate (revoca delle sessioni, reimpostazione della password, rimozione della regola di inoltro, avviso ai destinatari) e si annota ora e autore di ciascuna. La comunicazione segue la stessa disciplina della cronologia: ai colleghi si dice cosa è certo, cosa è probabile e cosa si sta ancora verificando; ai clienti che hanno ricevuto la fattura si dice di non aprire l’allegato e di segnalarlo, senza ipotesi sull’origine. Se sono coinvolti dati personali, l’obbligo di valutare una notifica all’autorità non si decide da soli: si passa la pratica a chi ha quella responsabilità, con la cronologia già pronta.",
+        "en": "Containment has a cost: every action changes the state under study. Reversible, proportionate measures are preferred (revoking sessions, resetting the password, removing the forwarding rule, warning recipients) and the time and author of each are noted. Communication follows the same discipline as the timeline: to colleagues you say what is certain, what is probable and what is still being checked; to customers who received the invoice you say not to open the attachment and to report it, with no guesses about the origin. If personal data is involved, the duty to assess a notification to the authority is not decided alone: the case goes to whoever holds that responsibility, with the timeline already ready."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Basta un registro: se è chiaro, la storia è chiara.",
+          "en": "One log is enough: if it is clear, the story is clear."
+        },
+        "reality": {
+          "it": "Ogni fonte vede solo una parte. Il gateway non vede gli accessi, il proxy non vede la posta: la storia nasce dall’incrocio, e dall’allineamento degli orari.",
+          "en": "Each source sees only a part. The gateway does not see sign-ins, the proxy does not see mail: the story comes from crossing them, and from aligning the clocks."
+        }
+      },
+      {
+        "myth": {
+          "it": "Chi ha cliccato è il colpevole dell’incidente.",
+          "en": "Whoever clicked is to blame for the incident."
+        },
+        "reality": {
+          "it": "Il clic è un evento. L’incidente nasce anche da controlli mancanti, come un accesso estero senza secondo fattore. Segnalare presto va premiato, non punito.",
+          "en": "The click is one event. The incident also comes from missing controls, such as a foreign sign-in without a second factor. Reporting early should be rewarded, not punished."
+        }
+      },
+      {
+        "myth": {
+          "it": "Prima si pulisce tutto, poi si indaga.",
+          "en": "First clean everything, then investigate."
+        },
+        "reality": {
+          "it": "Pulire senza copiare distrugge le prove. Si conserva e si documenta, poi si contiene in modo reversibile.",
+          "en": "Cleaning without copying destroys proof. You preserve and document, then contain in a reversible way."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Annoto il fuso orario di ogni fonte prima di confrontarle",
+        "Costruisco la cronologia con ora, fonte, evento e nota",
+        "Etichetto ogni riga come fatto, inferenza o lacuna",
+        "Per ogni inferenza scrivo la confidenza e un’ipotesi alternativa",
+        "Conservo l’email originale con le intestazioni complete, non un inoltro",
+        "Annoto chi ha preso ogni evidenza, quando e da dove, con un’impronta (hash)",
+        "Copio la configurazione prima di rimuovere una regola o una sessione",
+        "Scelgo misure reversibili e proporzionate e ne annoto ora e autore",
+        "Comunico separando ciò che è certo, probabile e da verificare",
+        "Passo la decisione su notifiche e dati personali a chi ne ha la responsabilità"
+      ],
+      "en": [
+        "I note the time zone of each source before comparing them",
+        "I build the timeline with time, source, event and note",
+        "I label every row as fact, inference or gap",
+        "For each inference I write the confidence and an alternative hypothesis",
+        "I keep the original email with full headers, not a forward",
+        "I note who took each piece of evidence, when and from where, with a fingerprint (hash)",
+        "I copy the configuration before removing a rule or a session",
+        "I choose reversible, proportionate measures and note their time and author",
+        "I communicate separating what is certain, probable and still to check",
+        "I hand the decision on notification and personal data to whoever is responsible"
+      ]
+    },
+    "references": [
+      {
+        "label": "NIST · Guide to Integrating Forensic Techniques into Incident Response (SP 800-86)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+      },
+      {
+        "label": "NIST · Computer Security Incident Handling Guide (SP 800-61)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      },
+      {
+        "label": "ENISA · Incident response and cyber crisis management",
+        "url": "https://www.enisa.europa.eu/"
+      }
+    ],
+    "simulations": ["br-012", "br-016"]
   }
 ]

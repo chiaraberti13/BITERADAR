@@ -125,5 +125,9 @@ export const GUIDE_TITLES: Readonly<Record<string, Localized>> = {
   'from-alert-to-incident-soc-cases': bi(
     'Dal segnale all’incidente: come ragiona un SOC, con due casi di lavoro',
     'From signal to incident: how a SOC reasons, with two workplace cases'
+  ),
+  'reconstructing-a-mail-incident': bi(
+    'Ricostruire un incidente di posta: cronologia, evidenze e catena di custodia',
+    'Reconstructing a mail incident: timeline, evidence and chain of custody'
   )
 };

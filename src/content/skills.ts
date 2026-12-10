@@ -141,6 +141,7 @@ export const GUIDE_SKILLS: Record<string, SkillId[]> = {
   'malware-and-device-hygiene': ['files-qr', 'codes-credentials'],
   'blackmail-money-mules-and-identity-theft': ['payments', 'urgency', 'sender-identity'],
   'from-alert-to-incident-soc-cases': ['out-of-band', 'auth-reading'],
+  'reconstructing-a-mail-incident': ['out-of-band', 'auth-reading'],
   'social-media-and-marketplace-scams': ['payments', 'sender-identity'],
   'job-investment-and-romance-scams': ['payments', 'urgency', 'out-of-band'],
   'protecting-family-and-colleagues': ['out-of-band', 'urgency'],
