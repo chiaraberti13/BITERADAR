@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Language } from '../types';
 import { EXERCISES, type Exercise } from '../assessment/catalog';
 import { DOMAINS } from '../content/coverage';
+import { LEARNING_PATHS, PATH_IDS, type PathId } from '../content/paths';
 import guides from '../content/guides.json';
 import { useStore } from '../store';
 
@@ -78,8 +79,12 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
   );
 }
 
-export function Assessment({ lang }: { lang: Language }) {
+export function Assessment({ lang, focus }: { lang: Language; focus?: string | undefined }) {
   const it = lang === 'it';
+  // `#assessment/path-<id>`: the closing check of a learning path, only its cases.
+  const pathId = PATH_IDS.find((id) => 'path-' + id === focus) as PathId | undefined;
+  const path = pathId ? LEARNING_PATHS[pathId] : undefined;
+  const shown = path ? EXERCISES.filter((e) => path.synthesis.includes(e.id)) : EXERCISES;
   const progress = useStore((s) => s.assessment);
   const resetAssessment = useStore((s) => s.resetAssessment);
   // Changing the key remounts the cards, clearing their local choices after a reset.
@@ -90,7 +95,20 @@ export function Assessment({ lang }: { lang: Language }) {
   return (
     <>
       <header className="intro">
-        <h1>{it ? 'Verifica' : 'Assessment'}</h1>
+        <h1>
+          {path
+            ? (it ? 'Verifica di sintesi: ' : 'Closing check: ') + path.title[lang]
+            : it
+              ? 'Verifica'
+              : 'Assessment'}
+        </h1>
+        {path && (
+          <p>
+            <a href="#overview">{it ? '← Torna ai percorsi' : '← Back to the paths'}</a>
+            {' · '}
+            <a href="#assessment">{it ? 'Tutta la Verifica' : 'Whole assessment'}</a>
+          </p>
+        )}
         <p className="lead">
           {it
             ? 'Esercizi basati su scenari con dati sintetici. Scegli una risposta: ogni opzione ha una spiegazione e gli errori finiscono nel ripasso.'
@@ -145,7 +163,7 @@ export function Assessment({ lang }: { lang: Language }) {
           </>
         )}
       </section>
-      {EXERCISES.map((exercise) => (
+      {shown.map((exercise) => (
         <ExerciseCard key={exercise.id + round} exercise={exercise} lang={lang} />
       ))}
     </>

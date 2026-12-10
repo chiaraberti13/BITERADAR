@@ -150,7 +150,7 @@ export default function App() {
           ) : current === 'glossary' ? (
             <GlossaryPage lang={lang} term={parsed.kind === 'glossary' ? parsed.item : undefined} />
           ) : current === 'assessment' ? (
-            <Assessment lang={lang} />
+            <Assessment lang={lang} focus={parsed.kind === 'assessment' ? parsed.item : undefined} />
           ) : (
             <Guide lang={lang} privacy={parsed.kind === 'privacy'} path={route} />
           )}

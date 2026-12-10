@@ -1,5 +1,6 @@
 import { bi, type Localized } from '../types';
 import type { PracticeId } from './practice';
+import type { ExerciseId } from '../assessment/ids';
 
 /**
  * Role-based learning paths (AN-02): four curated sequences of scenes, guides and terms for people who
@@ -8,6 +9,38 @@ import type { PracticeId } from './practice';
  */
 export const PATH_IDS = ['family', 'work', 'seniors', 'start-cyber'] as const;
 export type PathId = (typeof PATH_IDS)[number];
+
+/**
+ * Depth of a scene, from recognising to investigating (AN-35). Level 0 recognise, 1 verify outside the channel,
+ * 2 read the technical signals, 3 investigate with evidence. A scene keeps its depth in every path.
+ */
+export const STAGES = [0, 1, 2, 3] as const;
+export type Stage = (typeof STAGES)[number];
+export const STAGE_NAME: Record<Stage, Localized> = {
+  0: bi('Riconoscere', 'Recognise'),
+  1: bi('Verificare', 'Verify'),
+  2: bi('Leggere i segnali', 'Read the signals'),
+  3: bi('Indagare', 'Investigate')
+};
+export const SCENE_STAGE: Record<PracticeId, Stage> = {
+  'br-001': 0,
+  'br-002': 0,
+  'br-005': 0,
+  'br-006': 0,
+  'br-010': 0,
+  'br-013': 0,
+  'br-004': 1,
+  'br-008': 1,
+  'br-009': 1,
+  'br-011': 1,
+  'br-014': 1,
+  'br-015': 1,
+  'br-016': 1,
+  'br-003': 2,
+  'br-007': 2,
+  'br-012': 3,
+  'br-017': 3
+};
 
 export interface LearningPath {
   title: Localized;
@@ -18,6 +51,8 @@ export interface LearningPath {
   guides: readonly string[];
   /** Glossary term ids (glossaryTerms.ts) worth knowing. */
   terms: readonly string[];
+  /** Closing check: written cases from the Assessment, in a format the scenes do not use. */
+  synthesis: readonly ExerciseId[];
 }
 
 export const LEARNING_PATHS: Record<PathId, LearningPath> = {
@@ -29,7 +64,8 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
     ),
     scenes: ['br-005', 'br-010', 'br-001', 'br-011', 'br-008', 'br-004'],
     guides: ['protecting-family-and-colleagues', 'whatsapp-and-messaging-app-scams', 'i-clicked-what-now'],
-    terms: ['out-of-band', 'voice-cloning', 'deepfake', 'smishing', 'romance-scam']
+    terms: ['out-of-band', 'voice-cloning', 'deepfake', 'smishing', 'romance-scam'],
+    synthesis: ['ambiguous-new-number', 'legit-delivery', 'romance-money']
   },
   work: {
     title: bi('Ufficio e pagamenti', 'Office and payments'),
@@ -39,7 +75,8 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
     ),
     scenes: ['br-012', 'br-016', 'br-007', 'br-009', 'br-015', 'br-003'],
     guides: ['payments', 'social-engineering', 'pec-and-legal-notices', 'incident-reporting'],
-    terms: ['bec', 'supplier-fraud', 'display-name', 'reply-to', 'impersonation']
+    terms: ['bec', 'supplier-fraud', 'display-name', 'reply-to', 'impersonation'],
+    synthesis: ['bec-no-signals', 'expected-macro-invoice', 'legit-urgent-deadline']
   },
   seniors: {
     title: bi('Con calma, senza fretta', 'Calmly, without rushing'),
@@ -49,7 +86,8 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
     ),
     scenes: ['br-002', 'br-001', 'br-013', 'br-006', 'br-010'],
     guides: ['delivery-bank-and-authority-messages', 'sms-voice-and-messaging-scams', 'i-clicked-what-now'],
-    terms: ['vishing', 'otp', 'smishing', 'out-of-band', 'phishing']
+    terms: ['vishing', 'otp', 'smishing', 'out-of-band', 'phishing'],
+    synthesis: ['urgent-bank-call', 'unrequested-otp', 'legit-delivery']
   },
   'start-cyber': {
     title: bi('Parto dalla cybersecurity', 'Starting in cybersecurity'),
@@ -59,6 +97,7 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
     ),
     scenes: ['br-003', 'br-007', 'br-012', 'br-017', 'br-014'],
     guides: ['what-is-phishing', 'links-and-spoofing', 'authentication', 'headers', 'forensic-triage'],
-    terms: ['spf', 'dkim', 'dmarc', 'alignment', 'lookalike-domain', 'ioc']
+    terms: ['spf', 'dkim', 'dmarc', 'alignment', 'lookalike-domain', 'ioc'],
+    synthesis: ['dmarc-alignment', 'forwarding', 'punycode-link', 'insufficient-data']
   }
 };
