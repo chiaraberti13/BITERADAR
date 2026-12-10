@@ -4,11 +4,12 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Added four role paths in the Overview (family, office and payments, calmly without rushing, starting in cybersecurity): ordered scenes, guides and glossary terms, with progress counted only from scenes tried on this device (`src/content/paths.ts`, `Paths.tsx`).
 - Removed the SOC analyst workstation (`#soc`): the product focuses on awareness and recognition of digital threats for everyone, with technical depth for people entering cybersecurity; SOC tooling is covered by other apps. The analyst mode inside the simulations stays. Coverage is now eleven domains.
 - Fixed stacked blocks touching each other (the guide list and the autonomy list in the Overview now keep a gap), the stale "four labs" wording (there are six), and printing: guides, glossary and simulations used to print blank or without a title because the analyzer's print rules applied to the whole app.
 - Added on-demand visual regression baselines (Light/Dark × IT/EN, `npm run test:visual`), a responsive matrix and print/forced-colors tests. Every simulation now alternates a fraudulent scene with a genuine twin.
 - Added twelve interactive simulations that imitate the real tools of each scenario (SMS phone, vishing call, browser and portal, marketplace, "new number" chat, parking-meter QR, QR code in an email, romance and investment scam over days of chat, fake bank support on social media, cloned-voice note, group chat with a hijacked account) and a SOC analyst workstation (ticketing, email security, SIEM queries, threat intelligence, playbook). Each decision has simulated consequences; analyst endings require a hypothesis, a confidence level and an independent verification.
-- The Labs section is folded into the Guide as six technical deep dives (theory at `#study/<id>`, practice case at `#labs/<id>`); the main navigation now has six sections. Migration table in `docs/COVERAGE_MATRIX.md`.
+- The former laboratories are retired: their skills are trained by the simulations (BR-001, BR-003, BR-012) and the analyzer; `#labs/<id>` and `#study/<id>` redirect to them (`src/navigation.ts`), the lab catalog, workspace and chunk were removed. Migration table in `docs/COVERAGE_MATRIX.md`.
 - Every guide now opens with an "In plain words" box and links to the simulations that practise it; four new glossary terms (invoice redirection fraud, Reply-To, double extension, domain age).
 - Added a "Back to top" button on every page once you have scrolled, and an A–Z jump bar in the glossary with terms grouped by initial letter.
 - Removed the development-status coverage table from the Overview (it described the project, not something a reader can use).

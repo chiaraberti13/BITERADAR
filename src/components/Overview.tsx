@@ -1,6 +1,7 @@
 import type { Language } from '../types';
 import { SECTION_HASH, type Section } from '../navigation';
 import { Autonomy } from './Autonomy';
+import { Paths } from './Paths';
 import { Skills } from './Skills';
 import { NextUp } from './NextUp';
 
@@ -103,6 +104,7 @@ export function Overview({ lang }: { lang: Language }) {
       </section>
       <Autonomy lang={lang} />
       <NextUp lang={lang} />
+      <Paths lang={lang} />
       <Skills lang={lang} />
       <ol className="guide-list">
         {cards.map((card) => (

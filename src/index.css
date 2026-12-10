@@ -3683,3 +3683,19 @@ fieldset > legend {
 .skill-list li {
   margin-block: 0.9rem;
 }
+
+.path {
+  border-top: 1px solid var(--line, currentColor);
+  padding: 0.6rem 0;
+}
+.path summary {
+  cursor: pointer;
+  padding: 0.4rem 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.path h3 {
+  font-size: 1rem;
+  margin: 0.8rem 0 0.2rem;
+}

@@ -56,15 +56,15 @@ Revisione tecnica/didattica e linguistica, prove con tecnologie assistive reali:
 
 ## 5. Migrazione dei laboratori (PR-03)
 
-La sezione «Laboratori» non è più nella navigazione principale. Ogni laboratorio resta raggiungibile come approfondimento tecnico sotto la Guida (`#study/<id>` teoria, `#labs/<id>` caso pratico; gli alias non cambiano). Dove una simulazione esercita già la stessa competenza, la tabella la indica.
+La sezione «Laboratori» è stata eliminata (AN-18): codice, catalogo e chunk rimossi. Gli alias `#labs/<id>` e `#study/<id>` reindirizzano alla simulazione o allo strumento che esercita la stessa competenza (trust/bec → BR-012, links → BR-001, dns/report/ioc → Analizzatore; senza id → hub Simulazioni), vedi `LAB_REDIRECT` in `src/navigation.ts` e `navigation.test.ts`.
 
 | Laboratorio | Competenza                                                            | Dove si esercita ora                                            | Stato                          |
 | ----------- | --------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------ |
-| Trust       | Attribuire un risultato di autenticazione al ricevente giusto         | BR-012 (SPF/DKIM/DMARC «pass» sul dominio simile), Analizzatore | approfondimento sotto la Guida |
-| Link        | Confrontare testo e destinazione di un collegamento                   | BR-001, BR-003, BR-007, BR-012 (anteprima del collegamento)     | approfondimento sotto la Guida |
-| DNS         | Leggere una fotografia DNS e distinguere assente da non interrogabile | Analizzatore (evidenze DNS), BR-012 analista (età del dominio)  | approfondimento sotto la Guida |
-| Report      | Preparare un estratto condivisibile e redatto                         | Analizzatore (report)                                           | approfondimento sotto la Guida |
-| BEC         | Verificare una richiesta di pagamento                                 | BR-012, Spot the Phish (Indagine BEC)                           | approfondimento sotto la Guida |
-| IOC         | Confrontare un indicatore con uno snapshot locale                     | Analizzatore                                                    | approfondimento sotto la Guida |
+| Trust       | Attribuire un risultato di autenticazione al ricevente giusto         | BR-012 (SPF/DKIM/DMARC «pass» sul dominio simile), Analizzatore | assorbito; alias reindirizzato |
+| Link        | Confrontare testo e destinazione di un collegamento                   | BR-001, BR-003, BR-007, BR-012 (anteprima del collegamento)     | assorbito; alias reindirizzato |
+| DNS         | Leggere una fotografia DNS e distinguere assente da non interrogabile | Analizzatore (evidenze DNS), BR-012 analista (età del dominio)  | assorbito; alias reindirizzato |
+| Report      | Preparare un estratto condivisibile e redatto                         | Analizzatore (report)                                           | assorbito; alias reindirizzato |
+| BEC         | Verificare una richiesta di pagamento                                 | BR-012, Spot the Phish (Indagine BEC)                           | assorbito; alias reindirizzato |
+| IOC         | Confrontare un indicatore con uno snapshot locale                     | Analizzatore                                                    | assorbito; alias reindirizzato |
 
-Eliminazione del codice dei laboratori: rinviata finché i casi pratici non sono assorbiti nelle modalità analista (PR-03, PARTIAL).
+Codice dei laboratori eliminato (AN-18). Nota onesta: i casi pratici per DNS, Report e IOC non hanno un equivalente passo-passo identico; la competenza è esercitata dall’Analizzatore con dati sintetici, non da un esercizio dedicato.

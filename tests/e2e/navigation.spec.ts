@@ -34,10 +34,12 @@ test('legacy routes keep working and the empty hash opens the overview with thre
   await expect(page.getByRole('button', { name: 'Conferma biblioteca' })).toBeVisible();
   await page.goto('/#game');
   await expect(page.getByRole('button', { name: 'Legittima', exact: true })).toBeVisible();
+  // Retired laboratories land on the simulation or tool that now trains the same skill.
   await page.goto('/#labs/dns');
-  await expect(page.locator('#lab-case')).toBeVisible();
-  await page.goto('/#study/dns');
+  await expect(page.getByRole('button', { name: 'Conferma biblioteca' })).toBeVisible();
+  await page.goto('/#study/trust');
   await expect(page.getByRole('main')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   await page.goto('/#guide/authentication');
   await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('SPF');
 });

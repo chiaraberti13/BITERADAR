@@ -400,17 +400,6 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           );
         })}
       </ol>
-      <section className="card" aria-labelledby="lab-theory-heading">
-        <h2 id="lab-theory-heading">{it ? 'Approfondimenti tecnici' : 'Technical deep dives'}</h2>
-        <p>
-          {it
-            ? 'Sei approfondimenti (Trust, Link, DNS, Report, BEC, IOC): cosa misurano, come leggerli e dove sono i limiti, con un caso pratico ciascuno.'
-            : 'Six deep dives (Trust, Links, DNS, Report, BEC, IOC): what they measure, how to read them and where the limits are, each with a practice case.'}
-        </p>
-        <a className="guide-cta" href="#study">
-          {it ? 'Apri gli approfondimenti' : 'Open the deep dives'}
-        </a>
-      </section>
       <section className="card guide-arch" aria-labelledby="arch-heading">
         <h2 id="arch-heading">
           {it ? 'Architettura tecnica e principi forensi' : 'Technical architecture & forensic principles'}

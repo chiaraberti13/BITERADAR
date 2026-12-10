@@ -17,8 +17,11 @@ describe('navigation', () => {
     expect(parseRoute('#guide')).toMatchObject({ section: 'guide', kind: 'guide' });
     expect(parseRoute('#guide/authentication')).toMatchObject({ section: 'guide', item: 'authentication' });
     expect(parseRoute('#privacy')).toMatchObject({ section: 'guide', kind: 'privacy' });
-    expect(parseRoute('#study/trust')).toMatchObject({ section: 'guide', kind: 'study', item: 'trust' });
-    expect(parseRoute('#labs/links')).toMatchObject({ section: 'guide', kind: 'labs', item: 'links' });
+    expect(parseRoute('#study/trust')).toMatchObject({ section: 'simulations', kind: 'sim', item: 'br-012' });
+    expect(parseRoute('#labs/links')).toMatchObject({ section: 'simulations', kind: 'sim', item: 'br-001' });
+    expect(parseRoute('#labs/dns')).toMatchObject({ section: 'tools', kind: 'analyzer' });
+    expect(parseRoute('#study')).toMatchObject({ section: 'simulations', kind: 'hub' });
+    expect(parseRoute('#labs/unknown')).toMatchObject({ kind: 'hub' });
   });
 
   it('accepts the new sections and the English aliases', () => {
@@ -26,7 +29,7 @@ describe('navigation', () => {
     expect(parseRoute('#glossary').section).toBe('glossary');
     expect(parseRoute('#assessment').section).toBe('assessment');
     for (const [alias, kind] of Object.entries(ROUTE_ALIASES)) expect(parseRoute('#' + alias).kind).toBe(kind);
-    expect(parseRoute('#/labs/dns').item).toBe('dns');
+    expect(parseRoute('#/labs/dns').kind).toBe('analyzer');
   });
 
   it('never throws on malformed fragments', () => {

@@ -23,8 +23,8 @@
 
 L'header organizza il laboratorio in sei sezioni che seguono la catena didattica Guida → Strumento → Simulazione → Verifica → Ripasso:
 
-- **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo).
-- **Guida** (`#guide`) — le 28 guide, più sei approfondimenti tecnici (`#study`, ciascuno con un caso pratico su `#labs/<id>`) e la pagina privacy (`#privacy`).
+- **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo) e quattro percorsi per ruolo (in famiglia, ufficio e pagamenti, con calma senza fretta, parto dalla cybersecurity) con avanzamento locale.
+- **Guida** (`#guide`) — le 28 guide, più la pagina privacy (`#privacy`). I vecchi laboratori sono confluiti nelle simulazioni e nell’Analizzatore; i link `#labs/<id>` e `#study/<id>` rimandano lì.
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. La Panoramica lo propone come una di tre porte; un indirizzo vuoto apre la Panoramica.
 - **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 78 scenari (inclusa la modalità Indagine BEC con sei casi), diciassette simulazioni interattive che imitano gli strumenti reali (`#hub`: telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat, codici QR, posta, avviso di finto supporto tecnico, gruppo di investimenti, offerta di lavoro, richiesta di pagamento del «direttore», una campagna SMS-telefonata-email).
 - **Glossario** (`#glossary`) — 66 termini in ordine alfabetico con filtro per livello, note «da non confondere» e rimandi, ognuno collegato alla guida che lo insegna.

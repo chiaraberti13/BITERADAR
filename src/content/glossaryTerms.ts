@@ -1,7 +1,7 @@
 import { bi, type Localized } from '../types';
 
 /**
- * Bilingual glossary of the email-forensics vocabulary used across guides, labs and the analyzer.
+ * Bilingual glossary of the email-forensics vocabulary used across guides, simulations and the analyzer.
  * `core` terms also appear as inline tooltips in the analyzer. Every term points to the guide that
  * teaches it (checked by a unit test against `guides.json`). Definitions describe what the signal
  * is and what it does NOT prove.

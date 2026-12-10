@@ -11,7 +11,6 @@ import { SECTIONS, SECTION_HASH, parseRoute, type Section } from './navigation';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
 
-const LabWorkspace = lazy(() => import('./components/LabWorkspace'));
 const BrowserSim = lazy(() => import('./components/BrowserSim'));
 const MarketSim = lazy(() => import('./components/MarketSim'));
 const ChatSim = lazy(() => import('./components/ChatSim'));
@@ -148,8 +147,6 @@ export default function App() {
             <SimHub lang={lang} />
           ) : current === 'simulations' ? (
             <Game lang={lang} />
-          ) : parsed.kind === 'labs' || parsed.kind === 'study' ? (
-            <LabWorkspace lang={lang} section={parsed.kind === 'study' ? 'study' : 'labs'} id={parsed.item} />
           ) : current === 'glossary' ? (
             <GlossaryPage lang={lang} term={parsed.kind === 'glossary' ? parsed.item : undefined} />
           ) : current === 'assessment' ? (

@@ -2,7 +2,7 @@ import { bi, type Localized } from '../types';
 
 /**
  * Honest coverage of the eleven learning domains: what exists today and what is only planned.
- * Statuses are facts about this repository (guides in `guides.json`, labs in `labs/catalog`,
+ * Statuses are facts about this repository (guides in `guides.json`, labs retired (AN-18),
  * simulations in the game, exercises in `assessment/catalog`), verified by unit tests; a
  * planned domain is never presented as available.
  */

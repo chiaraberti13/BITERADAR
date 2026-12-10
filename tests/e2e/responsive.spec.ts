@@ -65,7 +65,7 @@ test('text enlarged to 200% keeps the simulations usable without horizontal over
   await ctx.close();
 });
 
-// Stacked blocks never touch: the guide cards and the labs-theory card below them keep a visible gap.
+// Stacked blocks never touch: the guide cards and the architecture card below them keep a visible gap.
 for (const width of [390, 1280])
   test(`guide list and the card after it are separated at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -73,7 +73,7 @@ for (const width of [390, 1280])
     await page.locator('main h1:visible').first().waitFor();
     const gap = await page.evaluate(() => {
       const list = document.querySelector('.guide-list')!.getBoundingClientRect();
-      const next = document.querySelector('[aria-labelledby="lab-theory-heading"]')!.getBoundingClientRect();
+      const next = document.querySelector('.guide-arch')!.getBoundingClientRect();
       return next.top - list.bottom;
     });
     expect(gap).toBeGreaterThanOrEqual(12);

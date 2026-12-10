@@ -23,8 +23,8 @@
 
 The header organises the lab in six sections that follow the learning chain Guide → Tool → Lab → Simulation → Assessment → Review:
 
-- **Overview** (`#overview`) — your autonomous-recognition progress (no score: what you recognised on your own, at the first attempt).
-- **Guide** (`#guide`) — the 28 guides, plus six technical deep dives (`#study`, each with a practice case at `#labs/<id>`) and the privacy page (`#privacy`).
+- **Overview** (`#overview`) — your autonomous-recognition progress (no score: what you recognised on your own, at the first attempt) and four role paths (family, office and payments, calmly without rushing, starting in cybersecurity) with local progress.
+- **Guide** (`#guide`) — the 28 guides, plus the privacy page (`#privacy`). The former laboratories were folded into the simulations and the analyzer; old `#labs/<id>` and `#study/<id>` links redirect there.
 - **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. The Overview offers it as one of three doors; an empty address opens the Overview.
 - **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 78 scenarios (including a six-case BEC investigation mode), seventeen interactive simulations that imitate the real tools (`#hub`: SMS phone, vishing call, browser and portal, marketplace, chats, QR codes, email, tech-support pop-up, investment group, job offer, "director" payment request, a text-call-email campaign).
 - **Glossary** (`#glossary`) — 66 terms in alphabetical order with level filter, "do not confuse with" notes and cross-references, each linked to the guide that teaches it.
