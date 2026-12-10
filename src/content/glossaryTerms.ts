@@ -11,7 +11,11 @@ export interface GlossaryTerm {
   term: string;
   /** Expanded name, when the term is an acronym. */
   name?: string;
+  /** Level 1 of three: one plain sentence with no other jargon. The definition is level 2 (technical), `example` level 3. */
+  plain?: Localized;
   definition: Localized;
+  /** An everyday example of the term. */
+  example?: Localized;
   /** Slug of the guide that teaches the term. */
   guide: string;
   /** Overrides the level of the guide that teaches the term (a basic word can live in an advanced guide). */
@@ -91,6 +95,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'envelope-from',
     term: 'Envelope-From',
     guide: 'headers',
+    plain: bi(
+      'L’indirizzo «tecnico» da cui parte davvero un’email, diverso da quello che vedi scritto in alto. Chi truffa può mostrare un nome e nasconderne un altro.',
+      'The «technical» address an email really leaves from, different from the one written at the top. A scammer can show one name and hide another.'
+    ),
+    example: bi(
+      'Come la busta di una lettera: sopra c’è scritto un mittente, ma il timbro postale dice da dove è partita davvero.',
+      'Like a letter’s envelope: a sender is written on it, but the postmark says where it really came from.'
+    ),
     definition: bi(
       'Indirizzo di ritorno della transazione SMTP (MAIL FROM, registrato come Return-Path). Può differire dal From visibile ed è il dominio che SPF controlla.',
       'Return address of the SMTP transaction (MAIL FROM, recorded as Return-Path). It can differ from the visible From and is the domain SPF checks.'
@@ -100,6 +112,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'received',
     term: 'Received',
     guide: 'headers',
+    plain: bi(
+      'Le righe che ogni computer per cui passa un’email aggiunge, come timbri di viaggio. Leggendole dal basso verso l’alto si vede il percorso.',
+      'The lines each computer an email passes through adds, like travel stamps. Read from bottom to top they show the route.'
+    ),
+    example: bi(
+      'Come i timbri sul passaporto: mostrano da dove è passato il messaggio, e un timbro mancante o fuori ordine insospettisce.',
+      'Like passport stamps: they show where the message passed, and a missing or out-of-order stamp is suspicious.'
+    ),
     definition: bi(
       'Header aggiunto da ogni server che prende in carico il messaggio. Solo quelli aggiunti dai tuoi server o dal tuo provider sono affidabili: i più vecchi possono essere scritti dal mittente.',
       'Header added by every server that takes the message in. Only those added by your own servers or provider are reliable: the older ones can be written by the sender.'
@@ -139,6 +159,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'display-name',
     term: 'Display name spoofing',
     guide: 'social-engineering',
+    plain: bi(
+      'Il nome che appare come mittente («Banca Esempio»), che chiunque può scegliere liberamente. Non dice chi sia davvero la persona che scrive.',
+      'The name shown as sender (“Banca Esempio”), which anyone can choose freely. It does not say who is really writing.'
+    ),
+    example: bi(
+      'Come scrivere «Direttore» sul citofono: il nome sul campanello non prova chi ci abita.',
+      'Like writing “Director” on a doorbell: the name does not prove who lives there.'
+    ),
     definition: bi(
       'Il nome mostrato imita una persona o un’azienda mentre l’indirizzo è diverso. Il nome visualizzato non è mai un’identità verificata.',
       'The displayed name imitates a person or company while the address is different. The display name is never a verified identity.'
@@ -175,6 +203,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'quishing',
     term: 'Quishing',
     guide: 'qr-codes-and-quishing',
+    plain: bi(
+      'Truffa che usa un codice QR al posto di un link: inquadrandolo vai su una pagina falsa. Il codice non mostra la destinazione.',
+      'A scam that uses a QR code instead of a link: scanning it takes you to a fake page. The code does not show the destination.'
+    ),
+    example: bi(
+      'Un adesivo con un QR incollato sul parcometro che porta a un sito falso dove «paghi la sosta».',
+      'A sticker with a QR pasted over the parking meter that leads to a fake site where you “pay for parking”.'
+    ),
     definition: bi(
       'Phishing tramite codice QR: la destinazione non è leggibile a occhio. Si decodifica in un ambiente controllato e si valuta l’URL senza aprirlo.',
       'Phishing through a QR code: the destination is not readable by eye. It is decoded in a controlled environment and the URL is assessed without opening it.'
@@ -250,6 +286,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'phishing',
     term: 'Phishing',
     guide: 'what-is-phishing',
+    plain: bi(
+      'Un messaggio che finge di venire da qualcuno di cui ti fidi per farti cliccare, pagare o dare dati. Cambia il canale (email, SMS, chiamata), non l’idea.',
+      'A message pretending to come from someone you trust to make you click, pay or give data. The channel changes (email, text, call), not the idea.'
+    ),
+    example: bi(
+      'Una email della «banca» che dice che il conto è bloccato e ti chiede di accedere da un link.',
+      'An email from the “bank” saying your account is blocked and asking you to sign in through a link.'
+    ),
     definition: bi(
       'Messaggio che finge di venire da una fonte fidata per spingerti a cliccare, pagare o rivelare dati. È la categoria generale: cambia il canale, non l’idea.',
       'A message pretending to come from a trusted source to push you to click, pay or reveal data. It is the general category: the channel changes, not the idea.'
@@ -265,6 +309,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Smishing',
     name: 'SMS phishing',
     guide: 'sms-voice-and-messaging-scams',
+    plain: bi(
+      'Phishing che arriva per SMS. Il testo è breve e spinge a cliccare in fretta su un link.',
+      'Phishing that arrives by text message. The text is short and pushes you to click a link quickly.'
+    ),
+    example: bi(
+      'Un SMS «il tuo pacco è fermo, paga 1,99 € di spedizione» con un link accorciato.',
+      'A text “your parcel is held, pay a 1.99 € shipping fee” with a shortened link.'
+    ),
     definition: bi(
       'Phishing via SMS o app di messaggistica: pacco in giacenza, banca, multa. Il testo breve nasconde i segnali che un’email mostra negli header.',
       'Phishing through SMS or messaging apps: held parcel, bank, fine. The short text hides the signals an email shows in its headers.'
@@ -280,6 +332,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Vishing',
     name: 'Voice phishing',
     guide: 'sms-voice-and-messaging-scams',
+    plain: bi(
+      'Phishing fatto a voce, per telefono: chi chiama finge di essere la banca, la polizia o un tecnico per farsi dare codici o soldi.',
+      'Phishing done by voice, over the phone: the caller pretends to be the bank, the police or a technician to get codes or money.'
+    ),
+    example: bi(
+      'Una telefonata «dall’antifrode» che ti chiede di dettare il codice appena ricevuto per «annullare un bonifico».',
+      'A call “from the fraud team” asking you to read out the code you just received to “cancel a transfer”.'
+    ),
     definition: bi(
       'Truffa telefonica in cui chi chiama finge di essere banca, assistenza o autorità e usa urgenza e autorità per ottenere codici, pagamenti o accessi.',
       'A phone scam in which the caller pretends to be a bank, support or an authority and uses urgency and authority to obtain codes, payments or access.'
@@ -294,6 +354,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'spear-phishing',
     term: 'Spear phishing',
     guide: 'what-is-phishing',
+    plain: bi(
+      'Phishing costruito su misura per una persona o un gruppo, con dettagli veri (nome, ruolo, progetti) trovati online. Per questo sembra più credibile.',
+      'Phishing tailored to a person or group, with real details (name, role, projects) found online. That is why it looks more believable.'
+    ),
+    example: bi(
+      'Una email a un’impiegata che cita il suo capo e un progetto reale, e le chiede un file «urgente».',
+      'An email to an employee quoting her boss and a real project, asking for an “urgent” file.'
+    ),
     definition: bi(
       'Phishing costruito su una persona o un piccolo gruppo con informazioni reali (ruolo, colleghi, progetti). È più credibile e più raro di quello di massa.',
       'Phishing built on one person or a small group with real information (role, colleagues, projects). It is more believable and rarer than mass phishing.'
@@ -308,6 +376,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'whaling',
     term: 'Whaling',
     guide: 'what-is-phishing',
+    plain: bi(
+      'Phishing mirato a dirigenti e persone con potere di spesa, perché un solo errore può costare molto.',
+      'Phishing aimed at executives and people with spending power, because one mistake can cost a lot.'
+    ),
+    example: bi(
+      'Un finto avviso legale indirizzato all’amministratore delegato con un allegato «da firmare».',
+      'A fake legal notice addressed to the chief executive with an attachment “to sign”.'
+    ),
     definition: bi(
       'Spear phishing rivolto a dirigenti o a chi autorizza pagamenti: il danno possibile è più alto, quindi l’attaccante investe più tempo.',
       'Spear phishing aimed at executives or people who authorize payments: the possible damage is higher, so the attacker invests more time.'
@@ -318,6 +394,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'clone-phishing',
     term: 'Clone phishing',
     guide: 'what-is-phishing',
+    plain: bi(
+      'Copia quasi identica di un’email vera già ricevuta, con il link o l’allegato sostituiti da uno dannoso e un «rinvio» come scusa.',
+      'An almost identical copy of a real email you already received, with the link or attachment swapped for a harmful one and a “resend” as excuse.'
+    ),
+    example: bi(
+      'Ricevi di nuovo la stessa fattura di ieri con la scritta «aggiornata», ma l’allegato è diverso.',
+      'You receive yesterday’s invoice again marked “updated”, but the attachment is different.'
+    ),
     definition: bi(
       'L’attaccante copia un messaggio vero già ricevuto, sostituisce un link o un allegato e lo rinvia da un indirizzo simile dicendo «rinvio la versione corretta».',
       'The attacker copies a genuine message you already received, swaps a link or attachment and resends it from a similar address saying “here is the corrected version”.'
@@ -328,6 +412,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'pharming',
     term: 'Pharming',
     guide: 'what-is-phishing',
+    plain: bi(
+      'Ti porta su un sito falso anche se scrivi l’indirizzo giusto, perché manipola la strada che il computer segue per trovare il sito.',
+      'It takes you to a fake site even if you type the right address, because it tampers with the route the computer follows to find the site.'
+    ),
+    example: bi(
+      'Scrivi l’indirizzo della tua banca e arrivi a una pagina identica ma falsa.',
+      'You type your bank’s address and land on an identical but fake page.'
+    ),
     definition: bi(
       'Reindirizzamento a un sito falso anche digitando l’indirizzo giusto, per esempio alterando DNS o file hosts. Lo contrastano HTTPS corretto e DNS affidabili.',
       'Redirection to a fake site even when typing the right address, for example by tampering with DNS or the hosts file. Correct HTTPS and trustworthy DNS counter it.'
@@ -342,6 +434,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'social-engineering',
     term: 'Social engineering',
     guide: 'social-engineering',
+    plain: bi(
+      'Convincere una persona a fare qualcosa (dare un codice, pagare, aprire un file) sfruttando fiducia, fretta o paura, invece di forzare un computer.',
+      'Persuading a person to do something (give a code, pay, open a file) by exploiting trust, hurry or fear, instead of breaking into a computer.'
+    ),
+    example: bi(
+      'Qualcuno che telefona dicendosi «dell’assistenza» e ti chiede di installare un programma.',
+      'Someone phoning as “support” and asking you to install a program.'
+    ),
     definition: bi(
       'Manipolazione di una persona, non di un sistema, per farle compiere un’azione o rivelare un’informazione: fiducia, autorità, urgenza, paura, curiosità.',
       'Manipulation of a person, not of a system, to make them take an action or reveal information: trust, authority, urgency, fear, curiosity.'
@@ -356,6 +456,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'pretexting',
     term: 'Pretexting',
     guide: 'social-engineering',
+    plain: bi(
+      'Inventare una storia credibile (un pretesto) per ottenere informazioni o azioni: «sono dell’assistenza, ho bisogno della tua password».',
+      'Inventing a believable story (a pretext) to obtain information or actions: “I am from support, I need your password”.'
+    ),
+    example: bi(
+      'Una persona che si finge un nuovo collega e chiede l’accesso a una cartella «per un errore».',
+      'Someone posing as a new colleague asking for access to a folder “because of a mistake”.'
+    ),
     definition: bi(
       'Costruzione di uno scenario plausibile (supporto IT, HR, corriere) per giustificare una richiesta anomala.',
       'Crafting a plausible narrative (IT support, HR, courier) to justify an unusual request.'
@@ -471,6 +579,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'MFA',
     name: 'Multi-Factor Authentication',
     guide: 'passwords-and-mfa',
+    plain: bi(
+      'Entrare con la password più qualcosa che solo tu hai (un codice, un’app, un’impronta). Se rubano la password, da sola non basta.',
+      'Signing in with the password plus something only you have (a code, an app, a fingerprint). If the password is stolen, it alone is not enough.'
+    ),
+    example: bi(
+      'Dopo la password il telefono ti chiede di confermare l’accesso.',
+      'After the password your phone asks you to confirm the sign-in.'
+    ),
     definition: bi(
       'Accesso che richiede più di un elemento (qualcosa che sai, hai, sei). Riduce il rischio di una password rubata, ma non elimina l’inganno su chi approva l’accesso.',
       'Sign-in that requires more than one element (something you know, have, are). It reduces the risk of a stolen password, but does not remove deception about who approves the access.'
@@ -486,6 +602,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'OTP',
     name: 'One-Time Password',
     guide: 'passwords-and-mfa',
+    plain: bi(
+      'Codice usato una sola volta e valido pochi minuti, che serve a confermare un accesso o un pagamento. Non va mai dato a nessuno.',
+      'A code used once and valid for a few minutes, used to confirm a sign-in or a payment. It must never be given to anyone.'
+    ),
+    example: bi(
+      'Il codice che arriva per SMS mentre fai un bonifico: se qualcuno al telefono te lo chiede, è una truffa.',
+      'The code that arrives by text while you make a transfer: if someone on the phone asks for it, it is a scam.'
+    ),
     definition: bi(
       'Codice valido una sola volta e per poco tempo. Non va mai comunicato a nessuno: chi lo chiede sta quasi sempre accedendo al tuo posto.',
       'A code valid once and for a short time. It must never be given to anyone: whoever asks is almost always signing in instead of you.'
@@ -500,6 +624,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'mfa-fatigue',
     term: 'MFA fatigue',
     guide: 'social-engineering',
+    plain: bi(
+      'Ti bombardano di richieste di conferma dell’accesso finché, stanco o distratto, ne accetti una.',
+      'They bombard you with sign-in confirmation requests until, tired or distracted, you accept one.'
+    ),
+    example: bi(
+      'Alle tre di notte arrivano dieci notifiche «sei tu?» e una la approvi per farle smettere.',
+      'At three in the morning ten “is this you?” notifications arrive and you approve one to make them stop.'
+    ),
     definition: bi(
       'Notifiche di approvazione ripetute o telefonate di pressione per farti approvare un accesso o leggere un codice. Si risponde rifiutando e cambiando la password.',
       'Repeated approval prompts or pressure calls to make you approve an access or read out a code. The answer is to refuse and change the password.'
@@ -510,6 +642,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'credential-stuffing',
     term: 'Credential stuffing',
     guide: 'data-breaches-and-privacy',
+    plain: bi(
+      'Provano su molti siti le password rubate da un altro sito, sperando che tu ne usi una sola per tutto.',
+      'They try passwords stolen from one site on many other sites, hoping you use one password for everything.'
+    ),
+    example: bi(
+      'La password del tuo vecchio forum, uscita in una violazione, funziona anche sulla tua posta.',
+      'The password of your old forum, leaked in a breach, also works on your mail.'
+    ),
     definition: bi(
       'Prova automatica di credenziali rubate in una violazione su altri servizi, sfruttando il riuso delle password. Password uniche e MFA lo contrastano.',
       'Automated attempts of credentials stolen in one breach against other services, exploiting password reuse. Unique passwords and MFA counter it.'
@@ -521,6 +661,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Violazione dei dati',
     name: 'Data breach',
     guide: 'data-breaches-and-privacy',
+    plain: bi(
+      'Quando i dati di un servizio (email, password, indirizzi) finiscono in mano a estranei. Non è colpa tua, ma devi cambiare le password.',
+      'When the data of a service (emails, passwords, addresses) end up in strangers’ hands. It is not your fault, but you must change passwords.'
+    ),
+    example: bi(
+      'Ricevi un avviso che un sito dove ti sei iscritto ha subito una fuga di dati.',
+      'You get a notice that a site you signed up to suffered a data leak.'
+    ),
     definition: bi(
       'Accesso o divulgazione non autorizzata di dati. Per la persona significa credenziali e informazioni personali che possono alimentare phishing e furti d’identità.',
       'Unauthorized access to or disclosure of data. For the person it means credentials and personal information that can fuel phishing and identity theft.'
@@ -553,6 +701,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Truffa romantica',
     name: 'Romance scam',
     guide: 'job-investment-and-romance-scams',
+    plain: bi(
+      'Una persona conosciuta online ti fa innamorare a distanza e poi chiede denaro per un’emergenza, sempre prima di incontrarvi.',
+      'Someone met online makes you fall in love at a distance and then asks for money for an emergency, always before you meet.'
+    ),
+    example: bi(
+      'Un «ingegnere all’estero» che dopo settimane di messaggi ha bisogno di soldi per una pratica doganale.',
+      'An “engineer abroad” who after weeks of messages needs money for a customs paper.'
+    ),
     definition: bi(
       'Relazione costruita a distanza per ottenere denaro o dati. Le richieste crescono con la fiducia: prima piccole, poi urgenti, sempre senza incontrarsi.',
       'A relationship built at a distance to obtain money or data. Requests grow with trust: small first, then urgent, always without meeting.'
@@ -568,6 +724,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Truffa d’investimento',
     name: 'Investment scam',
     guide: 'job-investment-and-romance-scams',
+    plain: bi(
+      'Promettono guadagni alti e sicuri con pochi soldi, spesso in gruppi o app finte. All’inizio ti fanno vedere piccoli guadagni, poi non puoi più ritirare.',
+      'They promise high, safe returns with little money, often in groups or fake apps. At first they show small gains, then you cannot withdraw.'
+    ),
+    example: bi(
+      'Un gruppo di messaggistica dove tutti mostrano guadagni e un «esperto» ti propone di versare di più.',
+      'A messaging group where everyone shows profits and an “expert” suggests you deposit more.'
+    ),
     definition: bi(
       'Promessa di guadagni alti e sicuri su una piattaforma finta. All’inizio mostra profitti simulati per spingere a versare di più.',
       'A promise of high, safe returns on a fake platform. It first shows simulated profits to push you to deposit more.'
@@ -579,6 +743,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Truffa sui marketplace',
     name: 'Marketplace scam',
     guide: 'social-media-and-marketplace-scams',
+    plain: bi(
+      'Ti truffano su un sito di annunci: chi compra o vende ti spinge a pagare fuori dalla piattaforma o a usare un link «sicuro» finto.',
+      'They scam you on a classifieds site: the buyer or seller pushes you to pay outside the platform or use a fake “secure” link.'
+    ),
+    example: bi(
+      'Il venditore di una bici ti chiede di pagare con una ricarica invece che dal sito.',
+      'The seller of a bike asks you to pay by top-up instead of through the site.'
+    ),
     definition: bi(
       'Venditore o acquirente falso su una piattaforma di compravendita: prezzi troppo bassi, pressione, richieste di uscire dalla piattaforma.',
       'A fake seller or buyer on a trading platform: prices too low, pressure, requests to leave the platform.'
@@ -590,6 +762,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Pagamento fuori piattaforma',
     name: 'Off-platform payment',
     guide: 'social-media-and-marketplace-scams',
+    plain: bi(
+      'Pagare fuori dal sito dove hai trovato l’annuncio, quindi senza le tutele che il sito offre. È il segnale tipico di una truffa.',
+      'Paying outside the site where you found the listing, so without the protections the site offers. It is a typical scam signal.'
+    ),
+    example: bi(
+      '«Scrivimi su WhatsApp e ti do il mio IBAN»: il sito non può più aiutarti se qualcosa va storto.',
+      '“Write to me on WhatsApp and I’ll give you my IBAN”: the site can no longer help if something goes wrong.'
+    ),
     definition: bi(
       'Richiesta di pagare con bonifico o collegamento esterno anziché con lo strumento protetto dell’app. Fa perdere le tutele della piattaforma.',
       'A request to pay by transfer or an external link instead of the app’s protected tool. It loses the platform’s protections.'
@@ -623,6 +803,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Verifica fuori banda',
     name: 'Out-of-band verification',
     guide: 'message-scam-field-guide',
+    plain: bi(
+      'Controllare una richiesta con un canale tuo, non con quello che ti ha scritto: un numero già salvato, un sito digitato a mano.',
+      'Checking a request through a channel of your own, not the one that wrote to you: a number you already had, a site typed by hand.'
+    ),
+    example: bi(
+      'Ti scrive «tuo figlio» da un numero nuovo: chiami tu il suo numero di sempre.',
+      '“Your son” writes from a new number: you call his usual number yourself.'
+    ),
     definition: bi(
       'Controllo fatto su un canale scelto da te e già noto, diverso da quello usato da chi scrive. Rispondere al messaggio stesso non è una verifica indipendente.',
       'A check made through a channel you chose and already know, different from the one used by the writer. Replying to the message itself is not independent verification.'
@@ -634,6 +822,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'TOAD',
     name: 'Telephone-Oriented Attack Delivery',
     guide: 'social-engineering',
+    plain: bi(
+      'Truffa in cui un’email ti dice di chiamare un numero (che è dei truffatori) per «annullare» un addebito. La telefonata fa il resto.',
+      'A scam where an email tells you to call a number (the scammers’) to “cancel” a charge. The call does the rest.'
+    ),
+    example: bi(
+      'Una «fattura da 899 €» con un numero da chiamare per contestarla.',
+      'An “899 € invoice” with a number to call to dispute it.'
+    ),
     definition: bi(
       'Email senza link né allegati che spinge a telefonare a un numero (una «fattura», un «rinnovo»). La telefonata aggira i filtri e guida la vittima a installare accesso remoto.',
       'An email with no link or attachment pushing you to phone a number (an “invoice”, a “renewal”). The call bypasses filters and walks the victim into installing remote access.'
@@ -644,6 +840,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'thread-hijacking',
     term: 'Thread hijacking',
     guide: 'social-engineering',
+    plain: bi(
+      'Un truffatore entra in una conversazione di posta già in corso e risponde come se fosse una delle persone, con un indirizzo quasi identico.',
+      'A fraudster joins an ongoing mail conversation and replies as if they were one of the people, from a nearly identical address.'
+    ),
+    example: bi(
+      'Dentro una discussione con un fornitore arriva una risposta con nuovo IBAN, da un indirizzo con una lettera diversa.',
+      'Inside a thread with a supplier a reply arrives with a new IBAN, from an address with one letter changed.'
+    ),
     definition: bi(
       'Risposta dell’attaccante dentro una conversazione reale, di solito da una casella compromessa. «È nel thread» non prova nulla.',
       'An attacker’s reply inside a real conversation, usually from a compromised mailbox. “It is in the thread” proves nothing.'
@@ -751,6 +955,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: 'playbook',
     term: 'Playbook',
     guide: 'incident-reporting',
+    plain: bi(
+      'Una scaletta scritta di cosa fare in un certo caso (per esempio, un’email sospetta segnalata), così nessuno improvvisa sotto pressione.',
+      'A written list of what to do in a given case (for example, a reported suspicious email), so nobody improvises under pressure.'
+    ),
+    example: bi(
+      'Il foglio che dice: «segnala, non cliccare, avvisa l’IT, controlla se altri l’hanno ricevuta».',
+      'The sheet saying: “report, do not click, tell IT, check whether others received it”.'
+    ),
     definition: bi(
       'Procedura scritta che guida la risposta a un tipo di incidente: chi fa cosa, in che ordine, quando si escala. Riduce l’improvvisazione sotto pressione.',
       'A written procedure that guides the response to a type of incident: who does what, in which order, when to escalate. It reduces improvisation under pressure.'
@@ -777,6 +989,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Reply-To',
     name: 'Indirizzo di risposta',
     guide: 'headers',
+    plain: bi(
+      'L’indirizzo a cui va la risposta, che può essere diverso da quello del mittente. Un indirizzo di risposta diverso è un indizio, non una prova.',
+      'The address replies go to, which can differ from the sender’s. A different reply address is a lead, not proof.'
+    ),
+    example: bi(
+      'Scrivi a «Mario» ma la risposta parte verso un indirizzo di un altro servizio.',
+      'You write back to “Mario” but the reply goes to an address on a different service.'
+    ),
     definition: bi(
       'Indirizzo a cui vanno le risposte, che può essere diverso da quello di chi scrive. Un Reply-To su un servizio diverso è un indizio, non una prova: esiste anche per usi legittimi.',
       'The address replies go to, which may differ from the writer’s own. A Reply-To on a different service is a lead, not proof: it also exists for legitimate uses.'
@@ -811,6 +1031,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Uniform Resource Locator',
     guide: 'links-and-spoofing',
     level: 'base',
+    plain: bi(
+      'L’indirizzo completo di una pagina web. Quello che conta per capire dove vai è la parte prima della prima «/».',
+      'The full address of a web page. What matters to know where you are going is the part before the first “/”.'
+    ),
+    example: bi(
+      'Il testo di un link può dire «banca» ma l’indirizzo vero dire un altro sito.',
+      'A link’s text can say “bank” but the real address point to another site.'
+    ),
     definition: bi(
       'L’indirizzo completo di una pagina web, come https://www.esempio.it/accesso. Per capire dove porta conta soprattutto la parte tra «//» e la prima «/»: quella è il dominio.',
       'The full address of a web page, such as https://www.example.com/login. To tell where it leads, what matters most is the part between “//” and the first “/”: that is the domain.'
@@ -827,6 +1055,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Domain name',
     guide: 'links-and-spoofing',
     level: 'base',
+    plain: bi(
+      'Il nome del sito o del servizio, come «esempio.it». Chi lo registra lo controlla: due nomi quasi uguali possono appartenere a persone diverse.',
+      'The name of the site or service, like “example.com”. Whoever registers it controls it: two nearly identical names can belong to different people.'
+    ),
+    example: bi(
+      '«banca-esempio.it» e «banca-esernpio.it» sembrano uguali, ma l’ultimo ha una «rn» al posto della «m».',
+      '“bank-example.com” and “bank-exarnple.com” look alike, but the second has “rn” instead of “m”.'
+    ),
     definition: bi(
       'Il nome che identifica un sito o un servizio, per esempio «banca-esempio.it». Chi lo registra lo controlla: due domini quasi uguali («banca-esempio.it» e «banca-esernpio.it») possono appartenere a persone diverse.',
       'The name that identifies a site or service, for example “bank-example.com”. Whoever registers it controls it: two nearly identical domains can belong to different people.'
@@ -839,6 +1075,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'HTTP Secure',
     guide: 'links-and-spoofing',
     level: 'base',
+    plain: bi(
+      'Il lucchetto significa che il collegamento è cifrato, non che il sito sia onesto. Anche un sito truffa può averlo.',
+      'The padlock means the connection is encrypted, not that the site is honest. A scam site can have one too.'
+    ),
+    example: bi(
+      'Una pagina falsa della banca con il lucchetto: i tuoi dati arrivano cifrati ai truffatori.',
+      'A fake bank page with a padlock: your data reach the scammers encrypted.'
+    ),
     definition: bi(
       'Indica che la connessione con il sito è cifrata, così nessuno in mezzo legge ciò che invii. Non dice che il sito sia onesto: anche un sito truffaldino può avere il lucchetto.',
       'It means the connection to the site is encrypted, so nobody in between can read what you send. It does not say the site is honest: a fraudulent site can have the padlock too.'
@@ -855,6 +1099,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Password manager',
     guide: 'passwords-and-mfa',
     level: 'base',
+    plain: bi(
+      'Un programma che ricorda al posto tuo una password diversa e lunga per ogni sito e la compila solo sul sito giusto.',
+      'A program that remembers for you a different, long password for each site and fills it only on the right site.'
+    ),
+    example: bi(
+      'Invece di dieci password che si somigliano, ne ricordi una sola: quella del programma.',
+      'Instead of ten similar passwords you remember just one: the program’s.'
+    ),
     definition: bi(
       'Programma o app che crea e conserva una password diversa per ogni servizio e le compila per te. Aiuta anche a riconoscere i siti falsi: se il sito non è quello vero, di norma non propone la password.',
       'A program or app that creates and stores a different password for each service and fills them in for you. It also helps spot fake sites: if the site is not the real one, it normally does not offer the password.'
@@ -867,6 +1119,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Passkey',
     guide: 'passwords-and-mfa',
     level: 'base',
+    plain: bi(
+      'Un modo di entrare senza password: il tuo dispositivo conferma che sei tu con impronta, volto o PIN e funziona solo sul sito vero.',
+      'A way of signing in without a password: your device confirms it is you with fingerprint, face or PIN and works only on the real site.'
+    ),
+    example: bi(
+      'Apri la tua posta e basta toccare il sensore dell’impronta.',
+      'You open your mail and just touch the fingerprint sensor.'
+    ),
     definition: bi(
       'Metodo di accesso senza password: il dispositivo conferma che sei tu (impronta, volto o PIN) e il servizio riconosce solo il tuo dispositivo. Non si può «dettare» a un truffatore e funziona solo sul sito vero.',
       'A passwordless sign-in method: your device confirms it is you (fingerprint, face or PIN) and the service recognises only your device. It cannot be “read out” to a scammer and works only on the real site.'
@@ -879,6 +1139,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Two-factor authentication (2FA)',
     guide: 'passwords-and-mfa',
     level: 'base',
+    plain: bi(
+      'Dopo la password serve un secondo passaggio, per esempio un codice sul telefono. Se rubano la password, da sola non basta.',
+      'After the password a second step is needed, for example a code on your phone. If the password is stolen, it alone is not enough.'
+    ),
+    example: bi(
+      'Inserisci la password e poi il codice a sei cifre dell’app.',
+      'You enter the password and then the app’s six-digit code.'
+    ),
     definition: bi(
       'Oltre alla password serve un secondo elemento, per esempio un codice o l’approvazione su un’app. Se qualcuno ruba la password, da solo non basta, ma un codice dettato a un truffatore lo rende inutile.',
       'Besides the password, a second element is needed, such as a code or an approval in an app. If someone steals the password it is not enough alone, but a code read out to a scammer makes it useless.'
@@ -895,6 +1163,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Antivirus',
     guide: 'i-clicked-what-now',
     level: 'base',
+    plain: bi(
+      'Un programma che riconosce file dannosi già noti. Aiuta, ma non ferma chi ti convince a installare qualcosa o a dargli un codice.',
+      'A program that recognises known harmful files. It helps, but does not stop someone persuading you to install something or give a code.'
+    ),
+    example: bi(
+      'Blocca un file infetto scaricato per errore, ma non ti ferma se sei tu a dettare il codice a un truffatore.',
+      'It blocks an infected file downloaded by mistake, but not you reading a code out to a scammer.'
+    ),
     definition: bi(
       'Programma che cerca file e comportamenti già noti come dannosi. Riduce il rischio ma non è una garanzia: un file nuovo o ben camuffato può passare, e non protegge da chi ti convince a dare i dati.',
       'A program that looks for files and behaviours already known to be harmful. It lowers the risk but is not a guarantee: a new or well-disguised file can slip through, and it does not protect you from someone persuading you to hand over data.'
@@ -906,6 +1182,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Cookie di sessione',
     name: 'Session cookie',
     guide: 'passwords-and-mfa',
+    plain: bi(
+      'Un piccolo dato che il sito conserva nel browser per ricordare che hai già fatto l’accesso. Se lo rubano, entrano senza password.',
+      'A small piece of data the site keeps in the browser to remember you are signed in. If it is stolen, they get in without a password.'
+    ),
+    example: bi(
+      'Resti collegato alla posta per giorni senza reinserire la password: lo fa questo dato.',
+      'You stay signed in to your mail for days without re-entering the password: this data does that.'
+    ),
     definition: bi(
       'Piccolo dato che il sito salva nel browser per ricordare che hai già fatto l’accesso. Se viene rubato, chi lo possiede può entrare nel tuo account senza conoscere la password.',
       'A small piece of data the site stores in the browser to remember you are already signed in. If it is stolen, whoever has it can enter your account without knowing the password.'
@@ -922,6 +1206,11 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Spam',
     guide: 'message-scam-field-guide',
     level: 'base',
+    plain: bi(
+      'Messaggi indesiderati inviati a moltissime persone, di solito pubblicità. Fastidiosi ma non sempre truffe: il phishing è la parte con un inganno preciso.',
+      'Unwanted messages sent to very many people, usually advertising. Annoying but not always scams: phishing is the part with a specific deception.'
+    ),
+    example: bi('Le offerte che riempiono la casella ogni giorno.', 'The offers that fill the inbox every day.'),
     definition: bi(
       'Messaggi indesiderati inviati in massa, di solito pubblicità. Non sono per forza una truffa; il phishing è una parte dello spam con un inganno preciso, e a volte arriva anche in forma mirata.',
       'Unwanted messages sent in bulk, usually advertising. They are not necessarily a scam; phishing is the part with a specific deception, and it sometimes arrives in targeted form too.'
@@ -938,6 +1227,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Security incident',
     guide: 'incident-reporting',
     level: 'base',
+    plain: bi(
+      'Un fatto che ha danneggiato o può aver danneggiato dati, account o sistemi, per esempio aver dato la password a un sito falso.',
+      'An event that has harmed or may have harmed data, accounts or systems, for example giving your password to a fake site.'
+    ),
+    example: bi(
+      'Hai scritto la password su una pagina falsa: ora serve limitare il danno, avvisare e conservare le prove.',
+      'You typed your password on a fake page: now you must limit the damage, tell the right people and keep the evidence.'
+    ),
     definition: bi(
       'Un fatto che ha compromesso o può aver compromesso dati, account o sistemi: per esempio aver inserito la password in un sito falso. Si gestisce con calma: fermare il danno, avvisare chi serve, conservare le prove.',
       'An event that has compromised or may have compromised data, accounts or systems: for example having typed your password into a fake site. It is handled calmly: stop the damage, tell the right people, keep the evidence.'
@@ -953,6 +1250,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Trojan',
     guide: 'malware-and-device-hygiene',
     level: 'base',
+    plain: bi(
+      'Un programma che sembra utile ma nasconde una funzione dannosa. Lo fai entrare tu, convinto dal nome.',
+      'A program that looks useful but hides a harmful function. You let it in yourself, persuaded by the name.'
+    ),
+    example: bi(
+      'Un «ottimizzatore» gratuito che in realtà legge i tuoi messaggi.',
+      'A free “optimiser” that actually reads your messages.'
+    ),
     definition: bi(
       'Programma che finge di essere utile (un gioco, un «ottimizzatore», una fattura) ma nasconde una funzione dannosa. Lo fai entrare tu, convinto dal nome.',
       'A program pretending to be useful (a game, an “optimiser”, an invoice) but hiding a harmful function. You let it in yourself, persuaded by the name.'
@@ -968,6 +1273,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Spyware',
     guide: 'malware-and-device-hygiene',
     level: 'base',
+    plain: bi(
+      'Un programma che ti spia di nascosto e manda ciò che vede a qualcun altro: schermate, messaggi, dove sei.',
+      'A program that secretly spies on you and sends what it sees to someone else: screens, messages, where you are.'
+    ),
+    example: bi(
+      'Un’app che promette di «pulire» il telefono e chiede di leggere i tuoi SMS.',
+      'An app that promises to “clean” the phone and asks to read your texts.'
+    ),
     definition: bi(
       'Software che osserva di nascosto ciò che fai (schermate, messaggi, posizione) e lo invia a chi lo ha installato. Può presentarsi come un’app che chiede permessi inutili.',
       'Software that secretly watches what you do (screens, messages, location) and sends it to whoever installed it. It can appear as an app asking for needless permissions.'
@@ -979,6 +1292,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Keylogger',
     guide: 'malware-and-device-hygiene',
     level: 'base',
+    plain: bi(
+      'Un programma o un piccolo dispositivo che registra i tasti che premi, per rubare password e testi.',
+      'A program or small device that records the keys you press, to steal passwords and text.'
+    ),
+    example: bi(
+      'Digiti la password della banca e qualcuno la legge dai tasti registrati.',
+      'You type your bank password and someone reads it from the recorded keys.'
+    ),
     definition: bi(
       'Programma o dispositivo che registra i tasti premuti per rubare password e testi. Un gestore di password che compila al posto tuo riduce l’esposizione.',
       'A program or device that records keystrokes to steal passwords and text. A password manager that fills in for you reduces the exposure.'
@@ -1002,6 +1323,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Security patch',
     guide: 'malware-and-device-hygiene',
     level: 'base',
+    plain: bi(
+      'Una correzione che il produttore pubblica per una falla già nota. Installarla presto chiude una porta che i malintenzionati già conoscono.',
+      'A fix the maker publishes for a known flaw. Installing it early closes a door that bad actors already know.'
+    ),
+    example: bi(
+      'L’aggiornamento di sicurezza del telefono che ti chiede di riavviare.',
+      'The phone’s security update asking you to restart.'
+    ),
     definition: bi(
       'Correzione che un produttore rilascia per una falla già nota. Installarla in fretta toglie all’attaccante una strada che già conosce.',
       'A fix a vendor releases for a known flaw. Installing it quickly removes a route the attacker already knows.'
@@ -1017,6 +1346,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     term: 'Firewall',
     guide: 'malware-and-device-hygiene',
     level: 'base',
+    plain: bi(
+      'Un filtro che controlla ciò che entra ed esce dalla rete del tuo computer secondo regole. Di solito è già acceso.',
+      'A filter that checks what enters and leaves your computer’s network by rules. It is usually already on.'
+    ),
+    example: bi(
+      'Impedisce a un programma sconosciuto di collegarsi a internet senza che tu lo sappia.',
+      'It stops an unknown program from connecting to the internet without you knowing.'
+    ),
     definition: bi(
       'Filtro che controlla il traffico di rete in entrata e in uscita secondo regole. Nei sistemi di casa è di norma già attivo; non protegge se sei tu a installare un programma dannoso.',
       'A filter that controls incoming and outgoing network traffic by rules. On home systems it is normally already on; it does not protect you if you install a harmful program yourself.'
@@ -1029,6 +1366,14 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     name: 'Backup',
     guide: 'malware-and-device-hygiene',
     level: 'base',
+    plain: bi(
+      'Una copia dei tuoi dati importanti tenuta altrove, per poterli recuperare se si rompe qualcosa o se un virus li blocca.',
+      'A copy of your important data kept elsewhere, so you can recover it if something breaks or a virus locks it.'
+    ),
+    example: bi(
+      'Le foto sul telefono copiate su un disco esterno: se il telefono si rovina non le perdi.',
+      'The photos on your phone copied to an external drive: if the phone breaks you do not lose them.'
+    ),
     definition: bi(
       'Copia dei dati importanti tenuta altrove, scollegata dalla rete o in un servizio con versioni. È la difesa più concreta contro un ransomware: i file si possono recuperare senza pagare.',
       'A copy of important data kept elsewhere, disconnected from the network or in a service with versions. It is the most concrete defence against ransomware: files can be recovered without paying.'
@@ -1139,5 +1484,95 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'A flaw exploited before a fix exists. It is not solved by updating: damage is limited with monitoring, segmentation and reduced privileges.'
     ),
     related: ['cve', 'patch']
+  },
+  {
+    id: 'hacker',
+    term: 'Hacker',
+    guide: 'malware-and-device-hygiene',
+    level: 'base',
+    plain: bi(
+      'Qualcuno con grandi competenze informatiche. Può usarle per difendere (come chi fa test di sicurezza autorizzati) o per attaccare: conta cosa fa e con quale permesso, non la parola.',
+      'Someone with deep computing skills. They can use them to defend (like people doing authorised security tests) or to attack: what matters is what they do and with what permission, not the word.'
+    ),
+    example: bi(
+      'Un esperto pagato da un’azienda per cercare falle prima dei criminali è un hacker «etico».',
+      'An expert paid by a company to find flaws before criminals is an “ethical” hacker.'
+    ),
+    definition: bi(
+      'Chi ha grandi competenze informatiche. Può usarle per difendere (con un permesso, come nei test di sicurezza autorizzati) o per attaccare: conta cosa fa, non la parola.',
+      'Someone with deep computing skills. They can use them to defend (with permission, as in authorised security tests) or to attack: what matters is what they do, not the word.'
+    ),
+    differs: bi(
+      '«Hacker» non significa automaticamente criminale: chi attacca senza permesso è un criminale informatico, chi cerca falle con autorizzazione lavora per difendere.',
+      '“Hacker” does not automatically mean criminal: someone attacking without permission is a cybercriminal, someone looking for flaws with authorisation works to defend.'
+    ),
+    related: ['malware', 'social-engineering']
+  },
+  {
+    id: 'dark-web',
+    term: 'Dark web',
+    guide: 'blackmail-money-mules-and-identity-theft',
+    level: 'base',
+    plain: bi(
+      'Una parte di internet raggiungibile solo con programmi particolari, dove non tutto è illegale ma dove i criminali vendono dati rubati, come password e carte.',
+      'A part of the internet reachable only with special programs, where not everything is illegal but where criminals sell stolen data such as passwords and cards.'
+    ),
+    example: bi(
+      'Le password di una fuga di dati finiscono in vendita lì, ed è per questo che vanno cambiate.',
+      'The passwords from a data leak end up for sale there, which is why they must be changed.'
+    ),
+    definition: bi(
+      'Parte di internet raggiungibile solo con programmi particolari, dove non tutto è illegale ma dove si vendono anche dati rubati come password e carte.',
+      'A part of the internet reachable only with special programs, where not everything is illegal but stolen data such as passwords and cards are also sold.'
+    ),
+    differs: bi(
+      'Non è «internet nascosto» da evitare per paura: serve sapere che le password di una fuga di dati possono finire lì, e cambiarle.',
+      'It is not a “hidden internet” to fear: what matters is knowing that passwords from a data leak can end up there, and changing them.'
+    ),
+    related: ['data-breach', 'credential-stuffing']
+  },
+  {
+    id: 'mitre-attack',
+    term: 'MITRE ATT&CK',
+    name: 'Adversarial Tactics, Techniques, and Common Knowledge',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Catalogo pubblico di come agiscono gli attaccanti, organizzato per obiettivi e tecniche. Serve a dare un nome comune ai comportamenti osservati.',
+      'A public catalogue of how attackers operate, organised by goals and techniques. It gives a common name to observed behaviours.'
+    ),
+    differs: bi(
+      'Un codice ATT&CK descrive un comportamento, non prova da solo chi lo ha compiuto né che sia avvenuto.',
+      'An ATT&CK code describes a behaviour; it does not prove alone who did it or that it happened.'
+    ),
+    related: ['ttp', 'edr']
+  },
+  {
+    id: 'ttp',
+    term: 'TTP',
+    name: 'Tactics, Techniques and Procedures',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Il modo di agire di un attaccante: obiettivi (tattiche), metodi (tecniche) e dettagli abituali (procedure). Aiutano a riconoscere un comportamento anche quando cambiano indirizzi e nomi di file.',
+      'An attacker’s way of operating: goals (tactics), methods (techniques) and habitual details (procedures). They help recognise a behaviour even when addresses and file names change.'
+    ),
+    related: ['mitre-attack', 'ioc']
+  },
+  {
+    id: 'edr',
+    term: 'EDR',
+    name: 'Endpoint Detection and Response',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Programma sul computer che registra processi e connessioni, segnala comportamenti sospetti e permette di isolare il dispositivo.',
+      'A program on the computer that records processes and connections, flags suspicious behaviours and lets you isolate the device.'
+    ),
+    differs: bi(
+      'Un antivirus cerca file già noti; un EDR osserva ciò che il computer fa e lo registra per ricostruire cosa è successo.',
+      'An antivirus looks for known files; an EDR watches what the computer does and records it to reconstruct what happened.'
+    ),
+    related: ['antivirus', 'log', 'alert']
   }
 ];

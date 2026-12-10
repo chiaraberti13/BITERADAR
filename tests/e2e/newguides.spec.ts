@@ -20,3 +20,21 @@ for (const [slug, title, term] of guides) {
     await expect(page.getByRole('link', { name: new RegExp(title.split(',')[0]!) }).first()).toBeVisible();
   });
 }
+
+test('glossary basic terms show a plain sentence, the technical text and an everyday example (AN-33)', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/#glossary/phishing');
+  const entry = page.locator('#term-phishing');
+  await expect(entry).toContainText('Un messaggio che finge di venire da qualcuno di cui ti fidi');
+  await expect(entry).toContainText('In termini tecnici:');
+  await expect(entry).toContainText('Un esempio:');
+  // Advanced terms keep the technical definition only.
+  await page.goto('/#glossary/dkim');
+  await expect(page.locator('#term-dkim')).not.toContainText('Un esempio:');
+  expect((await audit(page)).violations).toEqual([]);
+  await page.getByRole('button', { name: 'EN' }).first().click();
+  await page.goto('/#glossary/phishing');
+  await expect(page.locator('#term-phishing')).toContainText('In technical terms:');
+});

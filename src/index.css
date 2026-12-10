@@ -3713,3 +3713,7 @@ fieldset > legend {
 .compare-list li {
   margin: 0.5rem 0;
 }
+
+.gl-plain {
+  font-weight: 500;
+}

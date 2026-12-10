@@ -129,7 +129,21 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
                       <small>({levelName[entry.level ?? levelOf.get(entry.guide) ?? 'base'][lang]})</small>
                     </dt>
                     <dd>
-                      {entry.definition[lang]}{' '}
+                      {entry.plain ? (
+                        <>
+                          <span className="gl-plain">{entry.plain[lang]}</span>{' '}
+                          <span className="gl-extra">
+                            <em>{it ? 'In termini tecnici' : 'In technical terms'}:</em> {entry.definition[lang]}
+                          </span>
+                          {entry.example ? (
+                            <span className="gl-extra">
+                              <em>{it ? 'Un esempio' : 'An example'}:</em> {entry.example[lang]}
+                            </span>
+                          ) : null}
+                        </>
+                      ) : (
+                        <>{entry.definition[lang]} </>
+                      )}
                       {entry.differs ? (
                         <span className="gl-extra">
                           <em>{it ? 'Da non confondere' : 'Do not confuse'}:</em> {entry.differs[lang]}

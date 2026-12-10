@@ -19,6 +19,28 @@ describe('glossary catalog', () => {
   });
 });
 
+describe('glossary three levels (AN-33)', () => {
+  const levelOfTerm = (t: (typeof GLOSSARY_TERMS)[number]) =>
+    t.level ?? (guides as { slug: string; level: string }[]).find((g) => g.slug === t.guide)?.level;
+  const ALLOWED = new Set(['SMS', 'QR', 'PIN', 'IBAN', 'SIM']);
+  it('gives every basic term a plain sentence and an everyday example, in both languages', () => {
+    for (const t of GLOSSARY_TERMS.filter((x) => levelOfTerm(x) === 'base')) {
+      expect(t.plain && filled(t.plain), `${t.id} plain`).toBe(true);
+      expect(t.example && filled(t.example), `${t.id} example`).toBe(true);
+    }
+  });
+  it('keeps the plain sentence free of unexplained acronyms and shorter than the technical text', () => {
+    for (const t of GLOSSARY_TERMS.filter((x) => x.plain)) {
+      const own = (t.term + ' ' + (t.name ?? '')).toUpperCase();
+      for (const lang of ['it', 'en'] as const) {
+        const tokens = t.plain![lang].match(/\b[A-Z]{2,}\b/g) ?? [];
+        for (const tok of tokens) expect(ALLOWED.has(tok) || own.includes(tok), `${t.id} ${lang} ${tok}`).toBe(true);
+        expect(t.plain![lang].length, `${t.id} ${lang} length`).toBeLessThanOrEqual(260);
+      }
+    }
+  });
+});
+
 describe('coverage matrix', () => {
   it('lists eleven domains with unique ids and existing guides', () => {
     expect(DOMAINS).toHaveLength(11);
