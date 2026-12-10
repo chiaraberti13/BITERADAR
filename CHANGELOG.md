@@ -13,6 +13,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 - Added a "Back to top" button on every page once you have scrolled, and an A–Z jump bar in the glossary with terms grouped by initial letter.
 - Removed the development-status coverage table from the Overview (it described the project, not something a reader can use).
 - The first scene of each simulation (scam or genuine twin) now depends on the day instead of always being the scam, and the Overview counts "scams recognized" and "genuine communications recognized" separately; the Overview opens with three doors (learn, suspicious message, technical analysis) and an empty address opens it.
+- Nine new Assessment exercises (31 in total) covering voice, romance, marketplace, support, investment, job offers and chat payment requests, and a deterministic "What to do next" suggestion with spaced review on the Overview.
 - Competence map and "Your skills" view on the Overview; chained decisions after a risky first choice in three simulations and a new multichannel campaign simulation (BR-017).
 - Four new simulations with a genuine twin each: tech-support pop-up (BR-013), investment group (BR-014), job offer (BR-015) and CEO fraud on chat (BR-016).
 - After a risky outcome in a scam scene, simulations show a channel-specific "What to do now" plan linked to the guide.

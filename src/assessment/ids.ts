@@ -21,6 +21,15 @@ export const EXERCISE_IDS = [
   'ambiguous-newsletter',
   'ambiguous-new-number',
   'unrequested-otp',
-  'expected-macro-invoice'
+  'expected-macro-invoice',
+  'urgent-bank-call',
+  'cloned-voice',
+  'romance-money',
+  'marketplace-deposit',
+  'fake-support-social',
+  'investment-guaranteed',
+  'job-deposit',
+  'director-chat',
+  'legit-urgent-deadline'
 ] as const;
 export type ExerciseId = (typeof EXERCISE_IDS)[number];

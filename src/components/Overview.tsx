@@ -2,6 +2,7 @@ import type { Language } from '../types';
 import { SECTION_HASH, type Section } from '../navigation';
 import { Autonomy } from './Autonomy';
 import { Skills } from './Skills';
+import { NextUp } from './NextUp';
 
 const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; body: [string, string] }[] = [
   {
@@ -101,6 +102,7 @@ export function Overview({ lang }: { lang: Language }) {
         </ul>
       </section>
       <Autonomy lang={lang} />
+      <NextUp lang={lang} />
       <Skills lang={lang} />
       <ol className="guide-list">
         {cards.map((card) => (

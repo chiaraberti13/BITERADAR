@@ -119,7 +119,16 @@ export const EXERCISE_SKILLS: Record<ExerciseId, SkillId[]> = {
   'ambiguous-newsletter': ['link-inspection'],
   'ambiguous-new-number': ['out-of-band', 'sender-identity'],
   'unrequested-otp': ['codes-credentials'],
-  'expected-macro-invoice': ['files-qr']
+  'expected-macro-invoice': ['files-qr'],
+  'urgent-bank-call': ['urgency', 'out-of-band', 'codes-credentials'],
+  'cloned-voice': ['out-of-band', 'urgency', 'payments'],
+  'romance-money': ['urgency', 'payments', 'out-of-band'],
+  'marketplace-deposit': ['payments', 'sender-identity'],
+  'fake-support-social': ['sender-identity', 'codes-credentials', 'out-of-band'],
+  'investment-guaranteed': ['urgency', 'payments', 'out-of-band'],
+  'job-deposit': ['payments', 'out-of-band', 'sender-identity'],
+  'director-chat': ['out-of-band', 'urgency', 'payments', 'sender-identity'],
+  'legit-urgent-deadline': ['urgency', 'sender-identity']
 };
 
 export const GUIDE_SKILLS: Record<string, SkillId[]> = {

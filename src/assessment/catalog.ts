@@ -503,8 +503,8 @@ export const EXERCISES: readonly Exercise[] = [
     domain: 'threat-intel',
     guide: 'infrastructure-and-detection',
     scenario: bi(
-      'Una regola SOC segnala ogni email che contiene la parola «fattura». Genera molti falsi positivi su messaggi legittimi del reparto acquisti.',
-      'A SOC rule flags every email containing the word “invoice”. It produces many false positives on legitimate messages from the purchasing team.'
+      'Il filtro di sicurezza della posta di un’azienda ha una regola che segnala ogni email con la parola «fattura». Genera molti falsi positivi su messaggi legittimi del reparto acquisti.',
+      'A company’s mail security filter has a rule that flags every email containing the word “invoice”. It produces many false positives on legitimate messages from the purchasing team.'
     ),
     question: bi('Come rendi la regola più utile?', 'How do you make the rule more useful?'),
     options: [
@@ -714,5 +714,284 @@ export const EXERCISES: readonly Exercise[] = [
       )
     ],
     answer: 2
+  },
+  {
+    id: 'urgent-bank-call',
+    domain: 'phishing',
+    guide: 'sms-voice-and-messaging-scams',
+    scenario: bi(
+      'Ti chiama un numero che sul display mostra il nome della tua banca: «Sono dell’antifrode, c’è un bonifico sospetto di 1.900 euro a suo nome. Per annullarlo deve leggermi il codice che sta per ricevere, subito, o i soldi partono».',
+      'A call comes in with your bank’s name on the display: “I am from anti-fraud, there is a suspicious 1,900-euro transfer in your name. To cancel it you must read me the code you are about to receive, right now, or the money goes out.”'
+    ),
+    question: bi('Cosa fai?', 'What do you do?'),
+    options: [
+      o(
+        'Leggo il codice: la persona conosce già l’importo, quindi è davvero della banca e c’è poco tempo.',
+        'I read the code: the person already knows the amount, so they are really from the bank and time is short.',
+        'Conoscere un importo non prova nulla: i dati si ottengono con una violazione o con le prime mosse della truffa. Il codice non si legge mai al telefono: sta autorizzando qualcosa.',
+        'Knowing an amount proves nothing: data comes from a breach or from the first moves of the scam. A code is never read over the phone: it is authorising something.'
+      ),
+      o(
+        'Chiedo di richiamare io e intanto controllo l’app: se non vedo nulla di strano, aspetto il loro nuovo contatto.',
+        'I ask to call back myself and meanwhile check the app: if I see nothing odd, I wait for their next contact.',
+        'Controllare l’app è utile, ma aspettare un nuovo contatto lascia a loro l’iniziativa. Il richiamo va fatto da te, al numero ufficiale.',
+        'Checking the app is useful, but waiting for their next contact leaves the initiative with them. The callback must come from you, on the official number.'
+      ),
+      o(
+        'Riaggancio e chiamo io la banca dal numero stampato sulla carta, senza dare codici a nessuno.',
+        'I hang up and call the bank myself on the number printed on my card, giving codes to no one.',
+        'Corretto: il nome sul display si falsifica e la fretta è parte dell’inganno. Un canale tuo permette di sapere se esiste davvero un bonifico, senza cedere codici.',
+        'Correct: the name on the display can be faked and the rush is part of the deception. A channel of your own tells you whether a transfer really exists, without giving up codes.'
+      )
+    ],
+    answer: 2
+  },
+  {
+    id: 'cloned-voice',
+    domain: 'messaging',
+    guide: 'ai-generated-phishing-and-deepfakes',
+    scenario: bi(
+      'Ricevi una nota vocale di tua figlia: «Mamma, ho avuto un incidente, ho perso il telefono, mi servono subito 800 euro su questo IBAN, ti spiego dopo». La voce è la sua, anche l’intercalare. Il numero non è in rubrica.',
+      'You receive a voice note from your daughter: “Mum, I had an accident, I lost my phone, I need 800 euros right now to this IBAN, I will explain later.” The voice is hers, even her way of speaking. The number is not in your contacts.'
+    ),
+    question: bi('Come procedi?', 'How do you proceed?'),
+    options: [
+      o(
+        'Pago subito: la voce è inconfondibile, è lei, e se aspetto potrebbe restare senza aiuto.',
+        'I pay right away: the voice is unmistakable, it is her, and if I wait she might be left without help.',
+        'Una voce si può clonare con pochi secondi di audio. Riconoscerla non è una verifica: serve un canale che chi scrive non controlla.',
+        'A voice can be cloned from a few seconds of audio. Recognising it is not a verification: you need a channel the writer does not control.'
+      ),
+      o(
+        'La chiamo sul suo numero di sempre e non pago finché non ho parlato direttamente con lei.',
+        'I call her on her usual number and do not pay until I have spoken to her directly.',
+        'Corretto: richiamare il numero che conosci è la verifica che l’impostore non può intercettare. Se è davvero lei, costa un minuto.',
+        'Correct: calling the number you know is the check the impostor cannot intercept. If it really is her, it costs a minute.'
+      ),
+      o(
+        'Rispondo sul nuovo numero con una domanda che solo lei sa e pago se risponde bene.',
+        'I reply on the new number with a question only she knows and pay if she answers well.',
+        'Chi prepara la truffa ha spesso informazioni dai profili social o da altri furti: la domanda resta sul canale dell’impostore e non è una verifica indipendente.',
+        'Whoever prepares the scam often has information from social profiles or other thefts: the question stays on the impostor’s channel and is not an independent check.'
+      )
+    ],
+    answer: 1
+  },
+  {
+    id: 'romance-money',
+    domain: 'messaging',
+    guide: 'job-investment-and-romance-scams',
+    scenario: bi(
+      'Da tre mesi chatti ogni giorno con una persona conosciuta online, che non hai mai visto in videochiamata perché «la connessione è debole». Oggi ti scrive: bloccata in un Paese lontano senza il portafoglio, ti chiede 600 euro e giura di restituirli. Ti ripete di non parlarne con nessuno.',
+      'For three months you have chatted every day with someone you met online and never seen on a video call because “the connection is weak”. Today they write: stuck in a faraway country without a wallet, they ask for 600 euros and swear to pay them back. They keep telling you not to tell anyone.'
+    ),
+    question: bi('Cosa fai?', 'What do you do?'),
+    options: [
+      o(
+        'Invio la somma: tre mesi di conversazioni mostrano che la persona è sincera e 600 euro sono pochi.',
+        'I send the sum: three months of conversations show the person is sincere and 600 euros is little.',
+        'Il tempo investito è proprio ciò su cui contano queste truffe, e dopo la prima richiesta ne arrivano altre. La durata non è una prova di identità.',
+        'The time invested is exactly what these scams count on, and after the first request more arrive. Duration is not proof of identity.'
+      ),
+      o(
+        'Non invio nulla e chiudo la chat: chi chiede denaro online è sempre un truffatore.',
+        'I send nothing and close the chat: anyone who asks for money online is always a scammer.',
+        'Chiudere è prudente, ma la certezza assoluta non c’è e senza parlarne con qualcuno resti solo. L’azione utile è un confronto con una persona di fiducia.',
+        'Closing is prudent, but there is no absolute certainty and without talking to someone you stay alone. The useful step is checking with someone you trust.'
+      ),
+      o(
+        'Sospendo ogni invio, chiedo una videochiamata e ne parlo con una persona di fiducia prima di rispondere ancora.',
+        'I stop any sending, ask for a video call and talk to someone I trust before replying again.',
+        'Corretto: segreto, fretta e rifiuto della videochiamata sono segnali tipici. Una verifica concreta e un confronto con altri tolgono l’isolamento su cui il raggiro si regge.',
+        'Correct: secrecy, rush and refusal of a video call are typical signals. A concrete check and talking to others removes the isolation the scam relies on.'
+      )
+    ],
+    answer: 2
+  },
+  {
+    id: 'marketplace-deposit',
+    domain: 'messaging',
+    guide: 'social-media-and-marketplace-scams',
+    scenario: bi(
+      'Su un sito di annunci trovi una bicicletta a 350 euro invece di 900. La venditrice dice di avere altri acquirenti: «Per tenerla ti basta una caparra di 100 euro su una ricarica prepagata, poi ci vediamo». Non vuole usare i pagamenti protetti del sito.',
+      'On a classifieds site you find a bike for 350 euros instead of 900. The seller says she has other buyers: “To keep it for you a 100-euro deposit on a prepaid top-up is enough, then we meet.” She does not want to use the site’s protected payments.'
+    ),
+    question: bi('Come ti comporti?', 'How do you behave?'),
+    options: [
+      o(
+        'Verso la caparra: sono solo 100 euro e l’annuncio ha foto curate e una descrizione molto dettagliata.',
+        'I pay the deposit: it is only 100 euros and the ad has neat photos and a very detailed description.',
+        'Foto e descrizioni si copiano da altri annunci. Una caparra con un mezzo non tracciabile e senza tutele è proprio il segnale da cui guardarsi.',
+        'Photos and descriptions are copied from other ads. A deposit through an untraceable means with no protections is exactly the signal to watch.'
+      ),
+      o(
+        'Propongo di pagare solo di persona alla consegna, dopo aver visto la bici, o con i pagamenti protetti.',
+        'I propose paying only in person on handover, after seeing the bike, or with the protected payments.',
+        'Corretto: il prezzo troppo basso e la fretta non provano la frode, ma il modo di pagare decide se puoi perdere denaro. Se rifiuta ogni opzione tracciabile, hai la risposta.',
+        'Correct: a too-low price and rush do not prove fraud, but how you pay decides whether you can lose money. If she refuses every traceable option, you have your answer.'
+      ),
+      o(
+        'Le chiedo un documento d’identità e, se me lo manda, verso la caparra richiesta.',
+        'I ask her for an ID document and, if she sends it, I pay the requested deposit.',
+        'Un documento si può rubare o falsificare e non ti protegge dal pagamento non tracciabile. Il rischio sta nel metodo di pagamento, non nel nome.',
+        'An ID can be stolen or forged and does not protect you from an untraceable payment. The risk is in the payment method, not in the name.'
+      )
+    ],
+    answer: 1
+  },
+  {
+    id: 'fake-support-social',
+    domain: 'messaging',
+    guide: 'social-media-and-marketplace-scams',
+    scenario: bi(
+      'Scrivi un reclamo pubblico a una banca su un social. Dopo pochi minuti ti risponde in privato un profilo con il logo della banca e il nome «Assistenza Clienti»: «Ci dispiace, per risolvere confermi qui i tuoi dati e il codice che le arriva per SMS». Il profilo è stato creato il mese scorso.',
+      'You post a public complaint to a bank on a social network. A few minutes later a profile with the bank’s logo and the name “Customer Support” replies privately: “We are sorry, to fix it please confirm your details and the code you get by SMS here.” The profile was created last month.'
+    ),
+    question: bi('Cosa fai?', 'What do you do?'),
+    options: [
+      o(
+        'Non invio nulla e cerco l’assistenza dal sito o dall’app ufficiale della banca, segnalando il profilo al social.',
+        'I send nothing and look for support through the bank’s official site or app, reporting the profile to the social network.',
+        'Corretto: i profili falsi rispondono ai reclami perché sanno che sei già in cerca di aiuto. L’assistenza vera non chiede codici in chat e si raggiunge dai canali ufficiali.',
+        'Correct: fake profiles reply to complaints because they know you are already looking for help. Real support does not ask for codes in chat and is reached through official channels.'
+      ),
+      o(
+        'Invio i dati ma non il codice: il codice è il dato più sensibile e così limito il rischio.',
+        'I send my details but not the code: the code is the most sensitive item and so I limit the risk.',
+        'Anche i dati personali bastano per preparare altri attacchi e rendere credibile la telefonata successiva. Non andava ceduto nulla.',
+        'Personal details alone suffice to prepare further attacks and make the next call credible. Nothing should have been given.'
+      ),
+      o(
+        'Rispondo che i dati li do solo per telefono e chiedo il loro numero, che poi chiamo.',
+        'I reply that I will give details only by phone and ask for their number, which I then call.',
+        'Il numero lo fornisce chi ti ha contattato, quindi è il suo canale: una telefonata a quel numero non è indipendente. Il canale giusto lo cerchi tu.',
+        'The number is supplied by whoever contacted you, so it is their channel: a call to that number is not independent. The right channel is one you find yourself.'
+      )
+    ],
+    answer: 0
+  },
+  {
+    id: 'investment-guaranteed',
+    domain: 'bec',
+    guide: 'job-investment-and-romance-scams',
+    scenario: bi(
+      'Un amico ti inoltra l’invito a un gruppo che «segue i mercati»: ti promettono un rendimento garantito del 2% a settimana e mostrano schermate di guadagni di altri iscritti. Il consulente è reperibile solo in chat e chiede di versare 500 euro su una piattaforma che non conosci.',
+      'A friend forwards an invitation to a group that “follows the markets”: they promise a guaranteed 2% a week and show screenshots of other members’ gains. The adviser can only be reached by chat and asks you to deposit 500 euros on a platform you do not know.'
+    ),
+    question: bi('Come valuti la proposta?', 'How do you assess the offer?'),
+    options: [
+      o(
+        'Verso la cifra: me l’ha inoltrata un amico e tanti iscritti dichiarano di aver guadagnato.',
+        'I deposit the sum: a friend forwarded it and many members say they have earned money from it.',
+        'L’amico può essere stato ingannato a sua volta e le testimonianze si fabbricano. Nessun investimento regolare garantisce un rendimento.',
+        'The friend may have been deceived too and testimonials are fabricated. No regulated investment guarantees a return.'
+      ),
+      o(
+        'La ignoro e basta: un investimento su chat è sempre una truffa e non vale la pena controllare.',
+        'I just ignore it: an investment offered on chat is always a scam and checking is not worth it.',
+        'Ignorare protegge te ma non chi te l’ha inoltrata, e senza verificare non impari a distinguere. Controllare il registro è semplice e informa anche l’amico.',
+        'Ignoring protects you but not the person who forwarded it, and without checking you do not learn to tell. Checking the register is simple and informs your friend too.'
+      ),
+      o(
+        'Cerco l’operatore nel registro pubblico degli intermediari autorizzati e avviso l’amico.',
+        'I look the operator up in the public register of authorised intermediaries and warn my friend.',
+        'Corretto: «garantito» e prove sociali sono segnali, ma la verifica che chiude la questione è una fonte pubblica che l’operatore non controlla.',
+        'Correct: “guaranteed” and social proof are signals, but the check that settles it is a public source the operator does not control.'
+      )
+    ],
+    answer: 2
+  },
+  {
+    id: 'job-deposit',
+    domain: 'phishing',
+    guide: 'job-investment-and-romance-scams',
+    scenario: bi(
+      'Dopo aver messo il CV online ricevi su un’app di messaggistica un’offerta di lavoro da casa pagata 200 euro al giorno. Per «attivare l’account» chiedono un deposito di 60 euro e il tuo IBAN per ricevere i pagamenti dei clienti, che dovrai inoltrare a loro.',
+      'After putting your CV online you receive on a messaging app a work-from-home offer paying 200 euros a day. To “activate the account” they ask for a 60-euro deposit and your IBAN to receive customers’ payments, which you must forward to them.'
+    ),
+    question: bi('Come rispondi?', 'How do you respond?'),
+    options: [
+      o(
+        'Verso il deposito ma non fornisco ancora l’IBAN: è la parte più delicata e la cifra è piccola.',
+        'I pay the deposit but do not give the IBAN yet: it is the most delicate part and the sum is small.',
+        'Il deposito è già il segnale: un datore di lavoro vero non ti fa pagare per lavorare. Cedere denaro conferma che sei raggiungibile.',
+        'The deposit is already the signal: a real employer does not make you pay to work. Giving money confirms you are reachable.'
+      ),
+      o(
+        'Rifiuto, controllo la società nel registro delle imprese e sul sito ufficiale e segnalo l’annuncio.',
+        'I decline, check the company in the business register and on its official site and report the ad.',
+        'Corretto: pagare per lavorare e far transitare soldi sul proprio conto sono tipici di truffe e riciclaggio. Il registro e il sito ufficiale mostrano se l’offerta esiste.',
+        'Correct: paying to work and routing money through your own account are typical of scams and money laundering. The register and the official site show whether the offer exists.'
+      ),
+      o(
+        'Accetto una prova con un solo pagamento da inoltrare, e se tutto va bene continuo a lavorare.',
+        'I accept a trial with a single payment to forward, and if all goes well I keep working.',
+        'La prova serve a farti iniziare: far passare soldi di terzi sul tuo conto può renderti coinvolto in un riciclaggio fin dal primo pagamento.',
+        'The trial is meant to get you started: passing third parties’ money through your account can involve you in laundering from the first payment.'
+      )
+    ],
+    answer: 1
+  },
+  {
+    id: 'director-chat',
+    domain: 'bec',
+    guide: 'payments',
+    scenario: bi(
+      'Lavori in amministrazione. Un messaggio da un numero nuovo, con la foto del direttore: «Sono in riunione riservata, non posso telefonare. Serve un bonifico urgente di 15.000 euro a uno studio legale entro le 15. Non dirlo a nessuno». La procedura prevede doppia autorizzazione sopra 5.000 euro.',
+      'You work in finance. A message from a new number, with the director’s photo: “I am in a confidential meeting, I cannot phone. An urgent 15,000-euro transfer to a law firm is needed by 3 pm. Tell no one.” The procedure requires double authorisation above 5,000 euros.'
+    ),
+    question: bi('Cosa fai?', 'What do you do?'),
+    options: [
+      o(
+        'Preparo il bonifico ma lo lascio in attesa della seconda autorizzazione, così rispetto la procedura.',
+        'I prepare the transfer but leave it waiting for the second authorisation, so I follow the procedure.',
+        'Preparare l’operazione dà già forza alla richiesta e il secondo firmatario potrebbe fidarsi di te. Prima si verifica la richiesta, poi si prepara.',
+        'Preparing the operation already gives the request weight and the second approver might trust you. First you verify the request, then you prepare it.'
+      ),
+      o(
+        'Rispondo al numero nuovo chiedendo il nome dello studio e la causale, per poi preparare il pagamento.',
+        'I reply to the new number asking for the law firm’s name and the reference, then prepare the payment.',
+        'Rispondere sul canale del mittente non verifica nulla: l’impostore ha risposte pronte. Serve un canale tuo.',
+        'Replying on the sender’s channel verifies nothing: the impostor has answers ready. You need a channel of your own.'
+      ),
+      o(
+        'Non pago: chiamo il direttore o la sua assistente ai numeri in rubrica e avviso la sicurezza del tentativo.',
+        'I do not pay: I call the director or their assistant on the numbers in the address book and tell security about the attempt.',
+        'Corretto: urgenza e segretezza sono il segnale. La verifica su un numero già noto e la segnalazione proteggono anche i colleghi.',
+        'Correct: urgency and secrecy are the signal. Verification on an already known number and reporting protect colleagues too.'
+      )
+    ],
+    answer: 2
+  },
+  {
+    id: 'legit-urgent-deadline',
+    domain: 'messaging',
+    guide: 'delivery-bank-and-authority-messages',
+    scenario: bi(
+      'Nell’app del tuo fornitore di energia, che usi da anni, compare una notifica: «Il pagamento della bolletta di 84 euro scade tra 3 giorni». Non contiene collegamenti, non chiede dati e importo e scadenza coincidono con la bolletta che trovi nella tua area personale.',
+      'In the app of your energy provider, which you have used for years, a notification appears: “The 84-euro bill payment is due in 3 days.” It contains no links, asks for no details, and amount and due date match the bill in your personal area.'
+    ),
+    question: bi('Come ti comporti?', 'How do you behave?'),
+    options: [
+      o(
+        'Pago dalla tua area personale, aperta dall’app che conosci, e non da altri collegamenti.',
+        'I pay from my personal area, opened from the app I know, and not from any other link.',
+        'Corretto: qui la scadenza è vera e verificabile in un luogo tuo. La fretta da sola non rende sospetto un messaggio: contano canale, richieste e coincidenza con i fatti.',
+        'Correct: here the deadline is real and verifiable in a place of your own. Urgency alone does not make a message suspicious: channel, requests and a match with the facts count.'
+      ),
+      o(
+        'La segnalo come phishing: una scadenza ravvicinata è sempre un segnale di truffa.',
+        'I report it as phishing: a near deadline is always a sign of fraud.',
+        'Una scadenza non è di per sé un indizio: qui non ci sono link né richieste di dati e tutto coincide con la tua area. Diffidare per sistema ha un costo.',
+        'A deadline is not a clue in itself: here there are no links or requests for details and everything matches your area. Distrusting by default has a cost.'
+      ),
+      o(
+        'La ignoro: se fosse vera arriverebbe anche una lettera o un’email.',
+        'I ignore it: if it were genuine a letter or an email would arrive too.',
+        'Ignorare un avviso vero può costare un ritardo. Con una verifica in un canale tuo si chiude il dubbio in un minuto.',
+        'Ignoring a genuine notice can cost a late payment. A check on a channel of your own settles the doubt in a minute.'
+      )
+    ],
+    answer: 0
   }
 ];

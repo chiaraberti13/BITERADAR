@@ -5,7 +5,7 @@ import { PRACTICE_IDS } from './practice';
 import { EXERCISE_SKILLS, GUIDE_SKILLS, SIM_SKILLS, SKILLS, SKILL_IDS } from './skills';
 
 /** Skills without a Verifica exercise yet: tracked as AN-07 in the roadmap. Remove a skill from here once covered. */
-const NO_EXERCISE_YET: string[] = ['urgency'];
+const NO_EXERCISE_YET: string[] = [];
 
 describe('competence map', () => {
   it('tags every simulation, exercise and guide with known skills', () => {

@@ -28,7 +28,7 @@ The header organises the lab in six sections that follow the learning chain Guid
 - **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. The Overview offers it as one of three doors; an empty address opens the Overview.
 - **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 78 scenarios (including a six-case BEC investigation mode), seventeen interactive simulations that imitate the real tools (`#hub`: SMS phone, vishing call, browser and portal, marketplace, chats, QR codes, email, tech-support pop-up, investment group, job offer, "director" payment request, a text-call-email campaign).
 - **Glossary** (`#glossary`) — 66 terms in alphabetical order with level filter, "do not confuse with" notes and cross-references, each linked to the guide that teaches it.
-- **Assessment** (`#assessment`) — 22 scenario exercises (including legitimate and ambiguous ones, with realistic distractors) with every option explained. Progress stores only the exercise id, the outcome and the day in local storage; never any message content.
+- **Assessment** (`#assessment`) — 31 scenario exercises (including legitimate and ambiguous ones, with realistic distractors) with every option explained. Progress stores only the exercise id, the outcome and the day in local storage; never any message content.
 
 All previous addresses keep working. Quiz aggregation from the guides into Assessment is still partial.
 

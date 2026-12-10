@@ -68,3 +68,17 @@ test('BR-017: a campaign across SMS, call and email, twin scene, EN, no network,
   await page.getByRole('button', { name: 'EN' }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('A campaign across channels');
 });
+
+test('overview proposes a basic scene first, then a review of a scene not yet recognised on your own', async ({
+  page
+}) => {
+  await page.goto('/#overview');
+  const next = page.getByRole('region', { name: 'Cosa fare dopo' });
+  await expect(next).toContainText('SMS di consegna');
+  await page.goto('/#sim/br-012');
+  await page.getByRole('group', { name: 'Scena simulata' }).getByRole('button', { name: 'Paga la fattura' }).click();
+  await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
+  await page.goto('/#overview');
+  await expect(next.getByRole('link', { name: 'Fattura con nuovo IBAN' })).toBeVisible();
+  await expect(next).toContainText('da riprovare');
+});
