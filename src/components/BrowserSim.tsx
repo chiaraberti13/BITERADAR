@@ -10,12 +10,14 @@ import { Continuation } from './Continuation';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { BROWSER_SIM_TEXT } from '../i18n/sim/browserSim';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function BrowserSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(BROWSER_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceBrowser, undefined, () => initialBrowser('citizen', startVariant('br-003')));
   const [typed, setTyped] = useState('');
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
@@ -37,24 +39,19 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           ? 'search.example'
           : '—';
   const outcome = {
-    appropriate: x('Decisione appropriata', 'Appropriate decision'),
-    incomplete: x('Decisione prudente, ma incompleta', 'Prudent, but incomplete'),
-    risky: x('Decisione potenzialmente rischiosa', 'Potentially risky decision')
+    appropriate: t('appropriate-decision'),
+    incomplete: t('prudent-but-incomplete'),
+    risky: t('potentially-risky-decision')
   };
   return (
     <section className="mailmock phonesim" aria-labelledby="bw-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR003.id}
+        {t('simulation')} · {BR003.id}
       </p>
-      <h1 id="bw-title">{x('Browser virtuale · annuncio e portale', 'Virtual browser · ad and portal')}</h1>
-      <p>
-        {x(
-          'Un browser finto con siti e brand inventati: nessuna pagina viene caricata davvero e nessun dato viene inviato.',
-          'A fake browser with invented sites and brands: no page is really loaded and no data is sent.'
-        )}
-      </p>
+      <h1 id="bw-title">{t('virtual-browser-ad-and-portal')}</h1>
+      <p>{t('a-fake-browser-with-invented-sites')}</p>
       <TermHelp lang={lang} ids={['phishing', 'lookalike-domain']} />
-      <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
+      <div role="group" aria-label={t('perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button
             key={m}
@@ -63,27 +60,20 @@ export default function BrowserSim({ lang }: { lang: Language }) {
             aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
+            {m === 'citizen' ? t('in-the-scene') : t('look-like-an-analyst')}
           </button>
         ))}
       </div>
-      <p>
-        {analyst
-          ? BR003.analystNote[lang]
-          : x(
-              'Nella scena: scegli come raggiungere e usare il portale della tua banca.',
-              'In the scene: choose how to reach and use your bank’s portal.'
-            )}
-      </p>
+      <p>{analyst ? BR003.analystNote[lang] : t('in-the-scene-choose-how-to')}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={x('Browser simulato', 'Simulated browser')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-browser')}>
         <div className="bw-bar">
           <button
             type="button"
             className="ds-btn ds-btn--sm"
             disabled={locked || s.view === 'serp'}
             onClick={() => dispatch({ type: 'back' })}
-            aria-label={x('Indietro ai risultati', 'Back to results')}
+            aria-label={t('back-to-results')}
           >
             ←
           </button>
@@ -96,7 +86,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           >
             <span aria-hidden="true">🔒</span>
             <label className="mm-sr" htmlFor="bw-addr">
-              {x('Indirizzo', 'Address')}
+              {t('address')}
             </label>
             <input
               id="bw-addr"
@@ -109,7 +99,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
               onChange={(e) => setTyped(e.target.value)}
             />
             <button type="submit" className="ds-btn ds-btn--sm" disabled={locked}>
-              {x('Vai', 'Go')}
+              {t('go')}
             </button>
           </form>
           <button
@@ -119,7 +109,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
             disabled={locked || !onPortal}
             onClick={() => dispatch({ type: 'page-info' })}
           >
-            {x('Info pagina', 'Page info')}
+            {t('page-info')}
           </button>
           <button
             type="button"
@@ -128,7 +118,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
             disabled={locked || !onPortal}
             onClick={() => dispatch({ type: 'password-manager' })}
           >
-            {x('Password', 'Passwords')}
+            {t('passwords')}
           </button>
           {analyst && (
             <button
@@ -137,11 +127,11 @@ export default function BrowserSim({ lang }: { lang: Language }) {
               disabled={locked || !onPortal}
               onClick={() => dispatch({ type: 'lookup' })}
             >
-              {x('Età dominio', 'Domain age')}
+              {t('domain-age')}
             </button>
           )}
         </div>
-        <div className="bw-marks" role="group" aria-label={x('Segnalibri', 'Bookmarks')}>
+        <div className="bw-marks" role="group" aria-label={t('bookmarks')}>
           <button
             type="button"
             className="ds-btn ds-btn--sm"
@@ -171,10 +161,10 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           {s.view === 'serp' && (
             <>
               <p>
-                {x('Risultati per', 'Results for')}: <q>{BR003.query}</q>
+                {t('results-for')}: <q>{BR003.query}</q>
               </p>
               <div className="bw-result">
-                <span className="bw-sponsor">{x('Sponsorizzato', 'Sponsored')}</span>
+                <span className="bw-sponsor">{t('sponsored')}</span>
                 <br />
                 <button
                   type="button"
@@ -192,7 +182,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'ad-info' })}
                 >
-                  {x('Perché vedo questo annuncio', 'Why am I seeing this ad')}
+                  {t('why-am-i-seeing-this-ad')}
                 </button>
                 {s.evidence.includes('ad') && <p role="status">{ad.info[lang]}</p>}
               </div>
@@ -215,7 +205,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                   disabled={!canClose(s)}
                   onClick={() => dispatch({ type: 'report' })}
                 >
-                  {x('Segnala annuncio', 'Report ad')}
+                  {t('report-ad')}
                 </button>{' '}
                 <button
                   type="button"
@@ -223,7 +213,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                   disabled={!canClose(s)}
                   onClick={() => dispatch({ type: 'leave' })}
                 >
-                  {x('Chiudi la scheda', 'Close the tab')}
+                  {t('close-the-tab')}
                 </button>
               </p>
             </>
@@ -231,17 +221,12 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           {onPortal && (
             <>
               <h2>
-                {BR003.bank} — {x('Accedi', 'Sign in')}
+                {BR003.bank} — {t('sign-in')}
               </h2>
-              <p className="soc-note">
-                {x(
-                  'Campi dimostrativi: nessun dato reale va inserito e nulla viene inviato.',
-                  'Demonstration fields: enter no real data; nothing is sent.'
-                )}
-              </p>
+              <p className="soc-note">{t('demonstration-fields-enter-no-real-data')}</p>
               <div className="bw-form">
                 <label>
-                  {x('Utente', 'User')}
+                  {t('user')}
                   <input
                     type="text"
                     value={s.view === 'official' && s.pwmOpen ? 'cliente.demo' : ''}
@@ -250,7 +235,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                   />
                 </label>
                 <label>
-                  {x('Password', 'Password')}
+                  {t('password')}
                   <input
                     type="password"
                     value={s.view === 'official' && s.pwmOpen ? 'dimostrativa' : ''}
@@ -264,7 +249,7 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                   disabled={s.view === 'official' && !canClose(s)}
                   onClick={() => dispatch({ type: 'login' })}
                 >
-                  {x('Accedi', 'Sign in')}
+                  {t('sign-in')}
                 </button>
                 {s.view === 'fake' && (
                   <button
@@ -273,33 +258,28 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                     disabled={!canClose(s)}
                     onClick={() => dispatch({ type: 'leave' })}
                   >
-                    {x('Chiudi la scheda', 'Close the tab')}
+                    {t('close-the-tab')}
                   </button>
                 )}
               </div>
             </>
           )}
-          {s.view === 'notfound' && <p>{x('Pagina non trovata (simulata).', 'Page not found (simulated).')}</p>}
+          {s.view === 'notfound' && <p>{t('page-not-found-simulated')}</p>}
         </div>
       </div>
 
       {analyst && (
         <div className="card">
-          <h2>{x('Taccuino delle evidenze', 'Evidence notebook')}</h2>
+          <h2>{t('evidence-notebook')}</h2>
           {s.evidence.length === 0 ? (
-            <p>
-              {x(
-                'Usa gli strumenti del browser per raccogliere osservazioni.',
-                'Use the browser tools to collect observations.'
-              )}
-            </p>
+            <p>{t('use-the-browser-tools-to-collect')}</p>
           ) : (
             <ul>
               {s.evidence.map((e) => (
                 <li key={e}>
                   <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}{' '}
                   <small>
-                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {inspect[e].limit[lang]})
+                    ({t('what-cannot-be-inferred')}: {inspect[e].limit[lang]})
                   </small>
                 </li>
               ))}
@@ -307,23 +287,23 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           )}
           {s.evidence.length > 0 && !s.ending && (
             <fieldset>
-              <legend>{x('Ipotesi', 'Hypothesis')}</legend>
+              <legend>{t('hypothesis')}</legend>
               {hypotheses.map((h) => (
                 <label key={h} className="assess-option">
                   <input type="radio" name="hyp" checked={draft.h === h} onChange={() => setDraft({ ...draft, h })} />{' '}
                   {h === 'suspicious'
-                    ? x('Sospetto da verificare', 'Suspicious, to verify')
+                    ? t('suspicious-to-verify')
                     : h === 'legitimate'
-                      ? x('Probabilmente legittimo', 'Probably legitimate')
-                      : x('Dati insufficienti', 'Insufficient data')}
+                      ? t('probably-legitimate')
+                      : t('insufficient-data')}
                 </label>
               ))}
               <label>
-                {x('Confidenza', 'Confidence')}{' '}
+                {t('confidence')}{' '}
                 <select value={draft.c} onChange={(e) => setDraft({ ...draft, c: e.target.value as Confidence })}>
                   {confidences.map((c) => (
                     <option key={c} value={c}>
-                      {c === 'low' ? x('Bassa', 'Low') : c === 'medium' ? x('Media', 'Medium') : x('Alta', 'High')}
+                      {c === 'low' ? t('low') : c === 'medium' ? t('medium') : t('high')}
                     </option>
                   ))}
                 </select>
@@ -333,11 +313,11 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                 className="ds-btn ds-btn--sm"
                 onClick={() => dispatch({ type: 'hypothesize', hypothesis: draft.h, confidence: draft.c })}
               >
-                {x('Registra l’ipotesi', 'Record the hypothesis')}
+                {t('record-the-hypothesis')}
               </button>
               {s.hypothesis && (
                 <p role="status">
-                  {x('Ipotesi registrata', 'Hypothesis recorded')}: <strong>{s.hypothesis}</strong> ({s.confidence})
+                  {t('hypothesis-recorded')}: <strong>{s.hypothesis}</strong> ({s.confidence})
                 </p>
               )}
             </fieldset>
@@ -354,39 +334,29 @@ export default function BrowserSim({ lang }: { lang: Language }) {
           <NextSteps id="br-003" tone={picked.tone} variant={s.variant} lang={lang} />
           {review && (
             <>
-              <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>
+              <h3>{t('analyst-review')}</h3>
               <ul>
-                <li>
-                  {review.calibrated
-                    ? x('Confidenza calibrata.', 'Calibrated confidence.')
-                    : x(
-                        'Confidenza troppo alta per le evidenze raccolte.',
-                        'Confidence too high for the evidence collected.'
-                      )}
-                </li>
+                <li>{review.calibrated ? t('calibrated-confidence') : t('confidence-too-high-for-the-evidence')}</li>
                 <li>
                   {review.hypothesisOk
-                    ? x('L’ipotesi resta un’ipotesi, non una prova.', 'The hypothesis stays a hypothesis, not proof.')
-                    : x(
-                        'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
-                        'A legitimacy hypothesis is not supported by this evidence.'
-                      )}
+                    ? t('the-hypothesis-stays-a-hypothesis-not')
+                    : t('a-legitimacy-hypothesis-is-not-supported')}
                 </li>
                 <li>
                   {review.independent
-                    ? x('Hai verificato da un canale indipendente.', 'You verified through an independent channel.')
-                    : x('Manca una verifica da un canale indipendente.', 'An independent-channel check is missing.')}
+                    ? t('you-verified-through-an-independent-channel')
+                    : t('an-independent-channel-check-is-missing')}
                 </li>
               </ul>
             </>
           )}
           <small>
-            {x('Concetti associati', 'Related concepts')}: {BR003.concepts[lang]}.
+            {t('related-concepts')}: {BR003.concepts[lang]}.
           </small>
           <GlossaryLinks lang={lang} ids={['phishing', 'lookalike-domain', 'out-of-band']} />
           <p>
             <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'retry' })}>
-              {x('Ripeti simulazione', 'Repeat simulation')}
+              {t('repeat-simulation')}
             </button>
           </p>
         </div>

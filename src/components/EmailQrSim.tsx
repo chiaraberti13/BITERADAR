@@ -16,9 +16,11 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { EMAIL_QR_SIM_TEXT } from '../i18n/sim/emailQrSim';
 
 export default function EmailQrSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(EMAIL_QR_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceEmailQr, undefined, () => initialEmailQr('citizen', startVariant('br-007')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
@@ -32,35 +34,23 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
     s.variant
   );
   const views: { id: EmailQrView; label: string }[] = [
-    { id: 'mail', label: x('Posta', 'Mail') },
-    { id: 'phone', label: x('Telefono aziendale', 'Work phone') },
-    { id: 'intranet', label: x('Intranet IT', 'IT intranet') }
+    { id: 'mail', label: t('mail') },
+    { id: 'phone', label: t('work-phone') },
+    { id: 'intranet', label: t('it-intranet') }
   ];
   return (
     <section className="mailmock phonesim" aria-labelledby="eqr-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR007.id}
+        {t('simulation')} · {BR007.id}
       </p>
-      <h1 id="eqr-title">{x('Un’email con un codice QR', 'An email with a QR code')}</h1>
-      <p>
-        {x(
-          'Una scena finta con azienda, mittenti e domini inventati: nessun codice viene letto davvero e nessun collegamento si apre.',
-          'A fake scene with an invented company, senders and domains: no code is really read and no link opens.'
-        )}
-      </p>
+      <h1 id="eqr-title">{t('an-email-with-a-qr-code')}</h1>
+      <p>{t('a-fake-scene-with-an-invented')}</p>
       <TermHelp lang={lang} ids={['quishing', 'display-name']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
-      <p>
-        {analyst
-          ? BR007.analystNote[lang]
-          : x(
-              'Nella scena: sei un dipendente, è mattina e hai un’email che sembra dell’IT, con un codice QR.',
-              'In the scene: you are an employee, it is morning and you have an email that looks like it is from IT, with a QR code.'
-            )}
-      </p>
+      <p>{analyst ? BR007.analystNote[lang] : t('in-the-scene-you-are-an')}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
-        <div className="bw-bar" role="group" aria-label={x('Strumenti', 'Tools')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
+        <div className="bw-bar" role="group" aria-label={t('tools')}>
           <strong>{BR007.company}</strong>
           {views.map((v) => (
             <button
@@ -80,7 +70,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
             <>
               <h2>{scene.subject[lang]}</h2>
               <p>
-                <strong>{scene.senderName}</strong> <small>({x('mittente', 'sender')})</small>
+                <strong>{scene.senderName}</strong> <small>({t('sender')})</small>
               </p>
               <p>{scene.body[lang]}</p>
               <figure className="eqr-figure">
@@ -96,7 +86,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'inspect-sender' })}
                 >
-                  {x('Dettagli del mittente', 'Sender details')}
+                  {t('sender-details')}
                 </button>{' '}
                 <button
                   type="button"
@@ -104,7 +94,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'inspect-qr' })}
                 >
-                  {x('Esamina il codice', 'Examine the code')}
+                  {t('examine-the-code')}
                 </button>
               </p>
               {s.evidence.includes('sender') && <p role="status">{scene.sender[lang]}</p>}
@@ -116,7 +106,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   disabled={!closable}
                   onClick={() => dispatch({ type: 'report' })}
                 >
-                  {x('Segnala phishing', 'Report phishing')}
+                  {t('report-phishing')}
                 </button>{' '}
                 <button
                   type="button"
@@ -124,14 +114,14 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   disabled={!closable}
                   onClick={() => dispatch({ type: 'delete' })}
                 >
-                  {x('Elimina l’email', 'Delete the email')}
+                  {t('delete-the-email')}
                 </button>
               </p>
             </>
           )}
           {s.view === 'phone' && (
             <>
-              <h2>{x('Lettore QR del telefono', 'Phone QR reader')}</h2>
+              <h2>{t('phone-qr-reader')}</h2>
               {!s.scanned && (
                 <button
                   type="button"
@@ -139,25 +129,25 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'scan' })}
                 >
-                  {x('Inquadra il codice dello schermo', 'Point at the code on the screen')}
+                  {t('point-at-the-code-on-the')}
                 </button>
               )}
               {s.scanned && (
-                <div role="dialog" aria-label={x('Anteprima dell’indirizzo', 'Address preview')} className="bw-pop">
+                <div role="dialog" aria-label={t('address-preview')} className="bw-pop">
                   <p>{scene.preview[lang]}</p>
                   {analyst && (
                     <p>
                       <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'lookup' })}>
-                        {x('Età dominio', 'Domain age')}
+                        {t('domain-age')}
                       </button>
                       {s.evidence.includes('age') && <span role="status"> {scene.age[lang]}</span>}
                     </p>
                   )}
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
-                    {x('Apri il collegamento', 'Open the link')}
+                    {t('open-the-link')}
                   </button>{' '}
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'cancel' })}>
-                    {x('Annulla', 'Cancel')}
+                    {t('cancel')}
                   </button>
                 </div>
               )}
@@ -166,7 +156,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
           {s.view === 'intranet' && (
             <>
               <h2>
-                {x('Intranet IT', 'IT intranet')} <small>({BR007.officialHost})</small>
+                {t('it-intranet')} <small>({BR007.officialHost})</small>
               </h2>
               <p>
                 <button
@@ -175,7 +165,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'read-notice' })}
                 >
-                  {x('Leggi gli avvisi dell’IT', 'Read the IT notices')}
+                  {t('read-the-it-notices')}
                 </button>
               </p>
               {s.evidence.includes('intranet') && <p role="status">{scene.intranet[lang]}</p>}
@@ -185,7 +175,7 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
                 disabled={!closable}
                 onClick={() => dispatch({ type: 'open-official' })}
               >
-                {x('Controlla la verifica dal portale ufficiale', 'Check the verification on the official portal')}
+                {t('check-the-verification-on-the-official')}
               </button>
             </>
           )}

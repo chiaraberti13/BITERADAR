@@ -16,9 +16,11 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { MAIL_SIM_TEXT } from '../i18n/sim/mailSim';
 
 export default function MailSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(MAIL_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceMail, undefined, () => initialMail('citizen', startVariant('br-012')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
@@ -27,18 +29,18 @@ export default function MailSim({ lang }: { lang: Language }) {
   const scene = mailScene(s.variant);
   useRecordPractice('br-012', decision ? mailDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: MailView; label: string }[] = [
-    { id: 'message', label: x('Messaggio', 'Message') },
-    { id: 'headers', label: x('Intestazioni', 'Headers') },
-    { id: 'archive', label: x('Archivio', 'Archive') },
-    { id: 'phone', label: x('Rubrica e telefono', 'Address book and phone') }
+    { id: 'message', label: t('message') },
+    { id: 'headers', label: t('headers') },
+    { id: 'archive', label: t('archive') },
+    { id: 'phone', label: t('address-book-and-phone') }
   ];
   const endings: { id: MailEnding; label: string }[] = [
-    { id: 'pay', label: x('Paga la fattura', 'Pay the invoice') },
-    { id: 'open', label: x('Apri allegato o portale', 'Open attachment or portal') },
-    { id: 'reply', label: x('Rispondi al mittente', 'Reply to the sender') },
-    { id: 'hold', label: x('Sospendi e verifica', 'Hold and verify') },
-    { id: 'report', label: x('Segnala alla sicurezza', 'Report to security') },
-    { id: 'delete', label: x('Elimina l’email', 'Delete the email') }
+    { id: 'pay', label: t('pay-the-invoice') },
+    { id: 'open', label: t('open-attachment-or-portal') },
+    { id: 'reply', label: t('reply-to-the-sender') },
+    { id: 'hold', label: t('hold-and-verify') },
+    { id: 'report', label: t('report-to-security') },
+    { id: 'delete', label: t('delete-the-email') }
   ];
   const btn = (label: string, type: Parameters<typeof dispatch>[0], disabled = locked) => (
     <button type="button" className="ds-btn ds-btn--sm" disabled={disabled} onClick={() => dispatch(type)}>
@@ -48,21 +50,16 @@ export default function MailSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="mail-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR012.id}
+        {t('simulation')} · {BR012.id}
       </p>
-      <h1 id="mail-title">{x('Una fattura con nuove coordinate bancarie', 'An invoice with new bank details')}</h1>
-      <p>
-        {x(
-          'Una scena finta con azienda, fornitore, domini e IBAN inventati: non si paga, non si invia e non si apre nulla.',
-          'A fake scene with an invented company, supplier, domains and IBAN: nothing is paid, sent or opened.'
-        )}
-      </p>
+      <h1 id="mail-title">{t('an-invoice-with-new-bank-details')}</h1>
+      <p>{t('a-fake-scene-with-an-invented')}</p>
       <TermHelp lang={lang} ids={['bec', 'dmarc', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>{analyst ? BR012.analystNote[lang] : BR012.intro[lang]}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
-        <div className="bw-bar" role="group" aria-label={x('Strumenti', 'Tools')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
+        <div className="bw-bar" role="group" aria-label={t('tools')}>
           <strong>{BR012.company}</strong>
           {views.map((v) => (
             <button
@@ -82,16 +79,16 @@ export default function MailSim({ lang }: { lang: Language }) {
             <>
               <h2>{scene.subject[lang]}</h2>
               <p>
-                <strong>{scene.senderName}</strong> <small>({x('mittente', 'sender')})</small>
+                <strong>{scene.senderName}</strong> <small>({t('sender')})</small>
               </p>
               <p>{scene.body[lang]}</p>
               <p>
-                {x('Allegato', 'Attachment')}: <code>{BR012.attachmentName}</code>
+                {t('attachment')}: <code>{BR012.attachmentName}</code>
               </p>
               <p>
-                {btn(x('Dettagli del mittente', 'Sender details'), { type: 'inspect-sender' })}{' '}
+                {btn(t('sender-details'), { type: 'inspect-sender' })}{' '}
                 {btn(scene.linkLabel[lang], { type: 'inspect-link' })}{' '}
-                {btn(x('Esamina l’allegato', 'Examine the attachment'), { type: 'inspect-attachment' })}
+                {btn(t('examine-the-attachment'), { type: 'inspect-attachment' })}
               </p>
               {s.evidence.includes('sender') && <p role="status">{mailInspect(s.variant).sender.observation[lang]}</p>}
               {s.evidence.includes('link') && <p role="status">{scene.linkPreview[lang]}</p>}
@@ -105,17 +102,17 @@ export default function MailSim({ lang }: { lang: Language }) {
           )}
           {s.view === 'headers' && (
             <>
-              <h2>{x('Intestazioni tecniche', 'Technical headers')}</h2>
+              <h2>{t('technical-headers')}</h2>
               <p>{scene.headers[lang]}</p>
               <p>
-                {btn(x('Leggi i risultati SPF, DKIM, DMARC', 'Read the SPF, DKIM, DMARC results'), {
+                {btn(t('read-the-spf-dkim-dmarc-results'), {
                   type: 'read-auth'
                 })}
               </p>
               {s.evidence.includes('auth') && <p role="status">{scene.authResults[lang]}</p>}
               {analyst && (
                 <p>
-                  {btn(x('Età del dominio', 'Domain age'), { type: 'lookup' })}
+                  {btn(t('domain-age'), { type: 'lookup' })}
                   {s.evidence.includes('age') && <span role="status"> {scene.age[lang]}</span>}
                 </p>
               )}
@@ -123,23 +120,16 @@ export default function MailSim({ lang }: { lang: Language }) {
           )}
           {s.view === 'archive' && (
             <>
-              <h2>{x('Archivio della corrispondenza', 'Correspondence archive')}</h2>
-              <p>
-                {btn(x('Cerca il fornitore e l’ordine', 'Search the supplier and the order'), { type: 'read-archive' })}
-              </p>
+              <h2>{t('correspondence-archive')}</h2>
+              <p>{btn(t('search-the-supplier-and-the-order'), { type: 'read-archive' })}</p>
               {s.evidence.includes('archive') && <p role="status">{scene.archive[lang]}</p>}
             </>
           )}
           {s.view === 'phone' && (
             <>
-              <h2>{x('Rubrica e telefono', 'Address book and phone')}</h2>
-              <p>
-                {x(
-                  'Numero salvato in rubrica per Rossi Forniture (non quello scritto nell’email).',
-                  'Number saved in the address book for Rossi Forniture (not the one written in the email).'
-                )}
-              </p>
-              <p>{btn(x('Chiama il numero salvato', 'Call the saved number'), { type: 'call' })}</p>
+              <h2>{t('address-book-and-phone')}</h2>
+              <p>{t('number-saved-in-the-address-book')}</p>
+              <p>{btn(t('call-the-saved-number'), { type: 'call' })}</p>
               {s.evidence.includes('call') && <p role="status">{scene.call[lang]}</p>}
             </>
           )}

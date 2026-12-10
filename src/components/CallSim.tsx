@@ -9,12 +9,14 @@ import { NextSteps } from './NextSteps';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './PhoneSim.css';
+import { simText } from '../i18n/simText';
+import { CALL_SIM_TEXT } from '../i18n/sim/callSim';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function CallSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(CALL_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceCall, undefined, () => initialCall('citizen', startVariant('br-002')));
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
   const analyst = s.mode === 'analyst';
@@ -25,9 +27,9 @@ export default function CallSim({ lang }: { lang: Language }) {
   const review = reviewCall(s);
   const locked = !!s.ending;
   const outcome = {
-    appropriate: x('Decisione appropriata', 'Appropriate decision'),
-    incomplete: x('Decisione prudente, ma incompleta', 'Prudent, but incomplete'),
-    risky: x('Decisione potenzialmente rischiosa', 'Potentially risky decision')
+    appropriate: t('appropriate-decision'),
+    incomplete: t('prudent-but-incomplete'),
+    risky: t('potentially-risky-decision')
   };
   const callerInfo = s.evidence.includes('callerid');
   const callerBlock = (
@@ -40,7 +42,7 @@ export default function CallSim({ lang }: { lang: Language }) {
         disabled={locked}
         onClick={() => dispatch({ type: 'caller-info' })}
       >
-        {x('Info chiamante', 'Caller info')}
+        {t('caller-info')}
       </button>
       {callerInfo && <p className="ph-info">{scene.inspect.callerid.observation[lang]}</p>}
     </>
@@ -48,17 +50,12 @@ export default function CallSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="callsim-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR002.id}
+        {t('simulation')} · {BR002.id}
       </p>
-      <h1 id="callsim-title">{x('Telefono virtuale · chiamata dell’antifrode', 'Virtual phone · fraud-team call')}</h1>
-      <p>
-        {x(
-          'Un telefono finto con numeri inventati: nessuna chiamata parte davvero.',
-          'A fake phone with invented numbers: no call is ever placed.'
-        )}
-      </p>
+      <h1 id="callsim-title">{t('virtual-phone-fraud-team-call')}</h1>
+      <p>{t('a-fake-phone-with-invented-numbers')}</p>
       <TermHelp lang={lang} ids={['vishing', 'out-of-band']} />
-      <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
+      <div role="group" aria-label={t('perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button
             key={m}
@@ -67,39 +64,28 @@ export default function CallSim({ lang }: { lang: Language }) {
             aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
+            {m === 'citizen' ? t('in-the-scene') : t('look-like-an-analyst')}
           </button>
         ))}
       </div>
-      <p>
-        {analyst
-          ? BR002.analystNote[lang]
-          : x(
-              'Nella scena: riconosci il rischio e scegli come comportarti.',
-              'In the scene: recognise the risk and choose how to behave.'
-            )}
-      </p>
+      <p>{analyst ? BR002.analystNote[lang] : t('in-the-scene-recognise-the-risk')}</p>
 
-      <div
-        className="phone ds-theme-day phone-sms ph-os"
-        role="group"
-        aria-label={x('Telefono simulato', 'Simulated phone')}
-      >
+      <div className="phone ds-theme-day phone-sms ph-os" role="group" aria-label={t('simulated-phone')}>
         <div className="ph-status" aria-hidden="true">
           <span>10:41</span>
-          <span>{x('simulato', 'simulated')}</span>
+          <span>{t('simulated')}</span>
         </div>
 
         {s.screen === 'ringing' && (
           <div className="ph-lock">
-            <p>{x('Chiamata in arrivo', 'Incoming call')}</p>
+            <p>{t('incoming-call')}</p>
             {callerBlock}
             <p>
               <button type="button" className="ds-btn ds-btn-primary" onClick={() => dispatch({ type: 'answer' })}>
-                {x('Rispondi', 'Answer')}
+                {t('answer')}
               </button>{' '}
               <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'decline' })}>
-                {x('Rifiuta', 'Decline')}
+                {t('decline')}
               </button>
             </p>
           </div>
@@ -108,39 +94,33 @@ export default function CallSim({ lang }: { lang: Language }) {
         {s.screen === 'call' && (
           <div className="ph-pane">
             {callerBlock}
-            <div
-              role="log"
-              aria-label={x('Trascrizione della chiamata', 'Call transcript')}
-              className="ph-transcript-box"
-            >
+            <div role="log" aria-label={t('call-transcript')} className="ph-transcript-box">
               {s.lines.map((id: LineId, i) => {
                 const caller = id.startsWith('c');
                 return (
                   <p key={i}>
-                    <strong>{caller ? x('Chiamante', 'Caller') : x('Tu', 'You')}:</strong> {scene.lines[id][lang]}{' '}
+                    <strong>{caller ? t('caller') : t('you')}:</strong> {scene.lines[id][lang]}{' '}
                     {analyst && caller && !locked && (
                       <button
                         type="button"
                         className="ds-btn ds-btn--sm"
                         onClick={() => dispatch({ type: 'note', line: id })}
                       >
-                        {s.evidence.includes(id === 'c1' ? 'otp' : 'pressure')
-                          ? '✓ ' + x('Annotato', 'Noted')
-                          : x('Annota', 'Note')}
+                        {s.evidence.includes(id === 'c1' ? 'otp' : 'pressure') ? '✓ ' + t('noted') : t('note')}
                       </button>
                     )}
                   </p>
                 );
               })}
             </div>
-            <div className="ph-actions" role="group" aria-label={x('Cosa rispondi?', 'What do you say?')}>
+            <div className="ph-actions" role="group" aria-label={t('what-do-you-say')}>
               <button
                 type="button"
                 className="ds-btn ds-btn--sm"
                 disabled={locked}
                 onClick={() => dispatch({ type: 'say', option: 'code' })}
               >
-                {x('Fornisco ciò che il chiamante chiede', 'I provide what the caller asks for')}
+                {t('i-provide-what-the-caller-asks')}
               </button>
               <button
                 type="button"
@@ -156,7 +136,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 onClick={() => dispatch({ type: 'say', option: 'hangup' })}
               >
-                {x('Riattacca', 'Hang up')}
+                {t('hang-up')}
               </button>
             </div>
           </div>
@@ -171,7 +151,7 @@ export default function CallSim({ lang }: { lang: Language }) {
               onClick={() => dispatch({ type: 'go', screen: 'log' })}
             >
               <span aria-hidden="true">R</span>
-              {x('Registro chiamate', 'Call log')}
+              {t('call-log')}
             </button>
             <button
               type="button"
@@ -180,7 +160,7 @@ export default function CallSim({ lang }: { lang: Language }) {
               onClick={() => dispatch({ type: 'go', screen: 'contacts' })}
             >
               <span aria-hidden="true">R</span>
-              {x('Rubrica', 'Contacts')}
+              {t('contacts')}
             </button>
             <button
               type="button"
@@ -189,7 +169,7 @@ export default function CallSim({ lang }: { lang: Language }) {
               onClick={() => dispatch({ type: 'go', screen: 'bank' })}
             >
               <span aria-hidden="true">B</span>
-              {x('App della banca', 'Bank app')}
+              {t('bank-app')}
             </button>
             <button
               type="button"
@@ -198,14 +178,14 @@ export default function CallSim({ lang }: { lang: Language }) {
               onClick={() => dispatch({ type: 'dismiss' })}
             >
               <span aria-hidden="true">✕</span>
-              {x('Non faccio altro', 'Do nothing more')}
+              {t('do-nothing-more')}
             </button>
           </div>
         )}
 
         {s.screen === 'log' && (
           <div className="ph-pane">
-            <h2>{x('Registro chiamate', 'Call log')}</h2>
+            <h2>{t('call-log')}</h2>
             <div className="ph-card">
               <p>
                 <b>{BR002.callerName[lang]}</b>
@@ -218,7 +198,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 onClick={() => dispatch({ type: 'caller-info' })}
               >
-                {x('Info', 'Info')}
+                {t('info')}
               </button>{' '}
               <button
                 type="button"
@@ -226,7 +206,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 disabled={!canClose(s)}
                 onClick={() => dispatch({ type: 'recall' })}
               >
-                {x('Richiama', 'Call back')}
+                {t('call-back')}
               </button>{' '}
               <button
                 type="button"
@@ -234,7 +214,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 disabled={!canClose(s)}
                 onClick={() => dispatch({ type: 'report' })}
               >
-                {x('Segnala e blocca', 'Report and block')}
+                {t('report-and-block')}
               </button>
               {callerInfo && <p className="ph-info">{scene.inspect.callerid.observation[lang]}</p>}
             </div>
@@ -243,10 +223,10 @@ export default function CallSim({ lang }: { lang: Language }) {
 
         {s.screen === 'contacts' && (
           <div className="ph-pane">
-            <h2>{x('Rubrica', 'Contacts')}</h2>
+            <h2>{t('contacts')}</h2>
             <div className="ph-card">
               <p>
-                <b>{BR002.bank}</b> — {x('numero sul retro della carta', 'number on the back of the card')}
+                <b>{BR002.bank}</b> — {t('number-on-the-back-of-the')}
                 <br />
                 <small>{BR002.officialNumber}</small>
               </p>
@@ -256,7 +236,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 onClick={() => dispatch({ type: 'call-official' })}
               >
-                {x('Chiama', 'Call')}
+                {t('call')}
               </button>
               {s.officialCalled && (
                 <p role="status">
@@ -280,7 +260,7 @@ export default function CallSim({ lang }: { lang: Language }) {
                   disabled={!canClose(s)}
                   onClick={() => dispatch({ type: 'reject-transfer' })}
                 >
-                  {x('Rifiuta il bonifico', 'Reject the transfer')}
+                  {t('reject-the-transfer')}
                 </button>
               </p>
             )}
@@ -296,21 +276,16 @@ export default function CallSim({ lang }: { lang: Language }) {
 
       {analyst && (
         <div className="card">
-          <h2>{x('Taccuino delle evidenze', 'Evidence notebook')}</h2>
+          <h2>{t('evidence-notebook')}</h2>
           {s.evidence.length === 0 ? (
-            <p>
-              {x(
-                'Annota le frasi della chiamata e usa le app del telefono.',
-                'Note the call’s phrases and use the phone apps.'
-              )}
-            </p>
+            <p>{t('note-the-calls-phrases-and-use')}</p>
           ) : (
             <ul>
               {s.evidence.map((e) => (
                 <li key={e}>
                   <strong>{scene.inspect[e].title[lang]}:</strong> {scene.inspect[e].observation[lang]}{' '}
                   <small>
-                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {scene.inspect[e].limit[lang]})
+                    ({t('what-cannot-be-inferred')}: {scene.inspect[e].limit[lang]})
                   </small>
                 </li>
               ))}
@@ -318,23 +293,23 @@ export default function CallSim({ lang }: { lang: Language }) {
           )}
           {s.evidence.length > 0 && !s.ending && (
             <fieldset>
-              <legend>{x('Ipotesi', 'Hypothesis')}</legend>
+              <legend>{t('hypothesis')}</legend>
               {hypotheses.map((h) => (
                 <label key={h} className="assess-option">
                   <input type="radio" name="hyp" checked={draft.h === h} onChange={() => setDraft({ ...draft, h })} />{' '}
                   {h === 'suspicious'
-                    ? x('Sospetto da verificare', 'Suspicious, to verify')
+                    ? t('suspicious-to-verify')
                     : h === 'legitimate'
-                      ? x('Probabilmente legittimo', 'Probably legitimate')
-                      : x('Dati insufficienti', 'Insufficient data')}
+                      ? t('probably-legitimate')
+                      : t('insufficient-data')}
                 </label>
               ))}
               <label>
-                {x('Confidenza', 'Confidence')}{' '}
+                {t('confidence')}{' '}
                 <select value={draft.c} onChange={(e) => setDraft({ ...draft, c: e.target.value as Confidence })}>
                   {confidences.map((c) => (
                     <option key={c} value={c}>
-                      {c === 'low' ? x('Bassa', 'Low') : c === 'medium' ? x('Media', 'Medium') : x('Alta', 'High')}
+                      {c === 'low' ? t('low') : c === 'medium' ? t('medium') : t('high')}
                     </option>
                   ))}
                 </select>
@@ -344,11 +319,11 @@ export default function CallSim({ lang }: { lang: Language }) {
                 className="ds-btn ds-btn--sm"
                 onClick={() => dispatch({ type: 'hypothesize', hypothesis: draft.h, confidence: draft.c })}
               >
-                {x('Registra l’ipotesi', 'Record the hypothesis')}
+                {t('record-the-hypothesis')}
               </button>
               {s.hypothesis && (
                 <p role="status">
-                  {x('Ipotesi registrata', 'Hypothesis recorded')}: <strong>{s.hypothesis}</strong> ({s.confidence})
+                  {t('hypothesis-recorded')}: <strong>{s.hypothesis}</strong> ({s.confidence})
                 </p>
               )}
             </fieldset>
@@ -364,39 +339,29 @@ export default function CallSim({ lang }: { lang: Language }) {
           <NextSteps id="br-002" tone={picked.tone} variant={s.variant} lang={lang} />
           {review && (
             <>
-              <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>
+              <h3>{t('analyst-review')}</h3>
               <ul>
-                <li>
-                  {review.calibrated
-                    ? x('Confidenza calibrata.', 'Calibrated confidence.')
-                    : x(
-                        'Confidenza troppo alta per le evidenze raccolte.',
-                        'Confidence too high for the evidence collected.'
-                      )}
-                </li>
+                <li>{review.calibrated ? t('calibrated-confidence') : t('confidence-too-high-for-the-evidence')}</li>
                 <li>
                   {review.hypothesisOk
-                    ? x('L’ipotesi resta un’ipotesi, non una prova.', 'The hypothesis stays a hypothesis, not proof.')
-                    : x(
-                        'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
-                        'A legitimacy hypothesis is not supported by this evidence.'
-                      )}
+                    ? t('the-hypothesis-stays-a-hypothesis-not')
+                    : t('a-legitimacy-hypothesis-is-not-supported')}
                 </li>
                 <li>
                   {review.independent
-                    ? x('Hai verificato da un canale indipendente.', 'You verified through an independent channel.')
-                    : x('Manca una verifica da un canale indipendente.', 'An independent-channel check is missing.')}
+                    ? t('you-verified-through-an-independent-channel')
+                    : t('an-independent-channel-check-is-missing')}
                 </li>
               </ul>
             </>
           )}
           <small>
-            {x('Concetti associati', 'Related concepts')}: {BR002.concepts[lang]}.
+            {t('related-concepts')}: {BR002.concepts[lang]}.
           </small>
           <GlossaryLinks lang={lang} ids={['vishing', 'out-of-band', 'voice-cloning']} />
           <p>
             <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'retry' })}>
-              {x('Ripeti simulazione', 'Repeat simulation')}
+              {t('repeat-simulation')}
             </button>
           </p>
         </div>

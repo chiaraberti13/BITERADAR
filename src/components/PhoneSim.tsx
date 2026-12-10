@@ -19,12 +19,14 @@ import { Continuation } from './Continuation';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
 import './PhoneSim.css';
+import { simText } from '../i18n/simText';
+import { PHONE_SIM_TEXT } from '../i18n/sim/phoneSim';
 
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
 
 export default function PhoneSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(PHONE_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceSim, undefined, () => initialSim('citizen', startVariant('br-001')));
   const [reply, setReply] = useState('');
   const [url, setUrl] = useState('');
@@ -39,34 +41,29 @@ export default function PhoneSim({ lang }: { lang: Language }) {
   useRecordPractice('br-001', picked?.tone, decision, s.variant);
   const review = reviewAnalyst(s);
   const outcome = {
-    appropriate: x('Decisione appropriata', 'Appropriate decision'),
-    incomplete: x('Decisione prudente, ma incompleta', 'Prudent, but incomplete'),
-    risky: x('Decisione potenzialmente rischiosa', 'Potentially risky decision')
+    appropriate: t('appropriate-decision'),
+    incomplete: t('prudent-but-incomplete'),
+    risky: t('potentially-risky-decision')
   };
   const go = (screen: Screen) => dispatch({ type: 'go', screen });
   const locked = !!s.ending;
   const apps: { id: Screen; label: string }[] = [
-    { id: 'messages', label: x('Messaggi', 'Messages') },
-    { id: 'mail', label: x('Posta', 'Mail') },
+    { id: 'messages', label: t('messages') },
+    { id: 'mail', label: t('mail') },
     { id: 'browser', label: 'Browser' },
-    ...(analyst ? [{ id: 'scanner' as Screen, label: x('URL scanner', 'URL scanner') }] : [])
+    ...(analyst ? [{ id: 'scanner' as Screen, label: t('url-scanner') }] : [])
   ];
   const notebookNote = (e: Inspectable) => inspect[e];
 
   return (
     <section className="mailmock phonesim" aria-labelledby="phonesim-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR001.id}
+        {t('simulation')} · {BR001.id}
       </p>
-      <h1 id="phonesim-title">{x('Telefono virtuale · SMS di consegna', 'Virtual phone · delivery SMS')}</h1>
-      <p>
-        {x(
-          'Un telefono finto con dati inventati: usa le sue app come faresti davvero. Nulla viene aperto, inviato o salvato.',
-          'A fake phone with invented data: use its apps as you really would. Nothing is opened, sent or saved.'
-        )}
-      </p>
+      <h1 id="phonesim-title">{t('virtual-phone-delivery-sms')}</h1>
+      <p>{t('a-fake-phone-with-invented-data')}</p>
       <TermHelp lang={lang} ids={['smishing', 'url-shortener']} />
-      <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
+      <div role="group" aria-label={t('perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button
             key={m}
@@ -75,27 +72,16 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             aria-pressed={s.mode === m}
             onClick={() => dispatch({ type: 'mode', mode: m })}
           >
-            {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
+            {m === 'citizen' ? t('in-the-scene') : t('look-like-an-analyst')}
           </button>
         ))}
       </div>
-      <p>
-        {analyst
-          ? BR001.analystNote[lang]
-          : x(
-              'Nella scena: riconosci il rischio e scegli come comportarti.',
-              'In the scene: recognise the risk and choose how to behave.'
-            )}
-      </p>
+      <p>{analyst ? BR001.analystNote[lang] : t('in-the-scene-recognise-the-risk')}</p>
 
-      <div
-        className="phone ds-theme-day phone-sms ph-os"
-        role="group"
-        aria-label={x('Telefono simulato', 'Simulated phone')}
-      >
+      <div className="phone ds-theme-day phone-sms ph-os" role="group" aria-label={t('simulated-phone')}>
         <div className="ph-status" aria-hidden="true">
           <span>{BR001.time}</span>
-          <span>{x('simulato', 'simulated')}</span>
+          <span>{t('simulated')}</span>
         </div>
 
         {s.screen === 'lock' && (
@@ -107,7 +93,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
               <small>SMS · {BR001.time}</small>
               <b>{scene.contact[lang]}</b>
               <span>{scene.message[lang]}</span>
-              <span className="mm-sr"> — {x('tocca per aprire Messaggi', 'tap to open Messages')}</span>
+              <span className="mm-sr"> — {t('tap-to-open-messages')}</span>
             </button>
           </div>
         )}
@@ -138,7 +124,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
               >
                 <b>{scene.contact[lang]}</b>
                 <small>{BR001.contactSub[lang]}</small>
-                <span className="mm-sr"> — {x('info contatto', 'contact info')}</span>
+                <span className="mm-sr"> — {t('contact-info')}</span>
               </button>
             </div>
             {s.senderOpen && (
@@ -151,7 +137,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             )}
             <div className="ph-body">
               <p className="ph-day">
-                {x('Oggi', 'Today')}, {BR001.time}
+                {t('today')}, {BR001.time}
               </p>
               <div className="ph-msg ph-them">
                 <span>{scene.message[lang]} </span>
@@ -167,14 +153,14 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             </div>
             <div className="ph-compose">
               <label className="mm-sr" htmlFor="ph-reply">
-                {x('Messaggio SMS', 'SMS message')}
+                {t('sms-message')}
               </label>
               <input
                 id="ph-reply"
                 type="text"
                 value={reply}
                 disabled={locked}
-                placeholder={x('Messaggio SMS', 'SMS message')}
+                placeholder={t('sms-message')}
                 onChange={(e) => setReply(e.target.value)}
               />
               <button
@@ -186,7 +172,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                   setReply('');
                 }}
               >
-                {x('Invia', 'Send')}
+                {t('send')}
               </button>
             </div>
             <div className="ph-actions">
@@ -196,7 +182,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 disabled={!canEnd(s)}
                 onClick={() => dispatch({ type: 'report' })}
               >
-                {x('Segnala come spam e blocca', 'Report as spam and block')}
+                {t('report-as-spam-and-block')}
               </button>
               <button
                 type="button"
@@ -204,27 +190,27 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 disabled={!canEnd(s)}
                 onClick={() => dispatch({ type: 'delete' })}
               >
-                {x('Elimina conversazione', 'Delete conversation')}
+                {t('delete-conversation')}
               </button>
             </div>
             {s.linkSheet && (
-              <div className="ph-sheet" role="dialog" aria-label={x('Anteprima del collegamento', 'Link preview')}>
+              <div className="ph-sheet" role="dialog" aria-label={t('link-preview')}>
                 <p>
-                  <strong>{x('Aprire questo collegamento?', 'Open this link?')}</strong>
+                  <strong>{t('open-this-link')}</strong>
                 </p>
                 <p>
-                  {x('Destinazione', 'Destination')}: <code>{scene.linkHost.replace(/\./g, '[.]')}</code>
+                  {t('destination')}: <code>{scene.linkHost.replace(/\./g, '[.]')}</code>
                 </p>
                 <p className="soc-note">{inspect.link.observation[lang]}</p>
                 <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
-                  {x('Apri', 'Open')}
+                  {t('open')}
                 </button>{' '}
                 <button
                   type="button"
                   className="ds-btn ds-btn--sm ds-btn-primary"
                   onClick={() => dispatch({ type: 'close-sheet' })}
                 >
-                  {x('Annulla', 'Cancel')}
+                  {t('cancel')}
                 </button>
               </div>
             )}
@@ -233,7 +219,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
 
         {s.screen === 'mail' && (
           <div className="ph-pane">
-            <h2>{x('Posta in arrivo', 'Inbox')}</h2>
+            <h2>{t('inbox')}</h2>
             <div className="ph-card">
               <p>
                 <b>{BR001.order.subject[lang]}</b>
@@ -249,7 +235,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'read-order' })}
                 >
-                  {x('Apri messaggio', 'Open message')}
+                  {t('open-message')}
                 </button>
               )}
             </div>
@@ -266,7 +252,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
               }}
             >
               <label className="mm-sr" htmlFor="ph-url">
-                {x('Indirizzo', 'Address')}
+                {t('address')}
               </label>
               <input
                 id="ph-url"
@@ -275,22 +261,15 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 autoComplete="off"
                 spellCheck={false}
-                placeholder={x('Scrivi un indirizzo', 'Type an address')}
+                placeholder={t('type-an-address')}
                 onChange={(e) => setUrl(e.target.value)}
               />
               <button type="submit" className="ds-btn ds-btn--sm" disabled={locked}>
-                {x('Vai', 'Go')}
+                {t('go')}
               </button>
             </form>
-            {s.page === 'blank' && (
-              <p className="soc-note">
-                {x(
-                  'Nessuna pagina aperta. Digita un indirizzo: i collegamenti non si aprono da soli.',
-                  'No page open. Type an address: links do not open by themselves.'
-                )}
-              </p>
-            )}
-            {s.page === 'notfound' && <p>{x('Pagina non trovata (simulata).', 'Page not found (simulated).')}</p>}
+            {s.page === 'blank' && <p className="soc-note">{t('no-page-open-type-an-address')}</p>}
+            {s.page === 'notfound' && <p>{t('page-not-found-simulated')}</p>}
             {s.page === 'fake' && <p role="alert">{BR001.fakePage[lang]}</p>}
             {s.variant === 'genuine' && s.ending === 'open' && <p role="status">{BR001_GENUINE.openedPage[lang]}</p>}
             {(s.page === 'tracking-form' || s.page === 'tracking-none') && (
@@ -301,7 +280,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 }}
               >
                 <h2>{BR001.courier.name}</h2>
-                <label htmlFor="ph-code">{x('Codice di tracciamento', 'Tracking code')}</label>{' '}
+                <label htmlFor="ph-code">{t('tracking-code')}</label>{' '}
                 <input
                   id="ph-code"
                   type="text"
@@ -310,7 +289,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                   onChange={(e) => setCode(e.target.value)}
                 />{' '}
                 <button type="submit" className="ds-btn ds-btn--sm">
-                  {x('Cerca', 'Search')}
+                  {t('search')}
                 </button>
                 {s.page === 'tracking-none' && <p role="status">{BR001.tracking.none[lang]}</p>}
               </form>
@@ -327,7 +306,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
 
         {s.screen === 'scanner' && (
           <div className="ph-pane">
-            <h2>{x('URL scanner (simulato)', 'URL scanner (simulated)')}</h2>
+            <h2>{t('url-scanner-simulated')}</h2>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -348,7 +327,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 onChange={(e) => setScanUrl(e.target.value)}
               />{' '}
               <button type="submit" className="ds-btn ds-btn--sm" disabled={locked}>
-                {x('Analizza', 'Scan')}
+                {t('scan')}
               </button>
             </form>
             {s.scanned ? (
@@ -359,18 +338,13 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 <small>{BR001.scanner.limit[lang]}</small>
               </div>
             ) : (
-              <p className="soc-note">
-                {x(
-                  'Incolla il dominio del collegamento: nessuna richiesta parte, i dati sono sintetici.',
-                  'Paste the link’s domain: no request is sent, data is synthetic.'
-                )}
-              </p>
+              <p className="soc-note">{t('paste-the-links-domain-no-request')}</p>
             )}
           </div>
         )}
 
         {s.screen !== 'lock' && (
-          <button type="button" className="ph-homebtn" onClick={() => go('home')} aria-label={x('Home', 'Home')}>
+          <button type="button" className="ph-homebtn" onClick={() => go('home')} aria-label={t('home')}>
             ⌂ Home
           </button>
         )}
@@ -378,21 +352,16 @@ export default function PhoneSim({ lang }: { lang: Language }) {
 
       {analyst && (
         <div className="card">
-          <h2>{x('Taccuino delle evidenze', 'Evidence notebook')}</h2>
+          <h2>{t('evidence-notebook')}</h2>
           {s.evidence.length === 0 ? (
-            <p>
-              {x(
-                'Usa le app del telefono per raccogliere osservazioni.',
-                'Use the phone apps to collect observations.'
-              )}
-            </p>
+            <p>{t('use-the-phone-apps-to-collect')}</p>
           ) : (
             <ul>
               {s.evidence.map((e) => (
                 <li key={e}>
                   <strong>{notebookNote(e).title[lang]}:</strong> {notebookNote(e).observation[lang]}{' '}
                   <small>
-                    ({x('cosa non si può dedurre', 'what cannot be inferred')}: {notebookNote(e).limit[lang]})
+                    ({t('what-cannot-be-inferred')}: {notebookNote(e).limit[lang]})
                   </small>
                 </li>
               ))}
@@ -400,23 +369,23 @@ export default function PhoneSim({ lang }: { lang: Language }) {
           )}
           {s.evidence.length > 0 && !s.ending && (
             <fieldset>
-              <legend>{x('Ipotesi', 'Hypothesis')}</legend>
+              <legend>{t('hypothesis')}</legend>
               {hypotheses.map((h) => (
                 <label key={h} className="assess-option">
                   <input type="radio" name="hyp" checked={draft.h === h} onChange={() => setDraft({ ...draft, h })} />{' '}
                   {h === 'suspicious'
-                    ? x('Sospetto da verificare', 'Suspicious, to verify')
+                    ? t('suspicious-to-verify')
                     : h === 'legitimate'
-                      ? x('Probabilmente legittimo', 'Probably legitimate')
-                      : x('Dati insufficienti', 'Insufficient data')}
+                      ? t('probably-legitimate')
+                      : t('insufficient-data')}
                 </label>
               ))}
               <label>
-                {x('Confidenza', 'Confidence')}{' '}
+                {t('confidence')}{' '}
                 <select value={draft.c} onChange={(e) => setDraft({ ...draft, c: e.target.value as Confidence })}>
                   {confidences.map((c) => (
                     <option key={c} value={c}>
-                      {c === 'low' ? x('Bassa', 'Low') : c === 'medium' ? x('Media', 'Medium') : x('Alta', 'High')}
+                      {c === 'low' ? t('low') : c === 'medium' ? t('medium') : t('high')}
                     </option>
                   ))}
                 </select>
@@ -426,11 +395,11 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 className="ds-btn ds-btn--sm"
                 onClick={() => dispatch({ type: 'hypothesize', hypothesis: draft.h, confidence: draft.c })}
               >
-                {x('Registra l’ipotesi', 'Record the hypothesis')}
+                {t('record-the-hypothesis')}
               </button>
               {s.hypothesis && (
                 <p role="status">
-                  {x('Ipotesi registrata', 'Hypothesis recorded')}: <strong>{s.hypothesis}</strong> ({s.confidence})
+                  {t('hypothesis-recorded')}: <strong>{s.hypothesis}</strong> ({s.confidence})
                 </p>
               )}
             </fieldset>
@@ -447,39 +416,29 @@ export default function PhoneSim({ lang }: { lang: Language }) {
           <NextSteps id="br-001" tone={picked.tone} variant={s.variant} lang={lang} />
           {review && (
             <>
-              <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>
+              <h3>{t('analyst-review')}</h3>
               <ul>
-                <li>
-                  {review.calibrated
-                    ? x('Confidenza calibrata.', 'Calibrated confidence.')
-                    : x(
-                        'Confidenza troppo alta per le evidenze raccolte.',
-                        'Confidence too high for the evidence collected.'
-                      )}
-                </li>
+                <li>{review.calibrated ? t('calibrated-confidence') : t('confidence-too-high-for-the-evidence')}</li>
                 <li>
                   {review.hypothesisOk
-                    ? x('L’ipotesi resta un’ipotesi, non una prova.', 'The hypothesis stays a hypothesis, not proof.')
-                    : x(
-                        'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
-                        'A legitimacy hypothesis is not supported by this evidence.'
-                      )}
+                    ? t('the-hypothesis-stays-a-hypothesis-not')
+                    : t('a-legitimacy-hypothesis-is-not-supported')}
                 </li>
                 <li>
                   {review.independent
-                    ? x('Hai verificato da un canale indipendente.', 'You verified through an independent channel.')
-                    : x('Manca una verifica da un canale indipendente.', 'An independent-channel check is missing.')}
+                    ? t('you-verified-through-an-independent-channel')
+                    : t('an-independent-channel-check-is-missing')}
                 </li>
               </ul>
             </>
           )}
           <small>
-            {x('Concetti associati', 'Related concepts')}: {BR001.concepts[lang]}.
+            {t('related-concepts')}: {BR001.concepts[lang]}.
           </small>
           <GlossaryLinks lang={lang} ids={['smishing', 'phishing', 'url-shortener']} />
           <p>
             <button type="button" className="ds-btn" onClick={() => dispatch({ type: 'retry' })}>
-              {x('Ripeti simulazione', 'Repeat simulation')}
+              {t('repeat-simulation')}
             </button>
           </p>
         </div>

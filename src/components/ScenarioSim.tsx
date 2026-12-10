@@ -15,12 +15,14 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { SCENARIO_SIM_TEXT } from '../i18n/sim/scenarioSim';
 
 const ORDER: EndingId[] = ['comply', 'engage', 'hold', 'report', 'ignore'];
 
 /** Generic player for a data-driven scenario: tools as views, evidence per tool, decisions, twin scenes. */
 export default function ScenarioSim({ lang, def }: { lang: Language; def: ScenarioDef }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(SCENARIO_SIM_TEXT, lang);
   const reducer = useMemo(() => reduceScenario(def), [def]);
   const [s, dispatch] = useReducer(reducer, undefined, () => initialScenario(def, 'citizen', startVariant(def.id)));
   const analyst = s.mode === 'analyst';
@@ -44,21 +46,16 @@ export default function ScenarioSim({ lang, def }: { lang: Language; def: Scenar
   return (
     <section className="mailmock phonesim" aria-labelledby="scn-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {def.code}
+        {t('simulation')} · {def.code}
       </p>
       <h1 id="scn-title">{def.title[lang]}</h1>
-      <p>
-        {x(
-          'Una scena finta con persone, aziende e indirizzi inventati: non si paga, non si invia e non si apre nulla.',
-          'A fake scene with invented people, companies and addresses: nothing is paid, sent or opened.'
-        )}
-      </p>
+      <p>{t('a-fake-scene-with-invented-people')}</p>
       <TermHelp lang={lang} ids={def.helpTerms} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>{analyst ? def.analystNote[lang] : def.intro[lang]}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
-        <div className="bw-bar" role="group" aria-label={x('Strumenti', 'Tools')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
+        <div className="bw-bar" role="group" aria-label={t('tools')}>
           <strong>{def.frame}</strong>
           {def.views.map((v) => (
             <button
@@ -105,7 +102,7 @@ export default function ScenarioSim({ lang, def }: { lang: Language; def: Scenar
               </p>
             ))}
         </div>
-        <div className="bw-bar" role="group" aria-label={x('Cosa fai', 'What you do')}>
+        <div className="bw-bar" role="group" aria-label={t('what-you-do')}>
           {ORDER.map((id) => (
             <button
               key={id}

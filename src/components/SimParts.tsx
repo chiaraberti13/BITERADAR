@@ -10,10 +10,12 @@ import { Continuation } from './Continuation';
 import type { PracticeId } from '../content/practice';
 import type { SceneVariant } from '../sim/variant';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
+import { simText } from '../i18n/simText';
+import { SIM_PARTS_TEXT, citedSummary } from '../i18n/sim/simParts';
 
 /** Contextual glossary: links from a simulation to the terms it exercises. */
 export function GlossaryLinks({ lang, ids }: { lang: Language; ids: string[] }) {
-  const label = lang === 'it' ? 'Nel glossario' : 'In the glossary';
+  const label = simText(SIM_PARTS_TEXT, lang)('in-the-glossary');
   return (
     <p>
       <small>
@@ -34,7 +36,7 @@ export function TermHelp({ lang, ids }: { lang: Language; ids: string[] }) {
   const terms = ids.map((id) => GLOSSARY_TERMS.find((t) => t.id === id)).filter((t) => t !== undefined);
   return (
     <details className="term-help">
-      <summary>{lang === 'it' ? 'Termini utili in questa scena' : 'Useful terms in this scene'}</summary>
+      <summary>{simText(SIM_PARTS_TEXT, lang)('useful-terms-in-this-scene')}</summary>
       <dl>
         {terms.map((t) => (
           <div key={t.id}>
@@ -50,8 +52,6 @@ export function TermHelp({ lang, ids }: { lang: Language; ids: string[] }) {
   );
 }
 
-const tx = (lang: Language) => (it: string, en: string) => (lang === 'it' ? it : en);
-
 export function PerspectiveSwitch({
   lang,
   mode,
@@ -61,9 +61,9 @@ export function PerspectiveSwitch({
   mode: SimMode;
   onChange: (m: SimMode) => void;
 }) {
-  const x = tx(lang);
+  const t = simText(SIM_PARTS_TEXT, lang);
   return (
-    <div role="group" aria-label={x('Prospettiva', 'Perspective')} className="lab-tracks">
+    <div role="group" aria-label={t('perspective')} className="lab-tracks">
       {(['citizen', 'analyst'] as const).map((m) => (
         <button
           key={m}
@@ -72,7 +72,7 @@ export function PerspectiveSwitch({
           aria-pressed={mode === m}
           onClick={() => onChange(m)}
         >
-          {m === 'citizen' ? x('Nella scena', 'In the scene') : x('Guarda come un analista', 'Look like an analyst')}
+          {m === 'citizen' ? t('in-the-scene') : t('look-like-an-analyst')}
         </button>
       ))}
     </div>
@@ -102,7 +102,7 @@ export function AnalystNotebook<E extends string>({
   ended: boolean;
   onHypothesis: (h: Hypothesis, c: Confidence) => void;
 }) {
-  const x = tx(lang);
+  const t = simText(SIM_PARTS_TEXT, lang);
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
   // Written reasoning: kept only in this component's memory, never stored or sent.
   const [note, setNote] = useState('');
@@ -120,16 +120,16 @@ export function AnalystNotebook<E extends string>({
   const missed = all.filter((e) => !evidence.includes(e));
   return (
     <div className="card">
-      <h2>{x('Taccuino delle evidenze', 'Evidence notebook')}</h2>
+      <h2>{t('evidence-notebook')}</h2>
       {evidence.length === 0 ? (
-        <p>{x('Usa gli strumenti per raccogliere osservazioni.', 'Use the tools to collect observations.')}</p>
+        <p>{t('use-the-tools-to-collect-observations')}</p>
       ) : (
         <ul>
           {evidence.map((e) => (
             <li key={e}>
               <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}{' '}
               <small>
-                ({x('cosa non si può dedurre', 'what cannot be inferred')}: {inspect[e].limit[lang]})
+                ({t('what-cannot-be-inferred')}: {inspect[e].limit[lang]})
               </small>
             </li>
           ))}
@@ -137,34 +137,29 @@ export function AnalystNotebook<E extends string>({
       )}
       {evidence.length > 0 && !ended && (
         <fieldset>
-          <legend>{x('Ipotesi', 'Hypothesis')}</legend>
+          <legend>{t('hypothesis')}</legend>
           {hypotheses.map((h) => (
             <label key={h} className="assess-option">
               <input type="radio" name="hyp" checked={draft.h === h} onChange={() => setDraft({ ...draft, h })} />{' '}
               {h === 'suspicious'
-                ? x('Sospetto da verificare', 'Suspicious, to verify')
+                ? t('suspicious-to-verify')
                 : h === 'legitimate'
-                  ? x('Probabilmente legittimo', 'Probably legitimate')
-                  : x('Dati insufficienti', 'Insufficient data')}
+                  ? t('probably-legitimate')
+                  : t('insufficient-data')}
             </label>
           ))}
           <label>
-            {x('Confidenza', 'Confidence')}{' '}
+            {t('confidence')}{' '}
             <select value={draft.c} onChange={(e) => setDraft({ ...draft, c: e.target.value as Confidence })}>
               {confidences.map((c) => (
                 <option key={c} value={c}>
-                  {c === 'low' ? x('Bassa', 'Low') : c === 'medium' ? x('Media', 'Medium') : x('Alta', 'High')}
+                  {c === 'low' ? t('low') : c === 'medium' ? t('medium') : t('high')}
                 </option>
               ))}
             </select>
           </label>{' '}
           <p>
-            <label htmlFor="analyst-note">
-              {x(
-                'Perché? Scrivi in due righe che cosa hai osservato, che cosa non prova e come lo verificheresti (facoltativo: resta solo in questa pagina, non viene salvato né inviato).',
-                'Why? Write two lines on what you observed, what it does not prove and how you would verify it (optional: it stays on this page only, it is neither saved nor sent).'
-              )}
-            </label>
+            <label htmlFor="analyst-note">{t('why-write-two-lines-on-what')}</label>
             <textarea
               id="analyst-note"
               className="ds-textarea analyst-note"
@@ -175,27 +170,22 @@ export function AnalystNotebook<E extends string>({
             />
           </p>
           <button type="button" className="ds-btn ds-btn--sm" onClick={() => onHypothesis(draft.h, draft.c)}>
-            {x('Registra l’ipotesi', 'Record the hypothesis')}
+            {t('record-the-hypothesis')}
           </button>
           {hypothesis && (
             <p role="status">
-              {x('Ipotesi registrata', 'Hypothesis recorded')}: <strong>{hypothesis}</strong> ({confidence})
+              {t('hypothesis-recorded')}: <strong>{hypothesis}</strong> ({confidence})
             </p>
           )}
         </fieldset>
       )}
       {ended && evidence.length > 0 && (
         <section aria-labelledby="analyst-compare">
-          <h3 id="analyst-compare">{x('Confronta il tuo ragionamento', 'Compare your reasoning')}</h3>
+          <h3 id="analyst-compare">{t('compare-your-reasoning')}</h3>
           {note.trim() ? (
             <>
               <blockquote>{note}</blockquote>
-              <p>
-                {x(
-                  'Spunta le osservazioni che il tuo testo già citava. Non c’è un punteggio: serve a vedere che cosa mancava.',
-                  'Tick the observations your text already mentioned. There is no score: it shows what was missing.'
-                )}
-              </p>
+              <p>{t('tick-the-observations-your-text-already')}</p>
               <ul className="compare-list">
                 {all.map((e) => (
                   <li key={e}>
@@ -207,30 +197,20 @@ export function AnalystNotebook<E extends string>({
                       />{' '}
                       <strong>{inspect[e].title[lang]}:</strong> {inspect[e].observation[lang]}{' '}
                       <small>
-                        ({x('non prova', 'does not prove')}: {inspect[e].limit[lang]})
+                        ({t('does-not-prove')}: {inspect[e].limit[lang]})
                       </small>
                     </label>
                   </li>
                 ))}
               </ul>
-              <p role="status">
-                {x(
-                  `Hai citato ${cited.length} ${cited.length === 1 ? 'osservazione' : 'osservazioni'} su ${all.length}. Un buon ragionamento contiene un fatto osservato, ciò che non prova e una verifica indipendente.`,
-                  `You cited ${cited.length} of ${all.length} ${all.length === 1 ? 'observation' : 'observations'}. A good reasoning has an observed fact, what it does not prove and an independent check.`
-                )}
-              </p>
+              <p role="status">{citedSummary(lang, cited.length, all.length)}</p>
             </>
           ) : (
-            <p>
-              {x(
-                'Non hai scritto il ragionamento: la prossima volta provaci, anche con due righe. Scrivere obbliga a separare i fatti dalle supposizioni.',
-                'You did not write your reasoning: next time try, even with two lines. Writing forces you to separate facts from assumptions.'
-              )}
-            </p>
+            <p>{t('you-did-not-write-your-reasoning')}</p>
           )}
           {missed.length > 0 && (
             <>
-              <h4>{x('Che cosa non avevi controllato', 'What you had not checked')}</h4>
+              <h4>{t('what-you-had-not-checked')}</h4>
               <ul>
                 {missed.map((e) => (
                   <li key={e}>
@@ -270,11 +250,11 @@ export function OutcomeCard({
   independentLabel: { yes: [string, string]; no: [string, string] };
   onRetry: () => void;
 }) {
-  const x = tx(lang);
+  const t = simText(SIM_PARTS_TEXT, lang);
   const outcome = {
-    appropriate: x('Decisione appropriata', 'Appropriate decision'),
-    incomplete: x('Decisione prudente, ma incompleta', 'Prudent, but incomplete'),
-    risky: x('Decisione potenzialmente rischiosa', 'Potentially risky decision')
+    appropriate: t('appropriate-decision'),
+    incomplete: t('prudent-but-incomplete'),
+    risky: t('potentially-risky-decision')
   };
   const ind = review?.independent ? independentLabel.yes : independentLabel.no;
   return (
@@ -286,35 +266,25 @@ export function OutcomeCard({
       <NextSteps id={simId} tone={decision.tone} variant={variant} lang={lang} />
       {review && (
         <>
-          <h3>{x('Revisione dell’analista', 'Analyst review')}</h3>
+          <h3>{t('analyst-review')}</h3>
           <ul>
-            <li>
-              {review.calibrated
-                ? x('Confidenza calibrata.', 'Calibrated confidence.')
-                : x(
-                    'Confidenza troppo alta per le evidenze raccolte.',
-                    'Confidence too high for the evidence collected.'
-                  )}
-            </li>
+            <li>{review.calibrated ? t('calibrated-confidence') : t('confidence-too-high-for-the-evidence')}</li>
             <li>
               {review.hypothesisOk
-                ? x('L’ipotesi resta un’ipotesi, non una prova.', 'The hypothesis stays a hypothesis, not proof.')
-                : x(
-                    'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
-                    'A legitimacy hypothesis is not supported by this evidence.'
-                  )}
+                ? t('the-hypothesis-stays-a-hypothesis-not')
+                : t('a-legitimacy-hypothesis-is-not-supported')}
             </li>
-            <li>{x(ind[0], ind[1])}</li>
+            <li>{ind[lang === 'it' ? 0 : 1]}</li>
           </ul>
         </>
       )}
       <small>
-        {x('Concetti associati', 'Related concepts')}: {concepts[lang]}.
+        {t('related-concepts')}: {concepts[lang]}.
       </small>
       <GlossaryLinks lang={lang} ids={terms} />
       <p>
         <button type="button" className="ds-btn" onClick={onRetry}>
-          {x('Ripeti simulazione', 'Repeat simulation')}
+          {t('repeat-simulation')}
         </button>
       </p>
     </div>

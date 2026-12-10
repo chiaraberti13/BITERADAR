@@ -16,9 +16,11 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { VOICE_SIM_TEXT } from '../i18n/sim/voiceSim';
 
 export default function VoiceSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(VOICE_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceVoice, undefined, () => initialVoice('citizen', startVariant('br-010')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
@@ -28,9 +30,9 @@ export default function VoiceSim({ lang }: { lang: Language }) {
   const scene = voiceScene(s.variant);
   useRecordPractice('br-010', decision ? voiceDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: VoiceView; label: string }[] = [
-    { id: 'chat', label: x('Chat', 'Chat') },
-    { id: 'number', label: x('Scheda del numero', 'Number card') },
-    { id: 'contacts', label: x('Rubrica', 'Contacts') }
+    { id: 'chat', label: t('chat') },
+    { id: 'number', label: t('number-card') },
+    { id: 'contacts', label: t('contacts') }
   ];
   const btn = (label: string, type: VoiceAction['type'], disabled = locked) => (
     <button
@@ -45,28 +47,16 @@ export default function VoiceSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="vo-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR010.id}
+        {t('simulation')} · {BR010.id}
       </p>
-      <h1 id="vo-title">{x('Una nota vocale da un familiare', 'A voice note from a relative')}</h1>
-      <p>
-        {x(
-          'Una scena finta con persone e numeri inventati: nessun audio viene riprodotto, nessun messaggio parte e nessun pagamento avviene.',
-          'A fake scene with invented people and numbers: no audio is played, no message is sent and no payment happens.'
-        )}
-      </p>
+      <h1 id="vo-title">{t('a-voice-note-from-a-relative')}</h1>
+      <p>{t('a-fake-scene-with-invented-people')}</p>
       <TermHelp lang={lang} ids={['voice-cloning', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
-      <p>
-        {analyst
-          ? BR010.analystNote[lang]
-          : x(
-              'Nella scena: sei la nonna di Marco e ricevi una nota vocale con la sua voce da un numero che non conosci.',
-              'In the scene: you are Marco’s grandmother and you receive a voice note in his voice from a number you do not know.'
-            )}
-      </p>
+      <p>{analyst ? BR010.analystNote[lang] : t('in-the-scene-you-are-marcos')}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
-        <div className="bw-bar" role="group" aria-label={x('Sezioni', 'Sections')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
+        <div className="bw-bar" role="group" aria-label={t('sections')}>
           {views.map((v) => (
             <button
               key={v.id}
@@ -83,45 +73,37 @@ export default function VoiceSim({ lang }: { lang: Language }) {
         <div className="bw-page">
           {s.view === 'chat' && (
             <>
-              <div role="log" className="chat-log" aria-label={x('Conversazione', 'Conversation')}>
+              <div role="log" className="chat-log" aria-label={t('conversation')}>
                 <p className="chat-bubble chat-in">{scene.intro[lang]}</p>
                 {heard && <p className="chat-bubble chat-in">{scene.transcript[lang]}</p>}
                 {s.evidence.includes('codeword') && <p className="chat-bubble chat-in">{scene.codeword[lang]}</p>}
               </div>
               <p className="chat-replies">
-                {btn(x('Ascolta la nota vocale', 'Play the voice note'), 'play')}
-                {btn(
-                  x('Chiedi la parola d’ordine di famiglia', 'Ask for the family code word'),
-                  'ask-code',
-                  locked || !heard
-                )}
-                {analyst && btn(x('Analizza l’audio', 'Analyze the audio'), 'audio', locked || !heard)}
+                {btn(t('play-the-voice-note'), 'play')}
+                {btn(t('ask-for-the-family-code-word'), 'ask-code', locked || !heard)}
+                {analyst && btn(t('analyze-the-audio'), 'audio', locked || !heard)}
               </p>
               {s.evidence.includes('audio') && <p role="status">{scene.audio[lang]}</p>}
               <p>
-                {btn(x('Fai il bonifico da 600 €', 'Make the €600 transfer'), 'pay', locked || !heard)}{' '}
-                {btn(x('Blocca e segnala', 'Block and report'), 'block', !closable)}{' '}
-                {btn(
-                  x('Rispondi «Dove sei? Cosa serve?»', 'Reply “Where are you? What do you need?”'),
-                  'reply',
-                  !closable
-                )}
+                {btn(t('make-the-600-transfer'), 'pay', locked || !heard)}{' '}
+                {btn(t('block-and-report'), 'block', !closable)}{' '}
+                {btn(t('reply-where-are-you-what-do'), 'reply', !closable)}
               </p>
             </>
           )}
           {s.view === 'number' && (
             <>
-              <h2>{x('Scheda del numero', 'Number card')}</h2>
-              <p>{btn(x('Controlla il numero', 'Check the number'), 'read-number')}</p>
+              <h2>{t('number-card')}</h2>
+              <p>{btn(t('check-the-number'), 'read-number')}</p>
               {s.evidence.includes('number') && <p role="status">{scene.number[lang]}</p>}
             </>
           )}
           {s.view === 'contacts' && (
             <>
-              <h2>{x('Rubrica', 'Contacts')}</h2>
-              <p>{btn(x('Chiama Marco (numero salvato)', 'Call Marco (saved number)'), 'call-saved')}</p>
+              <h2>{t('contacts')}</h2>
+              <p>{btn(t('call-marco-saved-number'), 'call-saved')}</p>
               {s.evidence.includes('callback') && <p role="status">{scene.callback[lang]}</p>}
-              <p>{btn(x('Chiama il padre di Marco', 'Call Marco’s father'), 'call-relative')}</p>
+              <p>{btn(t('call-marcos-father'), 'call-relative')}</p>
               {s.evidence.includes('relative') && <p role="status">{scene.relative[lang]}</p>}
             </>
           )}

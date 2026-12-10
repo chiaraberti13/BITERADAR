@@ -16,9 +16,11 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { SUPPORT_SIM_TEXT } from '../i18n/sim/supportSim';
 
 export default function SupportSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(SUPPORT_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceSupport, undefined, () => initialSupport('citizen', startVariant('br-009')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
@@ -32,9 +34,9 @@ export default function SupportSim({ lang }: { lang: Language }) {
     s.variant
   );
   const views: { id: SupportView; label: string }[] = [
-    { id: 'feed', label: x('Rete sociale', 'Social network') },
-    { id: 'dm', label: x('Messaggi privati', 'Direct messages') },
-    { id: 'site', label: x('Sito ufficiale della banca', 'Bank’s official site') }
+    { id: 'feed', label: t('social-network') },
+    { id: 'dm', label: t('direct-messages') },
+    { id: 'site', label: t('banks-official-site') }
   ];
   const btn = (label: string, type: SupportAction['type'], disabled = locked) => (
     <button
@@ -49,28 +51,16 @@ export default function SupportSim({ lang }: { lang: Language }) {
   return (
     <section className="mailmock phonesim" aria-labelledby="sp-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR009.id}
+        {t('simulation')} · {BR009.id}
       </p>
-      <h1 id="sp-title">{x('Supporto della banca sui social', 'Bank support on social media')}</h1>
-      <p>
-        {x(
-          'Una scena finta con banca, account e sito inventati: nessun messaggio parte e nessun pagamento avviene.',
-          'A fake scene with an invented bank, accounts and site: no message is sent and no payment happens.'
-        )}
-      </p>
+      <h1 id="sp-title">{t('bank-support-on-social-media')}</h1>
+      <p>{t('a-fake-scene-with-an-invented')}</p>
       <TermHelp lang={lang} ids={['impersonation', 'otp']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
-      <p>
-        {analyst
-          ? BR009.analystNote[lang]
-          : x(
-              'Nella scena: hai un problema con l’app della banca e lo hai scritto pubblicamente; qualcuno ti ha già risposto.',
-              'In the scene: you have a problem with the bank app and posted about it publicly; someone has already replied.'
-            )}
-      </p>
+      <p>{analyst ? BR009.analystNote[lang] : t('in-the-scene-you-have-a')}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
-        <div className="bw-bar" role="group" aria-label={x('Strumenti', 'Tools')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
+        <div className="bw-bar" role="group" aria-label={t('tools')}>
           {views.map((v) => (
             <button
               key={v.id}
@@ -87,30 +77,27 @@ export default function SupportSim({ lang }: { lang: Language }) {
         <div className="bw-page">
           {s.view === 'feed' && (
             <>
-              <div role="log" className="chat-log" aria-label={x('Post e risposte', 'Post and replies')}>
+              <div role="log" className="chat-log" aria-label={t('post-and-replies')}>
                 <p className="chat-bubble chat-out">{BR009.post[lang]}</p>
                 <p className="chat-bubble chat-in">{scene.reply[lang]}</p>
               </div>
               <p>
-                {btn(x('Scheda dell’account che risponde', 'Replying account card'), 'inspect-account')}{' '}
-                {analyst && btn(x('Età dell’account', 'Account age'), 'age')}
+                {btn(t('replying-account-card'), 'inspect-account')} {analyst && btn(t('account-age'), 'age')}
               </p>
               {s.evidence.includes('account') && <p role="status">{scene.account[lang]}</p>}
               {s.evidence.includes('age') && <p role="status">{scene.age[lang]}</p>}
               <p>
-                {btn(x('Segnala l’account', 'Report the account'), 'report', !closable)}{' '}
-                {btn(x('Ignora la risposta', 'Ignore the reply'), 'ignore', !closable)}
+                {btn(t('report-the-account'), 'report', !closable)} {btn(t('ignore-the-reply'), 'ignore', !closable)}
               </p>
             </>
           )}
           {s.view === 'dm' && (
             <>
-              <div role="log" className="chat-log" aria-label={x('Messaggi privati', 'Direct messages')}>
+              <div role="log" className="chat-log" aria-label={t('direct-messages')}>
                 <p className="chat-bubble chat-in">{scene.dmChat[lang]}</p>
               </div>
               <p>
-                {btn(x('Esamina la richiesta', 'Examine the request'), 'read-dm')}{' '}
-                {btn(x('Segui le istruzioni del messaggio', 'Follow the message’s instructions'), 'follow')}
+                {btn(t('examine-the-request'), 'read-dm')} {btn(t('follow-the-messages-instructions'), 'follow')}
               </p>
               {s.evidence.includes('dm') && <p role="status">{supportInspect(s.variant).dm.observation[lang]}</p>}
             </>
@@ -120,7 +107,7 @@ export default function SupportSim({ lang }: { lang: Language }) {
               <h2>
                 {BR009.bank} <small>({BR009.officialHost})</small>
               </h2>
-              <p>{btn(x('Apri la pagina «Contatti»', 'Open the “Contact us” page'), 'read-official')}</p>
+              <p>{btn(t('open-the-contact-us-page'), 'read-official')}</p>
               {s.evidence.includes('official') && <p role="status">{BR009.official[lang]}</p>}
             </>
           )}

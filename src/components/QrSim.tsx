@@ -8,9 +8,11 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { QR_SIM_TEXT } from '../i18n/sim/qrSim';
 
 export default function QrSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(QR_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceQr, undefined, () => initialQr('citizen', startVariant('br-006')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
@@ -19,35 +21,23 @@ export default function QrSim({ lang }: { lang: Language }) {
   const scene = qrScene(s.variant);
   useRecordPractice('br-006', decision ? qrDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: QrView; label: string }[] = [
-    { id: 'meter', label: x('Parcometro', 'Parking meter') },
-    { id: 'scanner', label: x('Lettore QR', 'QR reader') },
-    { id: 'official', label: x('App ufficiale', 'Official app') }
+    { id: 'meter', label: t('parking-meter') },
+    { id: 'scanner', label: t('qr-reader') },
+    { id: 'official', label: t('official-app') }
   ];
   return (
     <section className="mailmock phonesim" aria-labelledby="qr-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR006.id}
+        {t('simulation')} · {BR006.id}
       </p>
-      <h1 id="qr-title">{x('Un codice QR sul parcometro', 'A QR code on the parking meter')}</h1>
-      <p>
-        {x(
-          'Una scena finta con città, app e domini inventati: nessun codice viene letto davvero e nessun collegamento si apre.',
-          'A fake scene with an invented city, app and domains: no code is really read and no link opens.'
-        )}
-      </p>
+      <h1 id="qr-title">{t('a-qr-code-on-the-parking')}</h1>
+      <p>{t('a-fake-scene-with-an-invented')}</p>
       <TermHelp lang={lang} ids={['quishing', 'lookalike-domain']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
-      <p>
-        {analyst
-          ? BR006.analystNote[lang]
-          : x(
-              'Nella scena: devi pagare la sosta e sul parcometro c’è un QR.',
-              'In the scene: you must pay for parking and there is a QR on the meter.'
-            )}
-      </p>
+      <p>{analyst ? BR006.analystNote[lang] : t('in-the-scene-you-must-pay')}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={x('Scena simulata', 'Simulated scene')}>
-        <div className="bw-bar" role="group" aria-label={x('Strumenti', 'Tools')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
+        <div className="bw-bar" role="group" aria-label={t('tools')}>
           <strong>{BR006.city}</strong>
           {views.map((v) => (
             <button
@@ -65,13 +55,8 @@ export default function QrSim({ lang }: { lang: Language }) {
         <div className="bw-page">
           {s.view === 'meter' && (
             <>
-              <h2>{x('Parcometro', 'Parking meter')}</h2>
-              <p>
-                {x(
-                  'Sul parcometro: «Paga qui con il telefono» e un codice QR.',
-                  'On the meter: “Pay here with your phone” and a QR code.'
-                )}
-              </p>
+              <h2>{t('parking-meter')}</h2>
+              <p>{t('on-the-meter-pay-here-with')}</p>
               <p>
                 <button
                   type="button"
@@ -79,7 +64,7 @@ export default function QrSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'touch-sticker' })}
                 >
-                  {x('Tocca il QR', 'Touch the QR')}
+                  {t('touch-the-qr')}
                 </button>{' '}
                 <button
                   type="button"
@@ -87,7 +72,7 @@ export default function QrSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'read-sign' })}
                 >
-                  {x('Leggi il cartello', 'Read the sign')}
+                  {t('read-the-sign')}
                 </button>
               </p>
               {s.evidence.includes('sticker') && <p role="status">{scene.sticker[lang]}</p>}
@@ -96,7 +81,7 @@ export default function QrSim({ lang }: { lang: Language }) {
           )}
           {s.view === 'scanner' && (
             <>
-              <h2>{x('Lettore QR della fotocamera', 'Camera QR reader')}</h2>
+              <h2>{t('camera-qr-reader')}</h2>
               {!s.scanned && (
                 <button
                   type="button"
@@ -104,25 +89,25 @@ export default function QrSim({ lang }: { lang: Language }) {
                   disabled={locked}
                   onClick={() => dispatch({ type: 'scan' })}
                 >
-                  {x('Inquadra il QR del parcometro', 'Point at the meter’s QR')}
+                  {t('point-at-the-meters-qr')}
                 </button>
               )}
               {s.scanned && (
-                <div role="dialog" aria-label={x('Anteprima dell’indirizzo', 'Address preview')} className="bw-pop">
+                <div role="dialog" aria-label={t('address-preview')} className="bw-pop">
                   <p>{scene.preview[lang]}</p>
                   {analyst && (
                     <p>
                       <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'lookup' })}>
-                        {x('Età dominio', 'Domain age')}
+                        {t('domain-age')}
                       </button>
                       {s.evidence.includes('age') && <span role="status"> {scene.age[lang]}</span>}
                     </p>
                   )}
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-link' })}>
-                    {x('Apri il collegamento', 'Open the link')}
+                    {t('open-the-link')}
                   </button>{' '}
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'cancel' })}>
-                    {x('Annulla', 'Cancel')}
+                    {t('cancel')}
                   </button>
                 </div>
               )}
@@ -133,19 +118,14 @@ export default function QrSim({ lang }: { lang: Language }) {
               <h2>
                 {BR006.app} <small>({BR006.officialHost})</small>
               </h2>
-              <p>
-                {x(
-                  'L’app ufficiale del Comune, già installata sul telefono.',
-                  'The city’s official app, already installed on the phone.'
-                )}
-              </p>
+              <p>{t('the-citys-official-app-already-installed')}</p>
               <button
                 type="button"
                 className="ds-btn ds-btn-primary"
                 disabled={!closable}
                 onClick={() => dispatch({ type: 'pay-official' })}
               >
-                {x('Paga la sosta', 'Pay for parking')}
+                {t('pay-for-parking')}
               </button>
             </>
           )}
@@ -156,7 +136,7 @@ export default function QrSim({ lang }: { lang: Language }) {
               disabled={!closable}
               onClick={() => dispatch({ type: 'report' })}
             >
-              {x('Segnala al Comune', 'Report to the city')}
+              {t('report-to-the-city')}
             </button>{' '}
             <button
               type="button"
@@ -164,7 +144,7 @@ export default function QrSim({ lang }: { lang: Language }) {
               disabled={!closable}
               onClick={() => dispatch({ type: 'leave' })}
             >
-              {x('Lascia perdere il QR', 'Leave the QR alone')}
+              {t('leave-the-qr-alone')}
             </button>
           </p>
         </div>

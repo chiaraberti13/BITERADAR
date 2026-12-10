@@ -8,9 +8,11 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { simText } from '../i18n/simText';
+import { CHAT_SIM_TEXT } from '../i18n/sim/chatSim';
 
 export default function ChatSim({ lang }: { lang: Language }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(CHAT_SIM_TEXT, lang);
   const [s, dispatch] = useReducer(reduceChat, undefined, () => initialChat('citizen', startVariant('br-005')));
   const analyst = s.mode === 'analyst';
   const locked = !!s.ending;
@@ -20,39 +22,23 @@ export default function ChatSim({ lang }: { lang: Language }) {
   const scene = chatScene(s.variant);
   useRecordPractice('br-005', decision ? chatDecisionText(s.variant, decision).tone : undefined, decision, s.variant);
   const views: { id: ChatView; label: string }[] = [
-    { id: 'chat', label: x('Chat', 'Chat') },
-    { id: 'info', label: x('Scheda contatto', 'Contact card') },
-    { id: 'contacts', label: x('Rubrica', 'Contacts') }
+    { id: 'chat', label: t('chat') },
+    { id: 'info', label: t('contact-card') },
+    { id: 'contacts', label: t('contacts') }
   ];
   return (
     <section className="mailmock phonesim" aria-labelledby="ch-title">
       <p className="mm-ribbon" aria-hidden="true">
-        {x('Simulazione', 'Simulation')} · {BR005.id}
+        {t('simulation')} · {BR005.id}
       </p>
-      <h1 id="ch-title">{x('App di messaggistica · un numero nuovo', 'Messaging app · a new number')}</h1>
-      <p>
-        {x(
-          'Un’app di chat finta con numeri e nomi inventati: nessun messaggio, chiamata o bonifico è reale.',
-          'A fake chat app with invented numbers and names: no message, call or transfer is real.'
-        )}
-      </p>
+      <h1 id="ch-title">{t('messaging-app-a-new-number')}</h1>
+      <p>{t('a-fake-chat-app-with-invented')}</p>
       <TermHelp lang={lang} ids={['impersonation', 'out-of-band']} />
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
-      <p>
-        {analyst
-          ? BR005.analystNote[lang]
-          : x(
-              'Nella scena: ricevi un messaggio da un numero nuovo che si presenta come tua madre.',
-              'In the scene: you receive a message from a new number presenting itself as your mother.'
-            )}
-      </p>
+      <p>{analyst ? BR005.analystNote[lang] : t('in-the-scene-you-receive-a')}</p>
 
-      <div
-        className="bw ds-theme-day"
-        role="group"
-        aria-label={x('App di messaggistica simulata', 'Simulated messaging app')}
-      >
-        <div className="bw-bar" role="group" aria-label={x('Sezioni', 'Sections')}>
+      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-messaging-app')}>
+        <div className="bw-bar" role="group" aria-label={t('sections')}>
           <strong>{BR005.app}</strong>
           {views.map((v) => (
             <button
@@ -71,12 +57,12 @@ export default function ChatSim({ lang }: { lang: Language }) {
           {s.view === 'chat' && (
             <>
               <p className="soc-note">
-                {x('Conversazione con', 'Conversation with')} <code>{BR005.newNumber}</code>
+                {t('conversation-with')} <code>{BR005.newNumber}</code>
               </p>
-              <div role="log" className="chat-log" aria-label={x('Conversazione', 'Conversation')}>
+              <div role="log" className="chat-log" aria-label={t('conversation')}>
                 {s.lines.map((l: ChatLine) => (
                   <p key={l} className={l.startsWith('m') ? 'chat-bubble chat-in' : 'chat-bubble chat-out'}>
-                    <strong>{l.startsWith('m') ? BR005.newNumber : x('Tu', 'You')}:</strong> {scene.lines[l][lang]}{' '}
+                    <strong>{l.startsWith('m') ? BR005.newNumber : t('you')}:</strong> {scene.lines[l][lang]}{' '}
                     {analyst && l.startsWith('m') && (
                       <button
                         type="button"
@@ -84,7 +70,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
                         disabled={locked}
                         onClick={() => dispatch({ type: 'note', line: l })}
                       >
-                        {x('Annota', 'Note')} {l.toUpperCase()}
+                        {t('note')} {l.toUpperCase()}
                       </button>
                     )}
                   </p>
@@ -111,20 +97,20 @@ export default function ChatSim({ lang }: { lang: Language }) {
               {asked && !locked && !s.bank && (
                 <p>
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'open-bank' })}>
-                    {x('Apri l’app della banca', 'Open the bank app')}
+                    {t('open-the-bank-app')}
                   </button>
                 </p>
               )}
               {s.bank && (
-                <div role="dialog" aria-label={x('Bonifico', 'Transfer')} className="bw-pop">
+                <div role="dialog" aria-label={t('transfer')} className="bw-pop">
                   <p>
-                    {x('Bonifico a', 'Transfer to')} <code>{BR005.newNumber}</code>: {scene.amount}
+                    {t('transfer-to')} <code>{BR005.newNumber}</code>: {scene.amount}
                   </p>
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'transfer' })}>
-                    {x('Conferma bonifico', 'Confirm transfer')}
+                    {t('confirm-transfer')}
                   </button>{' '}
                   <button type="button" className="ds-btn ds-btn--sm" onClick={() => dispatch({ type: 'close-bank' })}>
-                    {x('Annulla', 'Cancel')}
+                    {t('cancel')}
                   </button>
                 </div>
               )}
@@ -135,7 +121,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
                   disabled={!closable}
                   onClick={() => dispatch({ type: 'report' })}
                 >
-                  {x('Blocca e segnala', 'Block and report')}
+                  {t('block-and-report')}
                 </button>{' '}
                 <button
                   type="button"
@@ -143,7 +129,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
                   disabled={!closable}
                   onClick={() => dispatch({ type: 'leave' })}
                 >
-                  {x('Lascia la conversazione', 'Leave the conversation')}
+                  {t('leave-the-conversation')}
                 </button>
               </p>
             </>
@@ -156,7 +142,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
           )}
           {s.view === 'contacts' && (
             <>
-              <h2>{x('Rubrica', 'Contacts')}</h2>
+              <h2>{t('contacts')}</h2>
               <p>{BR005.saved[lang]}</p>
               <button
                 type="button"
@@ -164,7 +150,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 onClick={() => dispatch({ type: 'call-saved' })}
               >
-                {x('Chiama', 'Call')} {BR005.savedName} ({BR005.savedNumber})
+                {t('call')} {BR005.savedName} ({BR005.savedNumber})
               </button>
               {s.evidence.includes('callback') && <p role="status">{scene.callback[lang]}</p>}
               <p>{BR005.relative[lang]}</p>
@@ -174,7 +160,7 @@ export default function ChatSim({ lang }: { lang: Language }) {
                 disabled={locked}
                 onClick={() => dispatch({ type: 'call-relative' })}
               >
-                {x('Chiama', 'Call')} {BR005.relativeName[lang]} ({BR005.relativeNumber})
+                {t('call')} {BR005.relativeName[lang]} ({BR005.relativeNumber})
               </button>
               {s.evidence.includes('relative') && <p role="status">{scene.relativeCall[lang]}</p>}
             </>

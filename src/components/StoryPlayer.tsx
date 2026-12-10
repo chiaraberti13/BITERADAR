@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import type { Language } from '../types';
 import { currentNode, pathTone, type Pick, type Story } from '../sim/story';
 import type { Tone } from '../sim/br001';
+import { simText } from '../i18n/simText';
+import { STORY_PLAYER_TEXT } from '../i18n/sim/storyPlayer';
 
 const TONE = {
   appropriate: { it: 'Decisione appropriata', en: 'Appropriate decision' },
@@ -11,7 +13,7 @@ const TONE = {
 
 /** Plays a chain of decisions: each choice shows its consequence and may lead to the next moment. */
 export function StoryPlayer({ story, lang, onEnd }: { story: Story; lang: Language; onEnd?: (tone: Tone) => void }) {
-  const x = (it: string, en: string) => (lang === 'it' ? it : en);
+  const t = simText(STORY_PLAYER_TEXT, lang);
   const [picks, setPicks] = useState<Pick[]>([]);
   const [looked, setLooked] = useState<string[]>([]);
   const nodeId = currentNode(story, picks);
@@ -31,7 +33,7 @@ export function StoryPlayer({ story, lang, onEnd }: { story: Story; lang: Langua
               <strong>{n.channel[lang]}</strong>: {n.situation[lang]}
               <br />
               <em>
-                {x('Hai scelto', 'You chose')}: {o.label[lang]}
+                {t('you-chose')}: {o.label[lang]}
               </em>{' '}
               · <span>{TONE[o.tone][lang]}</span>
               <p>{o.consequence[lang]}</p>
@@ -87,7 +89,7 @@ export function StoryPlayer({ story, lang, onEnd }: { story: Story; lang: Langua
       )}
       {!node && picks.length > 0 && (
         <p role="status">
-          <strong>{x('Fine del seguito', 'End of the story')}:</strong> {TONE[pathTone(story, picks)][lang]}.
+          <strong>{t('end-of-the-story')}:</strong> {TONE[pathTone(story, picks)][lang]}.
         </p>
       )}
     </div>
