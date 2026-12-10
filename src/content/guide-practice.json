@@ -846,6 +846,127 @@
         }
       ],
       "relatedGuide": "what-is-phishing"
+    },
+    "malware-and-device-hygiene": {
+      "scenario": {
+        "it": "Installi un’app che promette di liberare spazio sul telefono. Chiede di leggere gli SMS, usare l’accessibilità e comparire sopra le altre app.",
+        "en": "You install an app that promises to free space on your phone. It asks to read texts, use accessibility and draw over other apps."
+      },
+      "question": {
+        "it": "Concedi i permessi o fermi l’installazione? Su che cosa basi la decisione?",
+        "en": "Do you grant the permissions or stop the installation? What do you base the decision on?"
+      },
+      "solution": {
+        "it": "Fermi l’installazione: nessun permesso richiesto serve a liberare spazio, e insieme sono ciò che serve a un trojan per leggere i codici ricevuti e guidare lo schermo. Disinstalla, controlla da dove è stata scaricata e, se l’hai già concessi, revoca i permessi e cambia le password da un altro dispositivo.",
+        "en": "You stop the installation: none of the requested permissions is needed to free space, and together they are what a trojan needs to read incoming codes and drive the screen. Uninstall, check where it was downloaded from and, if you already granted them, revoke the permissions and change passwords from another device."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Fonte",
+            "en": "Source"
+          },
+          "value": {
+            "it": "Fuori dallo store ufficiale",
+            "en": "Outside the official store"
+          }
+        },
+        {
+          "label": {
+            "it": "Permessi",
+            "en": "Permissions"
+          },
+          "value": {
+            "it": "SMS, accessibilità, sovrapposizione",
+            "en": "Texts, accessibility, overlay"
+          }
+        }
+      ],
+      "relatedGuide": "i-clicked-what-now"
+    },
+    "blackmail-money-mules-and-identity-theft": {
+      "scenario": {
+        "it": "Ricevi un’email che cita una tua vecchia password e dice di avere un video compromettente: pagare 800 € in bitcoin entro 48 ore o lo manderanno ai tuoi contatti.",
+        "en": "You receive an email quoting an old password of yours and saying they have a compromising video: pay 800 € in bitcoin within 48 hours or they will send it to your contacts."
+      },
+      "question": {
+        "it": "Che cosa fai, e che cosa non fai?",
+        "en": "What do you do, and what do you not do?"
+      },
+      "solution": {
+        "it": "Non rispondi e non paghi. Salvi il messaggio e l’indirizzo di pagamento, cambi la password citata ovunque l’avevi usata e attivi la verifica in due passaggi, poi segnali. Una password vecchia citata è un indizio di fuga di dati, non della prova di un video.",
+        "en": "You do not reply and do not pay. You save the message and the payment address, change the quoted password wherever you used it and turn on two-step verification, then report. A quoted old password points to a data leak, not to proof of a video."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Password citata",
+            "en": "Quoted password"
+          },
+          "value": {
+            "it": "Vecchia, da una violazione altrui",
+            "en": "Old, from someone else’s breach"
+          }
+        },
+        {
+          "label": {
+            "it": "Pressione",
+            "en": "Pressure"
+          },
+          "value": {
+            "it": "48 ore, pagamento in criptovaluta",
+            "en": "48 hours, cryptocurrency payment"
+          }
+        }
+      ],
+      "relatedGuide": "i-clicked-what-now"
+    },
+    "from-alert-to-incident-soc-cases": {
+      "scenario": {
+        "it": "Un allarme segnala l’accesso alla posta di una collega da una città lontana venti minuti dopo uno dall’ufficio. L’indirizzo risulta di un fornitore VPN e l’app è la stessa.",
+        "en": "An alert flags a colleague’s mailbox sign-in from a distant city twenty minutes after one from the office. The address belongs to a VPN provider and the app is the same."
+      },
+      "question": {
+        "it": "Che ipotesi formuli, con quale confidenza, e che azione proporzionata scegli?",
+        "en": "What hypothesis do you form, with what confidence, and what proportionate action do you choose?"
+      },
+      "solution": {
+        "it": "Due ipotesi aperte: VPN legittima (favorita dall’app e dagli orari coerenti) e credenziali rubate (non esclusa: anche un attaccante può usare una VPN). Confidenza media. Verifichi con la collega da un canale suo, e intanto revochi le sessioni e richiedi un nuovo accesso con verifica in due passaggi. Se non risponde, o se compaiono altre anomalie, fai escalation.",
+        "en": "Two open hypotheses: legitimate VPN (favoured by the app and the consistent times) and stolen credentials (not excluded: an attacker can use a VPN too). Medium confidence. You verify with the colleague through a channel of her own, and meanwhile revoke sessions and require a new sign-in with two-step verification. If she does not answer, or other anomalies appear, escalate."
+      },
+      "evidence": [
+        {
+          "label": {
+            "it": "Orari",
+            "en": "Times"
+          },
+          "value": {
+            "it": "08:41 Milano, 09:01 Lisbona",
+            "en": "08:41 Milan, 09:01 Lisbon"
+          }
+        },
+        {
+          "label": {
+            "it": "Indirizzo",
+            "en": "Address"
+          },
+          "value": {
+            "it": "Fornitore VPN noto",
+            "en": "Known VPN provider"
+          }
+        },
+        {
+          "label": {
+            "it": "Applicazione",
+            "en": "Application"
+          },
+          "value": {
+            "it": "Stessa dell’ufficio",
+            "en": "Same as the office"
+          }
+        }
+      ],
+      "relatedGuide": "forensic-triage"
     }
   }
 }

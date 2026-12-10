@@ -113,5 +113,17 @@ export const GUIDE_TITLES: Readonly<Record<string, Localized>> = {
   'sim-swap-and-account-takeover': bi(
     'SIM swap e furto di account: come ti tolgono il numero, il codice e l’accesso',
     'SIM swap and account takeover: how your number, code and access are taken'
+  ),
+  'malware-and-device-hygiene': bi(
+    'Virus, trojan, spyware: che cosa sono e come proteggere i tuoi dispositivi',
+    'Viruses, trojans, spyware: what they are and how to protect your devices'
+  ),
+  'blackmail-money-mules-and-identity-theft': bi(
+    'Ricatti online, prestanome e furto d’identità: riconoscerli e uscirne',
+    'Online blackmail, money mules and identity theft: recognising them and getting out'
+  ),
+  'from-alert-to-incident-soc-cases': bi(
+    'Dal segnale all’incidente: come ragiona un SOC, con due casi di lavoro',
+    'From signal to incident: how a SOC reasons, with two workplace cases'
   )
 };

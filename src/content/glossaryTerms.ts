@@ -947,5 +947,197 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'A suspicious event is not yet an incident: it becomes one when there is a real or likely effect.'
     ),
     related: ['triage', 'playbook', 'account-takeover']
+  },
+  {
+    id: 'trojan',
+    term: 'Trojan',
+    guide: 'malware-and-device-hygiene',
+    level: 'base',
+    definition: bi(
+      'Programma che finge di essere utile (un gioco, un «ottimizzatore», una fattura) ma nasconde una funzione dannosa. Lo fai entrare tu, convinto dal nome.',
+      'A program pretending to be useful (a game, an “optimiser”, an invoice) but hiding a harmful function. You let it in yourself, persuaded by the name.'
+    ),
+    differs: bi(
+      'Un virus si copia da solo in altri file; un trojan non si diffonde da solo: dipende dal fatto che tu lo installi.',
+      'A virus copies itself into other files; a trojan does not spread by itself: it depends on you installing it.'
+    ),
+    related: ['malware', 'spyware', 'ransomware']
+  },
+  {
+    id: 'spyware',
+    term: 'Spyware',
+    guide: 'malware-and-device-hygiene',
+    level: 'base',
+    definition: bi(
+      'Software che osserva di nascosto ciò che fai (schermate, messaggi, posizione) e lo invia a chi lo ha installato. Può presentarsi come un’app che chiede permessi inutili.',
+      'Software that secretly watches what you do (screens, messages, location) and sends it to whoever installed it. It can appear as an app asking for needless permissions.'
+    ),
+    related: ['malware', 'keylogger', 'trojan']
+  },
+  {
+    id: 'keylogger',
+    term: 'Keylogger',
+    guide: 'malware-and-device-hygiene',
+    level: 'base',
+    definition: bi(
+      'Programma o dispositivo che registra i tasti premuti per rubare password e testi. Un gestore di password che compila al posto tuo riduce l’esposizione.',
+      'A program or device that records keystrokes to steal passwords and text. A password manager that fills in for you reduces the exposure.'
+    ),
+    related: ['spyware', 'password-manager']
+  },
+  {
+    id: 'botnet',
+    term: 'Botnet',
+    guide: 'malware-and-device-hygiene',
+    level: 'intermediate',
+    definition: bi(
+      'Rete di dispositivi infetti comandati a distanza, usata per spam, attacchi o frodi. Il tuo telefono o il tuo router possono farne parte senza che tu te ne accorga.',
+      'A network of infected devices controlled remotely, used for spam, attacks or fraud. Your phone or router can be part of one without you noticing.'
+    ),
+    related: ['malware', 'spyware']
+  },
+  {
+    id: 'patch',
+    term: 'Aggiornamento di sicurezza (patch)',
+    name: 'Security patch',
+    guide: 'malware-and-device-hygiene',
+    level: 'base',
+    definition: bi(
+      'Correzione che un produttore rilascia per una falla già nota. Installarla in fretta toglie all’attaccante una strada che già conosce.',
+      'A fix a vendor releases for a known flaw. Installing it quickly removes a route the attacker already knows.'
+    ),
+    differs: bi(
+      'Un aggiornamento di sicurezza non è un avviso che ti propone di «scaricare un programma»: questo secondo caso è spesso un falso aggiornamento.',
+      'A security update is not a warning offering to “download a program”: that second case is often a fake update.'
+    ),
+    related: ['malware', 'antivirus', 'firewall']
+  },
+  {
+    id: 'firewall',
+    term: 'Firewall',
+    guide: 'malware-and-device-hygiene',
+    level: 'base',
+    definition: bi(
+      'Filtro che controlla il traffico di rete in entrata e in uscita secondo regole. Nei sistemi di casa è di norma già attivo; non protegge se sei tu a installare un programma dannoso.',
+      'A filter that controls incoming and outgoing network traffic by rules. On home systems it is normally already on; it does not protect you if you install a harmful program yourself.'
+    ),
+    related: ['antivirus', 'patch']
+  },
+  {
+    id: 'backup',
+    term: 'Copia di sicurezza (backup)',
+    name: 'Backup',
+    guide: 'malware-and-device-hygiene',
+    level: 'base',
+    definition: bi(
+      'Copia dei dati importanti tenuta altrove, scollegata dalla rete o in un servizio con versioni. È la difesa più concreta contro un ransomware: i file si possono recuperare senza pagare.',
+      'A copy of important data kept elsewhere, disconnected from the network or in a service with versions. It is the most concrete defence against ransomware: files can be recovered without paying.'
+    ),
+    related: ['ransomware', 'malware']
+  },
+  {
+    id: 'sextortion',
+    term: 'Sextortion',
+    guide: 'blackmail-money-mules-and-identity-theft',
+    level: 'intermediate',
+    definition: bi(
+      'Ricatto in cui si minaccia di diffondere immagini intime (vere, rubate o inventate) se non paghi. Spesso è un messaggio automatico inviato a migliaia di persone che cita una vecchia password di una violazione di dati.',
+      'Blackmail threatening to spread intimate images (real, stolen or invented) unless you pay. It is often an automatic message sent to thousands of people quoting an old password from a data breach.'
+    ),
+    related: ['data-breach', 'social-engineering']
+  },
+  {
+    id: 'money-mule',
+    term: 'Prestanome (money mule)',
+    name: 'Money mule',
+    guide: 'blackmail-money-mules-and-identity-theft',
+    level: 'intermediate',
+    definition: bi(
+      'Chi, spesso senza capirlo, riceve sul proprio conto denaro di origine illecita e lo inoltra ad altri trattenendo una percentuale. Il conto è il suo, e ne può rispondere.',
+      'Someone who, often without realising, receives illicitly obtained money in their own account and forwards it keeping a cut. The account is theirs, and they can be held liable.'
+    ),
+    related: ['off-platform-payment', 'investment-scam']
+  },
+  {
+    id: 'identity-theft',
+    term: 'Furto d’identità',
+    name: 'Identity theft',
+    guide: 'blackmail-money-mules-and-identity-theft',
+    level: 'intermediate',
+    definition: bi(
+      'Uso dei dati o dei documenti di una persona da parte di un altro per aprire conti, chiedere finanziamenti o attivare servizi a suo nome. Spesso comincia da una copia di documento inviata a qualcuno non verificato.',
+      'Use of a person’s data or documents by someone else to open accounts, ask for loans or activate services in their name. It often starts from a copy of an ID sent to someone unverified.'
+    ),
+    related: ['data-breach', 'account-takeover']
+  },
+  {
+    id: 'vpn',
+    term: 'VPN',
+    name: 'Virtual Private Network',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'intermediate',
+    definition: bi(
+      'Servizio che instrada il traffico attraverso un altro punto della rete, cambiando l’indirizzo con cui sembri collegato. Può essere legittimo (lavoro, privacy) ma anche usato da un attaccante: per un analista è un contesto, non una prova.',
+      'A service that routes traffic through another point of the network, changing the address you appear to connect from. It can be legitimate (work, privacy) but an attacker can use one too: for an analyst it is context, not proof.'
+    ),
+    related: ['log', 'alert']
+  },
+  {
+    id: 'alert',
+    term: 'Allarme (alert)',
+    name: 'Alert',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Segnalazione generata da uno strumento quando una regola scatta. È un segnale da valutare, non un incidente: molti allarmi sono falsi positivi o attività legittime.',
+      'A notification a tool raises when a rule fires. It is a signal to assess, not an incident: many alerts are false positives or legitimate activity.'
+    ),
+    related: ['false-positive', 'triage', 'detection-rule']
+  },
+  {
+    id: 'log',
+    term: 'Registro (log)',
+    name: 'Log',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Registrazione ordinata di eventi (accessi, connessioni, comandi) con data e ora. Serve a ricostruire che cosa è successo e in che ordine; vale solo se gli orari sono coerenti e completi.',
+      'An ordered record of events (sign-ins, connections, commands) with date and time. It reconstructs what happened and in what order; it is only as good as the clocks are consistent and complete.'
+    ),
+    related: ['siem', 'alert']
+  },
+  {
+    id: 'escalation',
+    term: 'Escalation',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Passaggio della pratica a un livello più esperto o a chi può decidere (bloccare un account, isolare un computer). Si fa con una sintesi: fatti, ipotesi, confidenza, che cosa manca.',
+      'Handing the case to a more experienced level or to whoever can decide (blocking an account, isolating a computer). It is done with a summary: facts, hypotheses, confidence, what is missing.'
+    ),
+    related: ['triage', 'playbook']
+  },
+  {
+    id: 'cve',
+    term: 'CVE',
+    name: 'Common Vulnerabilities and Exposures',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Identificativo pubblico di una vulnerabilità nota (per esempio CVE-2024-12345). Permette a tutti di parlare della stessa falla; non dice da solo quanto sia grave per il tuo sistema.',
+      'The public identifier of a known vulnerability (for example CVE-2024-12345). It lets everyone talk about the same flaw; it does not say alone how serious it is for your system.'
+    ),
+    related: ['zero-day', 'patch']
+  },
+  {
+    id: 'zero-day',
+    term: 'Zero-day',
+    guide: 'from-alert-to-incident-soc-cases',
+    level: 'advanced',
+    definition: bi(
+      'Falla sfruttata prima che esista una correzione. Non si risolve aggiornando: si limitano i danni con monitoraggio, segmentazione e privilegi ridotti.',
+      'A flaw exploited before a fix exists. It is not solved by updating: damage is limited with monitoring, segmentation and reduced privileges.'
+    ),
+    related: ['cve', 'patch']
   }
 ];

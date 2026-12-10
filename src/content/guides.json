@@ -4659,5 +4659,520 @@
       "en": "Whoever takes over your number or account can pass as you. If your phone suddenly loses signal, tell your carrier and bank right away."
     },
     "simulations": ["br-002", "br-005"]
+  },
+  {
+    "slug": "malware-and-device-hygiene",
+    "level": "base",
+    "readingTime": {
+      "it": "8 min",
+      "en": "8 min"
+    },
+    "audience": {
+      "it": "Tutti · Virus, trojan, spyware e le abitudini che bastano",
+      "en": "Everyone · Viruses, trojans, spyware and the habits that are enough"
+    },
+    "sourceLabel": "NCSC · Mitigating malware",
+    "source": "https://www.ncsc.gov.uk/collection/mitigating-malware",
+    "title": {
+      "it": "Virus, trojan, spyware: che cosa sono e come proteggere i tuoi dispositivi",
+      "en": "Viruses, trojans, spyware: what they are and how to protect your devices"
+    },
+    "goal": {
+      "it": "Distinguere le principali famiglie di software dannoso, capire come ci si arriva e adottare poche abitudini che riducono quasi tutto il rischio.",
+      "en": "Tell the main families of harmful software apart, understand how people get there and adopt a few habits that cut most of the risk."
+    },
+    "plain": {
+      "it": "«Malware» è qualsiasi programma fatto per danneggiarti o spiarti. Quasi sempre entra perché lo installi tu, convinto da un messaggio o da un avviso. Aggiornamenti, una copia dei dati tenuta altrove e niente installazioni «per fretta» bastano a proteggerti dalla gran parte dei casi.",
+      "en": "“Malware” is any program built to harm or spy on you. It almost always gets in because you install it, persuaded by a message or a warning. Updates, a copy of your data kept elsewhere and no installing “in a hurry” protect you in most cases."
+    },
+    "keyTerms": [
+      {
+        "term": "Trojan",
+        "def": {
+          "it": "Programma che si presenta come utile (un gioco, un «ottimizzatore», una fattura) ma nasconde una funzione dannosa. Prende il nome dal cavallo di Troia: lo fai entrare tu.",
+          "en": "A program that looks useful (a game, an “optimiser”, an invoice) but hides a harmful function. Named after the Trojan horse: you let it in yourself."
+        }
+      },
+      {
+        "term": "Spyware",
+        "def": {
+          "it": "Software che osserva di nascosto ciò che fai (schermate, messaggi, posizione) e lo invia a chi lo ha installato. Può arrivare anche come app che chiede permessi che non le servono.",
+          "en": "Software that secretly watches what you do (screens, messages, location) and sends it to whoever installed it. It can also come as an app that asks for permissions it does not need."
+        }
+      },
+      {
+        "term": "Keylogger",
+        "def": {
+          "it": "Programma o dispositivo che registra i tasti premuti, per rubare password e testi. Un gestore di password che compila al posto tuo riduce l’esposizione.",
+          "en": "A program or device that records keystrokes to steal passwords and text. A password manager that fills in for you reduces the exposure."
+        }
+      },
+      {
+        "term": "Botnet",
+        "def": {
+          "it": "Rete di dispositivi infetti comandati a distanza, usata per inviare spam, attacchi o frodi. Il tuo telefono o il tuo router possono farne parte senza che tu te ne accorga.",
+          "en": "A network of infected devices controlled remotely, used for spam, attacks or fraud. Your phone or router can be part of one without you noticing."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. «Malware»: una parola, molte famiglie",
+          "en": "1. “Malware”: one word, many families"
+        },
+        "it": "Il malware è l’insieme dei programmi dannosi. Un virus si copia da solo infettando altri file; un worm si diffonde da solo in rete; un trojan finge di essere utile; lo spyware spia; un keylogger registra i tasti; il ransomware blocca i tuoi file e chiede un riscatto; una botnet è la rete dei dispositivi infetti comandati a distanza. Nella vita quotidiana le differenze contano meno di una regola: nessuno di questi programmi entra se non gli apri la porta, e la porta sei tu.",
+        "en": "Malware is the set of harmful programs. A virus copies itself by infecting other files; a worm spreads by itself across a network; a trojan pretends to be useful; spyware spies; a keylogger records keystrokes; ransomware locks your files and demands a ransom; a botnet is the network of infected devices controlled remotely. In daily life the differences matter less than one rule: none of these programs gets in unless you open the door, and the door is you."
+      },
+      {
+        "heading": {
+          "it": "2. Come ci si arriva",
+          "en": "2. How people get there"
+        },
+        "it": "Le strade più comuni sono quattro: un allegato aperto (una «fattura» o un «documento» inatteso), un falso avviso o aggiornamento che propone un programma da scaricare, un’app installata fuori dai negozi ufficiali (o una versione «crackata» di un programma a pagamento) e una chiavetta o un cavo trovati o prestati. Il filo comune è la fretta: il messaggio ti fa agire prima di pensare. Per questo le simulazioni sul falso avviso «computer infetto» allenano proprio il momento in cui ti viene voglia di cliccare.",
+        "en": "The four most common routes are: an opened attachment (an unexpected “invoice” or “document”), a fake warning or update that offers a program to download, an app installed outside the official stores (or a “cracked” version of a paid program) and a USB stick or cable found or borrowed. The common thread is hurry: the message makes you act before you think. That is why the “infected computer” warning simulation trains exactly the moment you feel like clicking."
+      },
+      {
+        "heading": {
+          "it": "3. Un esempio: i permessi che non servono",
+          "en": "3. An example: permissions that are not needed"
+        },
+        "it": "Una app che promette di «pulire» il telefono e chiede di leggere gli SMS, usare l’accessibilità e comparire sopra le altre app non sta pulendo nulla: sta chiedendo ciò che serve a uno spyware o a un trojan bancario. Prima di concedere un permesso chiediti: a questa funzione serve davvero? Se la risposta è no, nega o disinstalla. Il tuo giudizio qui vale più di qualsiasi sigla.",
+        "en": "An app that promises to “clean” the phone and asks to read your texts, use accessibility and draw over other apps is cleaning nothing: it is asking for what a spyware or a banking trojan needs. Before granting a permission ask yourself: does this function really need it? If not, deny or uninstall. Your judgement here counts more than any acronym.",
+        "example": {
+          "title": {
+            "it": "App «Pulitore Veloce» (dati sintetici)",
+            "en": "“Quick Cleaner” app (synthetic data)"
+          },
+          "code": "App: Pulitore Veloce  (fuori dallo store ufficiale)\nPermessi richiesti:\n  - Leggere gli SMS\n  - Servizi di accessibilità\n  - Mostrare sopra le altre app\n  - Installare altre app\nFunzione dichiarata: «libera spazio»",
+          "note": {
+            "it": "Nessun permesso della lista serve a liberare spazio. Insieme sono il kit tipico di un trojan: legge i codici ricevuti per SMS e guida lo schermo al posto tuo. Non provare né fidarti del nome.",
+            "en": "None of the permissions on the list is needed to free space. Together they are the typical kit of a trojan: it reads the codes you receive by text and drives the screen in your place. Do not try it and do not trust the name."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "4. Le quattro abitudini che bastano",
+          "en": "4. The four habits that are enough"
+        },
+        "it": "Primo: gli aggiornamenti (le «patch») correggono falle già note; attivali in automatico per sistema, browser e app, perché molti attacchi sfruttano falle per le quali la correzione esiste già. Secondo: l’antivirus integrato nel sistema, lasciato acceso, insieme al firewall (il filtro che controlla il traffico in entrata e uscita), che di norma è già attivo. Terzo: una copia dei dati importanti tenuta altrove (backup), scollegata o in un servizio con versioni, così un ransomware non può cancellare anche quella. Quarto: usa un account senza diritti di amministratore per il lavoro di tutti i giorni, così un programma sbagliato può fare meno danni.",
+        "en": "First: updates (“patches”) fix known flaws; turn them on automatically for the system, browser and apps, because many attacks exploit flaws for which the fix already exists. Second: the antivirus built into the system, left on, together with the firewall (the filter that controls incoming and outgoing traffic), which is normally already on. Third: a copy of your important data kept elsewhere (backup), disconnected or in a service with versions, so ransomware cannot delete that too. Fourth: use an account without administrator rights for everyday work, so a wrong program can do less damage."
+      },
+      {
+        "heading": {
+          "it": "5. Se pensi di essere già infetto",
+          "en": "5. If you think you are already infected"
+        },
+        "it": "Non spegnere tutto di corsa e non cercare «tool miracolosi» in rete: spesso sono altro malware. Disconnetti il dispositivo dalla rete, cambia le password importanti da un altro dispositivo pulito, avvisa la banca se hai usato servizi di pagamento e, se serve, fatti aiutare da una persona di fiducia o dal supporto ufficiale. La guida «Ho cliccato: che cosa faccio, minuto per minuto?» ti dà l’ordine giusto delle azioni.",
+        "en": "Do not switch everything off in a rush and do not look for “miracle tools” online: they are often more malware. Disconnect the device from the network, change important passwords from another clean device, tell the bank if you used payment services and, if needed, get help from someone you trust or from official support. The guide “I clicked: what do I do, minute by minute?” gives you the right order of actions."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Se ho l’antivirus sono al sicuro.",
+          "en": "If I have antivirus I am safe."
+        },
+        "reality": {
+          "it": "L’antivirus riconosce soprattutto ciò che già conosce e non ferma chi ti convince a dare un codice o a installare un programma tu stesso.",
+          "en": "Antivirus mostly recognises what it already knows and does not stop someone persuading you to give a code or install a program yourself."
+        }
+      },
+      {
+        "myth": {
+          "it": "Sul telefono e sul Mac i virus non esistono.",
+          "en": "Viruses do not exist on phones and Macs."
+        },
+        "reality": {
+          "it": "Esistono trojan e spyware per ogni sistema; cambia il modo di arrivarci (app, permessi, estensioni), non il rischio.",
+          "en": "Trojans and spyware exist for every system; the route changes (apps, permissions, extensions), not the risk."
+        }
+      },
+      {
+        "myth": {
+          "it": "Se il computer funziona normalmente, non c’è nulla.",
+          "en": "If the computer works normally, there is nothing."
+        },
+        "reality": {
+          "it": "Spyware e botnet sono fatti per non farsi notare: segnali come batteria o dati consumati in modo anomalo sono indizi, non prove.",
+          "en": "Spyware and botnets are built not to be noticed: signs such as unusual battery or data use are clues, not proof."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Attiva gli aggiornamenti automatici di sistema, browser e app.",
+        "Installa app solo dagli store ufficiali e controlla i permessi richiesti.",
+        "Non aprire allegati inattesi, anche se sembrano di un conoscente.",
+        "Tieni una copia dei dati importanti fuori dal dispositivo e fuori dalla rete.",
+        "Usa un gestore di password e la verifica in due passaggi.",
+        "Se qualcosa non torna, disconnetti, cambia le password da un altro dispositivo e chiedi aiuto."
+      ],
+      "en": [
+        "Turn on automatic updates for the system, browser and apps.",
+        "Install apps only from official stores and check the permissions they ask for.",
+        "Do not open unexpected attachments, even if they look like they come from someone you know.",
+        "Keep a copy of important data off the device and off the network.",
+        "Use a password manager and two-step verification.",
+        "If something is off, disconnect, change passwords from another device and ask for help."
+      ]
+    },
+    "references": [
+      {
+        "label": "NCSC · Mitigating malware",
+        "url": "https://www.ncsc.gov.uk/collection/mitigating-malware"
+      },
+      {
+        "label": "NCSC · Install the latest software and app updates",
+        "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/install-the-latest-software-and-app-updates"
+      },
+      {
+        "label": "NCSC · Always back up your most important data",
+        "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/always-back-up-your-most-important-data"
+      }
+    ],
+    "simulations": ["br-013", "br-003"]
+  },
+  {
+    "slug": "blackmail-money-mules-and-identity-theft",
+    "level": "intermediate",
+    "readingTime": {
+      "it": "9 min",
+      "en": "9 min"
+    },
+    "audience": {
+      "it": "Tutti · Ricatti online, prestanome e furto d’identità",
+      "en": "Everyone · Online blackmail, money mules and identity theft"
+    },
+    "sourceLabel": "FBI · Common frauds and scams",
+    "source": "https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams",
+    "title": {
+      "it": "Ricatti online, prestanome e furto d’identità: riconoscerli e uscirne",
+      "en": "Online blackmail, money mules and identity theft: recognising them and getting out"
+    },
+    "goal": {
+      "it": "Capire come funzionano tre truffe che puntano sulla vergogna, sulla speranza di un lavoro facile e sui tuoi documenti, e sapere come reagire senza peggiorare le cose.",
+      "en": "Understand how three scams that play on shame, on the hope of easy work and on your documents operate, and know how to react without making things worse."
+    },
+    "plain": {
+      "it": "Chi ricatta online conta sulla tua vergogna, non su prove vere. Chi ti offre un «lavoro» in cui ricevi soldi e li giri ad altri ti usa per riciclare denaro, e ne rispondi tu. Chi ha i tuoi documenti può aprire conti a tuo nome. In tutti i casi: non pagare, non rispondere, conserva le prove e segnala.",
+      "en": "Whoever blackmails you online counts on your shame, not on real proof. Whoever offers a “job” where you receive money and pass it on is using you to launder money, and you answer for it. Whoever has your documents can open accounts in your name. In every case: do not pay, do not reply, keep the evidence and report."
+    },
+    "keyTerms": [
+      {
+        "term": "Sextortion",
+        "def": {
+          "it": "Ricatto in cui qualcuno minaccia di diffondere immagini intime (vere, rubate o inventate) se non paghi. Spesso è un messaggio automatico inviato a migliaia di persone.",
+          "en": "Blackmail where someone threatens to spread intimate images (real, stolen or invented) unless you pay. It is often an automatic message sent to thousands of people."
+        }
+      },
+      {
+        "term": "Prestanome (money mule)",
+        "def": {
+          "it": "Chi, spesso senza capirlo, riceve denaro di origine illecita sul proprio conto e lo inoltra ad altri trattenendo una percentuale. Per la legge può rispondere di riciclaggio.",
+          "en": "Someone who, often without realising, receives illicitly obtained money in their own account and forwards it keeping a cut. By law they can be held liable for laundering."
+        }
+      },
+      {
+        "term": "Furto d’identità",
+        "def": {
+          "it": "Uso dei tuoi dati o documenti da parte di un altro per aprire conti, chiedere finanziamenti o attivare servizi a tuo nome.",
+          "en": "Use of your data or documents by someone else to open accounts, ask for loans or activate services in your name."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Il ricatto che gioca sulla vergogna",
+          "en": "1. Blackmail that plays on shame"
+        },
+        "it": "Il copione è sempre quello: un messaggio dice di avere registrato qualcosa di imbarazzante o di avere accesso al tuo dispositivo e minaccia di mandare tutto ai tuoi contatti se non paghi, di solito in criptovalute e con una scadenza. Per fare effetto cita a volte una vecchia password tua: arriva da una violazione di dati altrui, non da un’intrusione nel tuo telefono. La pressione del tempo e la vergogna servono a non farti ragionare. Non è colpa tua, e pagare di norma non fa smettere ma conferma che sei un bersaglio.",
+        "en": "The script is always the same: a message says it recorded something embarrassing or has access to your device and threatens to send everything to your contacts unless you pay, usually in cryptocurrency and with a deadline. To land, it sometimes quotes an old password of yours: it comes from someone else’s data breach, not from an intrusion into your phone. Time pressure and shame are there to stop you thinking. It is not your fault, and paying usually does not make it stop but confirms you are a target.",
+        "example": {
+          "title": {
+            "it": "Messaggio di ricatto tipico (testo sintetico)",
+            "en": "Typical blackmail message (synthetic text)"
+          },
+          "code": "Oggetto: la tua password è «orsetto2014»\n\nTi ho registrato mentre guardavi contenuti per adulti.\nHo anche tutti i tuoi contatti.\nPaga 800 € in bitcoin a questo indirizzo entro 48 ore\nse non vuoi che il video arrivi a tutti.",
+          "note": {
+            "it": "Segni di automatismo: la password è vecchia e proviene da una fuga di dati, non c’è nessuna prova del video, la scadenza è breve e il pagamento è in criptovaluta. Non rispondere, non pagare, cambia quella password ovunque l’avevi usata e segnala.",
+            "en": "Signs of automation: the password is old and comes from a data leak, there is no proof of the video, the deadline is short and payment is in cryptocurrency. Do not reply, do not pay, change that password wherever you used it and report."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "2. Se il ricatto è vero o riguarda un minore",
+          "en": "2. If the blackmail is real or involves a minor"
+        },
+        "it": "A volte qualcuno ha davvero immagini ottenute con l’inganno. In quel caso: interrompi il contatto, non pagare e non cancellare nulla; salva schermate, nomi utente e indirizzi dei pagamenti richiesti; segnala alla piattaforma e alle forze dell’ordine (in Italia la Polizia Postale, anche online). Se la vittima è un minore, la cosa più importante è che si senta ascoltato e non giudicato: parlarne con un adulto di fiducia è il primo passo. Chiedere aiuto è un gesto di forza.",
+        "en": "Sometimes someone really has images obtained by deception. In that case: stop contact, do not pay and do not delete anything; save screenshots, usernames and the payment addresses requested; report to the platform and to law enforcement (in Italy the Polizia Postale, also online). If the victim is a minor, the most important thing is that they feel listened to and not judged: talking to a trusted adult is the first step. Asking for help is a sign of strength."
+      },
+      {
+        "heading": {
+          "it": "3. Il «lavoro facile»: diventare prestanome",
+          "en": "3. The “easy job”: becoming a money mule"
+        },
+        "it": "Un annuncio promette un lavoro da casa: ricevi bonifici sul tuo conto, trattieni il 10% e inoltra il resto. Sembra un servizio di pagamenti, ma il denaro arriva spesso da altre vittime di truffa e tu ripulisci il passaggio. Quando la banca blocca tutto, il conto è il tuo e le conseguenze (chiusura del conto, indagini, responsabilità) ricadono su di te, non su chi ti ha scritto. Segnali: il datore non si presenta, non c’è contratto verificabile, tutto passa da chat, ti chiedono di aprire un conto apposta o di usare il tuo senza spiegazioni.",
+        "en": "An ad promises work from home: receive transfers into your account, keep 10% and forward the rest. It looks like a payment service, but the money often comes from other scam victims and you launder the step. When the bank blocks everything, the account is yours and the consequences (account closure, investigations, liability) fall on you, not on whoever wrote to you. Signs: the employer does not introduce themselves, there is no verifiable contract, everything goes through chat, they ask you to open an account for the purpose or to use yours without explanation."
+      },
+      {
+        "heading": {
+          "it": "4. Furto d’identità: cosa fa chi ha i tuoi documenti",
+          "en": "4. Identity theft: what someone with your documents can do"
+        },
+        "it": "Con una copia di documento, un selfie con il documento o il tuo codice fiscale, un truffatore può tentare di aprire conti, attivare linee telefoniche o chiedere finanziamenti a nome tuo. Spesso le fotocopie finiscono in mano loro con false offerte di lavoro, finti «controlli di identità» o affitti inesistenti. Regola semplice: invia copie dei documenti solo dopo aver verificato l’altra parte da un canale tuo e scrivi sulla copia la ragione e la data. Se sospetti un abuso: denuncia, avvisa banca e operatore, e controlla che non risultino prodotti a tuo nome.",
+        "en": "With a copy of an ID, a selfie holding the ID or your tax code, a fraudster may try to open accounts, activate phone lines or ask for loans in your name. Copies often end up in their hands through fake job offers, fake “identity checks” or non-existent rentals. Simple rule: send copies of documents only after verifying the other party through a channel of your own, and write the reason and date on the copy. If you suspect abuse: report it, tell the bank and the phone operator, and check that no products appear in your name."
+      },
+      {
+        "heading": {
+          "it": "5. Parlarne in famiglia e a lavoro",
+          "en": "5. Talking about it at home and at work"
+        },
+        "it": "Queste truffe prosperano nel silenzio. Una regola concordata in famiglia o in squadra («nessuno paga né invia documenti su richiesta di un messaggio senza una verifica a voce con un secondo») riduce il rischio più di qualsiasi software. Se qualcuno ti confida di essere vittima, ascolta prima di consigliare.",
+        "en": "These scams thrive on silence. A rule agreed at home or in a team (“nobody pays or sends documents on a message’s request without a spoken check with a second person”) cuts risk more than any software. If someone confides they are a victim, listen before advising."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Se pago, il ricattatore sparisce.",
+          "en": "If I pay, the blackmailer disappears."
+        },
+        "reality": {
+          "it": "Di solito chiede di nuovo: il pagamento dimostra che puoi essere spremuto.",
+          "en": "They usually ask again: payment shows you can be squeezed."
+        }
+      },
+      {
+        "myth": {
+          "it": "Se la password citata è mia, mi hanno hackerato.",
+          "en": "If the quoted password is mine, I have been hacked."
+        },
+        "reality": {
+          "it": "Con ogni probabilità proviene da una violazione di dati di un altro servizio: cambiala dove l’hai usata e attiva la verifica in due passaggi.",
+          "en": "Most likely it comes from another service’s data breach: change it wherever you used it and turn on two-step verification."
+        }
+      },
+      {
+        "myth": {
+          "it": "Fare da prestanome è legale se non so da dove vengono i soldi.",
+          "en": "Acting as a money mule is legal if I do not know where the money comes from."
+        },
+        "reality": {
+          "it": "Non sapere non sempre ti protegge: la responsabilità dipende dalle circostanze e il conto può essere chiuso e indagato.",
+          "en": "Not knowing does not always protect you: liability depends on the circumstances and the account can be closed and investigated."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Non rispondere e non pagare a chi ti ricatta.",
+        "Conserva messaggi, schermate e indirizzi di pagamento prima di bloccare.",
+        "Cambia le password citate e attiva la verifica in due passaggi.",
+        "Segnala alla piattaforma e alla Polizia Postale; con un minore, parlane con un adulto di fiducia.",
+        "Diffida di lavori in cui ricevi e inoltri denaro.",
+        "Invia copie dei documenti solo dopo aver verificato l’altra parte da un canale tuo."
+      ],
+      "en": [
+        "Do not reply and do not pay whoever is blackmailing you.",
+        "Keep messages, screenshots and payment addresses before blocking.",
+        "Change the quoted passwords and turn on two-step verification.",
+        "Report to the platform and to the Polizia Postale; with a minor, talk to a trusted adult.",
+        "Distrust jobs where you receive and forward money.",
+        "Send copies of documents only after verifying the other party through a channel of your own."
+      ]
+    },
+    "references": [
+      {
+        "label": "FBI · Common frauds and scams",
+        "url": "https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams"
+      },
+      {
+        "label": "Polizia Postale · Commissariato di PS online",
+        "url": "https://www.commissariatodips.it/"
+      },
+      {
+        "label": "Europol · Public awareness and prevention guides",
+        "url": "https://www.europol.europa.eu/activities-services/public-awareness-and-prevention-guides"
+      }
+    ],
+    "simulations": ["br-008", "br-015"]
+  },
+  {
+    "slug": "from-alert-to-incident-soc-cases",
+    "level": "advanced",
+    "readingTime": {
+      "it": "10 min",
+      "en": "10 min"
+    },
+    "audience": {
+      "it": "Chi vuole avvicinarsi al lavoro di un SOC · Allarme, registro, escalation",
+      "en": "For people moving towards SOC work · Alert, log, escalation"
+    },
+    "sourceLabel": "NIST · Computer Security Incident Handling Guide (SP 800-61)",
+    "source": "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+    "title": {
+      "it": "Dal segnale all’incidente: come ragiona un SOC, con due casi di lavoro",
+      "en": "From signal to incident: how a SOC reasons, with two workplace cases"
+    },
+    "goal": {
+      "it": "Capire il percorso che un segnale compie in un centro operativo di sicurezza (allarme, registri, ipotesi, escalation) e applicarlo a due casi sintetici, senza confondere un indizio con una prova.",
+      "en": "Understand the path a signal takes in a security operations centre (alert, logs, hypotheses, escalation) and apply it to two synthetic cases, without mistaking a clue for proof."
+    },
+    "plain": {
+      "it": "Un SOC non «scopre hacker»: riceve segnali (allarmi), li confronta con i registri, formula ipotesi, verifica fuori dal canale e, se serve, passa la pratica a chi decide. Il lavoro è soprattutto distinguere ciò che si sa da ciò che si suppone.",
+      "en": "A SOC does not “catch hackers”: it receives signals (alerts), compares them with logs, forms hypotheses, verifies outside the channel and, if needed, hands the case to whoever decides. The work is mostly telling what is known from what is assumed."
+    },
+    "keyTerms": [
+      {
+        "term": "Alert (allarme)",
+        "def": {
+          "it": "Segnalazione generata da uno strumento quando una regola scatta. È un segnale da valutare, non un incidente: molti allarmi sono falsi positivi o attività legittime.",
+          "en": "A notification a tool raises when a rule fires. It is a signal to assess, not an incident: many alerts are false positives or legitimate activity."
+        }
+      },
+      {
+        "term": "Log (registro)",
+        "def": {
+          "it": "Registrazione ordinata di eventi (accessi, connessioni, comandi) con data e ora. Permette di ricostruire cosa è successo e in che ordine; vale solo se gli orari sono coerenti.",
+          "en": "An ordered record of events (sign-ins, connections, commands) with date and time. It lets you reconstruct what happened and in what order; it is only as good as the clocks are consistent."
+        }
+      },
+      {
+        "term": "Escalation",
+        "def": {
+          "it": "Passaggio della pratica a un livello più esperto o a chi ha l’autorità di decidere (blocco di un account, isolamento di un computer). Si fa con una sintesi: fatti, ipotesi, confidenza, cosa manca.",
+          "en": "Handing the case to a more experienced level or to whoever has the authority to decide (blocking an account, isolating a computer). It is done with a summary: facts, hypotheses, confidence, what is missing."
+        }
+      },
+      {
+        "term": "CVE e zero-day",
+        "def": {
+          "it": "CVE è l’identificativo pubblico di una vulnerabilità nota (es. CVE-2024-12345). Uno zero-day è una falla sfruttata prima che esista una correzione: per questo contano monitoraggio e segmentazione, non solo gli aggiornamenti.",
+          "en": "A CVE is the public identifier of a known vulnerability (e.g. CVE-2024-12345). A zero-day is a flaw exploited before a fix exists: that is why monitoring and segmentation matter, not just updates."
+        }
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "it": "1. Il percorso: dal segnale alla decisione",
+          "en": "1. The path: from signal to decision"
+        },
+        "it": "Un segnale nasce da una regola, da una segnalazione di un collega o da una fonte esterna. L’analista lo registra (ticket), cerca i registri correlati, scrive un’ipotesi con la confidenza che le assegna e decide: chiudere come falso positivo, raccogliere altre evidenze, o fare escalation. Ogni passo lascia una traccia scritta: chi arriva dopo deve poter ricostruire perché hai deciso così. La regola più importante è che l’assenza di indizi non dimostra la sicurezza.",
+        "en": "A signal comes from a rule, from a colleague’s report or from an outside source. The analyst records it (ticket), looks for related logs, writes a hypothesis with the confidence assigned to it and decides: close as a false positive, collect more evidence, or escalate. Every step leaves a written trace: whoever comes after must be able to reconstruct why you decided as you did. The most important rule is that the absence of clues does not prove safety."
+      },
+      {
+        "heading": {
+          "it": "2. Caso 1: un accesso «impossibile»",
+          "en": "2. Case 1: an “impossible” sign-in"
+        },
+        "it": "Alle 09:02 un allarme segnala un accesso alla posta di Marta Bruni da una città lontana, venti minuti dopo un accesso dall’ufficio. Ipotesi A: furto di credenziali. Ipotesi B: un servizio VPN aziendale o personale che cambia l’indirizzo di uscita. I registri aiutano ma non bastano: l’indirizzo appartiene a un fornitore VPN noto e il programma usato è lo stesso dell’ufficio, indizi a favore di B, ma non provano nulla da soli. Il passo giusto è una verifica fuori banda con Marta (un canale suo, non una risposta alla posta) e, finché manca, una misura proporzionata: revocare le sessioni e richiedere un nuovo accesso con verifica a due passaggi.",
+        "en": "At 09:02 an alert flags a sign-in to Marta Bruni’s mailbox from a distant city, twenty minutes after a sign-in from the office. Hypothesis A: stolen credentials. Hypothesis B: a company or personal VPN service changing the exit address. Logs help but are not enough: the address belongs to a known VPN provider and the client program is the same as the office’s, clues in favour of B, but proving nothing alone. The right step is an out-of-band check with Marta (a channel of her own, not a reply by mail) and, until then, a proportionate measure: revoke sessions and require a new sign-in with two-step verification.",
+        "example": {
+          "title": {
+            "it": "Estratto di registro (dati sintetici)",
+            "en": "Log excerpt (synthetic data)"
+          },
+          "code": "08:41:10 signin ok   user=m.bruni  ip=203.0.113.20  loc=Milano   app=Mail-desktop\n09:01:55 signin ok   user=m.bruni  ip=198.51.100.77 loc=Lisbona  app=Mail-desktop  ua=same\n09:02:03 rule hit    name=impossible-travel  severity=medium\n09:02:05 note        198.51.100.77 listed as: VPN provider (ASN-VPN-EXAMPLE)",
+          "note": {
+            "it": "Gli orari sono coerenti e l’app è la stessa: favorisce l’ipotesi VPN, ma «VPN» non è una prova di legittimità (anche un attaccante può usarne una). Confidenza media; serve la verifica con la persona.",
+            "en": "The times are consistent and the app is the same: it favours the VPN hypothesis, but “VPN” is not proof of legitimacy (an attacker can use one too). Medium confidence; the check with the person is needed."
+          }
+        }
+      },
+      {
+        "heading": {
+          "it": "3. Caso 2: il documento con la macro",
+          "en": "3. Case 2: the document with a macro"
+        },
+        "it": "Un computer del reparto vendite avvia da un allegato una macro che apre un programma di sistema e si collega a un indirizzo mai visto. Qui l’ipotesi di compromissione ha più peso: l’attività è una catena, non un singolo segnale. Si passa subito a un’escalation con una sintesi chiara: cosa è stato osservato (macro, processo figlio, connessione), cosa non è noto (se ha scaricato altro), la confidenza e la misura chiesta (isolare il computer). Isolare è reversibile; ignorare non lo è.",
+        "en": "A sales-department computer starts a macro from an attachment that opens a system program and connects to an address never seen before. Here the compromise hypothesis weighs more: the activity is a chain, not a single signal. You move straight to an escalation with a clear summary: what was observed (macro, child process, connection), what is not known (whether it downloaded more), the confidence and the measure requested (isolating the computer). Isolating is reversible; ignoring is not."
+      },
+      {
+        "heading": {
+          "it": "4. Come si scrive un’escalation",
+          "en": "4. How to write an escalation"
+        },
+        "it": "Quattro righe bastano: fatti osservati con orari, ipotesi con confidenza, ciò che manca o non si può dedurre, azione richiesta e perché. Non usare il condizionale come scudo e non gonfiare: «possibile compromissione dell’account di Marta Bruni, confidenza media, mancante la verifica con l’utente, richiesta: revoca sessioni». Chi decide deve poter agire senza rifare l’indagine.",
+        "en": "Four lines are enough: observed facts with times, hypothesis with confidence, what is missing or cannot be inferred, action requested and why. Do not use the conditional as a shield and do not inflate: “possible compromise of Marta Bruni’s account, medium confidence, user check missing, request: revoke sessions”. Whoever decides must be able to act without redoing the investigation."
+      },
+      {
+        "heading": {
+          "it": "5. Vulnerabilità, CVE e priorità",
+          "en": "5. Vulnerabilities, CVEs and priority"
+        },
+        "it": "Quando si parla di una falla nota, il CVE la identifica e un punteggio di gravità aiuta a ordinare il lavoro, ma non basta: conta se il sistema è esposto, se esiste uno sfruttamento in corso e che cosa protegge. Un punteggio alto su un sistema isolato può attendere; uno medio su un server esposto a internet no. Un «zero-day» non ha ancora correzione: si riducono i danni con segmentazione, monitoraggio e riduzione dei privilegi.",
+        "en": "When talking about a known flaw, the CVE identifies it and a severity score helps order the work, but it is not enough: what matters is whether the system is exposed, whether exploitation is under way and what it protects. A high score on an isolated system can wait; a medium one on an internet-facing server cannot. A “zero-day” has no fix yet: damage is reduced with segmentation, monitoring and privilege reduction."
+      }
+    ],
+    "myths": [
+      {
+        "myth": {
+          "it": "Un allarme significa che c’è stato un attacco.",
+          "en": "An alert means there was an attack."
+        },
+        "reality": {
+          "it": "Un allarme è un’ipotesi da verificare: molti sono falsi positivi o attività legittime.",
+          "en": "An alert is a hypothesis to verify: many are false positives or legitimate activity."
+        }
+      },
+      {
+        "myth": {
+          "it": "Se nei registri non c’è nulla, tutto è a posto.",
+          "en": "If nothing is in the logs, all is well."
+        },
+        "reality": {
+          "it": "I registri possono essere incompleti, spenti o con orari sfalsati: nessun indizio non dimostra la sicurezza.",
+          "en": "Logs can be incomplete, off or with skewed clocks: no clue does not prove safety."
+        }
+      },
+      {
+        "myth": {
+          "it": "L’escalation è un segno di incapacità.",
+          "en": "Escalating is a sign of incompetence."
+        },
+        "reality": {
+          "it": "È parte del metodo: si passa la pratica con una sintesi quando serve un’autorità o un’esperienza che l’analista non ha.",
+          "en": "It is part of the method: you hand the case over with a summary when an authority or experience the analyst lacks is needed."
+        }
+      }
+    ],
+    "checklist": {
+      "it": [
+        "Registra il segnale prima di agire e annota ora e fonte.",
+        "Distingui fatti, ipotesi e supposizioni, e assegna una confidenza.",
+        "Cerca almeno una verifica fuori banda indipendente dal canale del segnale.",
+        "Scegli la misura proporzionata e reversibile quando i dati sono incompleti.",
+        "Scrivi l’escalation in quattro righe: fatti, ipotesi, mancante, richiesta.",
+        "Ricorda che l’assenza di indizi non prova la sicurezza."
+      ],
+      "en": [
+        "Record the signal before acting and note the time and source.",
+        "Separate facts, hypotheses and assumptions, and assign a confidence.",
+        "Look for at least one out-of-band check independent of the signal’s channel.",
+        "Choose a proportionate, reversible measure when the data are incomplete.",
+        "Write the escalation in four lines: facts, hypothesis, missing, request.",
+        "Remember that the absence of clues does not prove safety."
+      ]
+    },
+    "references": [
+      {
+        "label": "NIST · Computer Security Incident Handling Guide (SP 800-61)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      },
+      {
+        "label": "MITRE · ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "label": "CVE Program",
+        "url": "https://www.cve.org/"
+      }
+    ],
+    "simulations": ["br-012", "br-016"]
   }
 ]

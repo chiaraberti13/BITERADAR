@@ -63,8 +63,14 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
       'For people who mostly use WhatsApp, SMS and social media and want to protect themselves and their loved ones from messages from “acquaintances”, fake relatives and false opportunities.'
     ),
     scenes: ['br-005', 'br-010', 'br-001', 'br-011', 'br-008', 'br-004'],
-    guides: ['protecting-family-and-colleagues', 'whatsapp-and-messaging-app-scams', 'i-clicked-what-now'],
-    terms: ['out-of-band', 'voice-cloning', 'deepfake', 'smishing', 'romance-scam'],
+    guides: [
+      'protecting-family-and-colleagues',
+      'whatsapp-and-messaging-app-scams',
+      'blackmail-money-mules-and-identity-theft',
+      'malware-and-device-hygiene',
+      'i-clicked-what-now'
+    ],
+    terms: ['out-of-band', 'voice-cloning', 'deepfake', 'smishing', 'romance-scam', 'sextortion'],
     synthesis: ['ambiguous-new-number', 'legit-delivery', 'romance-money']
   },
   work: {
@@ -74,7 +80,13 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
       'For people who handle invoices, transfers, company mail or requests from colleagues and suppliers, where a mistake costs money.'
     ),
     scenes: ['br-012', 'br-016', 'br-007', 'br-009', 'br-015', 'br-003'],
-    guides: ['payments', 'social-engineering', 'pec-and-legal-notices', 'incident-reporting'],
+    guides: [
+      'payments',
+      'social-engineering',
+      'pec-and-legal-notices',
+      'malware-and-device-hygiene',
+      'incident-reporting'
+    ],
     terms: ['bec', 'supplier-fraud', 'display-name', 'reply-to', 'impersonation'],
     synthesis: ['bec-no-signals', 'expected-macro-invoice', 'legit-urgent-deadline']
   },
@@ -96,8 +108,15 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
       'For people who want to move from spotting a suspicious message to reading headers, authentication and links methodically, up to the Analyzer.'
     ),
     scenes: ['br-003', 'br-007', 'br-012', 'br-017', 'br-014'],
-    guides: ['what-is-phishing', 'links-and-spoofing', 'authentication', 'headers', 'forensic-triage'],
-    terms: ['spf', 'dkim', 'dmarc', 'alignment', 'lookalike-domain', 'ioc'],
+    guides: [
+      'what-is-phishing',
+      'links-and-spoofing',
+      'authentication',
+      'headers',
+      'forensic-triage',
+      'from-alert-to-incident-soc-cases'
+    ],
+    terms: ['spf', 'dkim', 'dmarc', 'alignment', 'lookalike-domain', 'ioc', 'alert', 'log', 'escalation'],
     synthesis: ['dmarc-alignment', 'forwarding', 'punycode-link', 'insufficient-data']
   }
 };
