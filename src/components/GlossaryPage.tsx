@@ -27,7 +27,7 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
     const needle = query.trim().toLowerCase();
     return GLOSSARY_TERMS.filter(
       (entry) =>
-        (!level || levelOf.get(entry.guide) === level) &&
+        (!level || (entry.level ?? levelOf.get(entry.guide)) === level) &&
         (!needle ||
           (entry.term + ' ' + (entry.name ?? '') + ' ' + entry.definition[lang]).toLowerCase().includes(needle))
     )
@@ -126,7 +126,7 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
                     <dt>
                       <strong>{entry.term}</strong>
                       {entry.name ? <span> — {entry.name}</span> : null}{' '}
-                      <small>({levelName[levelOf.get(entry.guide) ?? 'base'][lang]})</small>
+                      <small>({levelName[entry.level ?? levelOf.get(entry.guide) ?? 'base'][lang]})</small>
                     </dt>
                     <dd>
                       {entry.definition[lang]}{' '}

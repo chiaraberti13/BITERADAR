@@ -5,6 +5,9 @@ test('role paths list scenes, guides and terms and track only what was tried on 
   await page.setViewportSize({ width: 1100, height: 1100 });
   await page.goto('/#overview');
   const paths = page.getByRole('region', { name: 'Percorsi per te' });
+  // First visit: doors and paths, no wall of empty progress rows.
+  await expect(page.locator('section[aria-labelledby="overview-autonomy"]')).toHaveCount(0);
+  await expect(page.locator('section[aria-labelledby="overview-skills"]')).toHaveCount(0);
   await expect(paths.locator('details.path')).toHaveCount(4);
   const family = paths.locator('details[data-path="family"]');
   await expect(family).toContainText('0 di 6 scene provate');

@@ -143,9 +143,9 @@ test('overview has no learning-path list and shows autonomous recognition, not a
   await page.goto('/#overview');
   await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Percorso didattico' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Il tuo riconoscimento autonomo' })).toBeVisible();
-  await expect(page.getByText('Non ancora provato').first()).toBeVisible();
-  await expect(page.getByText('Non hai ancora provato nulla')).toBeVisible();
+  // Nothing tried yet: no empty progress panel, the paths lead the way.
+  await expect(page.getByRole('heading', { name: 'Il tuo riconoscimento autonomo' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Percorsi per te' })).toBeVisible();
   // First attempt risky, second appropriate: "recognized after 2 attempts", never "on your own".
   await page.goto('/#sim/br-006');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
@@ -170,5 +170,7 @@ test('overview has no learning-path list and shows autonomous recognition, not a
   const stored = await page.evaluate(() => localStorage.getItem('biteradar.preferences') ?? '');
   expect(stored).not.toMatch(/mail|password|IBAN/i);
   await panel.getByRole('button', { name: 'Azzera i progressi' }).click();
-  await expect(panel.getByText('Non ancora provato').first()).toBeVisible();
+  // With nothing tried the progress panels give way to the doors and the paths.
+  await expect(panel).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Percorsi per te' })).toBeVisible();
 });

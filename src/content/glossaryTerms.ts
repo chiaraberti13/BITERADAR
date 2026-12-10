@@ -14,6 +14,8 @@ export interface GlossaryTerm {
   definition: Localized;
   /** Slug of the guide that teaches the term. */
   guide: string;
+  /** Overrides the level of the guide that teaches the term (a basic word can live in an advanced guide). */
+  level?: 'base' | 'intermediate' | 'advanced';
   core?: boolean;
   /** What the term is easily confused with, and how it differs. */
   differs?: Localized;
@@ -802,5 +804,148 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'How long a domain has been registered. A days-old domain imitating a supplier is a strong lead; an old one is not enough to trust.'
     ),
     related: ['lookalike-domain', 'spoofing']
+  },
+  {
+    id: 'url',
+    term: 'URL',
+    name: 'Uniform Resource Locator',
+    guide: 'links-and-spoofing',
+    level: 'base',
+    definition: bi(
+      'L’indirizzo completo di una pagina web, come https://www.esempio.it/accesso. Per capire dove porta conta soprattutto la parte tra «//» e la prima «/»: quella è il dominio.',
+      'The full address of a web page, such as https://www.example.com/login. To tell where it leads, what matters most is the part between “//” and the first “/”: that is the domain.'
+    ),
+    differs: bi(
+      'Un collegamento può mostrare un testo diverso dall’indirizzo vero: il testo è scelto da chi scrive, l’indirizzo no.',
+      'A link can show text different from the real address: the text is chosen by the writer, the address is not.'
+    ),
+    related: ['domain', 'https', 'lookalike-domain']
+  },
+  {
+    id: 'domain',
+    term: 'Dominio',
+    name: 'Domain name',
+    guide: 'links-and-spoofing',
+    level: 'base',
+    definition: bi(
+      'Il nome che identifica un sito o un servizio, per esempio «banca-esempio.it». Chi lo registra lo controlla: due domini quasi uguali («banca-esempio.it» e «banca-esernpio.it») possono appartenere a persone diverse.',
+      'The name that identifies a site or service, for example “bank-example.com”. Whoever registers it controls it: two nearly identical domains can belong to different people.'
+    ),
+    related: ['url', 'lookalike-domain', 'domain-age']
+  },
+  {
+    id: 'https',
+    term: 'HTTPS e lucchetto',
+    name: 'HTTP Secure',
+    guide: 'links-and-spoofing',
+    level: 'base',
+    definition: bi(
+      'Indica che la connessione con il sito è cifrata, così nessuno in mezzo legge ciò che invii. Non dice che il sito sia onesto: anche un sito truffaldino può avere il lucchetto.',
+      'It means the connection to the site is encrypted, so nobody in between can read what you send. It does not say the site is honest: a fraudulent site can have the padlock too.'
+    ),
+    differs: bi(
+      'Il lucchetto prova la cifratura del canale, non l’identità né le intenzioni di chi gestisce il sito.',
+      'The padlock proves the channel is encrypted, not the identity or intentions of whoever runs the site.'
+    ),
+    related: ['url', 'domain']
+  },
+  {
+    id: 'password-manager',
+    term: 'Gestore di password',
+    name: 'Password manager',
+    guide: 'passwords-and-mfa',
+    level: 'base',
+    definition: bi(
+      'Programma o app che crea e conserva una password diversa per ogni servizio e le compila per te. Aiuta anche a riconoscere i siti falsi: se il sito non è quello vero, di norma non propone la password.',
+      'A program or app that creates and stores a different password for each service and fills them in for you. It also helps spot fake sites: if the site is not the real one, it normally does not offer the password.'
+    ),
+    related: ['mfa', 'passkey', 'credential-stuffing']
+  },
+  {
+    id: 'passkey',
+    term: 'Passkey',
+    name: 'Passkey',
+    guide: 'passwords-and-mfa',
+    level: 'base',
+    definition: bi(
+      'Metodo di accesso senza password: il dispositivo conferma che sei tu (impronta, volto o PIN) e il servizio riconosce solo il tuo dispositivo. Non si può «dettare» a un truffatore e funziona solo sul sito vero.',
+      'A passwordless sign-in method: your device confirms it is you (fingerprint, face or PIN) and the service recognises only your device. It cannot be “read out” to a scammer and works only on the real site.'
+    ),
+    related: ['mfa', 'password-manager', 'otp']
+  },
+  {
+    id: 'two-factor',
+    term: 'Verifica in due passaggi',
+    name: 'Two-factor authentication (2FA)',
+    guide: 'passwords-and-mfa',
+    level: 'base',
+    definition: bi(
+      'Oltre alla password serve un secondo elemento, per esempio un codice o l’approvazione su un’app. Se qualcuno ruba la password, da solo non basta, ma un codice dettato a un truffatore lo rende inutile.',
+      'Besides the password, a second element is needed, such as a code or an approval in an app. If someone steals the password it is not enough alone, but a code read out to a scammer makes it useless.'
+    ),
+    differs: bi(
+      'È il caso più comune dell’autenticazione a più fattori (MFA), che può averne anche più di due.',
+      'It is the most common case of multi-factor authentication (MFA), which can also use more than two.'
+    ),
+    related: ['mfa', 'otp', 'mfa-fatigue']
+  },
+  {
+    id: 'antivirus',
+    term: 'Antivirus',
+    name: 'Antivirus',
+    guide: 'i-clicked-what-now',
+    level: 'base',
+    definition: bi(
+      'Programma che cerca file e comportamenti già noti come dannosi. Riduce il rischio ma non è una garanzia: un file nuovo o ben camuffato può passare, e non protegge da chi ti convince a dare i dati.',
+      'A program that looks for files and behaviours already known to be harmful. It lowers the risk but is not a guarantee: a new or well-disguised file can slip through, and it does not protect you from someone persuading you to hand over data.'
+    ),
+    related: ['malware', 'sandbox']
+  },
+  {
+    id: 'session-cookie',
+    term: 'Cookie di sessione',
+    name: 'Session cookie',
+    guide: 'passwords-and-mfa',
+    definition: bi(
+      'Piccolo dato che il sito salva nel browser per ricordare che hai già fatto l’accesso. Se viene rubato, chi lo possiede può entrare nel tuo account senza conoscere la password.',
+      'A small piece of data the site stores in the browser to remember you are already signed in. If it is stolen, whoever has it can enter your account without knowing the password.'
+    ),
+    differs: bi(
+      'I cookie di tracciamento servono alla pubblicità; quello di sessione serve ad avere l’accesso e va protetto come una chiave.',
+      'Tracking cookies serve advertising; the session cookie keeps you signed in and must be protected like a key.'
+    ),
+    related: ['account-takeover', 'mfa']
+  },
+  {
+    id: 'spam',
+    term: 'Spam',
+    name: 'Spam',
+    guide: 'message-scam-field-guide',
+    level: 'base',
+    definition: bi(
+      'Messaggi indesiderati inviati in massa, di solito pubblicità. Non sono per forza una truffa; il phishing è una parte dello spam con un inganno preciso, e a volte arriva anche in forma mirata.',
+      'Unwanted messages sent in bulk, usually advertising. They are not necessarily a scam; phishing is the part with a specific deception, and it sometimes arrives in targeted form too.'
+    ),
+    differs: bi(
+      'Spam: fastidioso ma di solito innocuo. Phishing: punta a farti agire (cliccare, pagare, rivelare dati).',
+      'Spam: annoying but usually harmless. Phishing: aims to make you act (click, pay, reveal data).'
+    ),
+    related: ['phishing', 'smishing']
+  },
+  {
+    id: 'incident',
+    term: 'Incidente di sicurezza',
+    name: 'Security incident',
+    guide: 'incident-reporting',
+    level: 'base',
+    definition: bi(
+      'Un fatto che ha compromesso o può aver compromesso dati, account o sistemi: per esempio aver inserito la password in un sito falso. Si gestisce con calma: fermare il danno, avvisare chi serve, conservare le prove.',
+      'An event that has compromised or may have compromised data, accounts or systems: for example having typed your password into a fake site. It is handled calmly: stop the damage, tell the right people, keep the evidence.'
+    ),
+    differs: bi(
+      'Un evento sospetto non è ancora un incidente: lo diventa quando c’è un effetto reale o probabile.',
+      'A suspicious event is not yet an incident: it becomes one when there is a real or likely effect.'
+    ),
+    related: ['triage', 'playbook', 'account-takeover']
   }
 ];

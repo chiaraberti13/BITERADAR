@@ -1,6 +1,7 @@
 import type { Language } from '../types';
 import { SECTION_HASH, type Section } from '../navigation';
 import { Autonomy } from './Autonomy';
+import { useStore } from '../store';
 import { Paths } from './Paths';
 import { Skills } from './Skills';
 import { NextUp } from './NextUp';
@@ -50,6 +51,8 @@ const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; b
 
 export function Overview({ lang }: { lang: Language }) {
   const it = lang === 'it';
+  // A first visit shows the doors and the paths only; the progress panels appear once something was tried.
+  const started = useStore((st) => Object.keys(st.practice).length + Object.keys(st.assessment).length > 0);
   const col = it ? 0 : 1;
   return (
     <>
@@ -102,10 +105,14 @@ export function Overview({ lang }: { lang: Language }) {
           </li>
         </ul>
       </section>
-      <Autonomy lang={lang} />
-      <NextUp lang={lang} />
       <Paths lang={lang} />
-      <Skills lang={lang} />
+      {started && (
+        <>
+          <Autonomy lang={lang} />
+          <NextUp lang={lang} />
+          <Skills lang={lang} />
+        </>
+      )}
       <ol className="guide-list">
         {cards.map((card) => (
           <li key={card.section}>

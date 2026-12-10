@@ -73,12 +73,12 @@ test('overview proposes a basic scene first, then a review of a scene not yet re
   page
 }) => {
   await page.goto('/#overview');
-  const next = page.getByRole('region', { name: 'Cosa fare dopo' });
-  await expect(next).toContainText('SMS di consegna');
+  await expect(page.getByRole('region', { name: 'Cosa fare dopo' })).toHaveCount(0);
   await page.goto('/#sim/br-012');
   await page.getByRole('group', { name: 'Scena simulata' }).getByRole('button', { name: 'Paga la fattura' }).click();
   await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
   await page.goto('/#overview');
+  const next = page.getByRole('region', { name: 'Cosa fare dopo' });
   await expect(next.getByRole('link', { name: 'Fattura con nuovo IBAN' })).toBeVisible();
   await expect(next).toContainText('da riprovare');
 });

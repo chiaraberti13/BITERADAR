@@ -113,3 +113,41 @@ Argomenti del vincolo del progetto con copertura buona: phishing, smishing, vish
 - Il principio «nessun verdetto assoluto»: l'assenza di indicatori non prova la sicurezza.
 - Le scene gemelle genuine e la calibrazione della confidenza: sono il tratto più distintivo del prodotto.
 - Il kit di design `src/ds/*` e `public/ds-theme-init.js`: non si toccano.
+
+---
+
+# Seconda valutazione — l'app serve davvero a chi parte da zero? (2026-12-10)
+
+Prospettive attivate: Training Lead, Instructional Designer, Coach/Mentore, Divulgatore, Assessment Specialist, Scenario/Simulation Designer, UX Designer, UX Researcher, UI/Visual, Accessibility, UX Writer, Terminology. Metodo: schermate reali a 390 px (Panoramica, hub, scena, Guida, Glossario) più lettura di contenuti e dati; è una valutazione del team come prospettive, non una revisione umana (AN-28 resta aperta). Obiettivi di prodotto valutati: (A) sensibilizzare chi non sa nulla; (B) strumento di studio per principianti che entrano nel mondo cyber.
+
+## Verdetto
+
+L'impianto è **ben pensato**: scene su canali reali, gemelle genuine, nessun verdetto assoluto, privacy locale, guida per livelli, percorsi per ruolo. Non va riprogettato. Va però **riequilibrato su tre punti** dove oggi il prodotto parla la lingua di chi lo ha costruito e non quella di chi lo usa: l'ingresso, la voce delle simulazioni, il vocabolario.
+
+## Cosa funziona (da non toccare)
+
+- La struttura «situazione → decisione → conseguenza → cosa fare adesso» e la variante genuina: insegnano calibrazione, non paranoia.
+- Le tre porte d'ingresso e i quattro percorsi: danno un ordine a un catalogo di 17 scene e 28 guide.
+- Gli stati vuoti onesti («non ancora provato», nessun punteggio, nessuna certificazione).
+
+## Difetti e proposte (nuovi rispetto alla prima analisi)
+
+**V-01 · L'ingresso mostra un muro di stati vuoti (P0, corretto in questa tranche).** Sotto le tre porte la Panoramica elencava 17 righe «Non ancora provato», poi i suggerimenti, poi le competenze: i percorsi, cioè la guida più utile per un principiante, comparivano oltre i 2.300 px su mobile. _Correzione_: a primo accesso solo porte e percorsi; i pannelli di progresso compaiono dopo la prima scena o il primo esercizio.
+
+**V-02 · Le simulazioni parlano in «linguaggio da progettista» (P0).** Il titolo porta il codice interno («… · BR-005»), l'introduzione apre con «Strumenti imitati: Chat con scheda contatto, rubrica…» e la scena inizia circa 700 px più in basso; la modalità si chiama «Analista». Chi non sa nulla vuole leggere prima «ti scrive tua madre da un numero nuovo: cosa fai?». _Proposta_: aprire con una frase di situazione, spostare «strumenti imitati» in un riquadro richiudibile (resta, per il principio delle simulazioni), togliere i codici BR dal titolo e dalle schede (tenerli solo come etichetta tecnica), rinominare «Analista» in «Guarda come un analista» con una riga di spiegazione.
+
+**V-03 · Il glossario non è ancora una porta d'ingresso (P1, avviata).** Prima: 70 termini, molti tecnici (MTA-STS, TLS-RPT, BIMI) e quasi nessuna parola quotidiana. In questa tranche: +10 termini di base (URL, dominio, HTTPS e lucchetto, gestore di password, passkey, verifica in due passaggi, antivirus, cookie di sessione, spam, incidente di sicurezza), con il campo `level` che permette a una parola semplice di restare «Base» anche se la guida che la insegna è avanzata. Mancano ancora le parole che la gente incontra nelle notizie (trojan, spyware, keylogger, botnet, hacker, patch, firewall, VPN, backup, prestanome, sextortion, furto d'identità) perché **nessuna guida le insegna**: ogni termine del glossario deve puntare a una guida che lo spiega (test esistente), quindi vanno scritti insieme alle guide (AN-29). Mancano anche le parole del mestiere (log, alert, escalation, EDR, TTP, MITRE ATT&CK, CVE, zero-day, IDS/IPS, IAM, least privilege), tutte da dichiarare come approfondimento (AN-15).
+
+**V-04 · Un termine «semplice» ma con definizione in due livelli (P1).** Ogni voce dovrebbe avere: (1) «in parole semplici» in una frase senza altri termini tecnici, (2) «per chi vuole approfondire» con il nome tecnico, (3) esempio quotidiano, (4) «non confonderlo con». Oggi molte voci mescolano i livelli nella stessa frase. _Proposta_: struttura a tre campi, con test che vieti sigle non espanse nella frase semplice.
+
+**V-05 · Il principiante non sa «cosa gli manca» (P1).** Le competenze sono visibili solo dopo aver giocato. Manca un percorso a tappe esplicito per chi vuole studiare: livello 0 (riconoscere), 1 (verificare), 2 (leggere i segnali tecnici), 3 (indagare). I quattro percorsi per ruolo sono ordinati per persona, non per profondità, e «Parto dalla cybersecurity» è corto (5 scene, 5 guide). _Proposta_: tracciare il livello di ciascun percorso e chiudere il percorso con un esercizio di sintesi (un caso nuovo, mai visto, da risolvere con la propria traccia di evidenze).
+
+**V-06 · Poca pratica di ragionamento scritto (P1).** Le scelte sono guidate; l'analista vero deve anche motivare. Manca un punto in cui l'utente scrive due righe di ipotesi e confidenza e le confronta con quelle di riferimento (solo locale, senza invio). Allinea il prodotto al principio permanente (ipotesi, evidenze, confidenza, verifica indipendente).
+
+**V-07 · Mobile: la scena parte troppo in basso (P1).** Oltre all'introduzione lunga (V-02), l'ordine «intestazione → tre pulsanti di navigazione → termini utili → modalità → scena» spinge l'interazione sotto la piega. _Proposta_: scena subito dopo il titolo, navigazione tra scene in coda.
+
+**V-08 · Il «cosa devo fare se è reale» è nascosto (P2).** «Cosa fare adesso» compare solo dopo un esito rischioso. Un principiante vuole un numero di pagina sempre raggiungibile («ho già cliccato / ho già pagato»). _Proposta_: collegamento fisso in Panoramica e nel menu della Guida a «Ho già cliccato: che fare» (la guida esiste).
+
+## Cosa dice l'analisi sul «valore» del progetto
+
+Il pubblico A (zero conoscenza) è servito bene dal contenuto ma male dall'ingresso e dal vocabolario (V-01…V-04, V-07): sono correzioni piccole e ad alto impatto. Il pubblico B (principianti che vogliono entrare nel campo) trova buone basi tecniche e un Analizzatore reale, ma gli manca una **progressione dichiarata** e pratica di ragionamento scritto (V-05, V-06). Non servono nuove piattaforme né nuove postazioni: servono meno parole da progettista, più parole quotidiane, e una scala visibile dal riconoscere all'indagare.
