@@ -89,6 +89,14 @@
         },
         "it": "Nessun indizio da solo decide. Un messaggio ben scritto può essere falso e un messaggio sgrammaticato può essere vero. Funzionano invece tre abitudini: partire da un canale che conosci (segnalibro, app ufficiale, numero già in tuo possesso), non avere fretta quando qualcuno te la mette, e segnalare anche quando non sei sicuro. Segnalare un messaggio dubbio non è un’accusa: è un dato che permette a chi gestisce la sicurezza di fermare lo stesso messaggio nelle caselle degli altri.",
         "en": "No single clue decides. A well-written message can be fake and a clumsy one can be genuine. Three habits work instead: start from a channel you know (bookmark, official app, a number you already hold), do not hurry when someone is pushing you, and report even when you are unsure. Reporting a doubtful message is not an accusation: it is data that lets whoever handles security stop the same message in other people’s mailboxes."
+      },
+      {
+        "heading": {
+          "it": "4. Una scena di tutti i giorni: Una mattina qualunque",
+          "en": "4. An everyday scene: An ordinary morning"
+        },
+        "it": "Sono le otto e mezza, sei in coda al bar. Ti arriva un’email: «Il tuo abbonamento scade oggi, rinnova per non perdere i file». Il logo è quello giusto e il tono è gentile. Ma tu non ricordi di avere quell’abbonamento. Invece di cliccare, apri l’app da solo, come fai sempre, e controlli: non c’è nessuna scadenza. Hai riconosciuto l’esca (la fretta), evitato il gancio (il link) e non hai compiuto l’azione.",
+        "en": "It is half past eight and you are in the coffee queue. An email arrives: “Your subscription expires today, renew to keep your files”. The logo is right and the tone is polite. But you do not remember having that subscription. Instead of clicking, you open the app yourself, as you always do, and check: there is no expiry. You recognised the bait (the hurry), avoided the hook (the link) and did not take the action."
       }
     ],
     "myths": [
@@ -249,6 +257,14 @@
         },
         "it": "Segnala la mail come phishing dal client, inoltra gli SMS al servizio dell’operatore, usa «Segnala» nelle chat e sui social, e informa l’IT se è un messaggio aziendale. In Italia puoi rivolgerti alla Polizia Postale e al CSIRT Italia. Segnalare non è solo un gesto civico: aiuta a bloccare domini e numeri usati nelle campagne e protegge altre persone.",
         "en": "Report the email as phishing from your client, forward SMS to your operator’s service, use “Report” in chats and on social media, and inform IT if it is a work message. In Italy you can contact the police cybercrime unit and CSIRT Italia. Reporting is not only civic: it helps block domains and numbers used in campaigns and protects other people."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: Tre messaggi in una sera",
+          "en": "6. An everyday scene: Three messages in one evening"
+        },
+        "it": "Sul divano ti arrivano tre messaggi: un SMS del corriere, una nota vocale di un «amico» che chiede un favore e un’email della banca. Li apri tutti allo stesso modo? No: per ognuno ti chiedi chi ti sta scrivendo davvero e cosa vuole che tu faccia. Il corriere vuole un clic, l’«amico» vuole soldi, la banca vuole un accesso. Nessuno merita una risposta nel suo stesso canale: controlli con un canale tuo.",
+        "en": "On the sofa three messages arrive: a courier text, a voice note from a “friend” asking a favour and an email from the bank. Do you open them all the same way? No: for each you ask who is really writing and what they want you to do. The courier wants a click, the “friend” wants money, the bank wants a sign-in. None deserves a reply on its own channel: you check through a channel of your own."
       }
     ],
     "myths": [
@@ -408,6 +424,14 @@
         },
         "it": "Su WhatsApp, Telegram e simili le truffe più comuni sono due. Nella prima un numero sconosciuto scrive “Ciao mamma, ho cambiato telefono” e poi chiede un bonifico urgente. Nella seconda un contatto reale, già compromesso, ti chiede il codice a sei cifre che hai ricevuto “per sbaglio”: quel codice serve a registrare il tuo account su un altro telefono. Non comunicare mai codici di verifica. Per la prima truffa, telefona al numero che conosci; per la seconda, attiva la verifica in due passaggi dell’app e avvisa il contatto per un altro canale.",
         "en": "On WhatsApp, Telegram and the like, two scams are the most common. In the first, an unknown number writes “Hi mum, I changed phone” and then asks for an urgent transfer. In the second, a real contact, already compromised, asks you for the six-digit code you received “by mistake”: that code registers your account on another phone. Never share verification codes. For the first scam, call the number you know; for the second, enable the app’s two-step verification and warn the contact through another channel."
+      },
+      {
+        "heading": {
+          "it": "4. Una scena di tutti i giorni: Il pacco che non aspettavi",
+          "en": "4. An everyday scene: The parcel you were not expecting"
+        },
+        "it": "Ricevi un SMS: «Il tuo pacco non è stato consegnato, aggiorna l’indirizzo». Aspetti davvero qualcosa? Forse sì, forse no: è proprio questo il trucco, perché con tanti acquisti online quasi tutti aspettano un pacco. Non tocchi il link: apri l’app del negozio o del corriere che hai già sul telefono e guardi lo stato dell’ordine. Se c’è un problema, lo vedi lì.",
+        "en": "You receive a text: “Your parcel was not delivered, update the address”. Are you really expecting something? Maybe yes, maybe no: that is the trick, because with so much online shopping almost everyone expects a parcel. You do not touch the link: you open the shop’s or courier’s app you already have and look at the order status. If there is a problem, you see it there."
       }
     ],
     "myths": [
@@ -583,6 +607,14 @@
         },
         "it": "Primo: non rispondere e non cliccare. Secondo: verifica con un canale che scegli tu (telefonata al numero salvato, app ufficiale). Terzo: segnala la chat dall’app (Blocca e segnala) e conserva gli screenshot. Se hai inviato denaro, contatta subito la banca per tentare di bloccare l’operazione e sporgi denuncia alla Polizia Postale. Se hai comunicato un codice, segui la procedura di recupero dell’account e imposta la verifica in due passaggi. Non vergognarti: capita a persone di ogni età, e segnalare presto limita il danno anche agli altri.",
         "en": "First: do not reply and do not click. Second: verify through a channel you choose (a call to a saved number, the official app). Third: report the chat from the app (Block and report) and keep screenshots. If you sent money, contact your bank immediately to try to stop the operation and file a report with the police. If you shared a code, follow the account recovery procedure and set up two-step verification. Do not feel ashamed: it happens to people of every age, and reporting early limits harm to others too."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: «Ciao mamma, ho cambiato numero»",
+          "en": "6. An everyday scene: “Hi mum, I changed number”"
+        },
+        "it": "Un messaggio da un numero sconosciuto: «Ciao mamma, ho rotto il telefono, questo è il mio nuovo numero. Puoi farmi un bonifico urgente?». La foto sembra quella di tuo figlio. Non rispondi lì: chiami tu il suo numero di sempre. Squilla a vuoto, poi lo richiami e lui ti dice che il telefono è a posto. Hai evitato il bonifico con una telefonata di trenta secondi.",
+        "en": "A message from an unknown number: “Hi mum, I broke my phone, this is my new number. Can you make me an urgent transfer?”. The photo looks like your son. You do not reply there: you call his usual number yourself. It rings out, you call again and he tells you his phone is fine. You avoided the transfer with a thirty-second call."
       }
     ],
     "myths": [
@@ -761,6 +793,14 @@
         },
         "it": "1) Fermati: la fretta è un’arma, non una prova. 2) Esci dal messaggio: apri l’app ufficiale o digita tu l’indirizzo del sito, senza usare il link e senza richiamare il numero indicato. 3) Segnala: inoltra l’SMS al servizio di segnalazione dell’operatore, segnala la mail come phishing e, se hai ceduto dati o denaro, avvisa subito la banca e sporgi denuncia. Se hai fornito i dati della carta, blocca la carta; se hai inserito una password, cambiala dal sito ufficiale e attiva la verifica in due passaggi.",
         "en": "1) Stop: urgency is a weapon, not evidence. 2) Leave the message: open the official app or type the website address yourself, without using the link and without calling the number given. 3) Report: forward the SMS to your operator’s reporting service, report the email as phishing and, if you gave up data or money, tell your bank immediately and file a police report. If you gave card details, block the card; if you entered a password, change it from the official site and turn on two-step verification."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: «La banca» che ti chiama",
+          "en": "6. An everyday scene: The “bank” calling you"
+        },
+        "it": "Al telefono una voce gentile dice di essere dell’antifrode e di avere bloccato un pagamento sospetto: per annullarlo ti chiede il codice che hai appena ricevuto per SMS. Il numero sembra quello della banca. Ma nessun servizio serio ti chiede mai quel codice. Dici che richiami tu, riattacchi e chiami il numero scritto sulla tua carta. Lì nessuno ti ha chiamato.",
+        "en": "On the phone a polite voice says it is the fraud team and has blocked a suspicious payment: to cancel it, they ask for the code you just got by text. The number looks like the bank’s. But no serious service ever asks for that code. You say you will call back, hang up and dial the number printed on your card. There, nobody called you."
       }
     ],
     "myths": [
@@ -939,6 +979,14 @@
         },
         "it": "Se hai comunicato un codice di verifica, recupera subito l’account (reinstalla l’app, richiedi un nuovo codice) e avvisa i contatti con un altro canale. Se hai fatto un bonifico, chiama la banca immediatamente: entro poche ore si può ancora tentare il richiamo dell’operazione. Poi sporgi denuncia alla Polizia Postale, portando messaggi, importi, IBAN del beneficiario e orari. Conserva tutto: schermate, numeri, ricevute. Anche se il denaro non torna, la denuncia aiuta a bloccare i conti usati nelle truffe.",
         "en": "If you shared a verification code, recover the account right away (reinstall the app, request a new code) and warn contacts through another channel. If you made a transfer, call your bank immediately: within a few hours a recall can still be attempted. Then file a police report, bringing messages, amounts, the beneficiary’s IBAN and times. Keep everything: screenshots, numbers, receipts. Even if the money does not come back, the report helps block the accounts used in scams."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: Ho cliccato, e adesso?",
+          "en": "6. An everyday scene: I clicked, and now?"
+        },
+        "it": "Hai aperto un link e inserito la password in una pagina che ti è parsa strana. Il cuore batte. Invece di restare fermo o vergognarti, fai le cose nell’ordine giusto: cambi la password dal sito vero, attivi la verifica in due passaggi, controlli se sono state fatte modifiche all’account e avvisi chi serve. In dieci minuti hai tolto al truffatore la possibilità di usare quella password.",
+        "en": "You opened a link and typed your password into a page that looked odd. Your heart pounds. Instead of freezing or feeling ashamed, you do things in the right order: change the password on the real site, turn on two-step verification, check for changes to the account and tell whoever needs to know. In ten minutes you took away the scammer’s chance to use that password."
       }
     ],
     "myths": [
@@ -1117,6 +1165,14 @@
         },
         "it": "Imposta l’account su privato, riduci le informazioni pubbliche (data di nascita, luogo di lavoro, nomi di familiari), attiva la verifica in due passaggi e controlla periodicamente accessi e app collegate. Più informazioni pubblichi, più credibili saranno i messaggi costruiti su di te. Se un profilo clona il tuo, segnalalo alla piattaforma e avvisa i contatti.",
         "en": "Set the account to private, reduce public information (birth date, workplace, family names), turn on two-step verification and periodically check logins and connected apps. The more you publish, the more credible messages built on you become. If a profile clones yours, report it to the platform and warn your contacts."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: La bicicletta a metà prezzo",
+          "en": "6. An everyday scene: The half-price bicycle"
+        },
+        "it": "Cerchi una bici usata e ne trovi una a metà prezzo. Il venditore dice di avere molte richieste e ti propone di pagare subito con una ricarica «per bloccarla». Ti sembra un affare, ma l’urgenza e il pagamento fuori dal sito sono due segnali insieme. Rispondi che paghi solo dal sito, con la protezione dell’acquirente. Il venditore sparisce.",
+        "en": "You look for a used bicycle and find one at half price. The seller says there are many requests and suggests you pay now by top-up “to hold it”. It looks like a bargain, but urgency and payment outside the site are two signals together. You answer that you will pay only through the site, with buyer protection. The seller vanishes."
       }
     ],
     "myths": [
@@ -1295,6 +1351,14 @@
         },
         "it": "Smetti di pagare, anche se hai già versato molto: i costi sommersi non si recuperano pagando ancora. Interrompi il contatto, conserva chat, indirizzi di portafogli e ricevute, e denuncia alla Polizia Postale. Se hai pagato con carta o bonifico avvisa subito la banca. Diffida di chi ti promette di recuperare i soldi dietro compenso: sono truffe di recupero. Parlane con qualcuno: il silenzio è l’alleato del truffatore.",
         "en": "Stop paying, even if you have already paid a lot: sunk costs are not recovered by paying more. Cut contact, keep chats, wallet addresses and receipts, and file a police report. If you paid by card or bank transfer, warn your bank immediately. Distrust anyone who promises to recover your money for a fee: these are recovery scams. Talk to someone: silence is the scammer’s ally."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: Un’offerta troppo bella",
+          "en": "6. An everyday scene: An offer too good"
+        },
+        "it": "Dopo settimane di messaggi con una persona conosciuta online, ti propone un investimento «sicuro» in cui sta guadagnando molto. Mostra schermate di profitti. Ti viene voglia di provare con una piccola somma. Ti fermi su una domanda: perché una persona che conosco solo per messaggi dovrebbe voler farmi guadagnare? Ne parli con un amico: la sua faccia basta a farti cambiare idea.",
+        "en": "After weeks of messages with someone met online, they suggest a “safe” investment where they are earning a lot. They show screenshots of profits. You feel like trying a small sum. You stop on one question: why would someone I only know through messages want me to earn money? You talk to a friend: their face is enough to change your mind."
       }
     ],
     "myths": [
@@ -1473,6 +1537,14 @@
         },
         "it": "Una telefonata che imita la voce di un familiare o di un capo può essere creata con strumenti di IA. Non fidarti solo del timbro: chiedi una parola in codice, riaggancia e richiama il numero noto, oppure usa un secondo canale. Per le richieste di denaro applica sempre la regola dei due canali. Spiegare questa possibilità in famiglia o in squadra non spaventa: toglie al truffatore l’effetto sorpresa.",
         "en": "A phone call imitating a relative’s or boss’s voice can be produced with AI tools. Do not trust the timbre alone: ask for the code word, hang up and call back a known number, or use a second channel. For money requests always apply the two-channel rule. Explaining this possibility within the family or team does not frighten: it removes the scammer’s surprise."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: A tavola, la domenica",
+          "en": "6. An everyday scene: At the table, on Sunday"
+        },
+        "it": "Una domenica a pranzo racconti a tua madre la truffa del «ho cambiato numero» in cui stavi per cadere. Concordate una regola semplice: se qualcuno chiede soldi per messaggio, anche se sembra uno di noi, si chiama il suo numero di sempre. Dieci minuti di conversazione, nessun software. Due mesi dopo, la regola funziona davvero.",
+        "en": "One Sunday over lunch you tell your mother about the “I changed number” scam you nearly fell for. You agree on a simple rule: if someone asks for money by message, even if they seem like one of us, you call their usual number. Ten minutes of conversation, no software. Two months later, the rule really works."
       }
     ],
     "myths": [
@@ -1685,6 +1757,14 @@
           "it": "Nota tecnica (DFIR): le righe sotto il confine di fiducia sono dichiarazioni del mittente e possono essere pre-iniettate. Correla sempre almeno due fonti indipendenti: la catena Received e il Message-ID, oppure l’IP del client di invio e l’esito SPF.",
           "en": "Technical note (DFIR): lines below the trust boundary are the sender’s claims and may be pre-injected. Always correlate at least two independent sources: the Received chain and the Message-ID, or the submitting client IP and the SPF result."
         }
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: Il messaggio che «sembra» del capo",
+          "en": "6. An everyday scene: The message that “looks” like the boss’s"
+        },
+        "it": "Un’email arriva con il nome del tuo capo come mittente e chiede un favore urgente. Per un attimo ti fidi. Poi apri i dettagli del mittente e leggi l’indirizzo vero: è di un servizio gratuito con il suo nome davanti. Il nome mostrato lo sceglie chi scrive; l’indirizzo e le intestazioni dicono di più. Chiami il capo e conferma che non ha scritto nulla.",
+        "en": "An email arrives with your boss’s name as sender asking for an urgent favour. For a moment you trust it. Then you open the sender details and read the real address: it belongs to a free service with his name in front. The displayed name is chosen by whoever writes; the address and headers say more. You call the boss and he confirms he wrote nothing."
       }
     ],
     "myths": [
@@ -1872,6 +1952,14 @@
           "it": "Nota tecnica (Threat Intelligence): classificare gli incidenti per tecnica ATT&CK (T1566.x, T1598, T1534 per il phishing interno) permette di misurare tendenze e verificare quali controlli coprono quali varianti.",
           "en": "Technical note (Threat Intelligence): classifying incidents by ATT&CK technique (T1566.x, T1598, and T1534 for internal phishing) lets you measure trends and check which controls cover which variants."
         }
+      },
+      {
+        "heading": {
+          "it": "5. Una scena di tutti i giorni: «Sono dell’assistenza»",
+          "en": "5. An everyday scene: “I am from support”"
+        },
+        "it": "Un uomo gentile telefona dicendo di essere dell’assistenza del tuo operatore e ti guida a «sistemare un problema» installando un programma. Ti ringrazia, è paziente, ti fa sentire competente. Proprio questo è il metodo: ti sta conquistando. Chiudi la chiamata e contatti tu l’operatore dal numero ufficiale. Nessuno ti aveva chiamato.",
+        "en": "A kind man phones saying he is from your operator’s support and guides you to “fix a problem” by installing a program. He thanks you, he is patient, he makes you feel capable. That is precisely the method: he is winning you over. You end the call and contact the operator yourself through the official number. Nobody had called you."
       }
     ],
     "myths": [
@@ -2052,6 +2140,14 @@
           "it": "Nota tecnica (IAM): dopo un sospetto AiTM revoca i refresh token e le sessioni attive, controlla le regole di inoltro della casella e registra i nuovi metodi MFA aggiunti: sono i segnali di persistenza tipici.",
           "en": "Technical note (IAM): after a suspected AiTM, revoke refresh tokens and active sessions, check mailbox forwarding rules and review newly registered MFA methods: these are the typical persistence signals."
         }
+      },
+      {
+        "heading": {
+          "it": "5. Una scena di tutti i giorni: Un codice che non hai chiesto",
+          "en": "5. An everyday scene: A code you did not ask for"
+        },
+        "it": "Mentre guardi la TV, il telefono ti avvisa: «Il tuo codice di accesso è 482913». Non hai provato ad accedere a nulla. Poco dopo arriva un SMS: «Sono dell’assistenza, ho sbagliato numero, puoi dirmi il codice?». Qualcuno sta provando ad entrare nel tuo account e ha bisogno del codice che solo tu ricevi. Non lo dai a nessuno e cambi la password.",
+        "en": "While watching TV your phone alerts you: “Your sign-in code is 482913”. You have not tried to sign in to anything. Shortly after a text arrives: “I am from support, I got the wrong number, can you tell me the code?”. Someone is trying to get into your account and needs the code only you receive. You give it to nobody and change the password."
       }
     ],
     "myths": [
@@ -2222,6 +2318,14 @@
           "it": "Nota tecnica (DFIR): conserva il file originale con il suo hash SHA-256 e registra chi l’ha maneggiato e quando (catena di custodia). Senza l’originale si perdono Received e Authentication-Results.",
           "en": "Technical note (DFIR): keep the original file with its SHA-256 hash and record who handled it and when (chain of custody). Without the original, Received and Authentication-Results are lost."
         }
+      },
+      {
+        "heading": {
+          "it": "5. Una scena di tutti i giorni: Segnalare è un gesto normale",
+          "en": "5. An everyday scene: Reporting is a normal gesture"
+        },
+        "it": "In ufficio ricevi un’email sospetta e, invece di eliminarla in silenzio, la segnali con l’apposito pulsante. Dopo mezz’ora altri due colleghi l’avevano ricevuta e l’IT la ha bloccata per tutti. Nessuno ti ha fatto domande scomode: hai solo aggiunto un’informazione che altri non avevano.",
+        "en": "At the office you receive a suspicious email and, instead of silently deleting it, you report it with the dedicated button. Half an hour later two colleagues had received it too and IT blocked it for everyone. Nobody asked you awkward questions: you simply added information others did not have."
       }
     ],
     "myths": [
@@ -4206,6 +4310,14 @@
             "en": "The check is the same as for links: derive the registrable domain and compare it with the expected one. Here the context (a request to reactivate MFA) is already reason enough not to scan."
           }
         }
+      },
+      {
+        "heading": {
+          "it": "3. Una scena di tutti i giorni: Il QR sul parcometro",
+          "en": "3. An everyday scene: The QR on the parking meter"
+        },
+        "it": "Devi pagare la sosta e sul parcometro c’è un adesivo con un QR e la scritta «paga qui». Sembra incollato sopra la scritta originale. Non lo inquadri: usi l’app ufficiale del comune che hai già installata, oppure paghi alla cassa. Un adesivo costa pochi centesimi, e chi lo incolla spera che nessuno guardi bene.",
+        "en": "You have to pay for parking and on the meter there is a sticker with a QR and the words “pay here”. It looks pasted over the original text. You do not scan it: you use the city’s official app you already have, or pay at the machine. A sticker costs a few cents, and whoever pastes it hopes nobody looks closely."
       }
     ],
     "myths": [
@@ -4434,6 +4546,14 @@
             "en": "Personal details in the message do not prove the sender. The requested action (confirming a password from a link) is what must be verified."
           }
         }
+      },
+      {
+        "heading": {
+          "it": "3. Una scena di tutti i giorni: «Il tuo account è stato violato»",
+          "en": "3. An everyday scene: “Your account was breached”"
+        },
+        "it": "Ricevi un avviso da un sito dove ti eri iscritto anni fa: i dati degli utenti sono stati copiati. Non ti spaventi e non lo ignori: cambi la password lì e ovunque l’avevi usata, attivi la verifica in due passaggi e controlli i prossimi giorni eventuali messaggi strani. Sapere che una violazione è successa ti permette di agire prima che qualcuno usi i tuoi dati.",
+        "en": "You receive a notice from a site you joined years ago: user data was copied. You neither panic nor ignore it: you change the password there and wherever you used it, turn on two-step verification and watch the next days for odd messages. Knowing a breach happened lets you act before someone uses your data."
       }
     ],
     "myths": [
@@ -4766,6 +4886,14 @@
         },
         "it": "Non spegnere tutto di corsa e non cercare «tool miracolosi» in rete: spesso sono altro malware. Disconnetti il dispositivo dalla rete, cambia le password importanti da un altro dispositivo pulito, avvisa la banca se hai usato servizi di pagamento e, se serve, fatti aiutare da una persona di fiducia o dal supporto ufficiale. La guida «Ho cliccato: che cosa faccio, minuto per minuto?» ti dà l’ordine giusto delle azioni.",
         "en": "Do not switch everything off in a rush and do not look for “miracle tools” online: they are often more malware. Disconnect the device from the network, change important passwords from another clean device, tell the bank if you used payment services and, if needed, get help from someone you trust or from official support. The guide “I clicked: what do I do, minute by minute?” gives you the right order of actions."
+      },
+      {
+        "heading": {
+          "it": "6. Una scena di tutti i giorni: L’app «gratis» sul telefono",
+          "en": "6. An everyday scene: The “free” phone app"
+        },
+        "it": "Cerchi un’app per modificare le foto e un sito ti offre una versione «gratis» da scaricare fuori dallo store ufficiale. È comodo, ma è anche il modo più comune per installare un programma ostile. Scegli l’app dallo store ufficiale, guardi quante recensioni ha e quali permessi chiede: un editor di foto che vuole leggere gli SMS è un campanello d’allarme. Un minuto di attenzione prima dell’installazione vale più di un’ora di pulizia dopo.",
+        "en": "You look for a photo-editing app and a website offers a “free” version to download outside the official store. It is convenient, but it is also the most common way to install a hostile program. You pick the app from the official store, check how many reviews it has and which permissions it asks for: a photo editor that wants to read your texts is a warning bell. One minute of attention before installing is worth more than an hour of cleaning up afterwards."
       }
     ],
     "myths": [
