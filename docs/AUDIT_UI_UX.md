@@ -2,6 +2,8 @@
 
 Audit dell'applicazione **effettivamente renderizzata** (Chromium, `scripts/ui-audit.mjs`), non del solo CSS. Riferimento canonico: Studio Design System v2.0.0 (`COMPTIA-SECURITY-SY0-701`); il kit `src/ds/*` è verificato da `npm run ds:check` e non viene modificato qui.
 
+> **Nota (2026-12-10).** Questo audit è un'istantanea storica: le sezioni Laboratori e SOC citate nei risultati sono state eliminate (AN-18, PR-01); i controlli continuano a valere per le rotte attuali, verificate da axe e responsive nei test e2e.
+
 ## Metodo e copertura
 
 - 18 rotte × 12 viewport × 2 temi = **432 pagine**, da 320×568 (verticale e orizzontale) a 2560×1440, includendo 768/1024/1280×720 (notebook a altezza ridotta).

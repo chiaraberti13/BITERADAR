@@ -4,6 +4,8 @@ Documento condiviso dai laboratori della suite (HEXSMITH, BITERADAR, CRACKLAB), 
 
 Ogni applicazione resta autonoma, offline dove già prevista, senza dipendenze obbligatorie tra repository e senza servizio centrale. Il modello è un contratto, non una riscrittura: si adatta ai cataloghi e agli stack esistenti.
 
+> **Stato di BiteRadar (aggiornato 2026-12-10).** BiteRadar applica il contratto con sei sezioni (Panoramica, Guida, Strumenti, Simulazioni, Glossario, Verifica). La sezione «Laboratori» è stata eliminata (AN-18): le sue competenze sono esercitate dalle simulazioni e dall'Analizzatore, e `#labs/<id>` / `#study/<id>` reindirizzano lì ([COVERAGE_MATRIX.md](COVERAGE_MATRIX.md) §5). La postazione SOC è stata rimossa (PR-01). Dove questo documento cita «Laboratorio» o «SOC Analyst», vale per le altre applicazioni della suite; i percorsi per ruolo di BiteRadar sono in Panoramica (`src/content/paths.ts`).
+
 ## 1. Catena didattica
 
 **Guida → Strumento → Laboratorio → Simulazione → Verifica → Ripasso.** Ogni modulo collega in modo bidirezionale i sei punti: dalla guida si apre lo strumento o il laboratorio pertinente e viceversa; la verifica rimanda alla guida e al glossario; il ripasso riporta ai passaggi sbagliati.

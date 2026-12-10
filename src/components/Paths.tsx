@@ -1,11 +1,10 @@
 import type { Language } from '../types';
-import guides from '../content/guides.json';
+import { GUIDE_TITLES } from '../content/guideTitles';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { LEARNING_PATHS, PATH_IDS } from '../content/paths';
 import { PRACTICE_INFO } from '../content/practice';
 import { useStore } from '../store';
 
-const guideTitle = new Map(guides.map((g) => [g.slug, g.title]));
 const termName = new Map(GLOSSARY_TERMS.map((t) => [t.id, t.name ? `${t.term} — ${t.name}` : t.term]));
 
 /** "Paths for you": four curated sequences; progress counts only scenes tried on this device. */
@@ -68,7 +67,7 @@ export function Paths({ lang }: { lang: Language }) {
             <ul>
               {path.guides.map((slug) => (
                 <li key={slug}>
-                  <a href={`#guide/${slug}`}>{guideTitle.get(slug)?.[lang] ?? slug}</a>
+                  <a href={`#guide/${slug}`}>{GUIDE_TITLES[slug]?.[lang] ?? slug}</a>
                 </li>
               ))}
             </ul>

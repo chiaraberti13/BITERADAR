@@ -294,7 +294,7 @@ code should prefer `--ds-*` tokens and `.ds-*` components over palette utilities
 
 ## Application notes — BiteRadar
 
-- **Header.** Radar brand mark, hash routes (`#analyzer`, `#game`, `#guide`, `#labs`, `#study`, `#privacy`) as links with `aria-current`, collapse `lg`; choosing a route from the drawer moves focus to the main content (`onNavigate`).
+- **Header.** Radar brand mark, hash routes (`#overview`, `#guide`, `#analyzer`, `#hub`, `#glossary`, `#assessment`; `#game`, `#sim/<id>` and `#privacy` stay valid, the retired `#labs`/`#study` redirect) as links with `aria-current`, collapse `lg`; choosing a route from the drawer moves focus to the main content (`onNavigate`).
 - **Cascade.** The application's global element defaults (`a`, `button`, form controls) are wrapped in `@layer base` in `src/index.css`; unlayered they overrode the shared components.
 - **Icons.** `src/components/icons.tsx` is a thin set of Lucide wrappers (size 24, stroke 1.75) that replaced the hand-drawn SVGs; verdicts, steps, mock-mail/chat glyphs and arrows are icons, not text symbols. The plain-text report export keeps ASCII markers on purpose.
 - **Persistence.** The theme is stored under `ds-theme`; the previous value in `biteradar.preferences` is migrated once (`readLegacyTheme()`), store version bumped to 4.
@@ -401,7 +401,7 @@ inglese sono equivalenti: ogni stringa esiste in entrambi i cataloghi e i nomi d
 
 ## Note applicative — BiteRadar
 
-- **Header.** Marchio radar, rotte hash (`#analyzer`, `#game`, `#guide`, `#labs`, `#study`, `#privacy`) come link con `aria-current`, collasso `lg`; scegliere una rotta dal drawer sposta il focus sul contenuto principale (`onNavigate`).
+- **Header.** Marchio radar, rotte hash (`#overview`, `#guide`, `#analyzer`, `#hub`, `#glossary`, `#assessment`; restano validi `#game`, `#sim/<id>` e `#privacy`, i dismessi `#labs`/`#study` reindirizzano) come link con `aria-current`, collasso `lg`; scegliere una rotta dal drawer sposta il focus sul contenuto principale (`onNavigate`).
 - **Cascata.** Gli stili globali sugli elementi (`a`, `button`, controlli di form) sono in `@layer base` in `src/index.css`; non layerati sovrascrivevano i componenti condivisi.
 - **Icone.** `src/components/icons.tsx` è un insieme sottile di wrapper Lucide (24 px, tratto 1,75) che ha sostituito gli SVG disegnati a mano; verdetti, passi, glifi di mail/chat finte e frecce sono icone, non simboli testuali. L'export del report in testo semplice mantiene volutamente marcatori ASCII.
 - **Persistenza.** Il tema è in `ds-theme`; il valore precedente in `biteradar.preferences` è migrato una volta (`readLegacyTheme()`), versione dello store portata a 4.

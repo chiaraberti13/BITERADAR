@@ -25,6 +25,7 @@
     "verify": "npm run format:check && npm run typecheck && npm run lint && npm run test:coverage && npm run build",
     "package:thunderbird": "npm run build && python3 scripts/extension.py",
     "test:lighthouse": "node scripts/lighthouse.mjs",
+    "test:weight": "node scripts/page-weight.mjs",
     "check:links": "NODE_USE_ENV_PROXY=1 node scripts/check-links.mjs",
     "ds:check": "node scripts/ds-sync.mjs check",
     "ds:sync": "node scripts/ds-sync.mjs pull",

@@ -1,6 +1,6 @@
 # Standard di laboratori e simulazioni
 
-Vale per HEXSMITH, BITERADAR e CRACKLAB. Complementa [LEARNING_MODEL.md](LEARNING_MODEL.md); sicurezza e privacy sono presidiate secondo [COMPETENZE.md](COMPETENZE.md).
+Vale per HEXSMITH, BITERADAR e CRACKLAB. In BiteRadar gli scenari sono le simulazioni (`#hub`), gestite dal motore a dati `src/sim/scenario.ts` e dai grafi `src/sim/story.ts`, ciascuna con variante legittima gemella e scheda in `AUDIT_FORMATIVO.md`; non esistono più laboratori né postazione SOC. Complementa [LEARNING_MODEL.md](LEARNING_MODEL.md); sicurezza e privacy sono presidiate secondo [COMPETENZE.md](COMPETENZE.md).
 
 ## 1. Scheda obbligatoria di uno scenario
 
