@@ -277,5 +277,90 @@ export const NEXT_STEPS: Record<PracticeId, NextSteps> = {
       EVIDENCE,
       REPORT
     ]
+  },
+  'br-013': {
+    situation: bi(
+      'Hai chiamato il numero dell’avviso o scaricato ciò che proponeva.',
+      'You called the number in the warning or downloaded what it offered.'
+    ),
+    steps: [
+      bi(
+        'Se hai installato un programma o dato un codice di assistenza remota, scollega subito il computer da internet e spegni la connessione Wi-Fi.',
+        'If you installed a program or gave a remote-assistance code, disconnect the computer from the internet and turn off Wi-Fi right away.'
+      ),
+      bi(
+        'Disinstalla il programma installato e fai una scansione completa con il tuo antivirus; se hai dubbi, fai controllare il computer da una persona di fiducia.',
+        'Uninstall the program you installed and run a full scan with your own antivirus; if in doubt, have the computer checked by someone you trust.'
+      ),
+      PASSWORD,
+      bi(
+        'Se hai mostrato l’home banking o comunicato dati di pagamento mentre qualcuno vedeva lo schermo, chiama la banca dal numero ufficiale e proteggi conto e carte.',
+        'If you showed your online banking or gave payment details while someone could see the screen, call the bank on its official number and protect your account and cards.'
+      ),
+      REPORT
+    ]
+  },
+  'br-014': {
+    situation: bi(
+      'Hai versato denaro o dati a una piattaforma di investimento non verificata.',
+      'You sent money or details to an unverified investment platform.'
+    ),
+    steps: [
+      bi(
+        'Non versare altro, nemmeno per «sbloccare» i guadagni o pagare una «tassa»: è il passo successivo della truffa.',
+        'Pay in nothing more, not even to “unlock” gains or pay a “fee”: it is the next step of the scam.'
+      ),
+      bi(
+        'Contatta subito la banca o il fornitore del pagamento per chiedere il blocco o la contestazione; se hai usato criptovalute conserva gli estremi dell’operazione.',
+        'Contact your bank or payment provider right away to ask for a block or dispute; if you used crypto keep the transaction details.'
+      ),
+      EVIDENCE,
+      bi(
+        'Diffida di chi ti contatta offrendo di «recuperare i soldi» dietro compenso: è una seconda truffa sulle vittime della prima.',
+        'Beware of anyone who contacts you offering to “recover your money” for a fee: it is a second scam aimed at victims of the first.'
+      ),
+      REPORT
+    ]
+  },
+  'br-015': {
+    situation: bi(
+      'Hai pagato un «deposito», fatto passare denaro sul tuo conto o inviato i tuoi documenti.',
+      'You paid a “deposit”, routed money through your account or sent your documents.'
+    ),
+    steps: [
+      bi(
+        'Interrompi subito ogni inoltro di denaro e avvisa la banca: girare somme di terzi può renderti coinvolto senza che tu lo sappia.',
+        'Stop forwarding any money at once and tell your bank: passing on other people’s funds can involve you without your knowing.'
+      ),
+      bi(
+        'Se hai inviato un documento d’identità, segnalalo alle autorità e valuta le tutele contro l’uso fraudolento dei tuoi dati; controlla di non risultare titolare di conti o contratti che non conosci.',
+        'If you sent an ID document, report it to the authorities and consider protections against fraudulent use of your data; check you are not the holder of accounts or contracts you do not know.'
+      ),
+      PASSWORD,
+      EVIDENCE,
+      REPORT
+    ]
+  },
+  'br-016': {
+    situation: bi(
+      'Hai eseguito, o hai preparato, un pagamento chiesto dal falso direttore.',
+      'You made, or prepared, a payment asked for by the fake director.'
+    ),
+    steps: [
+      bi(
+        'Avvisa subito la sicurezza e il responsabile dei pagamenti: ogni minuto conta per bloccare i fondi.',
+        'Alert security and the head of payments straight away: every minute counts to block the funds.'
+      ),
+      TRANSFER,
+      bi(
+        'Non cancellare la conversazione: serve alle indagini. Non rispondere più all’account.',
+        'Do not delete the conversation: it is needed for the investigation. Do not reply to the account again.'
+      ),
+      bi(
+        'Controlla se lo stesso account ha scritto ad altri colleghi e avvisali di verificare ogni richiesta di pagamento con un canale già noto.',
+        'Check whether the same account wrote to other colleagues and tell them to verify any payment request through an already known channel.'
+      ),
+      REPORT
+    ]
   }
 };

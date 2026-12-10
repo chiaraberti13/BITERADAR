@@ -13,7 +13,11 @@ export const PRACTICE_IDS = [
   'br-009',
   'br-010',
   'br-011',
-  'br-012'
+  'br-012',
+  'br-013',
+  'br-014',
+  'br-015',
+  'br-016'
 ] as const;
 export type PracticeId = (typeof PRACTICE_IDS)[number];
 export type PracticeTone = 'risky' | 'incomplete' | 'appropriate';
@@ -30,5 +34,9 @@ export const PRACTICE_INFO: Record<PracticeId, { href: string; title: Localized 
   'br-009': { href: '#sim/br-009', title: bi('Supporto sui social', 'Support on social media') },
   'br-010': { href: '#sim/br-010', title: bi('Nota vocale di un familiare', 'Voice note from a relative') },
   'br-011': { href: '#sim/br-011', title: bi('Chat di gruppo', 'Group chat') },
-  'br-012': { href: '#sim/br-012', title: bi('Fattura con nuovo IBAN', 'Invoice with a new IBAN') }
+  'br-012': { href: '#sim/br-012', title: bi('Fattura con nuovo IBAN', 'Invoice with a new IBAN') },
+  'br-013': { href: '#sim/br-013', title: bi('Avviso «computer infetto»', '“Infected computer” warning') },
+  'br-014': { href: '#sim/br-014', title: bi('Gruppo di investimenti', 'Investment group') },
+  'br-015': { href: '#sim/br-015', title: bi('Offerta di lavoro', 'Job offer') },
+  'br-016': { href: '#sim/br-016', title: bi('Il direttore in chat', 'The director in chat') }
 };

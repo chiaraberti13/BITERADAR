@@ -6,9 +6,9 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   await expect(page.getByRole('heading', { level: 1, name: 'Simulazioni' })).toBeVisible();
   for (const h of ['Telefono e chiamate', 'Chat e social', 'Web, acquisti e QR', 'Posta elettronica'])
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
-  await expect(page.getByRole('link', { name: /^BR-\d{3} ·/ })).toHaveCount(12);
-  await expect(page.locator('.level-badge', { hasText: 'Intermedio' })).toHaveCount(2);
-  await expect(page.locator('.level-badge', { hasText: 'Base' })).toHaveCount(10);
+  await expect(page.getByRole('link', { name: /^BR-\d{3} ·/ })).toHaveCount(16);
+  await expect(page.locator('.level-badge', { hasText: 'Intermedio' })).toHaveCount(3);
+  await expect(page.locator('.level-badge', { hasText: 'Base' })).toHaveCount(13);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole('link', { name: /BR-012/ }).click();
   await expect(page).toHaveURL(/#sim\/br-012$/);

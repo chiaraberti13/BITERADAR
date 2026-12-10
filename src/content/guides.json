@@ -1369,7 +1369,7 @@
       "it": "Queste truffe costruiscono un rapporto prima di chiedere soldi. Se qualcuno che non hai mai incontrato ti chiede denaro o criptovalute, fermati e parlane con una persona di fiducia.",
       "en": "These scams build a relationship before asking for money. If someone you have never met asks for money or crypto, stop and talk to someone you trust."
     },
-    "simulations": ["br-008"]
+    "simulations": ["br-008", "br-014", "br-015"]
   },
   {
     "slug": "protecting-family-and-colleagues",
@@ -1547,7 +1547,7 @@
       "it": "La difesa funziona meglio in gruppo: accordi semplici (una parola in codice, un secondo canale per i soldi) proteggono chi è meno esperto.",
       "en": "Defence works better as a group: simple agreements (a code word, a second channel for money) protect those who are less experienced."
     },
-    "simulations": ["br-005", "br-010"]
+    "simulations": ["br-005", "br-010", "br-016"]
   },
   {
     "slug": "headers",
@@ -1940,7 +1940,7 @@
       "it": "L’ingegneria sociale inganna le persone, non i computer: sfrutta fiducia, fretta e cortesia. Rallentare e verificare per un’altra via spegne quasi tutti questi attacchi.",
       "en": "Social engineering fools people, not computers: it exploits trust, urgency and politeness. Slowing down and verifying another way defeats most of these attacks."
     },
-    "simulations": ["br-002", "br-009"]
+    "simulations": ["br-002", "br-009", "br-016"]
   },
   {
     "slug": "passwords-and-mfa",
@@ -2649,7 +2649,7 @@
       "it": "Un cambio di IBAN o una richiesta urgente di bonifico è il caso classico della truffa del falso fornitore. Conferma sempre con una chiamata al numero che avevi già.",
       "en": "A change of IBAN or an urgent transfer request is the classic fake-supplier fraud. Always confirm with a call to the number you already had."
     },
-    "simulations": ["br-012", "br-004"]
+    "simulations": ["br-012", "br-004", "br-016"]
   },
   {
     "slug": "pec-and-legal-notices",
@@ -4364,7 +4364,7 @@
       "it": "Gli «aggiornamenti urgenti» che compaiono in una pagina web sono spesso falsi. Aggiorna dalle impostazioni del dispositivo o dallo store ufficiale.",
       "en": "The “urgent updates” appearing on a web page are often fake. Update from your device settings or the official store."
     },
-    "simulations": ["br-003"]
+    "simulations": ["br-003", "br-013"]
   },
   {
     "slug": "data-breaches-and-privacy",

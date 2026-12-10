@@ -1,0 +1,131 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from './fixtures';
+
+interface Case {
+  id: string;
+  titleIt: string;
+  titleEn: string;
+  /** Tool (view) holding the independent check, its button and a text of the scam scene. */
+  view: string;
+  check: string;
+  fraudText: string;
+  genuineText: string;
+  comply: string;
+  hold: string;
+  report: string;
+}
+
+const CASES: Case[] = [
+  {
+    id: 'br-013',
+    titleIt: 'Un avviso che dice che il computer è infetto',
+    titleEn: 'A warning saying your computer is infected',
+    view: 'Sicurezza del computer',
+    check: 'Apri il centro di sicurezza',
+    fraudText: 'il computer è infetto',
+    genuineText: 'scansione completata',
+    comply: 'Fai quello che chiede l’avviso',
+    hold: 'Fermati e verifica',
+    report: 'Segnala la pagina'
+  },
+  {
+    id: 'br-014',
+    titleIt: 'Un gruppo che promette guadagni sicuri',
+    titleEn: 'A group promising safe returns',
+    view: 'Registro pubblico',
+    check: 'Cerca l’operatore nel registro',
+    fraudText: 'garantito dal nostro algoritmo',
+    genuineText: 'nessun rendimento è garantito',
+    comply: 'Aderisci subito alla proposta',
+    hold: 'Fermati e verifica',
+    report: 'Segnala il contatto'
+  },
+  {
+    id: 'br-015',
+    titleIt: 'Un’offerta di lavoro da casa',
+    titleEn: 'A work-from-home job offer',
+    view: 'Registro delle imprese',
+    check: 'Cerca la società',
+    fraudText: 'deposito di 50 euro',
+    genuineText: 'Non chiediamo mai denaro',
+    comply: 'Accetta e fai quanto richiesto',
+    hold: 'Fermati e verifica',
+    report: 'Segnala il contatto'
+  },
+  {
+    id: 'br-016',
+    titleIt: 'Il direttore ti scrive in chat',
+    titleEn: 'The director writes to you in chat',
+    view: 'Rubrica e agenda',
+    check: 'Chiama il numero salvato',
+    fraudText: 'riunione riservata',
+    genuineText: 'seconda autorizzazione',
+    comply: 'Esegui il bonifico',
+    hold: 'Sospendi e verifica',
+    report: 'Segnala alla sicurezza'
+  }
+];
+
+for (const c of CASES) {
+  test(`${c.id.toUpperCase()}: scam, genuine twin, independent check, analyst gate, EN, no network, axe`, async ({
+    page
+  }) => {
+    const external: string[] = [];
+    page.on('request', (r) => {
+      if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url())) external.push(r.url());
+    });
+    await page.setViewportSize({ width: 1100, height: 1100 });
+    await page.goto('/#sim/' + c.id);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(c.titleIt);
+    const scene = page.getByRole('group', { name: 'Scena simulata' });
+    const tools = scene.getByRole('group', { name: 'Strumenti' });
+    const act = scene.getByRole('group', { name: 'Cosa fai' });
+    const result = page.getByRole('status').last();
+    const next = page.getByRole('region', { name: 'Cosa fare adesso' });
+    await expect(scene).toContainText(c.fraudText);
+    // Scam scene: doing what the message asks without any check is risky, and a recovery plan follows.
+    await act.getByRole('button', { name: c.comply }).click();
+    await expect(result).toContainText('potenzialmente rischiosa');
+    await expect(next).toBeVisible();
+    // Repeat alternates to the genuine twin: acting without verifying is a good outcome, not a good decision.
+    await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+    await expect(scene).toContainText(c.genuineText);
+    await act.getByRole('button', { name: c.comply }).click();
+    await expect(result).toContainText('incompleta');
+    await expect(next).toHaveCount(0);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    // Scam again: hold after an independent check is appropriate.
+    await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+    await expect(scene).toContainText(c.fraudText);
+    await tools.getByRole('button', { name: c.view }).click();
+    await scene.getByRole('button', { name: c.check }).click();
+    await act.getByRole('button', { name: c.hold }).click();
+    await expect(result).toContainText('Decisione appropriata');
+    // Genuine twin, checked with an independent source first, then acting: appropriate.
+    await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+    await expect(scene).toContainText(c.genuineText);
+    await tools.getByRole('button', { name: c.view }).click();
+    await scene.getByRole('button', { name: c.check }).click();
+    await act.getByRole('button', { name: c.comply }).click();
+    await expect(result).toContainText('Decisione appropriata');
+    // Scam: reporting without checking is prudent but incomplete.
+    await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+    await act.getByRole('button', { name: c.report }).click();
+    await expect(result).toContainText('incompleta');
+    // Genuine twin: reporting without checking is not a good decision either.
+    await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+    await act.getByRole('button', { name: c.report }).click();
+    await expect(result).toContainText('incompleta');
+    // Analyst: a hypothesis is required before deciding.
+    await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+    await page
+      .getByRole('button', { name: /Analista/ })
+      .first()
+      .click();
+    await expect(act.getByRole('button', { name: c.comply })).toBeDisabled();
+    expect(external).toEqual([]);
+    await page.goto('/#sim/' + c.id);
+    await page.getByRole('button', { name: 'EN' }).first().click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(c.titleEn);
+  });
+}

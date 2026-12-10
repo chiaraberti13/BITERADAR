@@ -66,6 +66,24 @@ export const GROUPS: { id: string; it: string; en: string; itBody: string; enBod
         level: 'base',
         it: 'Un finto supporto che risponde a un tuo post.',
         en: 'Fake support replying to your post.'
+      },
+      {
+        id: 'br-014',
+        level: 'base',
+        it: 'Un gruppo che promette guadagni sicuri.',
+        en: 'A group promising safe returns.'
+      },
+      {
+        id: 'br-015',
+        level: 'base',
+        it: 'Un’offerta di lavoro da casa.',
+        en: 'A work-from-home job offer.'
+      },
+      {
+        id: 'br-016',
+        level: 'intermediate',
+        it: 'Il direttore ti scrive in chat e chiede un bonifico urgente.',
+        en: 'The director messages you in chat asking for an urgent transfer.'
       }
     ]
   },
@@ -83,7 +101,13 @@ export const GROUPS: { id: string; it: string; en: string; itBody: string; enBod
         it: 'Un marketplace: venditore, caparra e pagamenti.',
         en: 'A marketplace: seller, deposit and payments.'
       },
-      { id: 'br-006', level: 'base', it: 'Un codice QR sul parcometro.', en: 'A QR code on a parking meter.' }
+      { id: 'br-006', level: 'base', it: 'Un codice QR sul parcometro.', en: 'A QR code on a parking meter.' },
+      {
+        id: 'br-013',
+        level: 'base',
+        it: 'Un avviso a schermo intero dice che il computer è infetto.',
+        en: 'A full-screen warning says the computer is infected.'
+      }
     ]
   },
   {

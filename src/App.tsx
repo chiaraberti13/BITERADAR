@@ -1,3 +1,4 @@
+import { scenarioById } from './content/scenarios';
 import { Overview } from './components/Overview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
@@ -17,6 +18,7 @@ const ChatSim = lazy(() => import('./components/ChatSim'));
 const QrSim = lazy(() => import('./components/QrSim'));
 const EmailQrSim = lazy(() => import('./components/EmailQrSim'));
 const SimHub = lazy(() => import('./components/SimHub').then((m) => ({ default: m.SimHub })));
+const ScenarioSim = lazy(() => import('./components/ScenarioSim'));
 const MailSim = lazy(() => import('./components/MailSim'));
 const RomanceSim = lazy(() => import('./components/RomanceSim'));
 const SupportSim = lazy(() => import('./components/SupportSim'));
@@ -112,7 +114,9 @@ export default function App() {
           {current === 'tools' ? null : current === 'overview' ? (
             <Overview lang={lang} />
           ) : parsed.kind === 'sim' ? (
-            parsed.item === 'br-012' ? (
+            scenarioById(parsed.item) ? (
+              <ScenarioSim lang={lang} def={scenarioById(parsed.item)!} />
+            ) : parsed.item === 'br-012' ? (
               <MailSim lang={lang} />
             ) : parsed.item === 'br-011' ? (
               <GroupSim lang={lang} />
