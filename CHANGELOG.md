@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Added a printable one-page card “Five questions before you click” (`#card`), reachable from the footer and the “already clicked” box, with an optional counts-only summary of your practice that never leaves the device.
 - The scenes of BR-009, BR-010 and BR-011 now share one declarative core (`src/sim/core.ts`) instead of three copies of the same reducer; behaviour is unchanged (existing tests plus an exhaustive comparison with the previous code).
 - Technical words in scene texts and outcomes (SPF, DMARC, phishing, domain, QR, IBAN…) can be opened on the spot: a real button shows a short explanation and a glossary link, keyboard-operable, closed with Esc. Added four basic glossary terms (QR code, IBAN, SMS, PIN; 108 terms).
 - Interface texts of the simulations, the analyzer, the game and the results moved from inline Italian/English pairs into per-component catalogs (`src/i18n/sim/`, `src/i18n/ui/`), with a parity test and a guard against embedded bilingual strings.

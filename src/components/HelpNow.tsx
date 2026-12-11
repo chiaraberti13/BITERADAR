@@ -12,6 +12,10 @@ export function HelpNow({ lang }: { lang: Language }) {
           : 'It happens to everyone and the damage can still be limited: the first steps depend on what you did.'}{' '}
         <a href="#guide/i-clicked-what-now">{it ? 'Ho già cliccato: che fare' : 'I already clicked: what now'}</a>
       </p>
+      <p>
+        {it ? 'Prima di cliccare: ' : 'Before clicking: '}
+        <a href="#card">{it ? 'la scheda delle cinque domande, da stampare' : 'the five-question card, to print'}</a>
+      </p>
     </aside>
   );
 }

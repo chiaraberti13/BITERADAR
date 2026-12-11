@@ -15,7 +15,7 @@ const isLocalized = (v: unknown): v is Localized => typeof v === 'object' && v !
 
 describe('simulation text catalogs (AN-22)', () => {
   it('finds a catalog for each simulation component', () => {
-    expect(entries.length).toBeGreaterThanOrEqual(23);
+    expect(entries.length).toBeGreaterThanOrEqual(24);
   });
   it('has a non-empty Italian and English text for every key', () => {
     for (const [path, mod] of entries)
@@ -43,9 +43,11 @@ describe('simulation text catalogs (AN-22)', () => {
   it('leaves no embedded bilingual strings in the simulation components', () => {
     const dir = new URL('../components/', import.meta.url);
     const files = readdirSync(dir).filter((f) =>
-      /Sim\w*\.tsx$|^(StoryPlayer|Analyzer|ChatMock|Game|MailMock|Report|Results|BackToTop|Glossary)\.tsx$/.test(f)
+      /Sim\w*\.tsx$|^(StoryPlayer|Analyzer|ChatMock|Game|MailMock|Report|Results|BackToTop|Glossary|PrintCard)\.tsx$/.test(
+        f
+      )
     );
-    expect(files.length).toBeGreaterThanOrEqual(25);
+    expect(files.length).toBeGreaterThanOrEqual(26);
     for (const f of files) {
       const src = readFileSync(new URL(f, dir), 'utf8');
       expect(src, f).not.toMatch(/(?<![\w.$])[xt]\(\s*(['"`])[^'"`]*\1\s*,\s*['"`]/);
