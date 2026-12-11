@@ -151,3 +151,59 @@ L'impianto è **ben pensato**: scene su canali reali, gemelle genuine, nessun ve
 ## Cosa dice l'analisi sul «valore» del progetto
 
 Il pubblico A (zero conoscenza) è servito bene dal contenuto ma male dall'ingresso e dal vocabolario (V-01…V-04, V-07): sono correzioni piccole e ad alto impatto. Il pubblico B (principianti che vogliono entrare nel campo) trova buone basi tecniche e un Analizzatore reale, ma gli manca una **progressione dichiarata** e pratica di ragionamento scritto (V-05, V-06). Non servono nuove piattaforme né nuove postazioni: servono meno parole da progettista, più parole quotidiane, e una scala visibile dal riconoscere all'indagare.
+
+---
+
+# Terza valutazione — qualità percepita, contenuto e forma (2026-12-11)
+
+Metodo: build di `main` (`f2a1473`) servita in locale, schermate reali a 1280 e 390 px di Panoramica, Simulazioni (hub e scena), Spot the Phish, Guida, Glossario; lettura del codice e dei dati; conteggi misurati. Prospettive attivate (revisione AI, non umana): Product Lead, Training Lead, Instructional Designer, Assessment Specialist, Divulgatore, UX Designer, Visual/UI Designer, Art Director, Design System Specialist, Accessibility, UX Writer, Security Awareness, Security/Content QA, Project Supervisor.
+
+## Verdetto
+
+Il **contenuto** e la **struttura didattica** sono solidi e fuori dal comune (scene su canali reali con gemella genuina, nessun verdetto assoluto, privacy locale, 103 casi, 17 scene, 32 guide, 108 termini, bilinguismo con catalogo testato). La **presentazione è invece mediocre**, e la critica è fondata: l'app oggi sembra un documento ben fatto, non un prodotto. Mancano identità visiva, gerarchia, ritmo e un ingresso che porti una persona a zero conoscenza dentro una scena in meno di dieci secondi. Il lavoro svolto finora ha corretto molti difetti di dettaglio (AN-01…AN-37) ma non ha ancora affrontato il **livello prodotto**: come appare, come guida, come invoglia. Questo è il lavoro che resta da fare prima di qualsiasi «validazione finale».
+
+## Cosa funziona (non toccare)
+
+- Il modello «situazione → decisione → conseguenza → cosa fare adesso» e la scena gemella genuina.
+- Il tono onesto: nessun punteggio assoluto, «cosa non puoi concludere», stati vuoti sinceri.
+- Parità IT/EN verificata da test; privacy locale; accessibilità (axe) integrata nei test e2e.
+- La ricchezza dei canali: SMS, chiamate, vocali, chat, social, marketplace, QR, email.
+
+## Difetti rilevati (evidenze dalle schermate)
+
+**N-01 · «Simulazioni» apre la porta sbagliata (P0).** La voce di menu porta a Spot the Phish (pannello di controllo con 4 modalità e 2 menu), non all'elenco delle 17 scene; l'elenco si raggiunge solo da un piccolo link «Tutte le simulazioni». Chi parte da zero atterra sullo strumento più denso e più «da addetti ai lavori». Spot the Phish compare poi nell'hub come «Altro allenamento», cioè all'ultimo posto.
+
+**N-02 · Nessuna identità visiva (P0).** Tutte le pagine usano la stessa scheda bianca con bordo sottile: nessuna illustrazione, nessuna icona di canale (SMS, telefono, chat, email), nessun elemento che dica «qui si fa pratica». La Panoramica apre con un blocco di soccorso testuale e con un sottotitolo astratto («laboratorio di sensibilizzazione e analisi delle minacce digitali… dichiarare cosa non puoi concludere»), poco comprensibile per chi non conosce il tema. Le tre porte sono in griglia a due colonne con la terza orfana. Nessun «eroe» che mostri un esempio concreto di messaggio sospetto.
+
+**N-03 · Il primo schermo di Spot the Phish è un cruscotto (P0).** Prima del caso compaiono: titolo, una pillola che sembra un pulsante ma non lo è («Simulazioni interattive: SMS, chiamate…»), «Come funziona?», quattro modalità, due menu a tendina e un testo che parla di «telemetria email» e «scorciatoie tasti». Il caso reale parte oltre la prima schermata a 390 px; il blocco «Esplora un’email com’è davvero» è più lungo del compito. È il contrario di «situazione prima».
+
+**N-04 · L'hub delle scene è un elenco uniforme (P1).** 17 schede identiche con la stessa riga «Non ancora provata» ripetuta 17 volte: nessun punto di partenza consigliato, nessun tempo stimato, nessun segno di canale, nessuna gerarchia tra «inizia da qui» e «per dopo». La progressione (base → intermedio) è solo una parola in maiuscolo.
+
+**N-05 · Pagine troppo lunghe e poco guidate (P1).** Guida: 12.400 px su mobile con 32 guide e un percorso consigliato fatto di link sottolineati dentro riquadri; Glossario: 34.000 px, con voci tutte identiche; Panoramica: 2.700 px. Mancano raggruppamento per canale/tema, anteprime e «continua da dove eri» (AN-17 ancora TODO).
+
+**N-06 · Spot the Phish è, nel nucleo, un quiz a tre risposte (P1).** Per quanto incorniciato da webmail e telefono simulati, il gesto è «legittimo / phishing / verifica altrove»: la parte di ipotesi, confidenza e catena di conseguenze (richiesta dal principio permanente del progetto) è presente nelle 17 scene ma assente nei 103 casi. Rischio: il pubblico più numeroso si allena sul formato meno formativo.
+
+**N-07 · Registro linguistico ancora tecnico in superficie (P1).** Termini come «telemetria», «evidenze», «indizi», «modalità cittadino e analista» compaiono nelle prime schermate; per chi parte da zero sono barriere. Il glossario spiega i termini, ma la prima schermata non dovrebbe averne bisogno. La revisione umana madrelingua (AN-28) non è avvenuta: tutti i testi sono prodotti e revisionati solo da prospettive AI.
+
+**N-08 · Nessun riscontro da utenti reali (P0 di rischio).** Nessuna delle valutazioni (nemmeno questa) è un test con persone. Sappiamo che il codice funziona e che i testi sono coerenti; non sappiamo se una persona di 60 anni capisca la prima schermata. AN-21 e AN-28 restano bloccate perché servono persone.
+
+**N-09 · Lacune di contenuto già note (P2).** Avvisi ufficiali italiani (SPID/CIE, PagoPA, PEC, Agenzia Entrate) in forma di scena (AN-13); canale vocale e QR dedicati nel drill; percorso per anziani; conseguenze a catena nel drill; SOC/SIEM presentati come approfondimento (AN-15).
+
+## Piano di correzione proposto (attività AN-38…AN-45)
+
+Ordinato per impatto sull'obiettivo «chiunque, da zero, capisce subito e vuole continuare». Il design system canonico (`src/ds/*`) non si modifica: l'identità visiva si costruisce con componenti e illustrazioni di prodotto sopra i token esistenti.
+
+1. **AN-38** — «Simulazioni» apre l'hub; Spot the Phish diventa una scheda in evidenza, con la modalità semplice come predefinita.
+2. **AN-39** — Panoramica a «eroe»: una frase semplice di scopo, un messaggio sospetto di esempio cliccabile come primo contatto, tre porte con icona; soccorso spostato in fascia secondaria.
+3. **AN-40** — Hub delle scene a cartelle visive: icona di canale, durata, difficoltà, «Inizia da qui» sulle 3 scene di ingresso, stato di avanzamento sintetico invece di 17 righe uguali.
+4. **AN-41** — Spot the Phish: primo schermo «caso prima»; impostazioni raccolte in un pannello a scomparsa; modalità e filtri dopo il primo caso; pillola resa non-pulsante.
+5. **AN-42** — Passata linguistica di superficie: sostituire il gergo nelle prime schermate (telemetria, evidenze, indizi, cittadino/analista) con parole comuni e portare il gergo a un solo livello di approfondimento.
+6. **AN-43** — Ipotesi e confidenza anche nel drill: dopo la risposta, un passo breve «quanto sei sicuro e perché» con confronto, e una riga di conseguenze per ciascuna scelta.
+7. **AN-44** — Guida e Glossario a scorrimento guidato: raggruppamento per canale/tema (AN-17), anteprime, «riprendi da qui», glossario con «in parole semplici» in evidenza e dettaglio tecnico a richiesta.
+8. **AN-45** — Protocollo di prova con persone reali (5 profili) pronto da usare: script, compiti, criteri; resta BLOCKED l'esecuzione, ma è l'unico modo per smettere di giudicare da dentro.
+
+## Rischi e limiti dichiarati
+
+- Questa valutazione è una prospettiva AI su schermate e codice: **non** sostituisce test di usabilità, revisione madrelingua, né verifica con screen reader.
+- Il lavoro di forma richiede nuove risorse visive (illustrazioni, icone): saranno sintetiche e coerenti con i token, senza marchi reali.
+- Un rifacimento visivo tocca molte schermate: le soglie di peso (≤240/≤340 KiB gzip), l'accessibilità e la parità IT/EN restano criteri di chiusura di ogni tranche.
