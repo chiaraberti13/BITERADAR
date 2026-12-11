@@ -208,6 +208,16 @@ export function SimHub({ lang }: { lang: Language }) {
           {t('quick-cta')}
         </a>
       </section>
+      <section aria-labelledby="hub-reason" className="hub-quick">
+        <SparklesIcon className="hub-icon" />
+        <div>
+          <h2 id="hub-reason">{t('reason-title')}</h2>
+          <p>{t('reason-body')}</p>
+        </div>
+        <a className="ds-btn" href="#reason">
+          {t('reason-cta')}
+        </a>
+      </section>
       {GROUPS.map((g) => (
         <section key={g.id} aria-labelledby={`hub-${g.id}`}>
           <h2 id={`hub-${g.id}`} className="hub-heading">

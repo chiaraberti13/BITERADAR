@@ -27,5 +27,11 @@ export const SIMHUB_TEXT = {
     'Molti messaggi uno dopo l’altro, su email, SMS e chat simulate. Per allenare l’occhio dopo aver provato qualche scena.',
     'Many messages one after another, on simulated email, texts and chats. To train your eye after trying a few scenes.'
   ),
+  'reason-title': bi('Ragiona in quattro passi', 'Reason in four steps'),
+  'reason-body': bi(
+    'Cinque casi in cui separi ciò che vedi da ciò che deduci, dici quanto sei sicuro e solo poi decidi. Tra i casi c’è anche un messaggio vero.',
+    'Five cases where you separate what you see from what you infer, say how sure you are and only then decide. One of the cases is a genuine message.'
+  ),
+  'reason-cta': bi('Prova i cinque casi', 'Try the five cases'),
   'quick-cta': bi('Apri Spot the Phish', 'Open Spot the Phish')
 };

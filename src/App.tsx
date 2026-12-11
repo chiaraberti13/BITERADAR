@@ -9,6 +9,7 @@ import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
 import { SECTIONS, SECTION_HASH, parseRoute, type Section } from './navigation';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
+const ReasonSteps = lazy(() => import('./components/ReasonSteps').then((m) => ({ default: m.ReasonSteps })));
 const PrintCard = lazy(() => import('./components/PrintCard').then((m) => ({ default: m.PrintCard })));
 const GroupsPage = lazy(() => import('./components/GroupsPage').then((m) => ({ default: m.GroupsPage })));
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
@@ -145,6 +146,8 @@ export default function App() {
             ) : (
               <PhoneSim lang={lang} />
             )
+          ) : parsed.kind === 'reason' ? (
+            <ReasonSteps lang={lang} />
           ) : parsed.kind === 'hub' ? (
             <SimHub lang={lang} />
           ) : current === 'simulations' ? (
