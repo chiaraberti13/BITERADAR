@@ -67,6 +67,14 @@ export default function BrowserSim({ lang }: { lang: Language }) {
       <p>{analyst ? BR003.analystNote[lang] : t('in-the-scene-choose-how-to')}</p>
 
       <div className="bw ds-theme-day" role="group" aria-label={t('simulated-browser')}>
+        <div className="bw-tabs" aria-hidden="true">
+          <span className="bw-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="bw-tab">{s.view === 'serp' ? BR003.query : BR003.bank}</span>
+        </div>
         <div className="bw-bar">
           <button
             type="button"
@@ -164,38 +172,38 @@ export default function BrowserSim({ lang }: { lang: Language }) {
                 {t('results-for')}: <q>{BR003.query}</q>
               </p>
               <div className="bw-result">
-                <span className="bw-sponsor">{t('sponsored')}</span>
-                <br />
+                <small className="bw-url-line">
+                  <span className="bw-sponsor">{t('sponsored')}</span> {ad.shownUrl}
+                </small>
                 <button
                   type="button"
-                  className="soc-row-sel"
+                  className="soc-row-sel bw-link"
                   disabled={locked}
                   onClick={() => dispatch({ type: 'open-ad' })}
                 >
                   {ad.title[lang]}
                 </button>
-                <small>{ad.shownUrl}</small>
                 <small>{ad.snippet[lang]}</small>
                 <button
                   type="button"
-                  className="ds-btn ds-btn--sm"
+                  className="ds-btn ds-btn--sm bw-why"
                   disabled={locked}
                   onClick={() => dispatch({ type: 'ad-info' })}
                 >
-                  {t('why-am-i-seeing-this-ad')}
+                  ⋮ {t('why-am-i-seeing-this-ad')}
                 </button>
                 {s.evidence.includes('ad') && <p role="status">{ad.info[lang]}</p>}
               </div>
               <div className="bw-result">
+                <small className="bw-url-line">{BR003.organic.shownUrl}</small>
                 <button
                   type="button"
-                  className="soc-row-sel"
+                  className="soc-row-sel bw-link"
                   disabled={locked}
                   onClick={() => dispatch({ type: 'open-organic' })}
                 >
                   {BR003.organic.title[lang]}
                 </button>
-                <small>{BR003.organic.shownUrl}</small>
                 <small>{BR003.organic.snippet[lang]}</small>
               </div>
               <p>
