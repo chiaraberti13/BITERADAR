@@ -22,6 +22,7 @@
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:cross": "PW_CROSS=1 playwright test --project=firefox --project=webkit --workers=2 --trace off",
     "verify": "npm run format:check && npm run typecheck && npm run lint && npm run test:coverage && npm run build",
     "package:thunderbird": "npm run build && python3 scripts/extension.py",
     "test:lighthouse": "node scripts/lighthouse.mjs",

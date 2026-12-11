@@ -3,7 +3,8 @@ import { audit } from './helpers';
 
 // AN-04: the one-page "five questions before you click" card.
 test('#card shows five questions, passes axe, prints on one page without chrome and adds only counts', async ({
-  page
+  page,
+  browserName
 }) => {
   const external: string[] = [];
   page.on('request', (r) => {
@@ -33,6 +34,8 @@ test('#card shows five questions, passes axe, prints on one page without chrome 
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.print-card-actions')).toBeHidden();
   await expect(page.locator('.ds-header')).toBeHidden();
+  // page.pdf() exists only in headless Chromium; the print rules are still asserted above in every browser.
+  if (browserName !== 'chromium') return;
   const pdf = await page.pdf({ format: 'A4' });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
   expect(pages).toBe(1);

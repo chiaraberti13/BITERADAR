@@ -24,8 +24,9 @@ test('every simulation offers glossary terms on demand, announced during the ver
     );
   });
   for (const route of routes) {
+    // A fresh document per route (goto + reload on a hash URL never settles in Firefox).
+    await page.goto('about:blank');
     await page.goto('/' + route);
-    await page.reload();
     const help = page.locator('details.term-help');
     await expect(help, route).toHaveCount(1);
     await expect(help, route).not.toHaveAttribute('open', '');

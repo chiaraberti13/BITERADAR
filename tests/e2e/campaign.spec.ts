@@ -54,6 +54,7 @@ test('campaign uses nine distinct cases and scores the pre-test and post-test se
 });
 
 test('practice offers level-specific guidance and replays only the missed cases', async ({ page }) => {
+  test.slow(); // plays a whole level; WebKit under load needs the longer budget
   await page.goto('/#game');
   const card = page.locator('.game-card');
   await card.getByText('Come orientarti', { exact: true }).click();
