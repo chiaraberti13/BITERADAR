@@ -40,6 +40,10 @@ export const OVERVIEW_TEXT = {
   ),
   'groups-lead': bi('Lo usi con un gruppo? ', 'Using it with a group? '),
   'groups-link': bi('Per scuole, famiglie e PMI', 'For schools, families and small businesses'),
+  'search-link': bi(
+    'Cerca in guide, glossario, simulazioni ed esercizi',
+    'Search guides, glossary, simulations and exercises'
+  ),
   'explore-title': bi('Esplora il resto', 'Explore the rest'),
   'card-guide-title': bi('Guida', 'Guide'),
   'card-guide-body': bi(

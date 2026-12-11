@@ -4144,3 +4144,17 @@ fieldset > legend {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+.search-page {
+  padding-top: 1.2rem;
+}
+.search-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.search-list p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}

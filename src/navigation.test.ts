@@ -19,6 +19,7 @@ describe('navigation', () => {
     expect(parseRoute('#privacy')).toMatchObject({ section: 'guide', kind: 'privacy' });
     expect(parseRoute('#groups')).toMatchObject({ section: 'guide', kind: 'groups' });
     expect(parseRoute('#reason')).toMatchObject({ section: 'simulations', kind: 'reason' });
+    expect(parseRoute('#search/qr')).toMatchObject({ section: 'guide', kind: 'search', item: 'qr' });
     expect(parseRoute('#card')).toMatchObject({ section: 'guide', kind: 'card' });
     expect(parseRoute('#study/trust')).toMatchObject({ section: 'simulations', kind: 'sim', item: 'br-012' });
     expect(parseRoute('#labs/links')).toMatchObject({ section: 'simulations', kind: 'sim', item: 'br-001' });

@@ -15,6 +15,7 @@ export type RouteKind =
   | 'privacy'
   | 'card'
   | 'reason'
+  | 'search'
   | 'groups'
   | 'analyzer'
   | 'game'
@@ -52,6 +53,7 @@ const KIND_SECTION: Record<RouteKind, Section> = {
   privacy: 'guide',
   card: 'guide',
   reason: 'simulations',
+  search: 'guide',
   groups: 'guide',
   analyzer: 'tools',
   game: 'simulations',

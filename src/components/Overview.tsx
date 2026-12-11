@@ -85,6 +85,9 @@ export function Overview({ lang }: { lang: Language }) {
         <h2 id="overview-explore" className="section-title">
           <CompassIcon className="icon" /> {t('explore-title')}
         </h2>
+        <p>
+          <a href="#search">{t('search-link')}</a>
+        </p>
         <ol className="guide-list explore-list">
           {cards.map((card) => (
             <li key={card.section}>
