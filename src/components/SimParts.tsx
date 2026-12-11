@@ -5,6 +5,7 @@ import type { Confidence, Hypothesis, SimMode, Tone } from '../sim/br001';
 /** Parts shared by the interactive simulations: perspective switch, analyst notebook, outcome card. */
 const hypotheses: Hypothesis[] = ['suspicious', 'legitimate', 'insufficient'];
 const confidences: Confidence[] = ['low', 'medium', 'high'];
+import { InlineTerms } from './InlineTerms';
 import { NextSteps } from './NextSteps';
 import { Continuation } from './Continuation';
 import type { PracticeId } from '../content/practice';
@@ -260,8 +261,12 @@ export function OutcomeCard({
   return (
     <div className="card" role="status">
       <h2>{outcome[decision.tone]}</h2>
-      <p>{decision.consequence[lang]}</p>
-      <p>{decision.debrief[lang]}</p>
+      <p>
+        <InlineTerms lang={lang} text={decision.consequence[lang]} />
+      </p>
+      <p>
+        <InlineTerms lang={lang} text={decision.debrief[lang]} />
+      </p>
       <Continuation id={simId} decision={decisionKey} variant={variant} lang={lang} />
       <NextSteps id={simId} tone={decision.tone} variant={variant} lang={lang} />
       {review && (

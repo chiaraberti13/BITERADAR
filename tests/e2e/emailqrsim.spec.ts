@@ -55,6 +55,18 @@ test('QR in an email BR-007: image code, sender details, risky open, IT intranet
   await expect(scene).toContainText('il dominio dell’azienda');
   await scene.getByRole('button', { name: 'Segnala phishing' }).click();
   await expect(result).toContainText('prudente, ma incompleta');
+  // AN-30: the word "phishing" in the outcome explains itself on demand, by keyboard too.
+  const word = result.getByRole('button', { name: 'phishing' });
+  await expect(word).toHaveAttribute('aria-expanded', 'false');
+  await word.focus();
+  await page.keyboard.press('Enter');
+  await expect(word).toHaveAttribute('aria-expanded', 'true');
+  await expect(result.getByRole('note')).toContainText(/phishing/i);
+  await expect(result.getByRole('link', { name: 'Apri nel glossario' })).toHaveAttribute('href', '#glossary/phishing');
+  expect((await audit(page)).violations).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(word).toHaveAttribute('aria-expanded', 'false');
+  await expect(result.getByRole('note')).toHaveCount(0);
   // Fraud scene: after observing the sender, reporting is appropriate.
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await scene.getByRole('button', { name: 'Dettagli del mittente' }).click();

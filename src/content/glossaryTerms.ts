@@ -1610,5 +1610,82 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
       'The world reference time, without time zones or daylight saving. Many systems log in UTC; before comparing two logs you note each one’s zone, because an hour’s offset can reverse the order of events.'
     ),
     related: ['log', 'timeline']
+  },
+  {
+    id: 'qr-code',
+    term: 'Codice QR',
+    name: 'QR code',
+    guide: 'qr-codes-and-quishing',
+    level: 'base',
+    plain: bi(
+      'Un quadrato di puntini che il telefono legge al posto tuo e che porta a un indirizzo web o avvia un’azione.',
+      'A square of dots that your phone reads for you and that leads to a web address or starts an action.'
+    ),
+    example: bi(
+      'Inquadri il codice sul menù di un locale e si apre il sito con il menù.',
+      'You scan the code on a restaurant menu and the menu website opens.'
+    ),
+    definition: bi(
+      'Codice a barre bidimensionale che contiene un testo, di solito un indirizzo web. Chi lo inquadra non vede la destinazione finché non apre il risultato, per questo può nascondere un indirizzo ostile.',
+      'A two-dimensional barcode that holds a text, usually a web address. Whoever scans it does not see the destination until opening the result, which is why it can hide a hostile address.'
+    ),
+    related: ['quishing', 'url']
+  },
+  {
+    id: 'iban',
+    term: 'IBAN',
+    name: 'International Bank Account Number',
+    guide: 'job-investment-and-romance-scams',
+    level: 'base',
+    plain: bi(
+      'Il numero lungo che identifica un conto in banca e serve a ricevere un bonifico.',
+      'The long number that identifies a bank account and is used to receive a transfer.'
+    ),
+    example: bi(
+      'Per farti pagare l’affitto, il padrone di casa ti dà il suo IBAN.',
+      'To get the rent paid, your landlord gives you their IBAN.'
+    ),
+    definition: bi(
+      'Codice che identifica un conto bancario. Chi lo conosce può inviarti denaro, non prelevarlo; ma un IBAN diverso da quello atteso in una fattura o in una richiesta è un segnale di frode da verificare.',
+      'A code that identifies a bank account. Whoever knows it can send you money, not take it; but an IBAN different from the expected one in an invoice or a request is a fraud signal to verify.'
+    ),
+    related: ['bec', 'supplier-fraud']
+  },
+  {
+    id: 'sms',
+    term: 'SMS',
+    name: 'Short Message Service',
+    guide: 'sms-voice-and-messaging-scams',
+    level: 'base',
+    plain: bi(
+      'Il messaggio di testo che arriva sul telefono con il numero, senza usare internet.',
+      'The text message that arrives on your phone from a number, without using the internet.'
+    ),
+    example: bi(
+      'Il corriere ti manda un SMS con l’orario di consegna.',
+      'The courier sends you an SMS with the delivery time.'
+    ),
+    definition: bi(
+      'Servizio di messaggi di testo della rete telefonica. Il mittente può essere un numero o un nome scelto da chi scrive, e un messaggio fraudolento può comparire nella stessa conversazione di quelli autentici.',
+      'The text-message service of the phone network. The sender can be a number or a name chosen by whoever writes, and a fraudulent message can appear in the same thread as genuine ones.'
+    ),
+    related: ['smishing']
+  },
+  {
+    id: 'pin',
+    term: 'PIN',
+    name: 'Personal Identification Number',
+    guide: 'passwords-and-mfa',
+    level: 'base',
+    plain: bi(
+      'Il codice breve e segreto che usi per sbloccare il telefono o pagare con la carta.',
+      'The short secret code you use to unlock your phone or pay with your card.'
+    ),
+    example: bi('Digiti il PIN al bancomat per prelevare.', 'You type the PIN at the cash machine to withdraw.'),
+    definition: bi(
+      'Codice numerico personale che conferma che sei tu. Non va mai comunicato a nessuno, nemmeno a chi dice di essere della banca o dell’assistenza.',
+      'A personal numeric code that confirms it is you. It must never be shared with anyone, not even with someone who says they are from the bank or support.'
+    ),
+    related: ['otp', 'mfa']
   }
 ];

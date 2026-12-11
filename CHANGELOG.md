@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Technical words in scene texts and outcomes (SPF, DMARC, phishing, domain, QR, IBAN…) can be opened on the spot: a real button shows a short explanation and a glossary link, keyboard-operable, closed with Esc. Added four basic glossary terms (QR code, IBAN, SMS, PIN; 108 terms).
 - Interface texts of the simulations, the analyzer, the game and the results moved from inline Italian/English pairs into per-component catalogs (`src/i18n/sim/`, `src/i18n/ui/`), with a parity test and a guard against embedded bilingual strings.
 - The decision buttons of the work-style scenes (BR-013…016) are now worded for each scene instead of the same “Stop and verify” everywhere, and a new length-balance test (`balance.test.ts`) keeps safe and risky decisions from being recognisable by how long they are.
 - Added an advanced guide on reconstructing a mail incident (aligning clocks, fact / inference / gap labels, preserving evidence and chain of custody, containing without destroying proof) with a synthetic four-source log and a practice case, plus three glossary terms (timeline, chain of custody, UTC; 104 terms, 32 guides).

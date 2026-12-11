@@ -15,6 +15,7 @@ import { SimNav } from './SimNav';
 import { startVariant } from '../sim/variant';
 import { useRecordPractice } from './useRecordPractice';
 import './BrowserSim.css';
+import { InlineTerms } from './InlineTerms';
 import { simText } from '../i18n/simText';
 import { SCENARIO_SIM_TEXT } from '../i18n/sim/scenarioSim';
 
@@ -75,7 +76,7 @@ export default function ScenarioSim({ lang, def }: { lang: Language; def: Scenar
           {scene.views[s.view].map((l, i) => (
             <p key={i}>
               {l.from ? <strong>{l.from[lang]}: </strong> : null}
-              {l.text[lang]}
+              <InlineTerms lang={lang} text={l.text[lang]} />
             </p>
           ))}
           {here.length > 0 && (
