@@ -22,7 +22,7 @@ export const SIMHUB_TEXT = {
   'status-first-ok': bi('Riconosciuta da solo', 'Recognised on your own'),
   'status-retry': bi('Da riprovare', 'To retry'),
   'quick-title': bi('Allenamento rapido', 'Quick practice'),
-  'quick-name': bi('Spot the Phish: 109 casi brevi', 'Spot the Phish: 109 short cases'),
+  'quick-name': bi('Spot the Phish: 111 casi brevi', 'Spot the Phish: 111 short cases'),
   'quick-body': bi(
     'Molti messaggi uno dopo l’altro, su email, SMS e chat simulate. Per allenare l’occhio dopo aver provato qualche scena.',
     'Many messages one after another, on simulated email, texts and chats. To train your eye after trying a few scenes.'

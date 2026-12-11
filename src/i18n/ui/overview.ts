@@ -57,8 +57,8 @@ export const OVERVIEW_TEXT = {
   ),
   'card-sim-title': bi('Simulazioni', 'Simulations'),
   'card-sim-body': bi(
-    'Diciassette scene interattive e Spot the Phish, con 109 casi su webmail e smartphone simulati.',
-    'Seventeen interactive scenes and Spot the Phish, with 109 cases on simulated webmail and smartphone.'
+    'Diciassette scene interattive e Spot the Phish, con 111 casi su webmail e smartphone simulati.',
+    'Seventeen interactive scenes and Spot the Phish, with 111 cases on simulated webmail and smartphone.'
   ),
   'card-glossary-title': bi('Glossario', 'Glossary'),
   'card-glossary-body': bi(

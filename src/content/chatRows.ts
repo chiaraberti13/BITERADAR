@@ -1567,6 +1567,97 @@ const CASES: ChatCase[] = [
     m: [['them', 'Sei tu in questo video? 😮', 'Is this you in this video? 😮', '21:14', 'https://brevi.example/v9Lt']],
     reply: ['Rispondere conferma che sei attivo e raggiungibile.', 'Replying confirms you are active and reachable.'],
     ctx: ['Non parlate da anni.', 'You have not spoken in years.']
+  },
+  {
+    lvl: 2,
+    ch: 'telegram',
+    ans: 'phishing',
+    slug: 'oauth-and-cloud-phishing',
+    title: ['Telegram: «documento condiviso con te»', 'Telegram: “document shared with you”'],
+    obs: [
+      'Un account chiamato «Ufficio Personale» ti scrive che è stato condiviso un file «Cedolini_2026». Il link porta a una pagina che chiede di «Consentire l’accesso» al tuo account di posta e cloud.',
+      'An account called “HR Office” writes that a file “Payslips_2026” has been shared. The link leads to a page asking you to “Allow access” to your mail and cloud account.'
+    ],
+    why: [
+      'Una richiesta di autorizzare un’app ad accedere a posta e file non serve ad aprire un documento: concede un accesso duraturo anche senza password. Il canale inatteso e il nome generico aggravano il quadro.',
+      'A request to authorise an app to reach mail and files is not needed to open a document: it grants lasting access even without a password. The unexpected channel and generic name make it worse.'
+    ],
+    limit: [
+      'Non sai chi gestisca davvero l’account né se esista un file con quel nome: sai però che aprire un documento non richiede di concedere permessi.',
+      'You do not know who really runs the account or whether a file with that name exists: you do know that opening a document does not require granting permissions.'
+    ],
+    re: [
+      'Se l’ufficio del personale confermasse dal canale aziendale di aver pubblicato i cedolini, li apriresti dal portale aziendale e non da questo link.',
+      'If the HR office confirmed on the company channel that it published payslips, you would open them from the company portal, not from this link.'
+    ],
+    action: [
+      'Non autorizzare nulla. Segnala l’account e, se hai già cliccato «Consenti», revoca l’app dalle impostazioni di sicurezza del tuo account.',
+      'Authorise nothing. Report the account and, if you already clicked “Allow”, revoke the app in your account security settings.'
+    ],
+    sender: {
+      n: ['Ufficio Personale', 'HR Office'],
+      num: '@ufficio_personale_hr',
+      saved: false,
+      f: [
+        [
+          'Account creato da poco; l’azienda non usa Telegram per i cedolini.',
+          'Recently created account; the company does not use Telegram for payslips.'
+        ]
+      ]
+    },
+    m: [
+      [
+        'them',
+        'È stato condiviso con te un documento: Cedolini_2026. Apri e consenti l’accesso per visualizzarlo.',
+        'A document has been shared with you: Payslips_2026. Open it and allow access to view it.',
+        '09:02',
+        'https://docs-accesso.example/auth/consent'
+      ]
+    ],
+    reply: ['Rispondere non verifica chi sia l’account.', 'Replying does not verify who the account is.'],
+    ctx: ['I cedolini arrivano dal portale aziendale.', 'Payslips arrive through the company portal.']
+  },
+  {
+    lvl: 2,
+    ch: 'whatsapp',
+    ans: 'legitimate',
+    slug: 'oauth-and-cloud-phishing',
+    title: ['WhatsApp: il file della riunione', 'WhatsApp: the meeting file'],
+    obs: [
+      'Una collega salvata in rubrica, con cui hai appena chiuso la riunione dove ha detto «vi mando il piano a fine giornata», ti scrive «Ecco il piano di cui parlavamo» e allega il documento direttamente nella chat, senza link.',
+      'A colleague saved in your contacts, with whom you just ended a meeting where she said “I will send you the plan by end of day”, writes “Here is the plan we talked about” and attaches the document directly in the chat, with no link.'
+    ],
+    why: [
+      'Contatto noto, richiesta attesa, contesto coerente con la riunione appena avvenuta, nessun link, nessuna richiesta di permessi, dati o denaro.',
+      'Known contact, expected item, context consistent with the meeting that just ended, no link, no request for permissions, data or money.'
+    ],
+    limit: [
+      'Un account noto può essere violato, ma qui nulla di insolito fa pensare a una violazione: tempi, tono e contenuto corrispondono a quanto annunciato.',
+      'A known account can be hijacked, but nothing unusual here suggests it: timing, tone and content match what was announced.'
+    ],
+    re: [
+      'Se il file chiedesse di abilitare contenuti o di accedere con un account, o se il tono cambiasse, tornerebbe da verificare con lei a voce.',
+      'If the file asked you to enable content or sign in with an account, or the tone changed, it would again need checking with her by voice.'
+    ],
+    action: [
+      'Aprilo con l’app di visualizzazione abituale; se qualcosa chiede permessi o credenziali, fermati e chiedile conferma di persona.',
+      'Open it with your usual viewer; if anything asks for permissions or credentials, stop and ask her in person.'
+    ],
+    sender: {
+      n: ['Giulia (collega)', 'Giulia (colleague)'],
+      num: '+00 555 0123',
+      saved: true,
+      f: [['Contatto salvato, chat attiva oggi.', 'Saved contact, chat active today.']]
+    },
+    m: [
+      ['them', 'Ecco il piano di cui parlavamo 👍', 'Here is the plan we talked about 👍', '17:31'],
+      ['them', 'Piano_trimestre.pdf · 212 KB', 'Plan_quarter.pdf · 212 KB', '17:31']
+    ],
+    reply: ['Un ringraziamento non espone nulla.', 'A thank-you exposes nothing.'],
+    ctx: [
+      'In riunione ha annunciato che avrebbe mandato il piano.',
+      'In the meeting she announced she would send the plan.'
+    ]
   }
 ];
 

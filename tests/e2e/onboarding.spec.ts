@@ -122,7 +122,7 @@ for (const [idx, id, expected] of [
 ] as const) {
   test(`${id}: the mock renders a realistic message and its own source`, async ({ page }) => {
     let day = 20000;
-    while (day % 109 !== idx) day++;
+    while (day % 111 !== idx) day++;
     await page.clock.install({ time: day * 86400000 + 3600000 });
     await page.goto('/#game');
     await openSettings(page);
@@ -152,7 +152,7 @@ test('the mock is a webmail with a toolbar whose decorative buttons say they do 
 
 test('Reply explains in plain words when the answer would go to a different domain', async ({ page }) => {
   let day = 20000;
-  while (day % 109 !== 9) day++;
+  while (day % 111 !== 9) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await openSettings(page);
@@ -182,7 +182,7 @@ async function openSettings(page: import('@playwright/test').Page) {
 
 async function openDaily(page: import('@playwright/test').Page, idx: number) {
   let day = 20000;
-  while (day % 109 !== idx) day++;
+  while (day % 111 !== idx) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
   await openSettings(page);
@@ -353,7 +353,7 @@ test('dark theme keeps the simulated webmail and phone readable', async ({ brows
     await page.clock.install({
       time: (() => {
         let d = 20000;
-        while (d % 109 !== idx) d++;
+        while (d % 111 !== idx) d++;
         return d * 86400000 + 3600000;
       })()
     });
