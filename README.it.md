@@ -24,6 +24,7 @@
 L'header organizza il laboratorio in sei sezioni che seguono la catena didattica Guida → Strumento → Simulazione → Verifica → Ripasso:
 
 - **Panoramica** (`#overview`) — i tuoi progressi di riconoscimento autonomo (nessun punteggio: cosa hai riconosciuto da solo, al primo tentativo) e quattro percorsi per ruolo (in famiglia, ufficio e pagamenti, con calma senza fretta, parto dalla cybersecurity) con avanzamento locale.
+- **Per gruppi** (`#groups`) — «Per scuole, famiglie e PMI»: tre sessioni pronte (famiglia, scuola, ufficio) con simulazioni, guide e verifiche di sintesi, più la scheda di conduzione di 20 minuti (`public/awareness-kit.md`).
 - **Scheda da stampare** (`#card`) — una pagina «cinque domande prima di cliccare» da stampare o salvare in PDF, con un riepilogo facoltativo che contiene solo conteggi di questo dispositivo.
 - **Guida** (`#guide`) — le 32 guide, più la pagina privacy (`#privacy`). I vecchi laboratori sono confluiti nelle simulazioni e nell’Analizzatore; i link `#labs/<id>` e `#study/<id>` rimandano lì.
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. La Panoramica lo propone come una di tre porte; un indirizzo vuoto apre la Panoramica.

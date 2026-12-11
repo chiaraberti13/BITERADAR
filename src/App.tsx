@@ -10,6 +10,7 @@ import { Analyzer } from './components/Analyzer';
 import { SECTIONS, SECTION_HASH, parseRoute, type Section } from './navigation';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
 const PrintCard = lazy(() => import('./components/PrintCard').then((m) => ({ default: m.PrintCard })));
+const GroupsPage = lazy(() => import('./components/GroupsPage').then((m) => ({ default: m.GroupsPage })));
 const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
 
 const BrowserSim = lazy(() => import('./components/BrowserSim'));
@@ -152,6 +153,8 @@ export default function App() {
             <GlossaryPage lang={lang} term={parsed.kind === 'glossary' ? parsed.item : undefined} />
           ) : current === 'assessment' ? (
             <Assessment lang={lang} focus={parsed.kind === 'assessment' ? parsed.item : undefined} />
+          ) : parsed.kind === 'groups' ? (
+            <GroupsPage lang={lang} />
           ) : parsed.kind === 'card' ? (
             <PrintCard lang={lang} />
           ) : (
@@ -163,6 +166,7 @@ export default function App() {
       <footer>
         <span>{t.app.footer}</span>
         <a href="#guide/i-clicked-what-now">{it ? 'Ho già cliccato: che fare' : 'I already clicked: what now'}</a>
+        <a href="#groups">{it ? 'Per scuole, famiglie e PMI' : 'For schools, families and businesses'}</a>
         <a href="#card">{it ? 'Scheda da stampare' : 'Printable card'}</a>
         <a href="#privacy">Privacy</a>
       </footer>

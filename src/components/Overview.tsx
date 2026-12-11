@@ -108,6 +108,10 @@ export function Overview({ lang }: { lang: Language }) {
         </ul>
       </section>
       <Paths lang={lang} />
+      <p>
+        {it ? 'Lo usi con un gruppo? ' : 'Using it with a group? '}
+        <a href="#groups">{it ? 'Per scuole, famiglie e PMI' : 'For schools, families and small businesses'}</a>
+      </p>
       {started && (
         <>
           <Autonomy lang={lang} />

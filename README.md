@@ -24,6 +24,7 @@
 The header organises the lab in six sections that follow the learning chain Guide → Tool → Lab → Simulation → Assessment → Review:
 
 - **Overview** (`#overview`) — your autonomous-recognition progress (no score: what you recognised on your own, at the first attempt) and four role paths (family, office and payments, calmly without rushing, starting in cybersecurity) with local progress.
+- **For groups** (`#groups`) — “For schools, families and small businesses”: three ready sessions (family, school, office) using the simulations, guides and closing checks, plus the 20-minute facilitation kit (`public/awareness-kit.md`).
 - **Printable card** (`#card`) — a one-page “five questions before you click” sheet to print or save as PDF, with an optional summary that holds only counts from this device.
 - **Guide** (`#guide`) — the 32 guides, plus the privacy page (`#privacy`). The former laboratories were folded into the simulations and the analyzer; old `#labs/<id>` and `#study/<id>` links redirect there.
 - **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. The Overview offers it as one of three doors; an empty address opens the Overview.
