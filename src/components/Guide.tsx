@@ -4,6 +4,7 @@ import { useStore } from '../store';
 import { GUIDE_THEMES } from '../content/guideThemes';
 import type { Language } from '../types';
 import { HelpNow } from './HelpNow';
+import { RescueTriage } from './RescueTriage';
 import guideData from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
 import { startHere } from '../content/onboarding';
@@ -107,6 +108,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           <h1>{selected.title[lang]}</h1>
           <p className="lead">{selected.goal[lang]}</p>
         </header>
+        {selected.slug === 'i-clicked-what-now' && <RescueTriage lang={lang} />}
         <aside className="card guide-plain" aria-labelledby="g-plain">
           <h2 id="g-plain">{it ? 'In parole semplici' : 'In plain words'}</h2>
           <p>{selected.plain[lang]}</p>

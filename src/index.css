@@ -4101,3 +4101,20 @@ fieldset > legend {
   min-height: 44px;
   white-space: normal;
 }
+
+.rescue fieldset {
+  margin: 0.8rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.rescue-option {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 0.35rem 0;
+}
+.rescue-option input {
+  margin-top: 0.3rem;
+}
