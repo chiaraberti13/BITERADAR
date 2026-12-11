@@ -1,5 +1,5 @@
 import type { Language } from '../types';
-import { SECTION_HASH, type Section } from '../navigation';
+import { SECTION_HASH } from '../navigation';
 import { Autonomy } from './Autonomy';
 import { Patterns } from './Patterns';
 import { useStore } from '../store';
@@ -7,112 +7,71 @@ import { HelpNow } from './HelpNow';
 import { Paths } from './Paths';
 import { Skills } from './Skills';
 import { NextUp } from './NextUp';
-
-const cards: { section: Exclude<Section, 'overview'>; title: [string, string]; body: [string, string] }[] = [
-  {
-    section: 'guide',
-    title: ['Guida', 'Guide'],
-    body: [
-      '32 guide per livello, ciascuna con un caso di pratica, e la pagina privacy.',
-      '32 guides by level, each with a practice case, and the privacy page.'
-    ]
-  },
-  {
-    section: 'tools',
-    title: ['Strumenti', 'Tools'],
-    body: [
-      'Analizzatore di email: header, autenticazione, link e report redatto, tutto nel browser.',
-      'Email analyzer: headers, authentication, links and a redacted report, all in the browser.'
-    ]
-  },
-  {
-    section: 'simulations',
-    title: ['Simulazioni', 'Simulations'],
-    body: [
-      'Spot the Phish (103 scenari su webmail e smartphone simulati), più diciassette simulazioni interattive.',
-      'Spot the Phish (103 scenarios on simulated webmail and smartphone), plus seventeen interactive simulations.'
-    ]
-  },
-  {
-    section: 'glossary',
-    title: ['Glossario', 'Glossary'],
-    body: [
-      'Termini di email security con cosa dicono e cosa non dimostrano, e la guida che li spiega.',
-      'Email security terms with what they say and what they do not prove, and the guide that teaches them.'
-    ]
-  },
-  {
-    section: 'assessment',
-    title: ['Verifica', 'Assessment'],
-    body: [
-      'Esercizi basati su scenari: ogni opzione è spiegata e gli errori finiscono in un ripasso.',
-      'Scenario-based exercises: every option is explained and mistakes feed a review list.'
-    ]
-  }
-];
+import { BookIcon, CompassIcon, SearchIcon, ArrowRightIcon, SmartphoneIcon } from './icons';
+import { simText } from '../i18n/simText';
+import { OVERVIEW_TEXT } from '../i18n/ui/overview';
 
 export function Overview({ lang }: { lang: Language }) {
-  const it = lang === 'it';
+  const t = simText(OVERVIEW_TEXT, lang);
   // A first visit shows the doors and the paths only; the progress panels appear once something was tried.
   const started = useStore((st) => Object.keys(st.practice).length + Object.keys(st.assessment).length > 0);
-  const col = it ? 0 : 1;
+  const doors = [
+    { href: '#hub', icon: <SmartphoneIcon className="door-icon" />, k: 'door-learn' as const },
+    { href: '#guide/message-scam-field-guide', icon: <BookIcon className="door-icon" />, k: 'door-suspect' as const },
+    { href: '#analyzer', icon: <SearchIcon className="door-icon" />, k: 'door-tech' as const }
+  ];
+  const cards = [
+    { section: 'guide', k: 'card-guide' },
+    { section: 'tools', k: 'card-tools' },
+    { section: 'simulations', k: 'card-sim' },
+    { section: 'glossary', k: 'card-glossary' },
+    { section: 'assessment', k: 'card-assessment' }
+  ] as const;
   return (
     <>
-      <header className="intro">
-        <h1>{it ? 'Panoramica' : 'Overview'}</h1>
-        <p className="lead">
-          {it
-            ? 'BiteRadar è un laboratorio di sensibilizzazione e analisi delle minacce digitali su dati sintetici: impari a riconoscere i segnali, a pesarli e a dichiarare cosa non puoi concludere.'
-            : 'BiteRadar is a digital-threat awareness and analysis lab on synthetic data: you learn to recognise signals, weigh them and state what you cannot conclude.'}
-        </p>
+      <header className="hero">
+        <div className="hero-copy">
+          <h1>{t('h1')}</h1>
+          <p className="lead">{t('lead')}</p>
+          <div className="actions">
+            <a className="ds-btn ds-btn-primary" href="#sim/br-001">
+              {t('cta-try')} <ArrowRightIcon className="icon" />
+            </a>
+            <a className="ds-btn" href="#guide/what-is-phishing">
+              {t('cta-read')}
+            </a>
+          </div>
+        </div>
+        <figure className="hero-sample" aria-label={t('sample-label')}>
+          <figcaption>{t('sample-label')}</figcaption>
+          <div className="hero-sms">
+            <strong>{t('sample-sender')}</strong>
+            <span>{t('sample-text')}</span>
+          </div>
+          <p className="hero-question">{t('sample-question')}</p>
+          <ul className="hero-asks">
+            <li>{t('ask-who')}</li>
+            <li>{t('ask-what')}</li>
+            <li>{t('ask-hurry')}</li>
+          </ul>
+          <p className="hero-note">{t('sample-note')}</p>
+        </figure>
       </header>
-      <HelpNow lang={lang} />
-      <section className="card" aria-labelledby="overview-doors">
-        <h2 id="overview-doors">{it ? 'Da dove vuoi partire?' : 'Where do you want to start?'}</h2>
-        <ul className="guide-list">
-          <li>
-            <a className="card guide-card" href="#hub">
-              <span className="guide-card-title">
-                {it ? 'Voglio imparare a riconoscere le truffe' : 'I want to learn to spot scams'}
-              </span>
-              <span className="guide-goal">
-                {it
-                  ? 'Scene realistiche di SMS, chiamate, chat e posta, con una versione truffa e una vera.'
-                  : 'Realistic scenes of texts, calls, chats and mail, each with a scam and a genuine version.'}
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="card guide-card" href="#guide/message-scam-field-guide">
-              <span className="guide-card-title">
-                {it ? 'Ho ricevuto un messaggio sospetto' : 'I received a suspicious message'}
-              </span>
-              <span className="guide-goal">
-                {it
-                  ? 'Nel frattempo non cliccare e non rispondere: verifica da un canale tuo, non da quello del messaggio. La guida spiega come riconoscerlo e che cosa fare.'
-                  : 'Meanwhile do not click or reply: verify through a channel of your own, not the message’s. The guide explains how to recognise it and what to do.'}
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="card guide-card" href="#analyzer">
-              <span className="guide-card-title">
-                {it ? 'Voglio analizzare un’email in modo tecnico' : 'I want to analyse an email technically'}
-              </span>
-              <span className="guide-goal">
-                {it
-                  ? 'Intestazioni, autenticazione, collegamenti e report, tutto nel browser.'
-                  : 'Headers, authentication, links and a report, all in the browser.'}
-              </span>
-            </a>
-          </li>
+      <section aria-labelledby="overview-doors" className="doors-section">
+        <h2 id="overview-doors">{t('doors-title')}</h2>
+        <ul className="door-list">
+          {doors.map((d) => (
+            <li key={d.k}>
+              <a className="door" href={d.href}>
+                {d.icon}
+                <span className="door-title">{t(`${d.k}-title`)}</span>
+                <span className="door-body">{t(`${d.k}-body`)}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </section>
       <Paths lang={lang} />
-      <p>
-        {it ? 'Lo usi con un gruppo? ' : 'Using it with a group? '}
-        <a href="#groups">{it ? 'Per scuole, famiglie e PMI' : 'For schools, families and small businesses'}</a>
-      </p>
       {started && (
         <>
           <Autonomy lang={lang} />
@@ -121,16 +80,26 @@ export function Overview({ lang }: { lang: Language }) {
           <Skills lang={lang} />
         </>
       )}
-      <ol className="guide-list">
-        {cards.map((card) => (
-          <li key={card.section}>
-            <a className="card guide-card" href={SECTION_HASH[card.section]}>
-              <span className="guide-card-title">{card.title[col]}</span>
-              <span className="guide-goal">{card.body[col]}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <HelpNow lang={lang} />
+      <section aria-labelledby="overview-explore">
+        <h2 id="overview-explore" className="section-title">
+          <CompassIcon className="icon" /> {t('explore-title')}
+        </h2>
+        <ol className="guide-list explore-list">
+          {cards.map((card) => (
+            <li key={card.section}>
+              <a className="card guide-card" href={SECTION_HASH[card.section]}>
+                <span className="guide-card-title">{t(`${card.k}-title`)}</span>
+                <span className="guide-goal">{t(`${card.k}-body`)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <p>
+        {t('groups-lead')}
+        <a href="#groups">{t('groups-link')}</a>
+      </p>
     </>
   );
 }

@@ -30,6 +30,10 @@ export interface GlossaryTerm {
 export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   {
     id: 'spf',
+    plain: bi(
+      'Un elenco pubblico dei server autorizzati a spedire posta a nome di un dominio: aiuta a capire se chi scrive può davvero usare quel nome.',
+      'A public list of the servers allowed to send mail on behalf of a domain: it helps tell whether the sender may really use that name.'
+    ),
     term: 'SPF',
     name: 'Sender Policy Framework',
     core: true,
@@ -41,6 +45,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'dkim',
+    plain: bi(
+      'Un sigillo digitale sul messaggio: se il contenuto viene alterato per strada, il sigillo non torna.',
+      'A digital seal on the message: if the content is altered on the way, the seal no longer matches.'
+    ),
     term: 'DKIM',
     name: 'DomainKeys Identified Mail',
     core: true,
@@ -52,6 +60,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'dmarc',
+    plain: bi(
+      'La regola che un dominio dà ai destinatari su cosa fare con i messaggi che non superano i controlli: ignorarli, metterli in spam o respingerli.',
+      'The rule a domain gives recipients on what to do with messages that fail the checks: ignore them, send them to spam or reject them.'
+    ),
     term: 'DMARC',
     name: 'Domain-based Message Authentication, Reporting and Conformance',
     core: true,
@@ -63,6 +75,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'ioc',
+    plain: bi(
+      'Una traccia concreta di un attacco, come un indirizzo, un dominio o un file noto: serve a riconoscere la stessa minaccia altrove.',
+      'A concrete trace of an attack, such as an address, domain or known file: it helps recognise the same threat elsewhere.'
+    ),
     term: 'IOC',
     name: 'Indicator of Compromise',
     core: true,
@@ -147,6 +163,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'bec',
+    plain: bi(
+      'Una truffa in cui qualcuno si finge un collega, un capo o un fornitore per farti fare un pagamento o dare dati, di solito senza link né allegati.',
+      'A scam in which someone poses as a colleague, boss or supplier to get you to pay or hand over data, usually with no links or attachments.'
+    ),
     term: 'BEC',
     name: 'Business Email Compromise',
     guide: 'payments',
@@ -174,6 +194,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'punycode',
+    plain: bi(
+      'Il modo in cui i nomi di dominio con lettere particolari vengono scritti con caratteri ordinari: se vedi «xn--», il nome nasconde lettere insolite.',
+      'The way domain names with special letters are written in ordinary characters: if you see “xn--”, the name hides unusual letters.'
+    ),
     term: 'Punycode',
     guide: 'lookalike-domains-and-brand-impersonation',
     definition: bi(
@@ -183,6 +207,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'homograph',
+    plain: bi(
+      'Un indirizzo che sembra identico a uno vero perché usa lettere di altri alfabeti che si assomigliano.',
+      'An address that looks identical to a real one because it uses look-alike letters from other alphabets.'
+    ),
     term: 'Homograph',
     guide: 'lookalike-domains-and-brand-impersonation',
     definition: bi(
@@ -472,6 +500,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'impersonation',
+    plain: bi(
+      'Fingersi qualcun altro (un amico, la banca, un corriere) per ottenere fiducia, soldi o dati.',
+      'Pretending to be someone else (a friend, your bank, a courier) to gain trust, money or data.'
+    ),
     term: 'Impersonificazione',
     name: 'Impersonation',
     guide: 'lookalike-domains-and-brand-impersonation',
@@ -487,6 +519,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'spoofing',
+    plain: bi(
+      'Falsificare il nome o l’indirizzo di chi scrive, in modo che il messaggio sembri arrivare da una persona o un’azienda che conosci.',
+      'Faking the name or address of the sender so the message appears to come from a person or company you know.'
+    ),
     term: 'Spoofing',
     guide: 'authentication',
     definition: bi(
@@ -501,6 +537,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'lookalike-domain',
+    plain: bi(
+      'Un indirizzo web quasi uguale a uno vero (una lettera cambiata o aggiunta) creato per ingannarti.',
+      'A web address almost identical to a real one (one letter changed or added) made to fool you.'
+    ),
     term: 'Dominio simile',
     name: 'Lookalike domain (typosquatting)',
     guide: 'lookalike-domains-and-brand-impersonation',
@@ -516,6 +556,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'malware',
+    plain: bi(
+      'Un programma dannoso che si installa sul dispositivo per spiarti, rubare dati o bloccarti il lavoro.',
+      'A harmful program that installs on your device to spy on you, steal data or lock your work.'
+    ),
     term: 'Malware',
     name: 'Malicious software',
     guide: 'fake-updates-and-malicious-downloads',
@@ -531,6 +575,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'ransomware',
+    plain: bi(
+      'Un programma che blocca i tuoi file e chiede un riscatto per sbloccarli.',
+      'A program that locks your files and demands a ransom to unlock them.'
+    ),
     term: 'Ransomware',
     guide: 'fake-updates-and-malicious-downloads',
     definition: bi(
@@ -541,6 +589,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'macro',
+    plain: bi(
+      'Piccoli programmi dentro un documento Office: utili, ma usati spesso per installare malware.',
+      'Small programs inside an Office document: useful, but often used to install malware.'
+    ),
     term: 'Macro',
     guide: 'attachment-and-container-analysis',
     definition: bi(
@@ -565,6 +617,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'hash',
+    plain: bi(
+      'Un’impronta digitale di un file: se il file cambia anche di poco, l’impronta cambia.',
+      'A fingerprint of a file: if the file changes even slightly, the fingerprint changes.'
+    ),
     term: 'Hash',
     name: 'Cryptographic hash',
     guide: 'attachment-and-container-analysis',
@@ -677,6 +733,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'account-takeover',
+    plain: bi(
+      'Qualcuno prende il controllo di un tuo account (posta, social, banca) e lo usa al posto tuo.',
+      'Someone takes control of one of your accounts (mail, social, bank) and uses it in your place.'
+    ),
     term: 'Account takeover',
     name: 'Account takeover (ATO)',
     guide: 'sim-swap-and-account-takeover',
@@ -688,6 +748,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'sim-swap',
+    plain: bi(
+      'Un truffatore convince l’operatore a spostare il tuo numero su una SIM che ha lui, per ricevere i tuoi SMS e i tuoi codici.',
+      'A fraudster convinces the operator to move your number onto a SIM they hold, so they receive your texts and codes.'
+    ),
     term: 'SIM swap',
     guide: 'sim-swap-and-account-takeover',
     definition: bi(
@@ -778,6 +842,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'deepfake',
+    plain: bi(
+      'Un video, una foto o un audio creati o modificati con l’intelligenza artificiale per far sembrare che qualcuno dica o faccia ciò che non ha fatto.',
+      'A video, photo or audio created or altered with artificial intelligence to make it look like someone said or did what they did not.'
+    ),
     term: 'Deepfake',
     guide: 'ai-generated-phishing-and-deepfakes',
     definition: bi(
@@ -789,6 +857,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'voice-cloning',
+    plain: bi(
+      'Imitare la voce di una persona con l’intelligenza artificiale, a partire da poche registrazioni.',
+      'Imitating a person’s voice with artificial intelligence from just a few recordings.'
+    ),
     term: 'Clonazione vocale',
     name: 'Voice cloning',
     guide: 'ai-generated-phishing-and-deepfakes',
@@ -856,6 +928,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'url-shortener',
+    plain: bi(
+      'Un servizio che trasforma un indirizzo lungo in uno breve: comodo, ma nasconde dove porta davvero il link.',
+      'A service that turns a long address into a short one: handy, but it hides where the link really leads.'
+    ),
     term: 'Accorciatore di URL',
     name: 'URL shortener',
     guide: 'links-and-spoofing',
@@ -867,6 +943,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'tracking-pixel',
+    plain: bi(
+      'Un’immagine minuscola e invisibile in un’email che avvisa chi l’ha mandata quando la apri.',
+      'A tiny invisible image in an email that tells the sender when you open it.'
+    ),
     term: 'Pixel di tracciamento',
     name: 'Tracking pixel',
     guide: 'html-email-tracking-and-hidden-content',
@@ -877,6 +957,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'oauth',
+    plain: bi(
+      'Il meccanismo con cui un’app chiede il permesso di accedere a un tuo account senza conoscere la tua password.',
+      'The mechanism by which an app asks permission to access one of your accounts without knowing your password.'
+    ),
     term: 'OAuth',
     name: 'Open Authorization',
     guide: 'oauth-and-cloud-phishing',
@@ -887,6 +971,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'pec',
+    plain: bi(
+      'La posta elettronica certificata italiana: ha valore legale, ma un messaggio PEC può comunque essere una truffa.',
+      'Italian certified email: it has legal value, but a PEC message can still be a scam.'
+    ),
     term: 'PEC',
     name: 'Posta Elettronica Certificata',
     guide: 'pec-and-legal-notices',
@@ -1308,6 +1396,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'botnet',
+    plain: bi(
+      'Una rete di dispositivi infettati che un criminale controlla a distanza per spedire spam o attaccare siti.',
+      'A network of infected devices a criminal controls remotely to send spam or attack sites.'
+    ),
     term: 'Botnet',
     guide: 'malware-and-device-hygiene',
     level: 'intermediate',
@@ -1382,6 +1474,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'sextortion',
+    plain: bi(
+      'Un ricatto in cui qualcuno minaccia di diffondere immagini intime (vere o inventate) se non paghi.',
+      'Blackmail in which someone threatens to share intimate images (real or invented) unless you pay.'
+    ),
     term: 'Sextortion',
     guide: 'blackmail-money-mules-and-identity-theft',
     level: 'intermediate',
@@ -1393,6 +1489,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'money-mule',
+    plain: bi(
+      'Chi riceve e inoltra denaro di origine illecita per conto di altri, spesso senza capirlo, attirato da un ‘lavoro facile’.',
+      'Someone who receives and forwards money of illicit origin for others, often without realising, lured by an “easy job”.'
+    ),
     term: 'Prestanome (money mule)',
     name: 'Money mule',
     guide: 'blackmail-money-mules-and-identity-theft',
@@ -1405,6 +1505,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'identity-theft',
+    plain: bi(
+      'Usare i dati personali di qualcun altro (nome, documenti, codice fiscale) per aprire conti, chiedere prestiti o fare acquisti.',
+      'Using someone else’s personal data (name, documents, tax code) to open accounts, take loans or make purchases.'
+    ),
     term: 'Furto d’identità',
     name: 'Identity theft',
     guide: 'blackmail-money-mules-and-identity-theft',
@@ -1417,6 +1521,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'vpn',
+    plain: bi(
+      'Un collegamento protetto che nasconde il tuo traffico su reti non fidate: utile, ma non ti protegge da una truffa.',
+      'A protected connection that hides your traffic on untrusted networks: useful, but it does not protect you from a scam.'
+    ),
     term: 'VPN',
     name: 'Virtual Private Network',
     guide: 'from-alert-to-incident-soc-cases',
@@ -1429,6 +1537,10 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'alert',
+    plain: bi(
+      'Una segnalazione automatica che qualcosa potrebbe non andare: va verificata, non è una prova.',
+      'An automatic report that something may be wrong: it must be checked, it is not proof.'
+    ),
     term: 'Allarme (alert)',
     name: 'Alert',
     guide: 'from-alert-to-incident-soc-cases',

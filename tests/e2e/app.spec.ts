@@ -40,6 +40,7 @@ test('daily result, bilingual controls and PNG', async ({ page }) => {
   await page.getByRole('button', { name: 'Challenge', exact: true }).click();
   await page.getByRole('button', { name: 'Insufficient evidence' }).click();
   await page.getByRole('button', { name: 'Pause and verify through a separate channel' }).click();
+  await page.getByRole('button', { name: /Abbastanza|Fairly/ }).click();
   await page.getByRole('button', { name: 'View result' }).click();
   await expect(page.getByText(/BiteRadar · Daily/)).toBeVisible();
   const event = page.waitForEvent('download');
@@ -108,6 +109,7 @@ test('results, report and game expose accessible controls', async ({ page }) => 
   await choice.focus();
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: /Prosegui dal canale ufficiale/ }).click();
+  await page.getByRole('button', { name: /Abbastanza|Fairly/ }).click();
   await expect(page.getByRole('heading', { name: /Risposta motivata/ })).toBeVisible();
   await check();
 });
@@ -205,6 +207,7 @@ test('game feedback updates an existing status and advancing focuses the next he
   await card.getByRole('button', { name: 'Legittima', exact: true }).press('Enter');
   await expect(card.getByRole('heading', { name: 'Qual è il prossimo passo più sicuro?' })).toBeFocused();
   await card.getByRole('button', { name: /Prosegui dal canale ufficiale/ }).press('Enter');
+  await card.getByRole('button', { name: /Abbastanza/ }).press('Enter');
   await expect(status.getByRole('heading', { name: /Risposta motivata/ })).toBeVisible();
   expect(await status.evaluate((node, original) => node === original, originalStatus)).toBe(true);
   await page.keyboard.press('Tab');

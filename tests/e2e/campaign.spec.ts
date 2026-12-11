@@ -37,6 +37,7 @@ test('campaign uses nine distinct cases and scores the pre-test and post-test se
     const action = actionFor(scenario);
     const wrongAction = action === 'verify' ? 'report' : 'verify';
     await card.getByRole('button', { name: actionLabels[i < 3 || i === 6 ? action : wrongAction] }).click();
+    if (i >= 3 && i < 6) await card.getByRole('button', { name: /Abbastanza/ }).click();
     await expect(card.getByRole('heading', { name: /Risposta motivata/ })).toHaveCount(i >= 3 && i < 6 ? 1 : 0);
     await card.getByRole('button', { name: i === 8 ? /Vedi risultato/ : /Prossimo caso/ }).click();
   }
@@ -69,6 +70,7 @@ test('practice offers level-specific guidance and replays only the missed cases'
     const action = actionFor(scenario);
     const wrongAction = action === 'verify' ? 'report' : 'verify';
     await card.getByRole('button', { name: actionLabels[i === 0 ? wrongAction : action] }).click();
+    await card.getByRole('button', { name: /Abbastanza/ }).click();
     await card.getByRole('button', { name: /Prossimo caso|Vedi risultato/ }).click();
   }
 
@@ -80,4 +82,21 @@ test('practice offers level-specific guidance and replays only the missed cases'
   await page.getByRole('combobox', { name: /Difficoltà/ }).selectOption('3');
   await card.getByText('Traccia di analisi', { exact: true }).click();
   await expect(card.getByText('Esplicita il limite dell’evidenza e scegli un controllo indipendente.')).toBeVisible();
+});
+
+test('after the decision the game asks for confidence and names the calibration gap and the consequence', async ({
+  page
+}) => {
+  await page.goto('/#game');
+  const card = page.locator('.game-card');
+  const scenario = SCENARIOS.filter((s) => s.level === 1)[0]!;
+  const labels = { legitimate: 'Legittima', phishing: 'Phishing', 'verify-elsewhere': 'Dati insufficienti' };
+  const wrong = scenario.answer === 'phishing' ? 'legitimate' : 'phishing';
+  await card.getByRole('button', { name: labels[wrong], exact: true }).click();
+  await card.getByRole('button', { name: actionLabels[actionFor(scenario)] }).click();
+  await expect(card.getByRole('heading', { name: 'Quanto sei sicuro della tua decisione?' })).toBeVisible();
+  await expect(card.getByRole('heading', { name: /Risposta motivata/ })).toHaveCount(0);
+  await card.getByRole('button', { name: /Molto: sono convinto/ }).click();
+  await expect(card.getByText('Che cosa sarebbe successo con la tua scelta:')).toBeVisible();
+  await expect(card.locator('.calibration')).toContainText('Eri molto sicuro');
 });

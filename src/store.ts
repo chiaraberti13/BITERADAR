@@ -49,6 +49,8 @@ function sanitizeDecisions(value: unknown): Record<string, number> | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
+const sanitizeGuideSlug = (v: unknown): string => (typeof v === 'string' && /^[a-z0-9-]{1,80}$/.test(v) ? v : '');
+
 const TONES: readonly PracticeTone[] = ['risky', 'incomplete', 'appropriate'];
 
 interface Preferences {
@@ -57,6 +59,8 @@ interface Preferences {
   assessment: Partial<Record<ExerciseId, AssessmentEntry>>;
   /** Simulation outcomes: id, tone of the first and last attempt, attempt count and day. Never content. */
   practice: Partial<Record<PracticeId, PracticeEntry>>;
+  /** Slug of the guide opened last (a kebab-case word, never content); empty when none. */
+  lastGuide: string;
 }
 
 /** Keep only well-formed progress entries for known exercises; drop everything else. */
@@ -109,6 +113,7 @@ interface State extends Preferences {
   analysis: AnalysisResult | null;
   setLanguage: (language: Language) => void;
   setAnalysis: (analysis: AnalysisResult | null) => void;
+  setLastGuide: (slug: string) => void;
   recordAnswer: (id: ExerciseId, correct: boolean) => void;
   recordPractice: (id: PracticeId, tone: PracticeTone, variant?: 'fraud' | 'genuine', decision?: string) => void;
   resetAssessment: () => void;
@@ -122,9 +127,11 @@ export const useStore = create<State>()(
       language: 'it',
       assessment: {},
       practice: {},
+      lastGuide: '',
       analysis: null,
       setLanguage: (language) => set({ language }),
       setAnalysis: (analysis) => set({ analysis }),
+      setLastGuide: (slug) => set({ lastGuide: sanitizeGuideSlug(slug) }),
       recordAnswer: (id, correct) =>
         set((state) => ({
           assessment: {
@@ -167,7 +174,8 @@ export const useStore = create<State>()(
         return {
           language: s?.language === 'en' ? 'en' : 'it',
           assessment: sanitizeAssessment(s?.assessment),
-          practice: sanitizePractice(s?.practice)
+          practice: sanitizePractice(s?.practice),
+          lastGuide: sanitizeGuideSlug(s?.lastGuide)
         };
       },
       // The persisted state is re-validated on every load, not only on version changes.
@@ -177,14 +185,16 @@ export const useStore = create<State>()(
           ...current,
           language: p.language === 'en' ? 'en' : p.language === 'it' ? 'it' : current.language,
           assessment: sanitizeAssessment(p.assessment),
-          practice: sanitizePractice(p.practice)
+          practice: sanitizePractice(p.practice),
+          lastGuide: sanitizeGuideSlug(p.lastGuide)
         };
       },
       // Allowlist: only the UI language and the assessment progress persist; the analysis stays in memory.
       partialize: (state): Preferences => ({
         language: state.language,
         assessment: state.assessment,
-        practice: state.practice
+        practice: state.practice,
+        lastGuide: state.lastGuide
       })
     }
   )

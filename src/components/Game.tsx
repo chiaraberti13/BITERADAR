@@ -16,7 +16,9 @@ import { GAME_TEXT, GAME_FMT } from '../i18n/ui/game';
 const answers: GameAnswer[] = ['legitimate', 'phishing', 'verify-elsewhere'];
 const actions = ['proceed', 'report', 'verify'] as const;
 type Action = (typeof actions)[number];
-type Pick = { answer: GameAnswer; action?: Action };
+type Confidence = 'low' | 'mid' | 'high';
+const confidences = ['low', 'mid', 'high'] as const;
+type Pick = { answer: GameAnswer; action?: Action; confidence?: Confidence };
 
 function expectedAction(scenario: Scenario & { safeActionChoice?: Action }): Action {
   return scenario.safeActionChoice ?? actions[answers.indexOf(scenario.answer)];
@@ -33,6 +35,17 @@ function categoryKey(slug?: string): 'auth' | 'bec' | 'links' {
   return 'auth';
 }
 
+type CalKey = 'cal-overconfident' | 'cal-underconfident' | 'cal-doubt' | 'cal-well';
+/** Confidence versus correctness: names the calibration gap instead of only grading the answer. */
+function calibration(p: Pick, s: Scenario): CalKey | null {
+  if (!p.confidence) return null;
+  const right = p.answer === s.answer;
+  if (!right && p.confidence === 'high') return 'cal-overconfident';
+  if (right && p.confidence === 'low') return 'cal-underconfident';
+  if (!right) return 'cal-doubt';
+  return p.confidence === 'high' ? 'cal-well' : null;
+}
+
 const isQr = (s: Scenario) => s.guideSlug === 'qr-codes-and-quishing' || !!resolveMail(s).qr;
 
 export function Game({ lang }: { lang: Language }) {
@@ -47,7 +60,11 @@ export function Game({ lang }: { lang: Language }) {
     [day, setDay] = useState(() => new Date()),
     [notice, setNotice] = useState(''),
     [rawHeaderCaseId, setRawHeaderCaseId] = useState<string | null>(null),
-    [retryCases, setRetryCases] = useState<Scenario[]>([]);
+    [retryCases, setRetryCases] = useState<Scenario[]>([]),
+    // The settings panel starts open on wide screens and closed on phones, so the case is visible first.
+    [settingsOpen, setSettingsOpen] = useState(
+      () => typeof window === 'undefined' || !window.matchMedia?.('(max-width: 850px)').matches
+    );
   const heading = useRef<HTMLHeadingElement>(null);
   const advancing = useRef(false);
   const actionHeading = useRef<HTMLHeadingElement>(null);
@@ -78,6 +95,8 @@ export function Game({ lang }: { lang: Language }) {
     complete = index >= pool.length;
   const showRawHeaders = !!s && rawHeaderCaseId === s.id;
   const showFeedback = mode !== 'campaign' || (index >= 3 && index < 6);
+  // With feedback, the decision is closed by a confidence rating (calibration); blind campaign cases skip it.
+  const done = !!picked?.action && (!showFeedback || !!picked.confidence);
   const graded = picks.map((pick, i) => ({
     judgment: pick.answer === pool[i]?.answer,
     action: !!pool[i] && pick.action === expectedAction(pool[i])
@@ -206,13 +225,11 @@ export function Game({ lang }: { lang: Language }) {
       <header className="intro">
         <h1>Spot the Phish</h1>
         <p>{t('practise-spotting-a-scam-in-email')}</p>
-        <div className="actions game-more" role="group" aria-label={t('more-simulations')}>
-          <a className="ds-btn ds-btn--sm" href="#hub">
-            {t('interactive-simulations-sms-calls-qr-chat')}
-          </a>
-        </div>
+        <p className="game-more" aria-label={t('more-simulations')}>
+          <a href="#hub">{t('interactive-simulations-sms-calls-qr-chat')}</a>
+        </p>
         <button
-          className="ds-btn ds-btn-primary help-toggle"
+          className="ds-btn help-toggle"
           type="button"
           aria-expanded={helpOpen}
           aria-controls="game-help"
@@ -231,8 +248,12 @@ export function Game({ lang }: { lang: Language }) {
         <HelpList items={gameHelp.modes} lang={lang} label={gameHelp.modesTitle[lang]} />
       </section>
       <div className="game-layout">
-        <aside className="card">
-          <h2>{t('mode')}</h2>
+        <details
+          className="card game-settings"
+          open={settingsOpen}
+          onToggle={(e) => setSettingsOpen(e.currentTarget.open)}
+        >
+          <summary>{t('settings-summary')}</summary>
           {[
             ['practice', t('practice')],
             ['daily', t('challenge')],
@@ -281,7 +302,7 @@ export function Game({ lang }: { lang: Language }) {
               </select>
             </label>
           )}
-        </aside>
+        </details>
         <section className="card game-card">
           {complete ? (
             <>
@@ -541,10 +562,26 @@ export function Game({ lang }: { lang: Language }) {
                       {actionLabels[i]}
                     </button>
                   ))}
+                  {picked.action && showFeedback && (
+                    <>
+                      <h3>{t('confidence-question')}</h3>
+                      {confidences.map((c) => (
+                        <button
+                          className="ds-btn ds-btn--block choice"
+                          key={c}
+                          disabled={!!picked.confidence}
+                          aria-pressed={picked.confidence === c}
+                          onClick={() => setPicks([...picks.slice(0, index), { ...picked, confidence: c }])}
+                        >
+                          {t(`conf-${c}`)}
+                        </button>
+                      ))}
+                    </>
+                  )}
                 </>
               )}
               <div role="status">
-                {picked?.action &&
+                {done &&
                   (showFeedback ? (
                     <h3>
                       {picked.answer === s.answer ? <CheckIcon className="icon" /> : <DiamondIcon className="icon" />}{' '}
@@ -554,7 +591,7 @@ export function Game({ lang }: { lang: Language }) {
                     <span className="sr-only">{game.answerRecorded}</span>
                   ))}
               </div>
-              {picked?.action && (
+              {done && picked && (
                 <>
                   {showFeedback && (
                     <div className="game-feedback">
@@ -569,6 +606,11 @@ export function Game({ lang }: { lang: Language }) {
                         {' · '}
                         {picked.action === expectedAction(s) ? game.actionAligned : game.actionDiffers}
                       </p>
+                      <p>
+                        <strong>{t('consequence-title')}</strong>
+                        {t(`cons-${s.answer}-${picked.action ?? 'verify'}`)}
+                      </p>
+                      {calibration(picked, s) && <p className="calibration">{t(calibration(picked, s)!)}</p>}
                       <p>
                         <strong>{t('why-it-matters')}</strong>
                         {s.whyItMatters[lang]}

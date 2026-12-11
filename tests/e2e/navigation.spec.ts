@@ -22,7 +22,7 @@ test('the header exposes exactly the seven sections and no horizontal overflow a
 
 test('legacy routes keep working and the empty hash opens the overview with three doors', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Impara a riconoscere le truffe digitali' })).toBeVisible();
   await expect(page.locator('section[aria-labelledby="overview-doors"]').getByRole('link')).toHaveCount(3);
   await page
     .locator('section[aria-labelledby="overview-doors"]')
@@ -48,12 +48,15 @@ test('section aliases (#tools, #simulations) resolve to the legacy views', async
   await page.goto('/#tools');
   await expect(page.getByRole('button', { name: 'Conferma biblioteca' })).toBeVisible();
   await page.goto('/#simulations');
+  await expect(page.getByRole('heading', { level: 1, name: 'Simulazioni' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Inizia da qui' })).toBeVisible();
+  await page.getByRole('link', { name: 'Apri Spot the Phish' }).click();
   await expect(page.getByRole('button', { name: 'Legittima', exact: true })).toBeVisible();
 });
 
 test('overview links into the learning chain and has no coverage table', async ({ page }) => {
   await page.goto('/#overview');
-  await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Impara a riconoscere le truffe digitali' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Tabella di copertura' })).toHaveCount(0);
   await page.getByRole('link', { name: /Guida/ }).last().click();
   await expect(page).toHaveURL(/#guide$/);
@@ -141,7 +144,7 @@ test('glossary: level filter, confusable terms, related links and deep link from
 
 test('overview has no learning-path list and shows autonomous recognition, not a score', async ({ page }) => {
   await page.goto('/#overview');
-  await expect(page.getByRole('heading', { level: 1, name: 'Panoramica' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Impara a riconoscere le truffe digitali' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Percorso didattico' })).toHaveCount(0);
   // Nothing tried yet: no empty progress panel, the paths lead the way.
   await expect(page.getByRole('heading', { name: 'Il tuo riconoscimento autonomo' })).toHaveCount(0);

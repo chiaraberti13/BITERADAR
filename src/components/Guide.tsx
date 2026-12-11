@@ -1,5 +1,7 @@
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useStore } from '../store';
+import { GUIDE_THEMES } from '../content/guideThemes';
 import type { Language } from '../types';
 import { HelpNow } from './HelpNow';
 import guideData from '../content/guides.json';
@@ -67,11 +69,17 @@ function PrivacyPage({ it }: { it: boolean }) {
 export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; privacy: boolean; path?: string }) {
   const it = lang === 'it';
   const [levelFilter, setLevelFilter] = useState<'all' | Level>('all');
-
-  if (privacy) return <PrivacyPage it={it} />;
+  const lastGuide = useStore((st) => st.lastGuide);
+  const setLastGuide = useStore((st) => st.setLastGuide);
 
   const slug = path.startsWith('guide/') ? path.slice(6).replace(/\/+$/, '') : '';
   const selected = guides.find((g) => g.slug === slug);
+  const selectedSlug = selected?.slug;
+  useEffect(() => {
+    if (selectedSlug) setLastGuide(selectedSlug);
+  }, [selectedSlug, setLastGuide]);
+
+  if (privacy) return <PrivacyPage it={it} />;
 
   const curriculum = [...guides].sort((a, b) => order[a.level as Level] - order[b.level as Level]);
 
@@ -310,6 +318,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
     );
   }
 
+  const resume = guides.find((g) => g.slug === lastGuide);
   const ordered = curriculum.filter((g) => levelFilter === 'all' || g.level === levelFilter);
 
   const counts = {
@@ -381,27 +390,45 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           ))}
         </ol>
       </section>
-      <ol className="guide-list">
-        {ordered.map((guide) => {
-          const level = guide.level as Level;
-          return (
-            <li key={guide.slug}>
-              <a className="card guide-card" href={'#guide/' + guide.slug}>
-                <span className={'level-badge level-' + level}>
-                  {levelLabel[level][lang]} · {guide.readingTime[lang]}
-                </span>
-                <span className="guide-card-title">{guide.title[lang]}</span>
-                <span className="guide-goal">{guide.goal[lang]}</span>
-                <span className="guide-audience">{guide.audience[lang]}</span>
-                <span className="guide-more">
-                  {it ? 'Leggi la guida' : 'Read the guide'}
-                  <ArrowLeftIcon className="icon flip" />
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+      {resume && (
+        <p className="guide-resume">
+          <a className="ds-btn" href={'#guide/' + resume.slug}>
+            {it ? 'Riprendi da dove eri: ' : 'Pick up where you left off: '}
+            {resume.title[lang]} <ArrowRightIcon className="icon" />
+          </a>
+        </p>
+      )}
+      {GUIDE_THEMES.map((theme) => {
+        const items = ordered.filter((g) => theme.slugs.includes(g.slug));
+        if (items.length === 0) return null;
+        return (
+          <section key={theme.id} aria-labelledby={'theme-' + theme.id} className="guide-theme">
+            <h2 id={'theme-' + theme.id}>{theme.title[lang]}</h2>
+            <p>{theme.lead[lang]}</p>
+            <ol className="guide-list">
+              {items.map((guide) => {
+                const level = guide.level as Level;
+                return (
+                  <li key={guide.slug}>
+                    <a className="card guide-card" href={'#guide/' + guide.slug}>
+                      <span className={'level-badge level-' + level}>
+                        {levelLabel[level][lang]} · {guide.readingTime[lang]}
+                      </span>
+                      <span className="guide-card-title">{guide.title[lang]}</span>
+                      <span className="guide-goal">{guide.goal[lang]}</span>
+                      <span className="guide-audience">{guide.audience[lang]}</span>
+                      <span className="guide-more">
+                        {it ? 'Leggi la guida' : 'Read the guide'}
+                        <ArrowLeftIcon className="icon flip" />
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
       <section className="card guide-arch" aria-labelledby="arch-heading">
         <h2 id="arch-heading">
           {it ? 'Architettura tecnica e principi forensi' : 'Technical architecture & forensic principles'}

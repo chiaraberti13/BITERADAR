@@ -46,7 +46,7 @@ export const MARKET_SIM_TEXT = {
   'help-centre': bi('Centro assistenza', 'Help centre'),
   'reverse-image-search-simulated': bi('Ricerca inversa dell’immagine (simulata)', 'Reverse image search (simulated)'),
   'search-the-photo': bi('Cerca la foto', 'Search the photo'),
-  'evidence-notebook': bi('Taccuino delle evidenze', 'Evidence notebook'),
+  'evidence-notebook': bi('Taccuino delle prove', 'Evidence notebook'),
   'use-the-apps-tools-to-collect': bi(
     'Usa gli strumenti dell’app per raccogliere osservazioni.',
     'Use the app’s tools to collect observations.'
@@ -65,7 +65,7 @@ export const MARKET_SIM_TEXT = {
   'analyst-review': bi('Revisione dell’analista', 'Analyst review'),
   'calibrated-confidence': bi('Confidenza calibrata.', 'Calibrated confidence.'),
   'confidence-too-high-for-the-evidence': bi(
-    'Confidenza troppo alta per le evidenze raccolte.',
+    'Confidenza troppo alta per le prove raccolte.',
     'Confidence too high for the evidence collected.'
   ),
   'the-hypothesis-stays-a-hypothesis-not': bi(
@@ -73,7 +73,7 @@ export const MARKET_SIM_TEXT = {
     'The hypothesis stays a hypothesis, not proof.'
   ),
   'a-legitimacy-hypothesis-is-not-supported': bi(
-    'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
+    'Un’ipotesi di legittimità non è sostenuta da queste prove.',
     'A legitimacy hypothesis is not supported by this evidence.'
   ),
   'you-checked-the-platforms-official-rule': bi(

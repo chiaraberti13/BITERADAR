@@ -10,5 +10,6 @@ test('dedicated BEC investigation starts at the supplier case and provides feedb
     .getByRole('button', { name: /Verifica/i })
     .last()
     .click();
+  await page.getByRole('button', { name: /Abbastanza/ }).click();
   await expect(page.getByRole('heading', { name: /Risposta motivata/ })).toBeVisible();
 });

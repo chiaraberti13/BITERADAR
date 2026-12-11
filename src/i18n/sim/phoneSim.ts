@@ -53,7 +53,7 @@ export const PHONE_SIM_TEXT = {
     'Paste the link’s domain: no request is sent, data is synthetic.'
   ),
   home: bi('Home', 'Home'),
-  'evidence-notebook': bi('Taccuino delle evidenze', 'Evidence notebook'),
+  'evidence-notebook': bi('Taccuino delle prove', 'Evidence notebook'),
   'use-the-phone-apps-to-collect': bi(
     'Usa le app del telefono per raccogliere osservazioni.',
     'Use the phone apps to collect observations.'
@@ -72,7 +72,7 @@ export const PHONE_SIM_TEXT = {
   'analyst-review': bi('Revisione dell’analista', 'Analyst review'),
   'calibrated-confidence': bi('Confidenza calibrata.', 'Calibrated confidence.'),
   'confidence-too-high-for-the-evidence': bi(
-    'Confidenza troppo alta per le evidenze raccolte.',
+    'Confidenza troppo alta per le prove raccolte.',
     'Confidence too high for the evidence collected.'
   ),
   'the-hypothesis-stays-a-hypothesis-not': bi(
@@ -80,7 +80,7 @@ export const PHONE_SIM_TEXT = {
     'The hypothesis stays a hypothesis, not proof.'
   ),
   'a-legitimacy-hypothesis-is-not-supported': bi(
-    'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
+    'Un’ipotesi di legittimità non è sostenuta da queste prove.',
     'A legitimacy hypothesis is not supported by this evidence.'
   ),
   'you-verified-through-an-independent-channel': bi(

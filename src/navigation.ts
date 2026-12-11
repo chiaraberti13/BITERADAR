@@ -42,7 +42,7 @@ export const SECTION_HASH: Record<Section, string> = {
 /** Names accepted as aliases of the previous routes. */
 export const ROUTE_ALIASES: Readonly<Record<string, RouteKind>> = {
   tools: 'analyzer',
-  simulations: 'game'
+  simulations: 'hub'
 };
 
 const KIND_SECTION: Record<RouteKind, Section> = {

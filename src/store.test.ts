@@ -14,7 +14,7 @@ describe('assessment progress store', () => {
     expect(Object.keys(entry ?? {}).sort()).toEqual(['at', 'correct', 'first']);
     expect(entry?.at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const raw = localStorage.getItem('biteradar.preferences') ?? '';
-    expect(Object.keys(JSON.parse(raw).state).sort()).toEqual(['assessment', 'language', 'practice']);
+    expect(Object.keys(JSON.parse(raw).state).sort()).toEqual(['assessment', 'language', 'lastGuide', 'practice']);
   });
 
   it('drops malformed or unknown entries when rehydrating', async () => {
@@ -107,5 +107,14 @@ describe('assessment progress store', () => {
     );
     await useStore.persist.rehydrate();
     expect(Object.keys(useStore.getState().practice)).toEqual(['br-001']);
+  });
+});
+
+describe('last guide', () => {
+  it('keeps only a kebab-case slug and rejects anything else', () => {
+    useStore.getState().setLastGuide('qr-codes-and-quishing');
+    expect(useStore.getState().lastGuide).toBe('qr-codes-and-quishing');
+    useStore.getState().setLastGuide('Ciao <script>');
+    expect(useStore.getState().lastGuide).toBe('');
   });
 });

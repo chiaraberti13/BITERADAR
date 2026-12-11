@@ -43,6 +43,14 @@ import {
   ShieldAlert,
   ShieldCheck,
   Upload,
+  Smartphone,
+  Phone,
+  MessageCircle,
+  Globe,
+  QrCode,
+  Compass,
+  BookOpen,
+  Sparkles,
   type LucideIcon
 } from 'lucide-react';
 import { ICON_STROKE } from '../ds';
@@ -92,3 +100,11 @@ export const ChevronDownIcon = make(ChevronDown);
 export const PlayIcon = make(Play);
 export const PauseIcon = make(Pause);
 export const SendIcon = make(Send);
+export const SmartphoneIcon = make(Smartphone);
+export const PhoneIcon = make(Phone);
+export const MessageIcon = make(MessageCircle);
+export const GlobeIcon = make(Globe);
+export const QrIcon = make(QrCode);
+export const CompassIcon = make(Compass);
+export const BookIcon = make(BookOpen);
+export const SparklesIcon = make(Sparkles);

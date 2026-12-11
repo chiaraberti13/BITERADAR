@@ -43,7 +43,7 @@ describe('simulation text catalogs (AN-22)', () => {
   it('leaves no embedded bilingual strings in the simulation components', () => {
     const dir = new URL('../components/', import.meta.url);
     const files = readdirSync(dir).filter((f) =>
-      /Sim\w*\.tsx$|^(StoryPlayer|Analyzer|ChatMock|Game|MailMock|Report|Results|BackToTop|Glossary|PrintCard|GroupsPage)\.tsx$/.test(
+      /Sim\w*\.tsx$|^(StoryPlayer|Analyzer|ChatMock|Game|MailMock|Report|Results|BackToTop|Glossary|PrintCard|GroupsPage|Overview|SimHub)\.tsx$/.test(
         f
       )
     );

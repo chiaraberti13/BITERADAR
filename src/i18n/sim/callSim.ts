@@ -41,7 +41,7 @@ export const CALL_SIM_TEXT = {
   'number-on-the-back-of-the': bi('numero sul retro della carta', 'number on the back of the card'),
   call: bi('Chiama', 'Call'),
   'reject-the-transfer': bi('Rifiuta il bonifico', 'Reject the transfer'),
-  'evidence-notebook': bi('Taccuino delle evidenze', 'Evidence notebook'),
+  'evidence-notebook': bi('Taccuino delle prove', 'Evidence notebook'),
   'note-the-calls-phrases-and-use': bi(
     'Annota le frasi della chiamata e usa le app del telefono.',
     'Note the call’s phrases and use the phone apps.'
@@ -60,7 +60,7 @@ export const CALL_SIM_TEXT = {
   'analyst-review': bi('Revisione dell’analista', 'Analyst review'),
   'calibrated-confidence': bi('Confidenza calibrata.', 'Calibrated confidence.'),
   'confidence-too-high-for-the-evidence': bi(
-    'Confidenza troppo alta per le evidenze raccolte.',
+    'Confidenza troppo alta per le prove raccolte.',
     'Confidence too high for the evidence collected.'
   ),
   'the-hypothesis-stays-a-hypothesis-not': bi(
@@ -68,7 +68,7 @@ export const CALL_SIM_TEXT = {
     'The hypothesis stays a hypothesis, not proof.'
   ),
   'a-legitimacy-hypothesis-is-not-supported': bi(
-    'Un’ipotesi di legittimità non è sostenuta da queste evidenze.',
+    'Un’ipotesi di legittimità non è sostenuta da queste prove.',
     'A legitimacy hypothesis is not supported by this evidence.'
   ),
   'you-verified-through-an-independent-channel': bi(

@@ -1,6 +1,10 @@
+import type { ReactElement } from 'react';
 import type { Language } from '../types';
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useStore } from '../store';
+import { simText } from '../i18n/simText';
+import { SIMHUB_TEXT } from '../i18n/ui/simHub';
+import { ArrowRightIcon, GlobeIcon, MailIcon, MessageIcon, PhoneIcon, SparklesIcon } from './icons';
 
 interface Entry {
   id: PracticeId;
@@ -141,63 +145,97 @@ export const GROUPS: { id: string; it: string; en: string; itBody: string; enBod
 
 export function SimHub({ lang }: { lang: Language }) {
   const it = lang === 'it';
+  const t = simText(SIMHUB_TEXT, lang);
   const practice = useStore((s) => s.practice);
+  const all = GROUPS.flatMap((g) => g.items);
+  const tried = all.filter((e) => practice[e.id]).length;
   const status = (id: PracticeId) => {
     const e = practice[id];
-    if (!e) return it ? 'Non ancora provata' : 'Not tried yet';
-    return e.first === 'appropriate'
-      ? it
-        ? 'Riconosciuta da solo al primo tentativo'
-        : 'Recognized on your own at the first attempt'
-      : it
-        ? 'Da riprovare'
-        : 'To retry';
+    if (!e) return null;
+    return e.first === 'appropriate' ? t('status-first-ok') : t('status-retry');
   };
+  const icons: Record<string, ReactElement> = {
+    phone: <PhoneIcon className="hub-icon" />,
+    chat: <MessageIcon className="hub-icon" />,
+    web: <GlobeIcon className="hub-icon" />,
+    mail: <MailIcon className="hub-icon" />
+  };
+  const starters = [
+    { id: 'br-001' as PracticeId, k: 'start-0' as const },
+    { id: 'br-005' as PracticeId, k: 'start-1' as const },
+    { id: 'br-006' as PracticeId, k: 'start-2' as const }
+  ];
   return (
     <>
       <header className="intro">
-        <h1>{it ? 'Simulazioni' : 'Simulations'}</h1>
-        <p className="lead">
-          {it
-            ? 'Scene finte con strumenti che imitano quelli veri: telefono, chat, browser, posta. Ogni scena ha una versione truffa e una autentica, e alterna la variante quando la ripeti. Nessuna comunicazione viene inviata e nessun collegamento si apre.'
-            : 'Fake scenes with tools that imitate the real ones: phone, chat, browser, mail. Each scene has a scam and a genuine version, and alternates when you repeat it. Nothing is sent and no link opens.'}
-        </p>
+        <h1>{t('title')}</h1>
+        <p className="lead">{t('lead')}</p>
+        {tried > 0 && (
+          <p className="hub-progress">
+            {t('progress')}: <strong>{tried}</strong> / {all.length}
+          </p>
+        )}
       </header>
+      <section aria-labelledby="hub-start" className="hub-start">
+        <h2 id="hub-start">{t('start-title')}</h2>
+        <p>{t('start-lead')}</p>
+        <ul className="hub-start-list">
+          {starters.map((st, i) => (
+            <li key={st.id}>
+              <a className="hub-start-card" href={PRACTICE_INFO[st.id].href}>
+                <span className="hub-step" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className="guide-card-title">{PRACTICE_INFO[st.id].title[lang]}</span>
+                <span className="guide-goal">{t(st.k)}</span>
+                <span className="guide-more">
+                  {t('minutes-base')} <ArrowRightIcon className="icon" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="hub-quick" className="hub-quick">
+        <SparklesIcon className="hub-icon" />
+        <div>
+          <h2 id="hub-quick">{t('quick-title')}</h2>
+          <p>
+            <strong>{t('quick-name')}.</strong> {t('quick-body')}
+          </p>
+        </div>
+        <a className="ds-btn" href="#game">
+          {t('quick-cta')}
+        </a>
+      </section>
       {GROUPS.map((g) => (
         <section key={g.id} aria-labelledby={`hub-${g.id}`}>
-          <h2 id={`hub-${g.id}`}>{it ? g.it : g.en}</h2>
+          <h2 id={`hub-${g.id}`} className="hub-heading">
+            {icons[g.id]} {it ? g.it : g.en}
+          </h2>
           <p>{it ? g.itBody : g.enBody}</p>
-          <ul className="guide-list">
-            {g.items.map((e) => (
-              <li key={e.id}>
-                <a className="card guide-card" href={PRACTICE_INFO[e.id].href}>
-                  <span className="guide-card-title">{PRACTICE_INFO[e.id].title[lang]}</span>
-                  <span className="guide-goal">{it ? e.it : e.en}</span>
-                  <span className={'level-badge level-' + (e.level === 'base' ? 'base' : 'intermediate')}>
-                    {e.level === 'base' ? (it ? 'Base' : 'Basic') : it ? 'Intermedio' : 'Intermediate'}
-                  </span>
-                  <span className="guide-more">{status(e.id)}</span>
-                </a>
-              </li>
-            ))}
+          <ul className="guide-list hub-grid">
+            {g.items.map((e) => {
+              const st = status(e.id);
+              return (
+                <li key={e.id}>
+                  <a className="card guide-card" href={PRACTICE_INFO[e.id].href}>
+                    <span className="guide-card-title">{PRACTICE_INFO[e.id].title[lang]}</span>
+                    <span className="guide-goal">{it ? e.it : e.en}</span>
+                    <span className="hub-meta">
+                      <span className={'level-badge level-' + e.level}>
+                        {e.level === 'base' ? t('level-base') : t('level-intermediate')}
+                      </span>
+                      <span>{e.level === 'base' ? t('minutes-base') : t('minutes-intermediate')}</span>
+                      {st && <span className="hub-status">{st}</span>}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
-      <section aria-labelledby="hub-more">
-        <h2 id="hub-more">{it ? 'Altro allenamento' : 'More practice'}</h2>
-        <ul className="guide-list">
-          <li>
-            <a className="card guide-card" href="#game">
-              <span className="guide-card-title">Spot the Phish</span>
-              <span className="guide-goal">
-                {it
-                  ? '103 scenari su webmail e smartphone simulati, con campagne e indagine BEC.'
-                  : '103 scenarios on simulated webmail and smartphone, with campaigns and a BEC investigation.'}
-              </span>
-            </a>
-          </li>
-        </ul>
-      </section>
     </>
   );
 }

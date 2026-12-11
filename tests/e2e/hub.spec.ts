@@ -15,7 +15,7 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   await page.getByRole('link', { name: 'Tutte le simulazioni' }).click();
   await expect(page).toHaveURL(/#hub$/);
   await expect(page.getByRole('link', { name: /Inizia da qui/ })).toHaveCount(0);
-  await page.getByRole('link', { name: /^SMS di consegna/ }).click();
+  await page.locator('a.guide-card', { hasText: /^SMS di consegna/ }).click();
   await expect(page.locator('.mm-ribbon')).toContainText('BR-001');
 });
 

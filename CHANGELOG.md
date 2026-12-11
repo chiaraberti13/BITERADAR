@@ -4,6 +4,11 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- New home page: a plain-language headline, a sample suspicious text with three questions to ask, and three doors with icons; the emergency help moved to a secondary strip.
+- Simulations hub: “Start here” with three short scenes, a quick-practice strip for Spot the Phish, channel icons, estimated durations and levels on every card. `#simulations` now opens the hub.
+- Spot the Phish opens on the case, with mode and filters in a collapsible panel; after each decision it asks how sure you are, names the consequence of your choice and the gap between confidence and correctness.
+- Guides are grouped by theme with a “pick up where you left off” link; 28 more glossary terms have a plain-words definition; analyst jargon removed from the first screens.
+- `docs/PROVA_UTENTI.md`: a ready protocol for testing the app with five real profiles.
 - Spot the Phish grows from 78 to 103 scenarios: 25 new SMS, WhatsApp, Messenger and Telegram cases (genuine, fraudulent and “check elsewhere”), so email is now 56% of the set instead of 74%.
 - The Overview now shows “Where you tend to slip”: four plain patterns (acted on a fake request, avoided without checking, acted on a genuine message by luck, discarded a genuine message) worked out from counters kept on your device (short decision codes and numbers, never text).
 - The glossary help in the first three simulations announces itself and uses plain-words definitions, then goes quiet as you practise.

@@ -3800,3 +3800,283 @@ fieldset > legend {
 .term-help--assisted summary {
   color: var(--accent);
 }
+
+/* ---- Overview hero and doors (AN-39) ---- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  margin: clamp(24px, 4vw, 48px) 0 2rem;
+}
+.hero h1 {
+  font-size: clamp(28px, 4.4vw, 42px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.9rem;
+}
+.hero .lead {
+  font-size: 18px;
+  line-height: 1.55;
+  margin: 0 0 1.4rem;
+}
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.hero .actions .ds-btn {
+  text-decoration: none;
+  min-height: 44px;
+  height: auto;
+}
+.hero-sample {
+  margin: 0;
+  padding: 1.1rem 1.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--ds-radius-card);
+  background: var(--field);
+}
+.hero-sample figcaption {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.7rem;
+}
+.hero-sms {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 16px 4px;
+  font-size: 15px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.hero-question {
+  margin: 0.9rem 0 0.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 15px;
+}
+.hero-asks {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.hero-note {
+  margin: 0.7rem 0 0;
+  font-size: 13px;
+}
+.doors-section h2,
+.section-title {
+  font-size: 20px;
+  margin: 0 0 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.door-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.door {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--ds-radius-card);
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+.door:hover,
+.door:focus-visible {
+  border-color: var(--accent);
+}
+.door-icon {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--ds-accent-soft);
+  margin-bottom: 0.3rem;
+}
+.door-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.door-body {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.explore-list {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+@media (max-width: 850px) {
+  .hero,
+  .door-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Simulation hub (AN-40) ---- */
+.hub-progress {
+  margin: 0.6rem 0 0;
+}
+.hub-start h2,
+.hub-quick h2 {
+  font-size: 20px;
+  margin: 0 0 0.3rem;
+}
+.hub-start-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.hub-start-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--ds-radius-card);
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+.hub-start-card:hover .guide-card-title,
+.hub-start-card:focus-visible .guide-card-title {
+  color: var(--accent);
+}
+.hub-step {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+.hub-quick {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--ds-radius-card);
+  background: var(--field);
+}
+.hub-quick > div {
+  flex: 1;
+}
+.hub-quick p {
+  margin: 0;
+  font-size: 14px;
+}
+.hub-quick .ds-btn {
+  text-decoration: none;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+.hub-icon {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--ds-accent-soft);
+  flex: none;
+}
+.hub-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+.hub-grid {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+.hub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin-top: 0.8rem;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hub-status {
+  color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 850px) {
+  .hub-start-list {
+    grid-template-columns: 1fr;
+  }
+  .hub-quick {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---- Spot the Phish: case first (AN-41) ---- */
+.game-more {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 14px;
+}
+.game-settings > summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.game-settings[open] > summary {
+  margin-bottom: 0.6rem;
+}
+
+/* ---- Guide themes (AN-44) ---- */
+.guide-theme {
+  margin: 0 0 1.8rem;
+}
+.guide-theme h2 {
+  font-size: 20px;
+  margin: 0 0 0.2rem;
+}
+.guide-resume {
+  margin: 0 0 1.4rem;
+}
+.guide-resume .ds-btn {
+  text-decoration: none;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}

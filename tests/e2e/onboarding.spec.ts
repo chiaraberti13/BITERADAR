@@ -125,6 +125,7 @@ for (const [idx, id, expected] of [
     while (day % 103 !== idx) day++;
     await page.clock.install({ time: day * 86400000 + 3600000 });
     await page.goto('/#game');
+    await openSettings(page);
     await page.getByRole('button', { name: 'Sfida', exact: true }).click();
     const mock = page.locator('.mailmock');
     await expect(mock.locator('.mm-body')).not.toBeEmpty();
@@ -154,6 +155,7 @@ test('Reply explains in plain words when the answer would go to a different doma
   while (day % 103 !== 9) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
+  await openSettings(page);
   await page.getByRole('button', { name: 'Sfida', exact: true }).click();
   const mock = page.locator('.mailmock');
   await mock.getByRole('button', { name: /Rispondi/ }).click();
@@ -171,11 +173,19 @@ test('guide article has an in-page contents nav that moves to the section', asyn
   await expect(page).toHaveURL(/#guide\/what-is-phishing$/);
 });
 
+async function openSettings(page: import('@playwright/test').Page) {
+  // On phones the settings panel starts closed so that the case comes first.
+  await page.locator('.game-settings').waitFor();
+  if ((await page.locator('.game-settings:not([open])').count()) > 0)
+    await page.locator('.game-settings > summary').click();
+}
+
 async function openDaily(page: import('@playwright/test').Page, idx: number) {
   let day = 20000;
   while (day % 103 !== idx) day++;
   await page.clock.install({ time: day * 86400000 + 3600000 });
   await page.goto('/#game');
+  await openSettings(page);
   await page.getByRole('button', { name: 'Sfida', exact: true }).click();
 }
 
@@ -348,6 +358,7 @@ test('dark theme keeps the simulated webmail and phone readable', async ({ brows
       })()
     });
     await page.goto('/#game');
+    await openSettings(page);
     await page.getByRole('button', { name: 'Sfida', exact: true }).click();
     await page.locator('.mm-name, .ph-who').first().click();
     await page.waitForTimeout(400); // let colour transitions settle before measuring contrast

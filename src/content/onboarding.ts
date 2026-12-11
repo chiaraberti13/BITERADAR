@@ -222,8 +222,8 @@ export type MailPart = 'from' | 'reply' | 'link' | 'attach' | 'source' | 'contex
 export const mailMock = {
   title: bi('Esplora un’email com’è davvero', 'Explore an email as it really looks'),
   intro: bi(
-    'Questa è una webmail simulata, con cartelle, elenco dei messaggi e barra degli strumenti come in un servizio vero (i dati sono inventati). Usala come useresti la tua: clicca il nome del mittente, passa il mouse sul pulsante, premi «Rispondi», apri il menu ⋮. Dove clicchi, compare una nota che spiega che cosa stai vedendo e come controllarlo.',
-    'This is a simulated webmail, with folders, message list and toolbar as in a real service (the data is made up). Use it as you would use your own: click the sender’s name, hover the button, press “Reply”, open the ⋮ menu. Wherever you click, a note appears explaining what you are looking at and how to check it.'
+    'Webmail simulata, con dati inventati. Usala come la tua: clicca il mittente, passa il mouse sul pulsante, apri il menu ⋮. Ogni clic mostra una nota che spiega che cosa stai guardando.',
+    'A simulated webmail with made-up data. Use it like your own: click the sender, hover the button, open the ⋮ menu. Every click shows a note explaining what you are looking at.'
   ),
   hintsLabel: bi('Evidenzia che cosa si può provare', 'Highlight what you can try'),
   todoTitle: bi('Da provare nella finestra', 'To try in the window'),
@@ -317,8 +317,8 @@ export type ChatPart = 'sender' | 'link' | 'voice' | 'reply' | 'report' | 'conte
 export const chatMock = {
   title: bi('Esplora una chat com’è davvero', 'Explore a chat as it really looks'),
   intro: bi(
-    'Questo è un telefono simulato con una conversazione inventata, come la vedresti in un SMS o in WhatsApp. Usalo come useresti il tuo: tocca il nome in alto, tocca il link, premi il campo per scrivere, apri il menu ⋮. Dove tocchi, compare una nota che spiega che cosa stai vedendo e come controllarlo. Nessun link viene aperto e nessun messaggio parte davvero.',
-    'This is a simulated phone with a made-up conversation, as you would see it in an SMS or in WhatsApp. Use it as you would use your own: tap the name at the top, tap the link, press the writing field, open the ⋮ menu. Wherever you tap, a note appears explaining what you are looking at and how to check it. No link is opened and no message is really sent.'
+    'Telefono simulato con una conversazione inventata. Usalo come il tuo: tocca il nome in alto, tocca il link, apri il menu ⋮. Ogni tocco mostra una nota che spiega che cosa stai guardando.',
+    'A simulated phone with a made-up conversation. Use it like your own: tap the name at the top, tap the link, open the ⋮ menu. Every tap shows a note explaining what you are looking at.'
   ),
   hintsLabel: bi('Evidenzia che cosa si può provare', 'Highlight what you can try'),
   todoTitle: bi('Da provare sul telefono', 'To try on the phone'),
