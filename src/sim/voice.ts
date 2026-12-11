@@ -6,6 +6,7 @@ import {
   type VoiceEvidence,
   type VoiceVariant
 } from './br010';
+import { baseScene, createSceneReducer, hypothesisReady, reviewScene } from './core';
 
 /** Pure engine for BR-010: chat with a voice note, number card and the contacts' saved number. */
 export type VoiceView = 'chat' | 'number' | 'contacts';
@@ -38,51 +39,26 @@ export type VoiceAction =
   | { type: 'retry' };
 
 export const initialVoice = (mode: SimMode = 'citizen', variant: VoiceVariant = 'fraud'): VoiceState => ({
-  mode,
-  variant,
-  view: 'chat',
-  evidence: [],
-  rejected: 0
+  ...baseScene<VoiceView>(mode, variant, 'chat'),
+  evidence: []
 });
 
-const add = (s: VoiceState, e: VoiceEvidence): VoiceState =>
-  s.evidence.includes(e) ? s : { ...s, evidence: [...s.evidence, e] };
-export const canCloseVoice = (s: VoiceState) =>
-  !s.ending && s.evidence.includes('voice') && (s.mode === 'citizen' || s.hypothesis !== undefined);
+export const canCloseVoice = (s: VoiceState) => !s.ending && s.evidence.includes('voice') && hypothesisReady(s);
 
-export function reduceVoice(s: VoiceState, a: VoiceAction): VoiceState {
-  const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialVoice(a.mode, s.variant);
-  // "Repeat" alternates the twin scene so the answer cannot be memorised.
-  if (a.type === 'retry') return initialVoice(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
-  if (s.ending) return reject;
-  switch (a.type) {
-    case 'go':
-      return { ...s, view: a.view };
-    case 'play':
-      return s.view === 'chat' ? add(s, 'voice') : reject;
-    case 'ask-code':
-      return s.view === 'chat' && s.evidence.includes('voice') ? add(s, 'codeword') : reject;
-    case 'audio':
-      return s.view === 'chat' && s.mode === 'analyst' && s.evidence.includes('voice') ? add(s, 'audio') : reject;
-    case 'read-number':
-      return s.view === 'number' ? add(s, 'number') : reject;
-    case 'call-saved':
-      return s.view === 'contacts' ? add(s, 'callback') : reject;
-    case 'call-relative':
-      return s.view === 'contacts' ? add(s, 'relative') : reject;
-    case 'pay':
-      return s.view === 'chat' && s.evidence.includes('voice') ? { ...s, ending: 'pay' } : reject;
-    case 'block':
-      return s.view === 'chat' && canCloseVoice(s) ? { ...s, ending: 'block' } : reject;
-    case 'reply':
-      return s.view === 'chat' && canCloseVoice(s) ? { ...s, ending: 'reply' } : reject;
-    case 'hypothesize':
-      return s.mode === 'analyst' && s.evidence.length > 0
-        ? { ...s, hypothesis: a.hypothesis, confidence: a.confidence }
-        : reject;
+export const reduceVoice = createSceneReducer<VoiceView, VoiceEvidence, VoiceEnding, VoiceState, VoiceAction>({
+  initial: initialVoice,
+  rules: {
+    play: { kind: 'inspect', view: 'chat', evidence: 'voice' },
+    'ask-code': { kind: 'inspect', view: 'chat', evidence: 'codeword', requires: 'voice' },
+    audio: { kind: 'inspect', view: 'chat', evidence: 'audio', requires: 'voice', analystOnly: true },
+    'read-number': { kind: 'inspect', view: 'number', evidence: 'number' },
+    'call-saved': { kind: 'inspect', view: 'contacts', evidence: 'callback' },
+    'call-relative': { kind: 'inspect', view: 'contacts', evidence: 'relative' },
+    pay: { kind: 'end', ending: 'pay', view: 'chat', requires: 'voice' },
+    block: { kind: 'end', ending: 'block', view: 'chat', requires: 'voice', gated: true },
+    reply: { kind: 'end', ending: 'reply', view: 'chat', requires: 'voice', gated: true }
   }
-}
+});
 
 /**
  * An independent check settled the question. In the fraud scene the saved number answers (or the code word is
@@ -106,18 +82,10 @@ export function decisionOfVoice(s: VoiceState): VoiceDecision | null {
   return null;
 }
 
-export function reviewVoice(s: VoiceState) {
-  if (s.mode !== 'analyst' || !s.ending) return null;
-  const independent =
+export const reviewVoice = (s: VoiceState) =>
+  reviewScene(
+    s,
     s.variant === 'genuine'
       ? s.evidence.includes('relative')
-      : s.evidence.includes('callback') || s.evidence.includes('relative');
-  return {
-    calibrated: s.confidence !== 'high' || independent,
-    hypothesisOk:
-      s.variant === 'genuine'
-        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
-        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
-    independent
-  };
-}
+      : s.evidence.includes('callback') || s.evidence.includes('relative')
+  );

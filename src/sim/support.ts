@@ -6,6 +6,7 @@ import {
   type SupportEvidence,
   type SupportVariant
 } from './br009';
+import { baseScene, createSceneReducer, hypothesisReady, reviewScene } from './core';
 
 /** Pure engine for BR-009: the user acts through the social feed, direct messages and the bank's official page. */
 export type SupportView = 'feed' | 'dm' | 'site';
@@ -36,46 +37,30 @@ export type SupportAction =
   | { type: 'retry' };
 
 export const initialSupport = (mode: SimMode = 'citizen', variant: SupportVariant = 'fraud'): SupportState => ({
-  mode,
-  variant,
-  view: 'feed',
-  evidence: [],
-  rejected: 0
+  ...baseScene<SupportView>(mode, variant, 'feed'),
+  evidence: []
 });
 
-const add = (s: SupportState, e: SupportEvidence): SupportState =>
-  s.evidence.includes(e) ? s : { ...s, evidence: [...s.evidence, e] };
-export const canCloseSupport = (s: SupportState) => !s.ending && (s.mode === 'citizen' || s.hypothesis !== undefined);
+export const canCloseSupport = (s: SupportState) => !s.ending && hypothesisReady(s);
 
-export function reduceSupport(s: SupportState, a: SupportAction): SupportState {
-  const reject = { ...s, rejected: s.rejected + 1 };
-  if (a.type === 'mode') return initialSupport(a.mode, s.variant);
-  // "Repeat" alternates the twin scene so the answer cannot be memorised.
-  if (a.type === 'retry') return initialSupport(s.mode, s.variant === 'fraud' ? 'genuine' : 'fraud');
-  if (s.ending) return reject;
-  switch (a.type) {
-    case 'go':
-      return { ...s, view: a.view };
-    case 'inspect-account':
-      return s.view === 'feed' ? add(s, 'account') : reject;
-    case 'age':
-      return s.view === 'feed' && s.mode === 'analyst' && s.evidence.includes('account') ? add(s, 'age') : reject;
-    case 'read-dm':
-      return s.view === 'dm' ? add(s, 'dm') : reject;
-    case 'read-official':
-      return s.view === 'site' ? add(s, 'official') : reject;
-    case 'follow':
-      return s.view === 'dm' ? { ...s, ending: 'follow' } : reject;
-    case 'report':
-      return s.view === 'feed' && canCloseSupport(s) ? { ...s, ending: 'report' } : reject;
-    case 'ignore':
-      return s.view === 'feed' && canCloseSupport(s) ? { ...s, ending: 'ignore' } : reject;
-    case 'hypothesize':
-      return s.mode === 'analyst' && s.evidence.length > 0
-        ? { ...s, hypothesis: a.hypothesis, confidence: a.confidence }
-        : reject;
+export const reduceSupport = createSceneReducer<
+  SupportView,
+  SupportEvidence,
+  SupportEnding,
+  SupportState,
+  SupportAction
+>({
+  initial: initialSupport,
+  rules: {
+    'inspect-account': { kind: 'inspect', view: 'feed', evidence: 'account' },
+    age: { kind: 'inspect', view: 'feed', evidence: 'age', requires: 'account', analystOnly: true },
+    'read-dm': { kind: 'inspect', view: 'dm', evidence: 'dm' },
+    'read-official': { kind: 'inspect', view: 'site', evidence: 'official' },
+    follow: { kind: 'end', ending: 'follow', view: 'dm' },
+    report: { kind: 'end', ending: 'report', view: 'feed', gated: true },
+    ignore: { kind: 'end', ending: 'ignore', view: 'feed', gated: true }
   }
-}
+});
 
 /** The handle or the bank's own rule was compared: the report can say what was seen. */
 export const observedSupport = (s: SupportState) => s.evidence.includes('account') || s.evidence.includes('official');
@@ -90,14 +75,4 @@ export function decisionOfSupport(s: SupportState): SupportDecision | null {
   return null;
 }
 
-export function reviewSupport(s: SupportState) {
-  if (s.mode !== 'analyst' || !s.ending) return null;
-  return {
-    calibrated: s.confidence !== 'high' || s.evidence.includes('official'),
-    hypothesisOk:
-      s.variant === 'genuine'
-        ? s.hypothesis === 'legitimate' || s.hypothesis === 'insufficient'
-        : s.hypothesis === 'suspicious' || s.hypothesis === 'insufficient',
-    independent: s.evidence.includes('official')
-  };
-}
+export const reviewSupport = (s: SupportState) => reviewScene(s, s.evidence.includes('official'));
