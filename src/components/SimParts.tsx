@@ -11,6 +11,7 @@ import { Continuation } from './Continuation';
 import type { PracticeId } from '../content/practice';
 import type { SceneVariant } from '../sim/variant';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
+import { useStore } from '../store';
 import { simText } from '../i18n/simText';
 import { SIM_PARTS_TEXT, citedSummary } from '../i18n/sim/simParts';
 
@@ -32,20 +33,30 @@ export function GlossaryLinks({ lang, ids }: { lang: Language; ids: string[] }) 
   );
 }
 
+/** Number of simulations tried after which the assisted mode (terms opened by default) switches itself off. */
+export const ASSISTED_UNTIL = 3;
+
 /** Terms for use while playing: what each is, never what to decide. Opens on demand so it does not steer the answer. */
 export function TermHelp({ lang, ids }: { lang: Language; ids: string[] }) {
   const terms = ids.map((id) => GLOSSARY_TERMS.find((t) => t.id === id)).filter((t) => t !== undefined);
+  const t = simText(SIM_PARTS_TEXT, lang);
+  // Assisted mode (AN-19): during the very first simulations the help announces itself (the scene stays above
+  // the fold, so it is not forced open); the cue disappears once a few simulations have been tried.
+  const assisted = useStore((s) => Object.keys(s.practice).length < ASSISTED_UNTIL);
   return (
-    <details className="term-help">
-      <summary>{simText(SIM_PARTS_TEXT, lang)('useful-terms-in-this-scene')}</summary>
+    <details className={assisted ? 'term-help term-help--assisted' : 'term-help'}>
+      <summary>
+        {t('useful-terms-in-this-scene')}
+        {assisted ? ` · ${t('assisted-note')}` : ''}
+      </summary>
       <dl>
-        {terms.map((t) => (
-          <div key={t.id}>
+        {terms.map((term) => (
+          <div key={term.id}>
             <dt>
-              <a href={'#glossary/' + t.id}>{t.term}</a>
-              {t.name ? <small> · {t.name}</small> : null}
+              <a href={'#glossary/' + term.id}>{term.term}</a>
+              {term.name ? <small> · {term.name}</small> : null}
             </dt>
-            <dd>{t.definition[lang]}</dd>
+            <dd>{(term.plain ?? term.definition)[lang]}</dd>
           </div>
         ))}
       </dl>

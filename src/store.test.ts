@@ -52,6 +52,42 @@ describe('assessment progress store', () => {
     expect(useStore.getState().assessment['spf-scope']).toMatchObject({ correct: true, first: false });
   });
 
+  it('counts outcomes per decision code, keeps only short codes and survives a reload (AN-10)', async () => {
+    useStore.getState().resetPractice();
+    const r = useStore.getState().recordPractice;
+    r('br-001', 'risky', 'fraud', 'open');
+    r('br-001', 'risky', 'fraud', 'open');
+    r('br-001', 'appropriate', 'genuine', 'verify');
+    r('br-001', 'risky', 'fraud', 'not a code, free text!');
+    expect(useStore.getState().practice['br-001']?.decisions).toEqual({
+      'fraud.risky.open': 2,
+      'genuine.appropriate.verify': 1
+    });
+    await useStore.persist.rehydrate();
+    expect(useStore.getState().practice['br-001']?.decisions?.['fraud.risky.open']).toBe(2);
+    localStorage.setItem(
+      'biteradar.preferences',
+      JSON.stringify({
+        version: 6,
+        state: {
+          language: 'it',
+          assessment: {},
+          practice: {
+            'br-001': {
+              first: 'risky',
+              last: 'risky',
+              attempts: 1,
+              at: '2026-01-02',
+              decisions: { 'fraud.risky.open': 3, 'fraud.risky.<script>': 1, 'oops.risky.x': 1, 'fraud.risky.y': 1000 }
+            }
+          }
+        }
+      })
+    );
+    await useStore.persist.rehydrate();
+    expect(useStore.getState().practice['br-001']?.decisions).toEqual({ 'fraud.risky.open': 3 });
+  });
+
   it('drops malformed practice entries when rehydrating', async () => {
     localStorage.setItem(
       'biteradar.preferences',

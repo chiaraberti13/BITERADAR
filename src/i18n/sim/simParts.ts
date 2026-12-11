@@ -1,6 +1,7 @@
 import { bi, type Language } from '../../types';
 
 export const SIM_PARTS_TEXT = {
+  'assisted-note': bi('ti aiutano all’inizio, apri', 'they help at the start, open them'),
   'in-the-glossary': bi('Nel glossario', 'In the glossary'),
   'useful-terms-in-this-scene': bi('Termini utili in questa scena', 'Useful terms in this scene'),
   perspective: bi('Prospettiva', 'Perspective'),

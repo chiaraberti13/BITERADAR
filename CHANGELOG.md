@@ -4,6 +4,8 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- The Overview now shows “Where you tend to slip”: four plain patterns (acted on a fake request, avoided without checking, acted on a genuine message by luck, discarded a genuine message) worked out from counters kept on your device (short decision codes and numbers, never text).
+- The glossary help in the first three simulations announces itself and uses plain-words definitions, then goes quiet as you practise.
 - Added “For schools, families and small businesses” (`#groups`): how to run a session, three ready sessions (family, school, office) built from the existing simulations, guides and closing checks, and the 20-minute facilitation kit, now reachable from the interface.
 - Added a printable one-page card “Five questions before you click” (`#card`), reachable from the footer and the “already clicked” box, with an optional counts-only summary of your practice that never leaves the device.
 - The scenes of BR-009, BR-010 and BR-011 now share one declarative core (`src/sim/core.ts`) instead of three copies of the same reducer; behaviour is unchanged (existing tests plus an exhaustive comparison with the previous code).

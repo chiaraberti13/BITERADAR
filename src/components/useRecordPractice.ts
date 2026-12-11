@@ -13,7 +13,7 @@ export function useRecordPractice(
 ) {
   const record = useStore((s) => s.recordPractice);
   useEffect(() => {
-    if (key && tone) record(id, tone, variant);
+    if (key && tone) record(id, tone, variant, key);
     // Only a new ending counts: `key` is null again after "Repeat simulation".
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);

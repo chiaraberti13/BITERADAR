@@ -31,6 +31,22 @@ export interface PracticeEntry {
   at: string;
   /** Twin scene shown at the first attempt; entries saved before this field existed were always a scam. */
   firstVariant: 'fraud' | 'genuine';
+  /**
+   * How often each outcome happened, keyed `<variant>.<tone>.<decision code>` (for example `fraud.risky.open`):
+   * a short code and a counter, never free text. Lets the overview show recurring patterns (AN-10).
+   */
+  decisions?: Record<string, number>;
+}
+
+const DECISION_KEY = /^(fraud|genuine)\.(risky|incomplete|appropriate)\.[A-Za-z][A-Za-z0-9-]{0,23}$/;
+
+function sanitizeDecisions(value: unknown): Record<string, number> | undefined {
+  if (typeof value !== 'object' || value === null) return undefined;
+  const out: Record<string, number> = {};
+  for (const [k, n] of Object.entries(value as Record<string, unknown>).slice(0, 24)) {
+    if (DECISION_KEY.test(k) && typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 999) out[k] = n;
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 const TONES: readonly PracticeTone[] = ['risky', 'incomplete', 'appropriate'];
@@ -64,7 +80,7 @@ function sanitizePractice(value: unknown): Preferences['practice'] {
   for (const id of PRACTICE_IDS) {
     const entry = (value as Record<string, unknown>)[id];
     if (typeof entry !== 'object' || entry === null) continue;
-    const { first, last, attempts, at, firstVariant } = entry as Record<string, unknown>;
+    const { first, last, attempts, at, firstVariant, decisions } = entry as Record<string, unknown>;
     if (
       TONES.includes(first as PracticeTone) &&
       TONES.includes(last as PracticeTone) &&
@@ -80,7 +96,8 @@ function sanitizePractice(value: unknown): Preferences['practice'] {
         last: last as PracticeTone,
         attempts,
         at,
-        firstVariant: firstVariant === 'genuine' ? 'genuine' : 'fraud'
+        firstVariant: firstVariant === 'genuine' ? 'genuine' : 'fraud',
+        ...(sanitizeDecisions(decisions) ? { decisions: sanitizeDecisions(decisions)! } : {})
       };
     }
   }
@@ -93,7 +110,7 @@ interface State extends Preferences {
   setLanguage: (language: Language) => void;
   setAnalysis: (analysis: AnalysisResult | null) => void;
   recordAnswer: (id: ExerciseId, correct: boolean) => void;
-  recordPractice: (id: PracticeId, tone: PracticeTone, variant?: 'fraud' | 'genuine') => void;
+  recordPractice: (id: PracticeId, tone: PracticeTone, variant?: 'fraud' | 'genuine', decision?: string) => void;
   resetAssessment: () => void;
   resetPractice: () => void;
   clearAnalysis: () => void;
@@ -119,18 +136,19 @@ export const useStore = create<State>()(
             }
           }
         })),
-      recordPractice: (id, tone, variant = 'fraud') =>
+      recordPractice: (id, tone, variant = 'fraud', decision) =>
         set((state) => {
           const prev = state.practice[id];
           const at = new Date().toISOString().slice(0, 10);
-          return {
-            practice: {
-              ...state.practice,
-              [id]: prev
-                ? { ...prev, last: tone, attempts: Math.min(prev.attempts + 1, 999), at }
-                : { first: tone, last: tone, attempts: 1, at, firstVariant: variant }
-            }
-          };
+          const key = decision ? `${variant}.${tone}.${decision}` : undefined;
+          const decisions =
+            key && DECISION_KEY.test(key)
+              ? { ...prev?.decisions, [key]: Math.min((prev?.decisions?.[key] ?? 0) + 1, 999) }
+              : prev?.decisions;
+          const next = prev
+            ? { ...prev, last: tone, attempts: Math.min(prev.attempts + 1, 999), at }
+            : { first: tone, last: tone, attempts: 1, at, firstVariant: variant };
+          return { practice: { ...state.practice, [id]: decisions ? { ...next, decisions } : next } };
         }),
       resetAssessment: () => set({ assessment: {} }),
       resetPractice: () => set({ assessment: {}, practice: {} }),
@@ -138,11 +156,12 @@ export const useStore = create<State>()(
     }),
     {
       name: 'biteradar.preferences',
-      version: 6,
+      version: 7,
       // Version 4 moves the theme to the shared design system (key `ds-theme`). Anything stored
       // is validated: an unknown language falls back to Italian.
       // Version 5 adds the assessment progress (id, outcome, day); version 6 adds the first-attempt
-      // flag and the simulation outcomes (id, tones, attempts, day).
+      // flag and the simulation outcomes (id, tones, attempts, day); version 7 adds per-outcome counters
+      // (`variant.tone.decision`, a short code and a number) for the recurring-patterns panel.
       migrate: (stored): Preferences => {
         const s = stored as Partial<Preferences> | null;
         return {

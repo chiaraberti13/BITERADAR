@@ -3796,3 +3796,7 @@ fieldset > legend {
     break-inside: avoid;
   }
 }
+
+.term-help--assisted summary {
+  color: var(--accent);
+}

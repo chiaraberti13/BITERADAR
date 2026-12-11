@@ -1,6 +1,7 @@
 import type { Language } from '../types';
 import { SECTION_HASH, type Section } from '../navigation';
 import { Autonomy } from './Autonomy';
+import { Patterns } from './Patterns';
 import { useStore } from '../store';
 import { HelpNow } from './HelpNow';
 import { Paths } from './Paths';
@@ -115,6 +116,7 @@ export function Overview({ lang }: { lang: Language }) {
       {started && (
         <>
           <Autonomy lang={lang} />
+          <Patterns lang={lang} />
           <NextUp lang={lang} />
           <Skills lang={lang} />
         </>
