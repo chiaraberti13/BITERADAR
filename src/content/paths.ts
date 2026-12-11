@@ -104,7 +104,7 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
   'start-cyber': {
     title: bi('Parto dalla cybersecurity', 'Starting in cybersecurity'),
     forWhom: bi(
-      'Per chi vuole passare dal riconoscere un messaggio sospetto a leggere intestazioni, autenticazione e collegamenti con metodo, fino all’Analizzatore.',
+      'Per chi vuole passare dal riconoscere un messaggio sospetto a leggere intestazioni, autenticazione e link con metodo, fino all’Analizzatore.',
       'For people who want to move from spotting a suspicious message to reading headers, authentication and links methodically, up to the Analyzer.'
     ),
     scenes: ['br-003', 'br-007', 'br-012', 'br-017', 'br-014'],

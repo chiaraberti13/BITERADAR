@@ -611,7 +611,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     guide: 'attachment-and-container-analysis',
     definition: bi(
       'Ambiente isolato dove si osserva un file o un link senza rischi per il sistema reale. Non è infallibile: alcuni codici riconoscono l’isolamento.',
-      'An isolated environment where a file or link is observed without risk to the real system. It is not infallible: some code recognizes the isolation.'
+      'An isolated environment where a file or link is observed without risk to the real system. It is not infallible: some code recognises the isolation.'
     ),
     related: ['malware', 'hash']
   },

@@ -4,7 +4,7 @@ import { SCENARIOS } from '../../src/content/dailyChallenge';
 const actionLabels = {
   proceed: 'Prosegui dal canale ufficiale già verificato',
   report: 'Interrompi e segnala tramite il canale previsto',
-  verify: 'Sospendi e verifica fuori banda'
+  verify: 'Sospendi e verifica con un canale separato'
 };
 const fallback = { legitimate: 'proceed', phishing: 'report', 'verify-elsewhere': 'verify' } as const;
 

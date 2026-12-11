@@ -150,7 +150,7 @@ export const BR005 = {
         'Simulation: the real person confirms they did not write. You blocked and reported the number without losing money.'
       ),
       debrief: bi(
-        'Hai verificato fuori banda, sul numero già in rubrica, prima di decidere. È il controllo proporzionato a una richiesta di denaro.',
+        'Hai verificato su un canale separato, il numero già in rubrica, prima di decidere. È il controllo proporzionato a una richiesta di denaro.',
         'You verified out of band, on the number already in contacts, before deciding. It is the proportionate check for a money request.'
       )
     },

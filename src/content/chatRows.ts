@@ -1113,7 +1113,7 @@ const CASES: ChatCase[] = [
     ch: 'telegram',
     ans: 'verify-elsewhere',
     slug: J,
-    title: ['Telegram: ricerca personale da un’agenzia', 'Telegram: recruiter from an agency'],
+    title: ['Telegram: un recruiter di un’agenzia', 'Telegram: recruiter from an agency'],
     obs: [
       'Una persona si presenta come recruiter di un’agenzia e ti propone un colloquio per un ruolo junior. Cita il tuo profilo professionale e fissa una chiamata. Non chiede denaro.',
       'A person introduces themselves as a recruiter at an agency and offers an interview for a junior role. They cite your professional profile and set a call. No money asked.'

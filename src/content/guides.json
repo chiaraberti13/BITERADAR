@@ -75,8 +75,8 @@
           "it": "2. Le varianti principali e dove si presentano",
           "en": "2. The main variants and where they appear"
         },
-        "it": "Il phishing non è solo email. Lo smishing usa gli SMS, il vishing la telefonata, il quishing un codice QR, e altre truffe passano da messaggistica e social. Il phishing di massa invia lo stesso messaggio a molti; lo spear phishing e la whaling sono costruiti su una persona o su un ruolo; il clone phishing riusa un messaggio autentico; la Business Email Compromise (BEC) punta a un pagamento e spesso non contiene né link né allegati. Cambia il canale ma non cambia la regola: l’azione richiesta va verificata partendo da un percorso che hai scelto tu.",
-        "en": "Phishing is not only email. Smishing uses SMS, vishing the phone call, quishing a QR code, and other scams travel through messaging apps and social media. Mass phishing sends the same message to many; spear phishing and whaling are built around a person or role; clone phishing reuses a genuine message; Business Email Compromise (BEC) aims at a payment and often contains neither link nor attachment. The channel changes but the rule does not: the requested action must be verified through a path you chose yourself.",
+        "it": "Il phishing non è solo email. Lo smishing usa gli SMS, il vishing la telefonata, il quishing un codice QR, e altre truffe passano da messaggistica e social. Il phishing di massa invia lo stesso messaggio a moltissime persone. Lo spear phishing e la whaling sono costruiti su una persona o su un ruolo preciso. Il clone phishing riusa un messaggio autentico. La Business Email Compromise (BEC) punta a un pagamento e spesso non contiene né link né allegati. Cambia il canale ma non cambia la regola: l’azione richiesta va verificata partendo da un percorso che hai scelto tu.",
+        "en": "Phishing is not only email. Smishing uses SMS, vishing the phone call, quishing a QR code, and other scams travel through messaging apps and social media. Mass phishing sends the same message to a great many people. Spear phishing and whaling are built around a specific person or role. Clone phishing reuses a genuine message. Business Email Compromise (BEC) aims at a payment and often contains neither link nor attachment. The channel changes but the rule does not: the requested action must be verified through a path you chose yourself.",
         "pro": {
           "it": "Nota tecnica (Threat Intelligence): MITRE ATT&CK cataloga il phishing via email come T1566 (.001 allegato, .002 link, .003 tramite servizio, .004 voce) e il phishing per raccogliere informazioni come T1598. Usare lo stesso vocabolario rende i tuoi rapporti confrontabili con quelli di altri team.",
           "en": "Technical note (Threat Intelligence): MITRE ATT&CK catalogues email phishing as T1566 (.001 attachment, .002 link, .003 via service, .004 voice) and phishing for information as T1598. Using the same vocabulary makes your reports comparable with other teams’."
@@ -410,8 +410,8 @@
           "it": "2. La telefonata del “consulente sicurezza” della banca",
           "en": "2. The call from the bank’s “security adviser”"
         },
-        "it": "Lo schema più frequente è questo: qualcuno ti telefona dicendo di essere dell’antifrode, ti informa di un’operazione sospetta e ti guida a “mettere in sicurezza” il conto, per esempio spostando il denaro su un altro IBAN, comunicando un codice ricevuto per SMS o installando un’app di controllo remoto. Una banca non ti chiede di spostare soldi per proteggerli e non ti chiede mai il codice di una conferma di pagamento. Chiudi la telefonata, attendi un po’ e richiama tu, usando il numero sul retro della carta: la linea può restare aperta se a chiamare era un truffatore, perciò usa un altro telefono o verifica il tono di chiamata prima di comporre.",
-        "en": "The most common script is this: someone phones claiming to be from anti-fraud, tells you about a suspicious transaction and guides you to “secure” your account, for example by moving the money to another IBAN, reading out a code received by SMS or installing a remote-control app. A bank never asks you to move money to protect it and never asks for the code of a payment confirmation. Hang up, wait a moment and call back yourself on the number on the back of your card: the line can stay open if a fraudster called, so use another phone or check for a dial tone before dialling.",
+        "it": "Lo schema più frequente è questo. Qualcuno ti telefona dicendo di essere dell’antifrode e ti informa di un’operazione sospetta. Poi ti guida a “mettere in sicurezza” il conto: per esempio spostando il denaro su un altro IBAN, dettando un codice ricevuto per SMS o installando un’app di controllo remoto. Una banca non ti chiede di spostare soldi per proteggerli e non ti chiede mai il codice di una conferma di pagamento. Chiudi la telefonata, attendi un po’ e richiama tu, usando il numero sul retro della carta. Se a chiamare era un truffatore, la linea può restare aperta: usa un altro telefono o controlla di sentire il tono di chiamata prima di comporre.",
+        "en": "The most common script is this. Someone phones claiming to be from anti-fraud and tells you about a suspicious transaction. Then they guide you to “secure” your account: for example by moving the money to another IBAN, reading out a code received by SMS or installing a remote-control app. A bank never asks you to move money to protect it and never asks for the code of a payment confirmation. Hang up, wait a moment and call back yourself on the number on the back of your card: the line can stay open if a fraudster called, so use another phone or check for a dial tone before dialling.",
         "pro": {
           "it": "Nota tecnica (Fraud): è il pretesto classico del “conto sicuro”. Il segnale decisivo non è l’audio ma la richiesta: ogni istruzione che sposta denaro o cede un codice di conferma è, da sola, motivo per interrompere.",
           "en": "Technical note (Fraud): this is the classic “safe account” pretext. The decisive signal is not the audio but the request: any instruction that moves money or hands over a confirmation code is, on its own, reason to stop."
@@ -748,8 +748,8 @@
           "it": "1. La formula che si ripete",
           "en": "1. The formula that repeats"
         },
-        "it": "Quasi tutti i messaggi di questo tipo contengono la stessa struttura: una situazione che ti preoccupa (pacco in giacenza, conto bloccato, multa, accesso anomalo) o che ti attrae (rimborso, premio), una scadenza breve («entro 24 ore») e un’unica azione consentita: cliccare un link o richiamare un numero. Riconoscere la struttura serve più che imparare i singoli casi, perché i dettagli cambiano ogni settimana. Chiediti: sto davvero aspettando un pacco da quel corriere? Ho davvero un conto con quella banca? Un ente pubblico di solito non chiede pagamenti o dati da un link in un SMS.",
-        "en": "Nearly all messages of this kind share the same structure: a situation that worries you (a parcel on hold, a blocked account, a fine, an unusual login) or attracts you (a refund, a prize), a short deadline (“within 24 hours”) and a single allowed action: click a link or call a number. Recognising the structure matters more than memorising cases, because details change every week. Ask yourself: am I really expecting a parcel from that courier? Do I really have an account with that bank? A public body does not usually ask for payments or data through a link in an SMS.",
+        "it": "Quasi tutti i messaggi di questo tipo hanno la stessa struttura. C’è una situazione che ti preoccupa (pacco in giacenza, conto bloccato, multa, accesso anomalo) o che ti attrae (rimborso, premio). C’è una scadenza breve («entro 24 ore»). E c’è un’unica azione consentita: cliccare un link o richiamare un numero. Riconoscere la struttura serve più che imparare i singoli casi, perché i dettagli cambiano ogni settimana. Chiediti: sto davvero aspettando un pacco da quel corriere? Ho davvero un conto con quella banca? Un ente pubblico di solito non chiede pagamenti o dati da un link in un SMS.",
+        "en": "Nearly all messages of this kind share the same structure. There is a situation that worries you (a parcel on hold, a blocked account, a fine, an unusual login) or attracts you (a refund, a prize). There is a short deadline (“within 24 hours”). And there is a single allowed action: click a link or call a number. Recognising the structure matters more than memorising cases, because details change every week. Ask yourself: am I really expecting a parcel from that courier? Do I really have an account with that bank? A public body does not usually ask for payments or data through a link in an SMS.",
         "example": {
           "title": {
             "it": "Un SMS sul pacco (sintetico)",
@@ -1923,7 +1923,7 @@
           "it": "3. Perché i codici QR nelle email richiedono doppia cautela",
           "en": "3. Why QR codes in emails demand extra caution"
         },
-        "it": "Inserire un’immagine con un QR al posto di un collegamento testuale impedisce ai filtri di posta tradizionali di ispezionare facilmente l’indirizzo e spinge la vittima a inquadrarlo con il telefono personale, fuori dalla rete e dai controlli aziendali.",
+        "it": "Inserire un’immagine con un QR al posto di un link testuale impedisce ai filtri di posta tradizionali di ispezionare facilmente l’indirizzo. Spinge così la vittima a inquadrarlo con il telefono personale, fuori dalla rete e dai controlli aziendali.",
         "en": "Embedding a QR image instead of a clickable link hides the destination URL from basic inspection and nudges the target onto a personal phone outside corporate URL filtering.",
         "pro": {
           "it": "Nota operativa: qualsiasi procedura interna (nuovi regolamenti HR, reset MFA, firma documenti) deve essere raggiunta navigando autonomamente verso l’intranet o il portale SSO salvato nei segnalibri, mai tramite QR ricevuti via email.",
@@ -2658,7 +2658,7 @@
         "en": "When asked to update an IBAN or rush a wire transfer, never reply in-thread and never call a phone number printed inside the same email: whoever controls the email controls those details too. Retrieve the number from your ERP, supplier master record or original contract instead.",
         "pro": {
           "it": "Nota operativa (GRC / Controlli interni): applicare il principio dei quattro occhi (dual control) e tracciare la chiamata di conferma in un ticket dedicato riduce drasticamente l’impatto delle compromissioni di fornitori terzi su cui l’azienda non ha visibilità diretta.",
-          "en": "Operational note (GRC / Internal Controls): enforcing dual-control approval and logging out-of-band confirmation in a dedicated ticket mitigates third-party vendor compromises outside your organization’s telemetry."
+          "en": "Operational note (GRC / Internal Controls): enforcing dual-control approval and logging out-of-band confirmation in a dedicated ticket mitigates third-party vendor compromises outside your organisation’s telemetry."
         }
       },
       {
@@ -3118,10 +3118,10 @@
     },
     "keyTerms": [
       {
-        "term": "Organizational Alignment",
+        "term": "Organisational Alignment",
         "def": {
           "it": "In modalità relaxed, il dominio From e l’identità SPF o DKIM che ha superato la verifica condividono il dominio organizzativo. In modalità strict devono coincidere esattamente.",
-          "en": "In relaxed mode, From and the passing SPF or DKIM identity share an organizational domain. In strict mode, the domains must match exactly."
+          "en": "In relaxed mode, From and the passing SPF or DKIM identity share an organisational domain. In strict mode, the domains must match exactly."
         }
       },
       {
@@ -3172,10 +3172,10 @@
           "en": "2. Why DMARC alignment is the decisive check"
         },
         "it": "Senza allineamento, un aggressore potrebbe superare SPF e DKIM usando un proprio dominio legittimo e allo stesso tempo mostrare il nome della tua banca nel campo From. DMARC risolve il problema imponendo che il dominio visibile nel From coincida (o condivida il dominio organizzativo) con almeno uno dei due domini che hanno superato SPF o DKIM.",
-        "en": "Without alignment, an attacker could pass SPF and DKIM using their own domain while displaying your bank’s domain in From. DMARC closes this gap by requiring the visible From domain to match (strict) or share the organizational domain (relaxed) with at least one passing SPF or DKIM identity.",
+        "en": "Without alignment, an attacker could pass SPF and DKIM using their own domain while displaying your bank’s domain in From. DMARC closes this gap by requiring the visible From domain to match (strict) or share the organisational domain (relaxed) with at least one passing SPF or DKIM identity.",
         "pro": {
           "it": "RFC 9989 stabilisce il dominio organizzativo risalendo i record DMARC nel DNS. BiteRadar stima localmente il confine del dominio con la Public Suffix List, come nel modello precedente. Usa questa stima insieme al risultato riportato dal ricevente.",
-          "en": "RFC 9989 determines the organizational domain by checking DMARC records up the DNS hierarchy. BiteRadar estimates domain boundaries locally using the Public Suffix List, as the earlier model did. Interpret that estimate alongside the receiver’s reported result."
+          "en": "RFC 9989 determines the organisational domain by checking DMARC records up the DNS hierarchy. BiteRadar estimates domain boundaries locally using the Public Suffix List, as the earlier model did. Interpret that estimate alongside the receiver’s reported result."
         }
       },
       {
@@ -3353,7 +3353,7 @@
           "en": "2. What DNS-over-HTTPS proves — and what it does not"
         },
         "it": "Controllare oggi i record MX, SPF o DMARC di un dominio è utile per verificare se un’azienda ha una policy protettiva pubblicata adesso, ma non dimostra con certezza quale configurazione fosse attiva giorni o mesi fa al momento esatto dell’invio dell’email.",
-        "en": "Querying a domain’s MX, SPF or DMARC records today helps verify whether an organization currently publishes protective policies, but it never proves what DNS state was live days or months ago when the message was delivered.",
+        "en": "Querying a domain’s MX, SPF or DMARC records today helps verify whether an organisation currently publishes protective policies, but it never proves what DNS state was live days or months ago when the message was delivered.",
         "pro": {
           "it": "Nota tecnica (Privacy & Architecture): per mantenere un perimetro di rete trasparente, BiteRadar non effettua alcuna chiamata DNS automatica. Solo su richiesta, Cloudflare DNS-over-HTTPS riceve il dominio del mittente e vede il tuo indirizzo IP. Nel controllo esteso può ricevere anche il dominio di firma e il selettore DKIM. I risultati restano esclusi dal calcolo dell’esito.",
           "en": "Technical note (Privacy & Architecture): to keep network behavior strictly transparent, BiteRadar triggers zero automatic DNS requests. On request, Cloudflare DNS-over-HTTPS receives the sender domain and sees your IP address. The extended check can also send the DKIM signing domain and selector. The results stay outside the outcome calculation."
@@ -3403,7 +3403,7 @@
         },
         "reality": {
           "it": "Le policy DNS cambiano nel tempo: un dominio può aver irrigidito DMARC proprio dopo un incidente di spoofing.",
-          "en": "DNS policies evolve over time: an organization may have tightened DMARC precisely after a spoofing incident."
+          "en": "DNS policies evolve over time: an organisation may have tightened DMARC precisely after a spoofing incident."
         }
       },
       {
@@ -4529,8 +4529,8 @@
           "it": "2. Dopo una violazione: cosa fare",
           "en": "2. After a breach: what to do"
         },
-        "it": "Se un servizio comunica una violazione: cambia la password su quel servizio e ovunque l’avessi riutilizzata, attiva l’autenticazione a più fattori, diffida di messaggi che citano la violazione (sono frequenti le finte “istruzioni per proteggere l’account”) e controlla i movimenti economici. Servizi pubblici di verifica come Have I Been Pwned dicono se un indirizzo compare in violazioni note, ma sono servizi esterni: usali con consapevolezza e non inserire password.",
-        "en": "If a service announces a breach: change the password on that service and everywhere you reused it, enable multi-factor authentication, distrust messages citing the breach (fake “instructions to protect your account” are frequent) and watch your finances. Public checkers like Have I Been Pwned tell you whether an address appears in known breaches, but they are external services: use them knowingly and never enter passwords.",
+        "it": "Se un servizio comunica una violazione, fai quattro cose. Cambia la password su quel servizio e ovunque l’avessi riutilizzata. Attiva l’autenticazione a più fattori. Diffida dei messaggi che citano la violazione: sono frequenti le finte “istruzioni per proteggere l’account”. Controlla i movimenti economici. Servizi pubblici di verifica come Have I Been Pwned dicono se un indirizzo compare in violazioni note, ma sono servizi esterni: usali con consapevolezza e non inserire password.",
+        "en": "If a service announces a breach, do four things. Change the password on that service and everywhere you reused it. Enable multi-factor authentication. Distrust messages citing the breach: fake “instructions to protect your account” are frequent. Watch your finances. Public checkers like Have I Been Pwned tell you whether an address appears in known breaches, but they are external services: use them knowingly and never enter passwords.",
         "pro": {
           "it": "Nota (GRC/Privacy): per chi gestisce dati, minimizzare ciò che si raccoglie e per quanto tempo si conserva riduce il danno possibile di una violazione più di qualsiasi filtro.",
           "en": "Note (GRC/Privacy): for those who manage data, minimising what is collected and for how long it is kept reduces the possible damage of a breach more than any filter."
@@ -4841,16 +4841,16 @@
           "it": "1. «Malware»: una parola, molte famiglie",
           "en": "1. “Malware”: one word, many families"
         },
-        "it": "Il malware è l’insieme dei programmi dannosi. Un virus si copia da solo infettando altri file; un worm si diffonde da solo in rete; un trojan finge di essere utile; lo spyware spia; un keylogger registra i tasti; il ransomware blocca i tuoi file e chiede un riscatto; una botnet è la rete dei dispositivi infetti comandati a distanza. Nella vita quotidiana le differenze contano meno di una regola: nessuno di questi programmi entra se non gli apri la porta, e la porta sei tu. Chi scrive o usa questi programmi viene spesso chiamato «hacker», ma la parola indica soprattutto una competenza: chi la usa con un permesso per trovare falle e difendere (un hacker «etico») fa il contrario dei criminali. Conta cosa si fa e con quale autorizzazione, non l’etichetta.",
-        "en": "Malware is the set of harmful programs. A virus copies itself by infecting other files; a worm spreads by itself across a network; a trojan pretends to be useful; spyware spies; a keylogger records keystrokes; ransomware locks your files and demands a ransom; a botnet is the network of infected devices controlled remotely. In daily life the differences matter less than one rule: none of these programs gets in unless you open the door, and the door is you. Whoever writes or uses these programs is often called a “hacker”, but the word mainly describes a skill: someone using it with permission to find flaws and defend (an “ethical” hacker) does the opposite of criminals. What matters is what is done and with what authorisation, not the label."
+        "it": "Il malware è l’insieme dei programmi dannosi. Un virus si copia da solo infettando altri file. Un worm si diffonde da solo in rete. Un trojan finge di essere utile. Lo spyware spia. Un keylogger registra i tasti. Il ransomware blocca i tuoi file e chiede un riscatto. Una botnet è la rete dei dispositivi infetti comandati a distanza. Nella vita quotidiana le differenze contano meno di una regola: nessuno di questi programmi entra se non gli apri la porta, e la porta sei tu. Chi scrive o usa questi programmi viene spesso chiamato «hacker», ma la parola indica soprattutto una competenza: chi la usa con un permesso per trovare falle e difendere (un hacker «etico») fa il contrario dei criminali. Conta cosa si fa e con quale autorizzazione, non l’etichetta.",
+        "en": "Malware is the set of harmful programs. A virus copies itself by infecting other files. A worm spreads by itself across a network. A trojan pretends to be useful. Spyware spies. A keylogger records keystrokes. Ransomware locks your files and demands a ransom. A botnet is the network of infected devices controlled remotely. In daily life the differences matter less than one rule: none of these programs gets in unless you open the door, and the door is you. Whoever writes or uses these programs is often called a “hacker”, but the word mainly describes a skill: someone using it with permission to find flaws and defend (an “ethical” hacker) does the opposite of criminals. What matters is what is done and with what authorisation, not the label."
       },
       {
         "heading": {
           "it": "2. Come ci si arriva",
           "en": "2. How people get there"
         },
-        "it": "Le strade più comuni sono quattro: un allegato aperto (una «fattura» o un «documento» inatteso), un falso avviso o aggiornamento che propone un programma da scaricare, un’app installata fuori dai negozi ufficiali (o una versione «crackata» di un programma a pagamento) e una chiavetta o un cavo trovati o prestati. Il filo comune è la fretta: il messaggio ti fa agire prima di pensare. Per questo le simulazioni sul falso avviso «computer infetto» allenano proprio il momento in cui ti viene voglia di cliccare.",
-        "en": "The four most common routes are: an opened attachment (an unexpected “invoice” or “document”), a fake warning or update that offers a program to download, an app installed outside the official stores (or a “cracked” version of a paid program) and a USB stick or cable found or borrowed. The common thread is hurry: the message makes you act before you think. That is why the “infected computer” warning simulation trains exactly the moment you feel like clicking."
+        "it": "Le strade più comuni sono quattro. Un allegato aperto (una «fattura» o un «documento» inatteso). Un falso avviso o aggiornamento che propone un programma da scaricare. Un’app installata fuori dai negozi ufficiali, o una versione «crackata» di un programma a pagamento. Una chiavetta o un cavo trovati o prestati. Il filo comune è la fretta: il messaggio ti fa agire prima di pensare. Per questo le simulazioni sul falso avviso «computer infetto» allenano proprio il momento in cui ti viene voglia di cliccare.",
+        "en": "The four most common routes are these. An opened attachment (an unexpected “invoice” or “document”). A fake warning or update that offers a program to download. An app installed outside the official stores, or a “cracked” version of a paid program. A USB stick or cable found or borrowed. The common thread is hurry: the message makes you act before you think. That is why the “infected computer” warning simulation trains exactly the moment you feel like clicking."
       },
       {
         "heading": {

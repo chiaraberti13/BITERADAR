@@ -20,16 +20,16 @@ export type SkillId = (typeof SKILL_IDS)[number];
 
 export const SKILLS: Record<SkillId, { name: Localized; about: Localized }> = {
   'out-of-band': {
-    name: bi('Verifica fuori banda', 'Out-of-band verification'),
+    name: bi('Verifica su un canale separato', 'Verification through a separate channel'),
     about: bi(
       'Controllare una richiesta con un canale tuo (numero già salvato, sito digitato a mano, registro pubblico), non con quello che ti ha scritto.',
       'Checking a request through a channel of your own (a number you already had, a site typed by hand, a public register), not the one that wrote to you.'
     )
   },
   'link-inspection': {
-    name: bi('Ispezione di collegamenti e indirizzi', 'Inspecting links and addresses'),
+    name: bi('Ispezione di link e indirizzi', 'Inspecting links and addresses'),
     about: bi(
-      'Leggere dove porta davvero un collegamento e distinguere un dominio vero da uno simile.',
+      'Leggere dove porta davvero un link e distinguere un dominio vero da uno simile.',
       'Reading where a link really leads and telling a genuine domain from a lookalike.'
     )
   },

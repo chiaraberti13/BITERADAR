@@ -35,7 +35,7 @@ export const OVERVIEW_TEXT = {
   ),
   'door-tech-title': bi('Voglio analizzare un’email in modo tecnico', 'I want to analyse an email technically'),
   'door-tech-body': bi(
-    'Intestazioni, autenticazione, collegamenti e report, tutto nel browser.',
+    'Intestazioni, autenticazione, link e report, tutto nel browser.',
     'Headers, authentication, links and a report, all in the browser.'
   ),
   'groups-lead': bi('Lo usi con un gruppo? ', 'Using it with a group? '),

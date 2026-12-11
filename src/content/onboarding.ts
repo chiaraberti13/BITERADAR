@@ -171,7 +171,7 @@ export const answerHelp = {
       )
     },
     {
-      term: bi('Sospendi e verifica fuori banda', 'Pause and verify out of band'),
+      term: bi('Sospendi e verifica con un canale separato', 'Pause and verify through a separate channel'),
       def: bi(
         'Fermati e controlla con un altro canale già noto, per esempio una telefonata a un numero che avevi.',
         'Pause and check through another, already known channel, for example a call to a number you already had.'

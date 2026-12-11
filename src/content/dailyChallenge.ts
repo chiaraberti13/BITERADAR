@@ -128,7 +128,7 @@ const rows: Row[] = [
     ),
     answer: 'verify-elsewhere',
     why: bi(
-      'Un account reale del fornitore potrebbe essere stato compromesso: l’autenticazione tecnica prova il dominio di invio, ma non autorizza variazioni bancarie senza conferma fuori banda.',
+      'Un account reale del fornitore potrebbe essere stato compromesso: l’autenticazione tecnica prova il dominio di invio, ma non autorizza variazioni bancarie senza una conferma su un canale separato.',
       'A real supplier inbox may be compromised: technical auth proves the sending domain, not authority to alter payment coordinates without out-of-band confirmation.'
     ),
     reassess: bi(
@@ -425,20 +425,20 @@ const rows: Row[] = [
     title: bi('Invito in calendario', 'Calendar invite'),
     observed: bi(
       'Ricevi un invito `.ics` per una revisione di bilancio da un organizzatore esterno sconosciuto. Sai che è prevista una riunione su quel tema questa settimana, ma a un orario e con un referente diverso.',
-      'You receive an `.ics` invite for a budget review from an unknown external organizer. You know a meeting on that topic is scheduled this week, yet at a different time and with a different host.'
+      'You receive an `.ics` invite for a budget review from an unknown external organiser. You know a meeting on that topic is scheduled this week, yet at a different time and with a different host.'
     ),
     answer: 'verify-elsewhere',
     why: bi(
       'La coincidenza tematica non basta quando organizzatore e orario non corrispondono: un invito calendario può veicolare link malevoli.',
-      'Topic plausibility is not enough when organizer and time mismatch: calendar invites are often used to slip phishing links into calendars.'
+      'Topic plausibility is not enough when organiser and time mismatch: calendar invites are often used to slip phishing links into calendars.'
     ),
     reassess: bi(
       'La conferma di organizzatore e orario nel calendario interno permetterebbe di accettare da lì.',
-      'Confirmation of both organizer and time in the internal calendar would support accepting there.'
+      'Confirmation of both organiser and time in the internal calendar would support accepting there.'
     ),
     limit: bi(
       'Il tema previsto rende plausibile l’invito; orario e organizzatore restano da confermare.',
-      'The expected topic makes the invitation plausible; its time and organizer still need confirmation.'
+      'The expected topic makes the invitation plausible; its time and organiser still need confirmation.'
     ),
     action: bi(
       'Chiedi al referente della riunione sull’agenda interna prima di accettare il file calendario.',
@@ -451,7 +451,7 @@ const rows: Row[] = [
       attachment: 'invite.ics',
       context: bi(
         'Disallineamento di orario e organizzatore rispetto al calendario interno.',
-        'Time and organizer mismatch against your internal schedule.'
+        'Time and organiser mismatch against your internal schedule.'
       )
     }
   },
@@ -753,7 +753,7 @@ const rows: Row[] = [
       auth: 'spf=pass · dkim=pass · dmarc=pass',
       attachment: 'Documenti_Riservati.zip (cifrato)',
       context: bi(
-        'Deviazione dalla password condivisa in precedenza fuori banda.',
+        'Deviazione dalla password condivisa in precedenza su un canale separato.',
         'Deviation from the previously agreed out-of-band password.'
       )
     }
@@ -788,7 +788,7 @@ const rows: Row[] = [
       link: 'https://click.editore.example/track/4412',
       context: bi(
         'Sottodominio organizzativo allineato e contenuto presente sul sito principale.',
-        'Aligned organizational subdomain and matching article on main website.'
+        'Aligned organisational subdomain and matching article on main website.'
       )
     }
   },
@@ -854,7 +854,7 @@ const rows: Row[] = [
       from: 'Sconosciuto (immagine ritagliata)',
       auth: 'Visibile solo "SPF: PASS" senza dominio né authserv-id',
       context: bi(
-        'Dati insufficienti: richiedere il messaggio originale (.eml/.msg) o verificare fuori banda.',
+        'Dati insufficienti: richiedere il messaggio originale (.eml/.msg) o verificare su un canale separato.',
         'Insufficient data: request the original (.eml/.msg) message or verify out-of-band.'
       )
     }

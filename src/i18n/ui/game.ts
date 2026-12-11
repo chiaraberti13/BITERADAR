@@ -16,7 +16,7 @@ export const GAME_TEXT = {
     '9-case awareness protocol: blind Pre-test (1–3), guided Practice (4–6) and blind Post-test (7–9) to compare scores.'
   ),
   'investigate-payment-requests-assess-evidence-choose': bi(
-    'Indaga le richieste di pagamento: valuta gli elementi, scegli una misura prudente e verifica fuori banda.',
+    'Indaga le richieste di pagamento: valuta gli elementi, scegli una misura prudente e verifica con un canale separato.',
     'Investigate payment requests: assess evidence, choose a safe action and verify out of band.'
   ),
   'level-1-foundations-links-iban-otp': bi(

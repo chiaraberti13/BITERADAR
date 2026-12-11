@@ -25,7 +25,7 @@ export const it = {
     insufficient: 'Dati insufficienti',
     proceed: 'Prosegui dal canale ufficiale già verificato',
     report: 'Interrompi e segnala tramite il canale previsto',
-    verify: 'Sospendi e verifica fuori banda',
+    verify: 'Sospendi e verifica con un canale separato',
     judgment: 'Giudizio',
     action: 'Azione',
     pre: 'Pre-test',
