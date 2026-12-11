@@ -73,6 +73,12 @@ export default function GroupSim({ lang }: { lang: Language }) {
         <div className="bw-page">
           {s.view === 'chat' && (
             <>
+              <div className="chat-head">
+                <span className="bw-avatar chat-avatar" aria-hidden="true">
+                  ◍
+                </span>
+                <p className="soc-note">{t('group-conversation')}</p>
+              </div>
               <div role="log" className="chat-log" aria-label={t('group-conversation')}>
                 <p className="chat-bubble chat-in">{scene.messages.group[lang]}</p>
                 <p className="chat-bubble chat-in">{scene.messages.others[lang]}</p>
