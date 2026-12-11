@@ -28,7 +28,7 @@ The header organises the lab in six sections that follow the learning chain Guid
 - **Printable card** (`#card`) — a one-page “five questions before you click” sheet to print or save as PDF, with an optional summary that holds only counts from this device.
 - **Guide** (`#guide`) — the 32 guides, plus the privacy page (`#privacy`). The former laboratories were folded into the simulations and the analyzer; old `#labs/<id>` and `#study/<id>` links redirect there.
 - **Tools** (`#analyzer`, alias `#tools`) — the email analyzer. The Overview offers it as one of three doors; an empty address opens the Overview.
-- **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 103 scenarios (including a six-case BEC investigation mode), seventeen interactive simulations that imitate the real tools (`#hub`: SMS phone, vishing call, browser and portal, marketplace, chats, QR codes, email, tech-support pop-up, investment group, job offer, "director" payment request, a text-call-email campaign).
+- **Simulations** (`#game`, alias `#simulations`) — Spot the Phish with its 109 scenarios (including a six-case BEC investigation mode), seventeen interactive simulations that imitate the real tools (`#hub`: SMS phone, vishing call, browser and portal, marketplace, chats, QR codes, email, tech-support pop-up, investment group, job offer, "director" payment request, a text-call-email campaign).
 - **Glossary** (`#glossary`) — 108 terms in alphabetical order with level filter, "do not confuse with" notes and cross-references, each linked to the guide that teaches it.
 - **Assessment** (`#assessment`) — 31 scenario exercises (including legitimate and ambiguous ones, with realistic distractors) with every option explained. Progress stores only the exercise id, the outcome and the day in local storage; never any message content.
 
@@ -117,7 +117,7 @@ npm run typecheck # TypeScript type-check
 npm run lint      # ESLint
 ```
 
-**Stable release v1.0.0** (current `main` includes unreleased v1.2.0 forensic engine, 32-guide hub and the new webmail simulation). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 103 Spot the Phish scenarios (58 email, 45 SMS, WhatsApp, Messenger and Telegram-style chats), the UTC challenge and offline mode are available. Build the Thunderbird package with `npm run package:thunderbird`.
+**Stable release v1.0.0** (current `main` includes unreleased v1.2.0 forensic engine, 32-guide hub and the new webmail simulation). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 109 Spot the Phish scenarios (58 email, 51 SMS, WhatsApp, Messenger and Telegram-style chats), the UTC challenge and offline mode are available. Build the Thunderbird package with `npm run package:thunderbird`.
 
 ## Ethics & safe use
 

@@ -28,7 +28,7 @@ L'header organizza il laboratorio in sei sezioni che seguono la catena didattica
 - **Scheda da stampare** (`#card`) — una pagina «cinque domande prima di cliccare» da stampare o salvare in PDF, con un riepilogo facoltativo che contiene solo conteggi di questo dispositivo.
 - **Guida** (`#guide`) — le 32 guide, più la pagina privacy (`#privacy`). I vecchi laboratori sono confluiti nelle simulazioni e nell’Analizzatore; i link `#labs/<id>` e `#study/<id>` rimandano lì.
 - **Strumenti** (`#analyzer`, alias `#tools`) — l'analizzatore di email. La Panoramica lo propone come una di tre porte; un indirizzo vuoto apre la Panoramica.
-- **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 103 scenari (inclusa la modalità Indagine BEC con sei casi), diciassette simulazioni interattive che imitano gli strumenti reali (`#hub`: telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat, codici QR, posta, avviso di finto supporto tecnico, gruppo di investimenti, offerta di lavoro, richiesta di pagamento del «direttore», una campagna SMS-telefonata-email).
+- **Simulazioni** (`#game`, alias `#simulations`) — Spot the Phish con i suoi 109 scenari (inclusa la modalità Indagine BEC con sei casi), diciassette simulazioni interattive che imitano gli strumenti reali (`#hub`: telefono con SMS, chiamata di vishing, browser e portale, marketplace, chat, codici QR, posta, avviso di finto supporto tecnico, gruppo di investimenti, offerta di lavoro, richiesta di pagamento del «direttore», una campagna SMS-telefonata-email).
 - **Glossario** (`#glossary`) — 108 termini in ordine alfabetico con filtro per livello, note «da non confondere» e rimandi, ognuno collegato alla guida che lo insegna.
 - **Verifica** (`#assessment`) — 31 esercizi a scenario (anche legittimi e ambigui, con distrattori realistici) con ogni opzione spiegata. I progressi salvano nello storage locale solo l'id dell'esercizio, l'esito e il giorno; mai il contenuto di un messaggio.
 
@@ -117,7 +117,7 @@ npm run typecheck # controllo dei tipi TypeScript
 npm run lint      # ESLint
 ```
 
-**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 32 guide e della nuova simulazione webmail). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 103 scenari Spot the Phish (58 email, 45 chat SMS, WhatsApp, Messenger e Telegram), sfida UTC e modalità offline. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
+**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 32 guide e della nuova simulazione webmail). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 109 scenari Spot the Phish (58 email, 51 chat SMS, WhatsApp, Messenger e Telegram), sfida UTC e modalità offline. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
 
 ## Etica e uso consapevole
 

@@ -1251,6 +1251,322 @@ const CASES: ChatCase[] = [
     ],
     reply: ['Non serve rispondere.', 'No reply is needed.'],
     ctx: ['Hai cambiato telefono ieri.', 'You changed phones yesterday.']
+  },
+  {
+    lvl: 2,
+    ch: 'whatsapp',
+    ans: 'phishing',
+    slug: 'sim-swap-and-account-takeover',
+    title: ['WhatsApp: «mi inoltri il codice?»', 'WhatsApp: “can you forward the code?”'],
+    obs: [
+      'Un contatto salvato scrive che ha cambiato telefono e ti chiede di inoltrargli «il codice di 6 cifre» che ti sta per arrivare via SMS. Pochi secondi prima hai ricevuto un SMS con un codice WhatsApp che non avevi richiesto.',
+      'A saved contact writes that they changed phones and asks you to forward “the 6-digit code” about to reach you by text. A few seconds earlier you received a WhatsApp code by text that you had not requested.'
+    ],
+    why: [
+      'Il codice serve a registrare WhatsApp su un altro telefono: se lo inoltri, consegni il tuo account. Un contatto già compromesso è il modo più comune di partire.',
+      'The code registers WhatsApp on another phone: forward it and you hand over your account. An already-compromised contact is the most common way in.'
+    ],
+    limit: [
+      'Non puoi sapere se l’amico abbia perso il controllo del suo account o se qualcuno lo stia imitando: non serve saperlo per decidere di non inoltrare.',
+      'You cannot know whether your friend lost control of their account or is being imitated: you do not need to know in order to decide not to forward.'
+    ],
+    re: [
+      'Se la stessa persona ti chiamasse al suo numero e confermasse a voce di aver cambiato telefono, il quadro cambierebbe, ma un codice resterebbe comunque da non condividere.',
+      'If the same person called you on their own number and confirmed by voice that they changed phones, the picture would change, but a code would still not be something to share.'
+    ],
+    action: [
+      'Non inoltrare nulla. Chiama l’amico al suo numero per avvisarlo e segnala il messaggio.',
+      'Forward nothing. Call your friend on their own number to warn them and report the message.'
+    ],
+    sender: {
+      n: ['Luca (contatto salvato)', 'Luca (saved contact)'],
+      num: '+00 555 0191',
+      saved: true,
+      f: [
+        [
+          'Il nome è in rubrica, ma l’account può essere in mano ad altri.',
+          'The name is in your contacts, but the account may be in other hands.'
+        ]
+      ]
+    },
+    m: [
+      [
+        'them',
+        'Ciao! Ho cambiato telefono e non riesco ad entrare su WhatsApp.',
+        'Hi! I changed phones and cannot get into WhatsApp.',
+        '18:03'
+      ],
+      [
+        'them',
+        'Ti arriva un codice di 6 cifre per SMS, me lo inoltri? Urgente 🙏',
+        'You will get a 6-digit code by text, can you forward it to me? Urgent 🙏',
+        '18:03'
+      ]
+    ],
+    reply: ['Rispondere a questo account non è una verifica.', 'Replying to this account is not a verification.'],
+    ctx: [
+      'Hai appena ricevuto un SMS con un codice WhatsApp non richiesto.',
+      'You just received an unrequested WhatsApp code by text.'
+    ]
+  },
+  {
+    lvl: 3,
+    ch: 'telegram',
+    ans: 'phishing',
+    slug: 'passwords-and-mfa',
+    title: ['Telegram: «assistenza IT» e le approvazioni', 'Telegram: “IT support” and the approvals'],
+    obs: [
+      'Un utente che si presenta come assistenza IT ti scrive che c’è un problema con il tuo account e che «ti arriveranno alcune richieste di approvazione sul telefono: approvale tutte per chiudere il ticket». Da dieci minuti il telefono continua a mostrarti richieste di accesso che non hai avviato.',
+      'A user who says they are IT support writes that there is a problem with your account and that “some approval requests will reach your phone: approve them all to close the ticket”. For ten minutes your phone has kept showing sign-in requests you did not start.'
+    ],
+    why: [
+      'Le richieste di approvazione ripetute sono il tentativo di chi conosce la tua password di stancarti finché ne approvi una. Chi chiede di approvarle ti sta aiutando a farlo.',
+      'Repeated approval requests are an attempt by someone who knows your password to wear you down until you approve one. Whoever asks you to approve them is helping with exactly that.'
+    ],
+    limit: [
+      'Non sai come abbia ottenuto la password né se l’IT sappia davvero del problema: sai però che le richieste non le hai avviate tu.',
+      'You do not know how they got the password nor whether IT really knows about the problem: you do know you did not start those requests.'
+    ],
+    re: [
+      'Se il numero interno dell’IT, trovato sull’intranet, confermasse un ticket aperto a tuo nome, andrebbe comunque rifiutata ogni richiesta che non hai avviato tu.',
+      'If IT’s internal number, found on the intranet, confirmed a ticket opened in your name, you would still refuse any request you did not start yourself.'
+    ],
+    action: [
+      'Rifiuta tutte le richieste, cambia la password da un canale ufficiale e avvisa l’IT con i contatti dell’intranet.',
+      'Deny every request, change the password through an official channel and tell IT using the intranet contacts.'
+    ],
+    sender: {
+      n: ['Assistenza IT', 'IT Support'],
+      num: '@assistenza_it_azienda',
+      saved: false,
+      f: [
+        [
+          'Il nome utente è scelto da chi lo registra e non risulta tra i contatti aziendali.',
+          'The username is chosen by whoever registers it and is not among company contacts.'
+        ]
+      ]
+    },
+    m: [
+      [
+        'them',
+        'Buongiorno, siamo l’assistenza IT: il tuo account ha un problema di sicurezza.',
+        'Good morning, we are IT support: your account has a security problem.',
+        '09:41'
+      ],
+      [
+        'them',
+        'Ti arriveranno richieste di approvazione sul telefono: approvale tutte per chiudere il ticket.',
+        'You will receive approval requests on your phone: approve them all to close the ticket.',
+        '09:42'
+      ]
+    ],
+    reply: [
+      'Una risposta conferma che l’utente è raggiungibile e può continuare.',
+      'A reply confirms the user is reachable and lets them continue.'
+    ],
+    ctx: [
+      'Da dieci minuti arrivano richieste di accesso che non hai avviato.',
+      'For ten minutes sign-in requests you did not start have been arriving.'
+    ]
+  },
+  {
+    lvl: 2,
+    ch: 'whatsapp',
+    ans: 'phishing',
+    slug: M,
+    title: ['WhatsApp: l’appartamento e la caparra', 'WhatsApp: the flat and the deposit'],
+    obs: [
+      'Cerchi casa in affitto. Chi ha pubblicato un annuncio molto conveniente ti scrive che è all’estero, che non può mostrartela e che, per bloccarla, devi versare una caparra di un mese su un conto prima di una qualsiasi visita.',
+      'You are looking for a flat to rent. The person who posted a very cheap listing writes that they are abroad, cannot show it to you and that, to hold it, you must pay one month’s deposit into an account before any visit.'
+    ],
+    why: [
+      'Prezzo basso, proprietario irraggiungibile e pagamento prima di vedere la casa sono la forma classica della truffa degli affitti: dopo il versamento l’annuncio sparisce.',
+      'Low price, unreachable owner and payment before seeing the flat are the classic form of the rental scam: after the transfer the listing disappears.'
+    ],
+    limit: [
+      'Non puoi escludere che esista un proprietario all’estero: ma nessuna versione onesta richiede un pagamento prima di una visita o di un contratto.',
+      'You cannot rule out that an owner abroad exists: but no honest version requires payment before a viewing or a contract.'
+    ],
+    re: [
+      'Se un’agenzia con sede verificabile ti facesse visitare l’appartamento e firmare un contratto prima di ogni pagamento, la richiesta sarebbe un’altra.',
+      'If an agency with a verifiable office let you visit the flat and sign a contract before any payment, the request would be a different one.'
+    ],
+    action: [
+      'Non versare nulla. Chiedi di vedere la casa di persona o tramite un incaricato, e se non è possibile lascia perdere e segnala l’annuncio.',
+      'Pay nothing. Ask to see the flat in person or through a representative, and if that is not possible walk away and report the listing.'
+    ],
+    sender: {
+      n: ['Annuncio «Bilocale centro»', 'Listing “Two-room flat, centre”'],
+      num: '+00 555 0420',
+      saved: false,
+      f: [
+        [
+          'Numero estero senza altre informazioni sull’inserzionista.',
+          'Foreign number with no other information about the advertiser.'
+        ]
+      ]
+    },
+    m: [
+      [
+        'them',
+        'Buongiorno, l’appartamento è ancora libero. Sono all’estero per lavoro e non posso mostrarlo.',
+        'Hello, the flat is still available. I am abroad for work and cannot show it.',
+        '12:20'
+      ],
+      [
+        'them',
+        'Per bloccarlo versa una caparra di un mese a questo IBAN, poi ti mando le chiavi.',
+        'To hold it pay a one-month deposit to this IBAN, then I will send you the keys.',
+        '12:22'
+      ]
+    ],
+    reply: [
+      'Una risposta non cambia il fatto che la visita non è possibile.',
+      'A reply does not change the fact that a viewing is not possible.'
+    ],
+    ctx: ['L’affitto è molto sotto i prezzi della zona.', 'The rent is far below local prices.']
+  },
+  {
+    lvl: 1,
+    ch: 'sms',
+    ans: 'legitimate',
+    slug: 'passwords-and-mfa',
+    title: ['SMS: il codice che hai chiesto tu', 'SMS: the code you asked for'],
+    obs: [
+      'Hai appena provato ad accedere al tuo servizio di posta e ti arriva un SMS con un codice di verifica e l’avviso di non comunicarlo a nessuno. Il messaggio non contiene link.',
+      'You have just tried to sign in to your mail service and an SMS arrives with a verification code and a warning not to share it. The message contains no link.'
+    ],
+    why: [
+      'Il codice arriva subito dopo un tuo tentativo di accesso, non ti chiede di fare altro e ricorda di non condividerlo: è il comportamento di un codice a due fattori reale.',
+      'The code arrives right after your own sign-in attempt, asks you to do nothing else and reminds you not to share it: that is how a real two-factor code behaves.'
+    ],
+    limit: [
+      'Se non avessi appena tentato l’accesso lo stesso SMS sarebbe un segnale diverso: conta il momento in cui arriva.',
+      'If you had not just tried to sign in the same SMS would be a different signal: timing is what matters.'
+    ],
+    re: [
+      'Se qualcuno ti chiedesse quel codice per telefono o in chat, il messaggio resterebbe vero ma la richiesta sarebbe un tentativo di furto.',
+      'If someone asked you for that code by phone or chat, the message would stay genuine but the request would be an attempt at theft.'
+    ],
+    action: [
+      'Inserisci il codice solo nella schermata di accesso che hai aperto tu e non comunicarlo a nessuno.',
+      'Enter the code only in the sign-in screen you opened yourself and tell it to nobody.'
+    ],
+    sender: {
+      n: ['Servizio di posta', 'Mail service'],
+      num: 'PostaDemo (nome scelto da chi invia)',
+      saved: false,
+      f: [
+        [
+          'Mittente alfanumerico: non prova da solo l’origine, ma il momento coincide con il tuo accesso.',
+          'Alphanumeric sender: it does not prove the origin alone, but the timing matches your sign-in.'
+        ]
+      ]
+    },
+    m: [
+      [
+        'them',
+        'PostaDemo: il tuo codice di verifica è 482913. Non comunicarlo a nessuno, nemmeno al nostro personale.',
+        'PostaDemo: your verification code is 482913. Do not share it with anyone, including our staff.',
+        '10:05'
+      ]
+    ],
+    reply: ['Non serve rispondere.', 'No reply is needed.'],
+    ctx: ['Hai appena provato ad accedere alla tua posta.', 'You have just tried to sign in to your mail.']
+  },
+  {
+    lvl: 2,
+    ch: 'whatsapp',
+    ans: 'verify-elsewhere',
+    act: 'verify',
+    slug: M,
+    title: ['WhatsApp: l’agenzia dopo la visita', 'WhatsApp: the agency after the viewing'],
+    obs: [
+      'Hai visitato un appartamento con un’agente. Il giorno dopo da un numero che non conosci arriva un messaggio che dice di essere dell’agenzia, con un IBAN per la caparra «per bloccare l’immobile entro stasera».',
+      'You viewed a flat with an agent. The next day a message from a number you do not know says it is from the agency, with an IBAN for the deposit “to hold the property by tonight”.'
+    ],
+    why: [
+      'Il contesto è plausibile perché la visita è avvenuta davvero, ma un numero nuovo con un IBAN e una scadenza serale è anche il modo in cui si dirotta un pagamento già atteso.',
+      'The context is plausible because the viewing really happened, but a new number with an IBAN and an evening deadline is also how an expected payment gets redirected.'
+    ],
+    limit: [
+      'Non puoi dire se il messaggio sia vero o no: l’agenzia potrebbe aver usato un altro telefono. Con questi dati la verifica è l’unico passo sensato.',
+      'You cannot say whether the message is real: the agency may have used another phone. With these data checking is the only sensible step.'
+    ],
+    re: [
+      'Se l’agente, chiamata al numero dell’agenzia trovato sul suo sito, confermasse numero e IBAN, potresti procedere; se non li riconoscesse, sarebbe una frode.',
+      'If the agent, called on the agency number found on its site, confirmed the number and IBAN, you could go ahead; if they did not recognise them, it would be fraud.'
+    ],
+    action: [
+      'Non pagare ancora. Chiama l’agenzia dal numero del suo sito o del contratto e confronta IBAN e importo prima di ogni bonifico.',
+      'Do not pay yet. Call the agency on the number from its site or the contract and compare the IBAN and amount before any transfer.'
+    ],
+    sender: {
+      n: ['Agenzia (numero nuovo)', 'Agency (new number)'],
+      num: '+00 555 0377',
+      saved: false,
+      f: [
+        [
+          'Numero non presente tra i contatti: il nome nel testo non lo prova.',
+          'Number not in your contacts: the name in the text does not prove it.'
+        ]
+      ]
+    },
+    m: [
+      [
+        'them',
+        'Buonasera, sono dell’agenzia Casa Demo. Per bloccare l’immobile versa la caparra entro stasera.',
+        'Good evening, I am from Casa Demo agency. To hold the property pay the deposit by tonight.',
+        '17:48'
+      ],
+      ['them', 'IBAN: IT00 X000 0000 0000 0000 0044 210', 'IBAN: IT00 X000 0000 0000 0000 0044 210', '17:49']
+    ],
+    reply: ['Rispondere qui non verifica nulla.', 'Replying here does not verify anything.'],
+    ctx: [
+      'Hai davvero visitato un appartamento con quell’agenzia ieri.',
+      'You really did view a flat with that agency yesterday.'
+    ]
+  },
+  {
+    lvl: 1,
+    ch: 'messenger',
+    ans: 'phishing',
+    slug: 'social-media-and-marketplace-scams',
+    title: ['Messenger: «sei tu in questo video?»', 'Messenger: “is this you in this video?”'],
+    obs: [
+      'Un conoscente di Facebook ti scrive «Sei tu in questo video? 😮» con un link e nient’altro. Non vi parlate da anni e non c’è altro contesto.',
+      'A Facebook acquaintance writes “Is this you in this video? 😮” with a link and nothing else. You have not talked in years and there is no other context.'
+    ],
+    why: [
+      'Una frase generica con un link senza contesto, da un account silenzioso da anni, è il modo in cui un profilo violato si diffonde tra i contatti.',
+      'A generic line with a link and no context, from an account silent for years, is how a hijacked profile spreads through its contacts.'
+    ],
+    limit: [
+      'Non sai se il profilo sia stato violato o se la persona abbia cliccato qualcosa: il comportamento del messaggio, però, è tipico e non richiede la tua risposta.',
+      'You do not know whether the profile was hijacked or whether the person clicked something: the message’s behaviour is typical, though, and needs no reply from you.'
+    ],
+    re: [
+      'Se la persona ti scrivesse su un altro canale spiegando di che video si tratta, potresti ragionarci; il link resterebbe da non aprire da questo messaggio.',
+      'If the person wrote to you on another channel explaining which video it is, you could reason about it; the link would still not be opened from this message.'
+    ],
+    action: [
+      'Non aprire il link. Se vuoi, avvisa la persona su un altro canale che il suo profilo potrebbe essere stato violato.',
+      'Do not open the link. If you like, tell the person on another channel that their profile may have been hijacked.'
+    ],
+    sender: {
+      n: ['Marta R. (conoscente)', 'Marta R. (acquaintance)'],
+      num: 'Profilo Messenger',
+      saved: false,
+      f: [
+        [
+          'Account che non scriveva da anni e che ora invia solo un link.',
+          'Account that had not written in years and now sends only a link.'
+        ]
+      ]
+    },
+    m: [['them', 'Sei tu in questo video? 😮', 'Is this you in this video? 😮', '21:14', 'https://brevi.example/v9Lt']],
+    reply: ['Rispondere conferma che sei attivo e raggiungibile.', 'Replying confirms you are active and reachable.'],
+    ctx: ['Non parlate da anni.', 'You have not spoken in years.']
   }
 ];
 
