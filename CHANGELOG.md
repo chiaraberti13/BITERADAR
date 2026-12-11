@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Spot the Phish grows from 78 to 103 scenarios: 25 new SMS, WhatsApp, Messenger and Telegram cases (genuine, fraudulent and “check elsewhere”), so email is now 56% of the set instead of 74%.
 - The Overview now shows “Where you tend to slip”: four plain patterns (acted on a fake request, avoided without checking, acted on a genuine message by luck, discarded a genuine message) worked out from counters kept on your device (short decision codes and numbers, never text).
 - The glossary help in the first three simulations announces itself and uses plain-words definitions, then goes quiet as you practise.
 - Added “For schools, families and small businesses” (`#groups`): how to run a session, three ready sessions (family, school, office) built from the existing simulations, guides and closing checks, and the 20-minute facilitation kit, now reachable from the interface.

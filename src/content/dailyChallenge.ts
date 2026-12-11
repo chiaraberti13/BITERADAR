@@ -1,6 +1,7 @@
 import { bi, type Localized } from '../types';
 import type { MailContent } from './mailBodies';
 import type { ChatContent } from './chat';
+import { CHAT_ROWS } from './chatRows';
 
 export type GameAnswer = 'legitimate' | 'phishing' | 'verify-elsewhere';
 export type Level = 1 | 2 | 3;
@@ -3386,7 +3387,8 @@ const rows: Row[] = [
         'No notification in the operator’s app; the domain differs from the one on your contract.'
       )
     }
-  }
+  },
+  ...CHAT_ROWS
 ];
 
 export const SCENARIOS: Scenario[] = rows.map((row, i) => ({

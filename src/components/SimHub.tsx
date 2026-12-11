@@ -191,8 +191,8 @@ export function SimHub({ lang }: { lang: Language }) {
               <span className="guide-card-title">Spot the Phish</span>
               <span className="guide-goal">
                 {it
-                  ? '78 scenari su webmail e smartphone simulati, con campagne e indagine BEC.'
-                  : '78 scenarios on simulated webmail and smartphone, with campaigns and a BEC investigation.'}
+                  ? '103 scenari su webmail e smartphone simulati, con campagne e indagine BEC.'
+                  : '103 scenarios on simulated webmail and smartphone, with campaigns and a BEC investigation.'}
               </span>
             </a>
           </li>

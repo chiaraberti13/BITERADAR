@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { SCENARIOS, BEC_SCENARIOS } from './dailyChallenge';
 
 it('gives each built-in case its own evidence limit, next step and reassessment in both languages', () => {
-  expect(SCENARIOS).toHaveLength(78);
+  expect(SCENARIOS).toHaveLength(103);
   for (const lang of ['it', 'en'] as const) {
     for (const field of ['whatYouCannotConclude', 'safeAction', 'reassess'] as const) {
       const texts = SCENARIOS.map((s) => s[field]?.[lang].trim());
@@ -42,4 +42,19 @@ it('selects dedicated payment cases without changing the daily catalogue', () =>
   expect(BEC_SCENARIOS.every((s) => s.guideSlug === 'payments' && !!s.clues)).toBe(true);
   expect(BEC_SCENARIOS.some((s) => s.answer === 'verify-elsewhere')).toBe(true);
   expect(new Set(BEC_SCENARIOS.map((s) => s.id)).size).toBe(6);
+});
+
+it('keeps email under 60% of Spot the Phish and mixes answers inside the chat channels', () => {
+  const email = SCENARIOS.filter((s) => !s.chat && !s.guideSlug?.includes('qr'));
+  expect(email.length / SCENARIOS.length).toBeLessThan(0.6);
+  const chats = SCENARIOS.filter((s) => s.chat);
+  for (const ch of ['sms', 'whatsapp', 'messenger', 'telegram'] as const) {
+    const inCh = chats.filter((s) => s.chat?.channel === ch);
+    expect(inCh.length, ch).toBeGreaterThanOrEqual(6);
+    for (const a of ['legitimate', 'phishing', 'verify-elsewhere'] as const)
+      expect(
+        inCh.some((s) => s.answer === a),
+        ch + ' has ' + a
+      ).toBe(true);
+  }
 });
