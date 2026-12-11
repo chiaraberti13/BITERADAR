@@ -44,7 +44,7 @@ Apri un approfondimento nella **Guida** per esaminare intestazioni sintetiche, c
 
 Ha tre parti complementari:
 
-1. **Simulazioni interattive e Spot the Phish.** Dodici simulazioni che imitano gli strumenti di ogni canale (telefono, chat, browser, marketplace, posta), ciascuna con una versione truffa e una vera; e un gioco con scenari realistici in cui la risposta può essere _legittima_, _phishing_ o _"non posso stabilirlo: verifico tramite un altro canale"_, con una **Sfida del giorno** dal risultato condivisibile senza spoiler.
+1. **Simulazioni interattive e Spot the Phish.** Diciassette simulazioni che imitano gli strumenti di ogni canale (telefono, chat, browser, marketplace, posta), ciascuna con una versione truffa e una vera; e un gioco con scenari realistici in cui la risposta può essere _legittima_, _phishing_ o _"non posso stabilirlo: verifico tramite un altro canale"_, con una **Sfida del giorno** dal risultato condivisibile senza spoiler.
 2. **Guida e glossario.** 32 guide per livello, ciascuna con un riquadro «in parole semplici», e un glossario con acronimi estesi e note «da non confondere».
 3. **Analizzatore di email.** Chi dichiara di aver inviato il messaggio e da dove arriva davvero; cosa riportano **SPF, DKIM e DMARC**, se sono **allineati** e se quell'header è attendibile; i link estratti e resi non cliccabili ("defanged"); gli indizi trovati, ciascuno con il proprio _perché_ e i propri _limiti_; e, soprattutto, **cosa non è stato possibile controllare**.
 
@@ -117,7 +117,7 @@ npm run typecheck # controllo dei tipi TypeScript
 npm run lint      # ESLint
 ```
 
-**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 28 guide e della nuova simulazione webmail). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 78 scenari (58 email, 20 chat SMS, WhatsApp, Messenger e Telegram), sfida UTC e modalità offline. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
+**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 32 guide e della nuova simulazione webmail). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 103 scenari Spot the Phish (58 email, 45 chat SMS, WhatsApp, Messenger e Telegram), sfida UTC e modalità offline. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
 
 ## Etica e uso consapevole
 
