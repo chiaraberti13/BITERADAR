@@ -4034,6 +4034,12 @@ fieldset > legend {
   gap: 0.6rem;
   margin-bottom: 0.2rem;
 }
+.guide-list > li {
+  display: flex;
+}
+.guide-list > li > .guide-card {
+  flex: 1;
+}
 .hub-grid {
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
 }
