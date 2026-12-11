@@ -33,6 +33,7 @@ export function Results({
 }) {
   const t = simText(RESULTS_TEXT, lang);
   const [tab, setTab] = useState('evidence'),
+    [view, setView] = useState<'essential' | 'technical'>('essential'),
     [html, setHtml] = useState(false),
     [dns, setDns] = useState<
       { status: 'idle' | 'loading' | 'error' | 'timeout' } | { status: 'success'; records: DnsObservation[] }
@@ -126,6 +127,15 @@ export function Results({
         </ul>
         <Glossary lang={lang} />
       </section>
+      <div className="view-switch" role="group" aria-label={t('view-label')}>
+        <span>{t('view-label')}</span>
+        {(['essential', 'technical'] as const).map((v) => (
+          <button className="ds-btn" aria-pressed={view === v} onClick={() => setView(v)} key={v}>
+            {t(v === 'essential' ? 'view-essential' : 'view-technical')}
+          </button>
+        ))}
+        <small>{t(view === 'essential' ? 'view-essential-hint' : 'view-technical-hint')}</small>
+      </div>
       <nav className="tabs" aria-label={t('analysis-details')}>
         {tabs.map(([key, label]) => (
           <button className="ds-btn" aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>
@@ -143,7 +153,7 @@ export function Results({
             <details key={s.rule.id}>
               <summary>{s.rule.evidence[lang]}</summary>
               <p>{s.rule.interpretation[lang]}</p>
-              <code>{defang(s.detail)}</code>
+              {view === 'technical' && <code>{defang(s.detail)}</code>}
               <p>
                 {s.evidenceQuality === 'verified'
                   ? [<CheckIcon key="i" className="icon" />, ' ', t('reported-by-the-identified-receiver')]
@@ -163,7 +173,7 @@ export function Results({
               </p>
             </details>
           ))}
-          <details>
+          <details hidden={view === 'essential'}>
             <summary>{t('authentication-and-forwarding-details')}</summary>
             <p>
               {t('receiver')} · {r.boundary ?? '—'}

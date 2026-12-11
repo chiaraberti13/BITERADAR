@@ -397,6 +397,23 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
         </aside>
       </div>
       {result && (
+        <div className="open-analysis">
+          <span>{t('open-analysis-note')}</span>
+          <button
+            className="ds-btn"
+            onClick={() => {
+              reset();
+              setRaw('');
+              setFile(null);
+              setReceiver('');
+              window.scrollTo({ top: 0 });
+            }}
+          >
+            {t('clear-and-close')}
+          </button>
+        </div>
+      )}
+      {result && (
         <Results
           result={result}
           lang={lang}

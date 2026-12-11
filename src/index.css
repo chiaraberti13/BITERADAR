@@ -4163,3 +4163,34 @@ fieldset > legend {
     min-height: 0;
   }
 }
+
+.open-analysis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.open-analysis span {
+  flex: 1 1 16rem;
+}
+@media print {
+  .open-analysis {
+    display: none;
+  }
+}
+
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+.view-switch small {
+  flex: 1 1 100%;
+}

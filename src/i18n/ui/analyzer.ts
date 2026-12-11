@@ -83,6 +83,11 @@ export const ANALYZER_TEXT = {
   ),
   analyzing: bi('Analisi in corso…', 'Analyzing…'),
   'analyze-message': bi('Analizza messaggio', 'Analyze message'),
+  'open-analysis-note': bi(
+    'Analisi aperta solo in questa scheda: il messaggio non è stato inviato a nessuno. Chiudendo la scheda o cancellando, sparisce.',
+    'Analysis open in this tab only: the message was not sent anywhere. Closing the tab or clearing removes it.'
+  ),
+  'clear-and-close': bi('Chiudi e cancella il messaggio', 'Close and delete the message'),
   'clear-analysis': bi('Cancella analisi', 'Clear analysis'),
   'try-a-sample': bi('Prova un esempio', 'Try a sample'),
   'open-a-synthetic-case-to-explore': bi(

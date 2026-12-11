@@ -33,6 +33,17 @@ export const RESULTS_TEXT = {
     'Dettagli di autenticazione e inoltro',
     'Authentication and forwarding details'
   ),
+  'view-label': bi('Vista', 'View'),
+  'view-essential': bi('Essenziale', 'Essential'),
+  'view-technical': bi('Tecnica', 'Technical'),
+  'view-essential-hint': bi(
+    'Spiegazioni in parole semplici, senza i dettagli grezzi.',
+    'Plain-language explanations, without raw details.'
+  ),
+  'view-technical-hint': bi(
+    'Aggiunge valori grezzi, autenticazione e catena di consegna.',
+    'Adds raw values, authentication and the delivery chain.'
+  ),
   receiver: bi('Ricevente', 'Receiver'),
   'list-arc-context': bi('Contesto lista / ARC: ', 'List / ARC context: '),
   'list-id-present-mailing-list-may': bi(
