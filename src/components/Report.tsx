@@ -20,7 +20,7 @@ export function Report({ result, lang, active }: { result: AnalysisResult; lang:
   if (!active) return null;
   const redactionOpts = redact
     ? DEFAULT_REDACTION
-    : { redactRecipients: false, redactPrivateIps: false, redactUrlQueryParams: false };
+    : { redactRecipients: false, redactPrivateIps: false, redactUrlQueryParams: false, redactAttachmentNames: false };
   const text = manual?.text ?? reportText(result, lang, fields, redactionOpts);
   const reportLanguage = manual?.language ?? lang;
   const locked = manual !== null || jsonManual !== null;

@@ -7,7 +7,7 @@ import { dailyScenario, SCENARIOS } from '../content/dailyChallenge';
 import { ips } from './indicators';
 import { asciiLookalike, hasInvisibleUnicode, lookalike } from './lookalike';
 import { inspectFile } from '../worker/attachments';
-import { iocJson } from '../report';
+import { iocJson, DEFAULT_REDACTION, maskName } from '../report';
 import { RULES, ruleGuideSlug } from '../rules';
 import guides from '../content/guides.json';
 const trace = 'Received: from relay.example by in1-smtp.messagingengine.com; Wed, 4 Mar 2026 12:00:00 +0000';
@@ -388,4 +388,38 @@ it('applies automatic report redaction and included fields to structured IOC exp
   expect(JSON.parse(exported).attachments[0].name).toContain('[REDACTED]');
   const omitted = JSON.parse(iocJson(result, undefined, { identity: false, trace: false, indicators: false }));
   expect(omitted).toMatchObject({ boundary: null, fromDomain: null, replyToDomain: null, links: [], attachments: [] });
+});
+it('redacts IPv6 private ranges, loopback/link-local, opaque path tokens and attachment names in reports', async () => {
+  const result = await run(
+    message(
+      pass,
+      trace,
+      from,
+      'To: learner@lab.example',
+      'Subject: fd12:3456:789a::1 fe80::1ff:fe23:4567:890a 127.0.0.1 169.254.10.20 ::1',
+      '',
+      'https://portal.example/reset/AbCdEfGhIjKlMnOpQrStUvWxYz012345/confirm'
+    )
+  );
+  result.email.attachments.push({
+    name: 'invoice_Mario_Rossi.pdf',
+    signature: 'pdf',
+    type: 'application/pdf',
+    size: 12,
+    sha256: 'b'.repeat(64),
+    flags: []
+  });
+  const fields = { identity: true, trace: true, indicators: true };
+  const text = reportText(result, 'it', fields);
+  expect(text).not.toMatch(/fd12:|fe80:|127\.0\.0\.1|169\.254|AbCdEfGh|Mario_Rossi/);
+  expect(text).toContain('.pdf');
+  expect(text).toContain('portal[.]example');
+  const open = reportText(result, 'it', fields, {
+    ...DEFAULT_REDACTION,
+    redactAttachmentNames: false
+  });
+  expect(open).toContain('Mario_Rossi');
+  expect(maskName('a.b.tar.gz', 'X')).toBe('X.gz');
+  expect(maskName('noext', 'X')).toBe('X');
+  expect(maskName('.hidden', 'X')).toBe('X');
 });

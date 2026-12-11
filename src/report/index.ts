@@ -7,11 +7,14 @@ export interface RedactionOptions {
   redactRecipients: boolean;
   redactPrivateIps: boolean;
   redactUrlQueryParams: boolean;
+  /** Hides the base name of attachments (it often carries a person or case), keeping the extension. */
+  redactAttachmentNames: boolean;
 }
 export const DEFAULT_REDACTION: RedactionOptions = {
   redactRecipients: true,
   redactPrivateIps: true,
-  redactUrlQueryParams: true
+  redactUrlQueryParams: true,
+  redactAttachmentNames: true
 };
 export interface Fields {
   identity: boolean;
@@ -38,13 +41,35 @@ function redactText(
       }
     }
   }
-  if (options.redactPrivateIps)
-    text = text.replace(/\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b/g, mask);
+  if (options.redactPrivateIps) {
+    text = text.replace(
+      /\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01])|127\.\d{1,3}|169\.254)\.\d{1,3}\.\d{1,3}\b/g,
+      mask
+    );
+    // IPv6: unique-local (fc00::/7), link-local (fe80::/10) and loopback, with or without brackets and zone id.
+    text = text.replace(
+      /(?<![0-9a-f:])(?:f[cd][0-9a-f]{2}|fe[89ab][0-9a-f])(?::[0-9a-f]{0,4}){2,7}(?:%\w+)?(?![0-9a-f:])/gi,
+      mask
+    );
+    text = text.replace(/(?<![0-9a-f:])::1(?![0-9a-f:])/gi, mask);
+  }
   if (options.redactUrlQueryParams) {
     text = text.replace(/(https?:\/\/)[^\s/?#<>@]+@/gi, '$1' + mask + '@');
     text = text.replace(/(https?:\/\/[^\s?#<>]*)(?:[?#][^\s<>]*)/gi, '$1' + mask);
+    // Long opaque path segments (reset links, invitation tokens, document ids) are secrets as much as query strings.
+    text = text.replace(
+      /(https?:\/\/[^\s/?#<>]+(?:\/[^\s/?#<>]*)*?)\/(?=[A-Za-z0-9_-]{24,}(?:[/\s]|$))[A-Za-z0-9_-]{24,}/g,
+      '$1/' + mask
+    );
   }
   return text;
+}
+
+/** `invoice_Mario_Rossi.pdf` → `[REDACTED].pdf`: the extension is forensic evidence, the rest may be personal. */
+export function maskName(name: string, mask: string) {
+  const dot = name.lastIndexOf('.');
+  const ext = dot > 0 && name.length - dot <= 8 ? name.slice(dot).replace(/[^\w.]/g, '') : '';
+  return mask + ext;
 }
 
 export function reportText(
@@ -93,7 +118,12 @@ export function reportText(
         .map((h) => h.key + ': ' + h.value)
     );
   if (fields.indicators)
-    parts.push(...email.links.map((l) => l.target), ...email.attachments.map((a) => a.name + ' SHA-256 ' + a.sha256));
+    parts.push(
+      ...email.links.map((l) => l.target),
+      ...email.attachments.map(
+        (a) => (options.redactAttachmentNames ? maskName(a.name, mask) : a.name) + ' SHA-256 ' + a.sha256
+      )
+    );
   const report = redactText(parts.join('\n'), recipients, options, mask);
   return report.replace(/https?:\/\/[^\s<>]+/gi, (s) => defang(s));
 }
