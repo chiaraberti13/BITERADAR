@@ -119,6 +119,8 @@ npm run lint      # ESLint
 
 **Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 32 guide e della nuova simulazione webmail). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 109 scenari Spot the Phish (58 email, 51 chat SMS, WhatsApp, Messenger e Telegram), sfida UTC e modalità offline. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
 
+**Versioni, tenute distinte:** release pubblicata v1.0.0 · pacchetto applicazione `1.1.0` (non rilasciato, su `main`) · motore di regole `1.2.0`. Un test confronta questi dati con il codice.
+
 ## Etica e uso consapevole
 
 Tutti gli scenari del gioco sono **fittizi**: marchi, loghi e persone inventati o parodici, nessuna imitazione di organizzazioni reali. Il repository contiene **solo email sintetiche**, mai file `.eml`/`.msg` reali con dati personali. BiteRadar è un **supporto all'analisi**, non un verdetto tecnico o legale — falsi positivi e negativi sono possibili e vengono spiegati.

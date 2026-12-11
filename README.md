@@ -119,6 +119,8 @@ npm run lint      # ESLint
 
 **Stable release v1.0.0** (current `main` includes unreleased v1.2.0 forensic engine, 32-guide hub and the new webmail simulation). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 109 Spot the Phish scenarios (58 email, 51 SMS, WhatsApp, Messenger and Telegram-style chats), the UTC challenge and offline mode are available. Build the Thunderbird package with `npm run package:thunderbird`.
 
+**Versions, kept distinct:** published release v1.0.0 · app package `1.1.0` (unreleased, on `main`) · rules engine `1.2.0`. A test compares these figures with the code.
+
 ## Ethics & safe use
 
 All game scenarios are **fictitious**: invented or parodic brands, logos and people, with no imitation of real organisations. The repository contains **only synthetic emails**, never real `.eml`/`.msg` files with personal data. BiteRadar is an **analysis aid**, not a technical or legal verdict — false positives and negatives are possible and explained.
