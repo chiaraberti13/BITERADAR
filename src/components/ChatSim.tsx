@@ -56,9 +56,14 @@ export default function ChatSim({ lang }: { lang: Language }) {
         <div className="bw-page">
           {s.view === 'chat' && (
             <>
-              <p className="soc-note">
-                {t('conversation-with')} <code>{BR005.newNumber}</code>
-              </p>
+              <div className="chat-head">
+                <span className="bw-avatar chat-avatar" aria-hidden="true">
+                  ?
+                </span>
+                <p className="soc-note">
+                  {t('conversation-with')} <code>{BR005.newNumber}</code>
+                </p>
+              </div>
               <div role="log" className="chat-log" aria-label={t('conversation')}>
                 {s.lines.map((l: ChatLine) => (
                   <p key={l} className={l.startsWith('m') ? 'chat-bubble chat-in' : 'chat-bubble chat-out'}>

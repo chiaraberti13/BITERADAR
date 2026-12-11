@@ -58,9 +58,9 @@ export default function MailSim({ lang }: { lang: Language }) {
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>{analyst ? BR012.analystNote[lang] : BR012.intro[lang]}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
+      <div className="bw bw-mail ds-theme-day" role="group" aria-label={t('simulated-scene')}>
         <div className="bw-bar" role="group" aria-label={t('tools')}>
-          <strong>{BR012.company}</strong>
+          <strong className="bw-brand">{BR012.company}</strong>
           {views.map((v) => (
             <button
               key={v.id}
@@ -78,8 +78,13 @@ export default function MailSim({ lang }: { lang: Language }) {
           {s.view === 'message' && (
             <>
               <h2>{scene.subject[lang]}</h2>
-              <p>
-                <strong>{scene.senderName}</strong> <small>({t('sender')})</small>
+              <p className="bw-from">
+                <span className="bw-avatar" aria-hidden="true">
+                  {scene.senderName.trim().charAt(0).toUpperCase()}
+                </span>
+                <span>
+                  <strong>{scene.senderName}</strong> <small>({t('sender')})</small>
+                </span>
               </p>
               <p>{scene.body[lang]}</p>
               <p>
