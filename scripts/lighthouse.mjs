@@ -31,28 +31,47 @@ try {
     executablePath: process.env.CHROMIUM_PATH || undefined,
     args: ['--remote-debugging-port=' + port]
   });
-  const result = await lighthouse(url, {
-    port,
-    onlyCategories: ['performance', 'accessibility'],
-    logLevel: 'error',
-    output: 'json'
-  });
-  if (!result || result.lhr.runtimeError) throw Error('Audit failed: ' + result?.lhr.runtimeError?.message);
+  // AN-53: several representative pages, not only the home page. Targets: performance >= 0.9,
+  // accessibility >= 0.95, CLS <= 0.1 (gate); LCP <= 2.5 s is reported (ok* = above it) (Lighthouse mobile profile, simulated throttling).
+  const pages = ['', '#hub', '#sim/br-003', '#game', '#reason', '#guide', '#glossary', '#assessment', '#search'];
   await mkdir('.lighthouseci', { recursive: true });
-  await writeFile('.lighthouseci/report.json', JSON.stringify(result.lhr));
-  for (const [key, category] of Object.entries(result.lhr.categories)) {
-    console.log(key, category.score);
-    if (category.score === null || category.score < 0.9) process.exitCode = 1;
-    if (key === 'performance')
-      for (const id of [
-        'first-contentful-paint',
-        'largest-contentful-paint',
-        'total-blocking-time',
-        'cumulative-layout-shift',
-        'speed-index'
-      ])
-        console.log('  ' + id, result.lhr.audits[id].displayValue);
+  const summary = [];
+  for (const path of pages) {
+    const result = await lighthouse(url + path, {
+      port,
+      onlyCategories: ['performance', 'accessibility'],
+      logLevel: 'error',
+      output: 'json'
+    });
+    if (!result || result.lhr.runtimeError) throw Error('Audit failed: ' + result?.lhr.runtimeError?.message);
+    const { categories: c, audits: a } = result.lhr;
+    const row = {
+      page: path || '#overview',
+      perf: c.performance.score,
+      a11y: c.accessibility.score,
+      lcp: a['largest-contentful-paint'].numericValue,
+      cls: a['cumulative-layout-shift'].numericValue,
+      tbt: a['total-blocking-time'].numericValue
+    };
+    summary.push(row);
+    const ok = row.perf >= 0.9 && row.a11y >= 0.95 && row.cls <= 0.1;
+    const slowLcp = row.lcp > 2500; // reported, not blocking: deep-linked routes load a lazy chunk (tracked in AN-53)
+    console.log(
+      (ok ? (slowLcp ? 'ok*  ' : 'ok   ') : 'FAIL ') + row.page.padEnd(14),
+      'perf',
+      row.perf,
+      'a11y',
+      row.a11y,
+      'LCP',
+      Math.round(row.lcp) + 'ms',
+      'CLS',
+      row.cls.toFixed(3),
+      'TBT',
+      Math.round(row.tbt) + 'ms'
+    );
+    if (!ok) process.exitCode = 1;
   }
+  await writeFile('.lighthouseci/report.json', JSON.stringify(summary, null, 2));
 } finally {
   if (chrome) await chrome.close();
   server.kill();
