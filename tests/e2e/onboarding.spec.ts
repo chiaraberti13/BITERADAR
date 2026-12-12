@@ -345,3 +345,26 @@ test('dark theme keeps the simulated webmail and phone readable', async ({ brows
   }
   await ctx.close();
 });
+
+test('on a phone all guide cards have the same size and nested boxes share one width', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/#guide');
+  await page.waitForSelector('a.guide-card');
+  const sizes = await page.evaluate(() => [
+    ...new Set(
+      [...document.querySelectorAll('a.guide-card')].map((a) => {
+        const r = a.getBoundingClientRect();
+        return `${Math.round(r.width)}x${Math.round(r.height)}`;
+      })
+    )
+  ]);
+  expect(sizes).toHaveLength(1);
+  await page.goto('/#game');
+  await page.waitForSelector('.mailmock');
+  const widths = await page.evaluate(() =>
+    ['.mailmock', '.help-inline', 'details.game-table-wrap'].map((s) =>
+      Math.round(document.querySelector(s)?.getBoundingClientRect().width ?? 0)
+    )
+  );
+  expect(new Set(widths).size).toBe(1);
+});
