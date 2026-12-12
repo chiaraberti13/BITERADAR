@@ -102,6 +102,7 @@ test('results, report and game expose accessible controls', async ({ page }) => 
   await report.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('textbox', { name: 'Anteprima modificabile' })).toBeVisible();
+  await page.waitForTimeout(400); // let the pressed-button colour transition finish before measuring contrast
   await check();
   await page.getByRole('link', { name: 'Simulazioni', exact: true }).click();
   await page.getByRole('link', { name: /Spot the Phish/ }).click();

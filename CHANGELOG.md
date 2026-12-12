@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- Phone layout: cards in the same list now share one size (home doors, “explore the rest”, guide lists), level filters form an equal grid, and the boxes inside the simulation stage share one width instead of mixing widths.
 - Language review (IT/EN): one spelling convention for English (British), “verify through a separate channel” instead of the calque “fuori banda” in public-facing text, “link” used consistently in the interface, thirteen long sentences split in the beginner guides, and a style test that keeps these conventions.
 - New home page: a plain-language headline, a sample suspicious text with three questions to ask, and three doors with icons; the emergency help moved to a secondary strip.
 - Simulations hub: “Start here” with three short scenes, a quick-practice strip for Spot the Phish, channel icons, estimated durations and levels on every card. `#simulations` now opens the hub.

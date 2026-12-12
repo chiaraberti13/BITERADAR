@@ -2452,8 +2452,8 @@ input[type='checkbox'] {
 
 @media (max-width: 560px) {
   .mailmock {
-    padding: 1.1rem 0.6rem 0.8rem;
-    margin-inline: -0.4rem;
+    padding: 1rem 0.75rem 0.9rem;
+    margin-inline: 0;
     border-radius: 12px;
   }
 }
@@ -4193,4 +4193,31 @@ fieldset > legend {
 }
 .view-switch small {
   flex: 1 1 100%;
+}
+
+/* ---- BR-68: same-size cards on phones (single-column lists share the tallest row) ---- */
+@media (max-width: 700px) {
+  .door-list,
+  .explore-list,
+  .guide-list {
+    grid-auto-rows: 1fr;
+  }
+  .guide-card,
+  .door {
+    height: 100%;
+  }
+  .guide-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .guide-filters button {
+    width: 100%;
+  }
+  .mailmock .mm-detail,
+  .mailmock .mm-outside,
+  .mailmock .mm-window,
+  .mailmock .phone {
+    width: 100%;
+    margin-inline: 0;
+  }
 }

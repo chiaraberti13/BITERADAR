@@ -370,3 +370,31 @@ test('dark theme keeps the simulated webmail and phone readable', async ({ brows
   }
   await ctx.close();
 });
+
+test('on a phone, cards of the same list share one size and stage boxes share one width', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  const sizes = async (selector: string) =>
+    page.evaluate(
+      (s) => [
+        ...new Set(
+          [...document.querySelectorAll(s)].map((e) => {
+            const r = e.getBoundingClientRect();
+            return `${Math.round(r.width)}x${Math.round(r.height)}`;
+          })
+        )
+      ],
+      selector
+    );
+  await page.goto('/#overview');
+  await page.waitForSelector('.door');
+  expect(await sizes('.door')).toHaveLength(1);
+  expect(await sizes('.explore-list .card')).toHaveLength(1);
+  await page.goto('/#game');
+  await page.waitForSelector('.mailmock');
+  const widths = await page.evaluate(() =>
+    ['.mm-detail', '.mm-window', '.mm-outside'].map((s) =>
+      Math.round(document.querySelector(s)?.getBoundingClientRect().width ?? 0)
+    )
+  );
+  expect(new Set(widths).size).toBe(1);
+});
