@@ -18,6 +18,7 @@ import { NextSteps } from './NextSteps';
 import { Continuation } from './Continuation';
 import { useRecordPractice } from './useRecordPractice';
 import { GlossaryLinks, TermHelp } from './SimParts';
+import { INBOX_THREADS, type InboxThread } from '../content/phoneInbox';
 import './PhoneSim.css';
 import { simText } from '../i18n/simText';
 import { PHONE_SIM_TEXT } from '../i18n/sim/phoneSim';
@@ -33,6 +34,13 @@ export default function PhoneSim({ lang }: { lang: Language }) {
   const [code, setCode] = useState('');
   const [scanUrl, setScanUrl] = useState('');
   const [draft, setDraft] = useState<{ h: Hypothesis; c: Confidence }>({ h: 'suspicious', c: 'medium' });
+  // AN-20: which conversation is open inside Messages. `null` shows the inbox list,
+  // `'scam'` the SMS under analysis, otherwise a read-only benign thread. This is
+  // presentation only — the engine state never leaves `screen: 'messages'`.
+  type Thread = 'scam' | InboxThread['id'] | null;
+  const [thread, setThread] = useState<Thread>(null);
+  const benignThread = (id: Thread): InboxThread | undefined => INBOX_THREADS.find((row) => row.id === id);
+  const openThread = benignThread(thread);
   const analyst = s.mode === 'analyst';
   const decision = decisionOf(s);
   const scene = phoneScene(s.variant);
@@ -89,19 +97,53 @@ export default function PhoneSim({ lang }: { lang: Language }) {
             <p className="ph-clock" aria-hidden="true">
               {BR001.time}
             </p>
-            <button type="button" className="ph-notif" onClick={() => go('messages')}>
-              <small>SMS · {BR001.time}</small>
-              <b>{scene.contact[lang]}</b>
-              <span>{scene.message[lang]}</span>
-              <span className="mm-sr"> — {t('tap-to-open-messages')}</span>
-            </button>
+            <div className="ph-notifs" role="group" aria-label={t('notifications')}>
+              <button
+                type="button"
+                className="ph-notif"
+                onClick={() => {
+                  setThread('scam');
+                  go('messages');
+                }}
+              >
+                <small>SMS · {BR001.time}</small>
+                <b>{scene.contact[lang]}</b>
+                <span>{scene.message[lang]}</span>
+                <span className="mm-sr"> — {t('tap-to-open-messages')}</span>
+              </button>
+              {INBOX_THREADS.map((row) => (
+                <button
+                  key={row.id}
+                  type="button"
+                  className="ph-notif"
+                  onClick={() => {
+                    setThread(row.id);
+                    go('messages');
+                  }}
+                >
+                  <small>SMS · {row.time}</small>
+                  <b>{row.contact[lang]}</b>
+                  <span>{row.preview[lang]}</span>
+                  <span className="mm-sr"> — {t('tap-to-open-messages')}</span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
         {s.screen === 'home' && (
           <div className="ph-home">
             {apps.map((a) => (
-              <button key={a.id} type="button" className="ph-app" disabled={locked} onClick={() => go(a.id)}>
+              <button
+                key={a.id}
+                type="button"
+                className="ph-app"
+                disabled={locked}
+                onClick={() => {
+                  if (a.id === 'messages') setThread(null);
+                  go(a.id);
+                }}
+              >
                 <span aria-hidden="true">{a.label.slice(0, 1)}</span>
                 {a.label}
               </button>
@@ -109,8 +151,74 @@ export default function PhoneSim({ lang }: { lang: Language }) {
           </div>
         )}
 
-        {s.screen === 'messages' && (
+        {s.screen === 'messages' && thread === null && (
+          <div className="ph-pane">
+            <h2>{t('conversations')}</h2>
+            <ul className="ph-inbox">
+              <li>
+                <button type="button" className="ph-thread" disabled={locked} onClick={() => setThread('scam')}>
+                  <span className="ph-thread-top">
+                    <b>{scene.contact[lang]}</b>
+                    <small>{BR001.time}</small>
+                  </span>
+                  <span className="ph-thread-prev">{scene.message[lang]}</span>
+                  <span className="ph-dot" aria-label={t('unread')} />
+                </button>
+              </li>
+              {INBOX_THREADS.map((row) => (
+                <li key={row.id}>
+                  <button type="button" className="ph-thread" disabled={locked} onClick={() => setThread(row.id)}>
+                    <span className="ph-thread-top">
+                      <b>{row.contact[lang]}</b>
+                      <small>{row.time}</small>
+                    </span>
+                    <span className="ph-thread-prev">{row.preview[lang]}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {s.screen === 'messages' && openThread && (
+          <div className="ph-pane">
+            <button type="button" className="ph-back" onClick={() => setThread(null)}>
+              {t('back-to-inbox')}
+            </button>
+            <div className="ph-head">
+              <span className="ph-avatar" aria-hidden="true">
+                {openThread.contact[lang].slice(0, 1)}
+              </span>
+              <span className="ph-who" aria-disabled="true">
+                <b>{openThread.contact[lang]}</b>
+                <small>{openThread.sub[lang]}</small>
+              </span>
+            </div>
+            <div className="ph-body">
+              <p className="ph-day">
+                {t('today')}, {openThread.time}
+              </p>
+              {openThread.messages.map((line, i) => (
+                <div key={i} className="ph-msg ph-them">
+                  {line[lang]}
+                </div>
+              ))}
+            </div>
+            <div className="ph-info" role="note">
+              <p>
+                <strong>{t('why-this-is-safe')}</strong>
+              </p>
+              <p>{openThread.note[lang]}</p>
+              <p className="soc-note">{t('nothing-to-open-here')}</p>
+            </div>
+          </div>
+        )}
+
+        {s.screen === 'messages' && thread === 'scam' && (
           <>
+            <button type="button" className="ph-back" onClick={() => setThread(null)}>
+              {t('back-to-inbox')}
+            </button>
             <div className="ph-head">
               <span className="ph-avatar" aria-hidden="true">
                 S

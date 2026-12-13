@@ -92,5 +92,11 @@ export const PHONE_SIM_TEXT = {
     'An independent-channel check is missing.'
   ),
   'related-concepts': bi('Concetti associati', 'Related concepts'),
-  'repeat-simulation': bi('Ripeti simulazione', 'Repeat simulation')
+  'repeat-simulation': bi('Ripeti simulazione', 'Repeat simulation'),
+  notifications: bi('Notifiche', 'Notifications'),
+  conversations: bi('Conversazioni', 'Conversations'),
+  'back-to-inbox': bi('← Conversazioni', '← Conversations'),
+  unread: bi('non letto', 'unread'),
+  'why-this-is-safe': bi('Perché è sicuro', 'Why this is safe'),
+  'nothing-to-open-here': bi('Niente link né richieste da gestire qui.', 'No link or request to handle here.')
 } as const;

@@ -2499,6 +2499,67 @@ input[type='checkbox'] {
   line-height: 1;
 }
 
+/* AN-20: lock-screen notification stack and the Messages inbox list. */
+.ph-notifs {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ph-inbox {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ph-thread {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 1.4rem 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ph-thread:hover {
+  border-color: currentcolor;
+}
+
+.ph-thread-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ph-thread-top small {
+  color: var(--muted);
+}
+
+.ph-thread-prev {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ph-dot {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #1d4ed8;
+}
+
 .ph-avatar {
   display: grid;
   place-items: center;
