@@ -94,7 +94,8 @@ export const SIM_SKILLS: Record<PracticeId, SkillId[]> = {
   'br-014': ['urgency', 'payments', 'out-of-band'],
   'br-015': ['payments', 'out-of-band', 'sender-identity'],
   'br-016': ['out-of-band', 'urgency', 'payments', 'sender-identity'],
-  'br-017': ['link-inspection', 'codes-credentials', 'files-qr', 'out-of-band']
+  'br-017': ['link-inspection', 'codes-credentials', 'files-qr', 'out-of-band'],
+  'br-018': ['out-of-band', 'sender-identity', 'codes-credentials', 'urgency']
 };
 
 export const EXERCISE_SKILLS: Record<ExerciseId, SkillId[]> = {

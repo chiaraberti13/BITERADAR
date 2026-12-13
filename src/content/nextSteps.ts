@@ -381,5 +381,24 @@ export const NEXT_STEPS: Record<PracticeId, NextSteps> = {
       ),
       REPORT
     ]
+  },
+  'br-018': {
+    situation: bi(
+      'Hai aperto il link di un finto avviso e potresti aver inserito le credenziali SPID o i dati della carta.',
+      'You opened the link of a fake notice and may have entered your SPID credentials or card details.'
+    ),
+    steps: [
+      bi(
+        'Se hai inserito le credenziali SPID, cambia subito la password dal sito ufficiale del tuo provider e controlla la verifica in due passaggi: quell’accesso vale come la tua identità.',
+        'If you entered your SPID credentials, change the password right away from your provider’s official site and check two-step verification: that login is as good as your identity.'
+      ),
+      CARD,
+      PASSWORD,
+      bi(
+        'Controlla se l’avviso esiste davvero aprendo tu l’app o il portale ufficiale dell’ente: eventuali pagamenti reali si fanno solo da lì.',
+        'Check whether the notice really exists by opening the authority’s official app or portal yourself: any real payment is made only from there.'
+      ),
+      REPORT
+    ]
   }
 };

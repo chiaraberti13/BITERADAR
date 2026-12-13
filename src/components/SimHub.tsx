@@ -138,6 +138,12 @@ export const GROUPS: { id: string; it: string; en: string; itBody: string; enBod
         level: 'intermediate',
         it: 'Una fattura con nuove coordinate bancarie.',
         en: 'An invoice with new bank details.'
+      },
+      {
+        id: 'br-018',
+        level: 'intermediate',
+        it: 'Un avviso di pagamento che sembra di un ente pubblico (PagoPA/PEC).',
+        en: 'A payment notice that looks like it is from a public body (PagoPA/PEC).'
       }
     ]
   }

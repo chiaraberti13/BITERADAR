@@ -18,7 +18,8 @@ export const SIM_ORDER: readonly PracticeId[] = [
   'br-006',
   'br-013',
   'br-007',
-  'br-012'
+  'br-012',
+  'br-018'
 ];
 
 /** Level of each simulation (kept in step with the hub groups by a test). */
@@ -39,5 +40,6 @@ export const SIM_LEVEL: Record<(typeof SIM_ORDER)[number], 'base' | 'intermediat
   'br-006': 'base',
   'br-013': 'base',
   'br-007': 'intermediate',
-  'br-012': 'intermediate'
+  'br-012': 'intermediate',
+  'br-018': 'intermediate'
 };

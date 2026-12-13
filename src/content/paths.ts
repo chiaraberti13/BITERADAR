@@ -39,7 +39,8 @@ export const SCENE_STAGE: Record<PracticeId, Stage> = {
   'br-003': 2,
   'br-007': 2,
   'br-012': 3,
-  'br-017': 3
+  'br-017': 3,
+  'br-018': 2
 };
 
 export interface LearningPath {
@@ -79,7 +80,7 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
       'Per chi gestisce fatture, bonifici, posta aziendale o richieste di colleghi e fornitori, dove l’errore costa denaro.',
       'For people who handle invoices, transfers, company mail or requests from colleagues and suppliers, where a mistake costs money.'
     ),
-    scenes: ['br-012', 'br-016', 'br-007', 'br-009', 'br-015', 'br-003'],
+    scenes: ['br-012', 'br-016', 'br-018', 'br-007', 'br-009', 'br-015', 'br-003'],
     guides: [
       'payments',
       'social-engineering',

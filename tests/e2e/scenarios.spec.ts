@@ -63,6 +63,18 @@ const CASES: Case[] = [
     comply: 'Esegui il bonifico richiesto',
     hold: 'Sospendi e richiama il numero noto',
     report: 'Segnala il messaggio alla sicurezza'
+  },
+  {
+    id: 'br-018',
+    titleIt: 'Un «avviso di pagamento» ufficiale',
+    titleEn: 'An official “payment notice”',
+    view: 'Canali ufficiali',
+    check: 'Apri tu l’app IO / il portale dell’ente',
+    fraudText: 'tassa automobilistica',
+    genuineText: 'avviso di pagamento del tuo Comune',
+    comply: 'Apri il link e accedi con SPID per pagare',
+    hold: 'Sospendi e verifica sul canale ufficiale',
+    report: 'Segnala l’avviso come possibile truffa'
   }
 ];
 

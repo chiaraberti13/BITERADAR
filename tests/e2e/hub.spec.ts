@@ -6,8 +6,8 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   await expect(page.getByRole('heading', { level: 1, name: 'Simulazioni' })).toBeVisible();
   for (const h of ['Telefono e chiamate', 'Chat e social', 'Web, acquisti e QR', 'Posta elettronica'])
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
-  await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(17);
-  await expect(page.locator('.level-badge', { hasText: 'Intermedio' })).toHaveCount(4);
+  await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(18);
+  await expect(page.locator('.level-badge', { hasText: 'Intermedio' })).toHaveCount(5);
   await expect(page.locator('.level-badge', { hasText: 'Base' })).toHaveCount(13);
   expect((await audit(page)).violations).toEqual([]);
   await page.getByRole('link', { name: /Fattura con nuovo IBAN/ }).click();
@@ -27,9 +27,9 @@ test('each simulation has back, previous and next links instead of a bar of twel
   await nav.getByRole('link', { name: /Successiva/ }).click();
   await expect(page).toHaveURL(/#sim\/br-002$/);
   await expect(nav.getByRole('link', { name: /Precedente: SMS di consegna/ })).toBeVisible();
-  await page.goto('/#sim/br-012');
+  await page.goto('/#sim/br-018');
   await expect(nav.getByRole('link')).toHaveCount(2);
-  await expect(nav.getByRole('link', { name: /Precedente: QR in un’email/ })).toBeVisible();
+  await expect(nav.getByRole('link', { name: /Precedente: Fattura con nuovo IBAN/ })).toBeVisible();
   await nav.getByRole('link', { name: 'Tutte le simulazioni' }).click();
   await expect(page).toHaveURL(/#hub$/);
 });
