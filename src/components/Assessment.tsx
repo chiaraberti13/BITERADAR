@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Language } from '../types';
 import { EXERCISES, type Exercise } from '../assessment/catalog';
+import { isDeepDive, DEEP_DIVE_LABEL, DEEP_DIVE_NOTE } from '../content/deepDive';
 import { DOMAINS } from '../content/coverage';
 import { LEARNING_PATHS, PATH_IDS, type PathId } from '../content/paths';
 import guides from '../content/guides.json';
@@ -15,11 +16,25 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
   const [choice, setChoice] = useState<number | null>(null);
   const [done, setDone] = useState(false);
   const name = 'exercise-' + exercise.id;
+  const deepDive = isDeepDive(exercise.guide);
   return (
     <article className="card" aria-labelledby={name + '-q'}>
       <p>
         <small>{domainName.get(exercise.domain)?.[lang]}</small>
+        {deepDive ? (
+          <>
+            {' '}
+            <span className="ds-badge" data-kind="violet">
+              {DEEP_DIVE_LABEL[lang]}
+            </span>
+          </>
+        ) : null}
       </p>
+      {deepDive ? (
+        <p>
+          <small>{DEEP_DIVE_NOTE[lang]}</small>
+        </p>
+      ) : null}
       <p>{exercise.scenario[lang]}</p>
       <fieldset disabled={done}>
         <legend id={name + '-q'}>{exercise.question[lang]}</legend>

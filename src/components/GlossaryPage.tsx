@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import type { Language } from '../types';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
+import { isDeepDive, DEEP_DIVE_LABEL } from '../content/deepDive';
 import guides from '../content/guides.json';
 
 type Level = 'base' | 'intermediate' | 'advanced';
@@ -127,6 +128,14 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
                       <strong>{entry.term}</strong>
                       {entry.name ? <span> — {entry.name}</span> : null}{' '}
                       <small>({levelName[entry.level ?? levelOf.get(entry.guide) ?? 'base'][lang]})</small>
+                      {isDeepDive(entry.guide) ? (
+                        <>
+                          {' '}
+                          <span className="ds-badge" data-kind="violet">
+                            {DEEP_DIVE_LABEL[lang]}
+                          </span>
+                        </>
+                      ) : null}
                     </dt>
                     <dd>
                       {entry.plain ? (

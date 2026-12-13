@@ -4,6 +4,7 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+- SOC/SIEM marked as an optional deep dive (AN-15): the glossary terms (SOC, SIEM, BIMI, MTA-STS, TLS-RPT, DMARC enforcement, detection rule, threat intelligence) and the matching assessment exercises now carry a visible “Deep dive” badge, and each flagged exercise explains it is optional technical material, not required to recognise everyday threats — so a non-technical learner knows what they can safely skip.
 - Consolidation (EV-05): accessibility and keyboard evidence for the surfaces that tie the product together — global search with results, the role paths and the autonomous-recognition overview — scanned with axe in both themes at phone and desktop widths, including with local progress present; a regression test also confirms progress stays on the device and carries no message content.
 - Phone layout: cards in the same list now share one size (home doors, “explore the rest”, guide lists), level filters form an equal grid, and the boxes inside the simulation stage share one width instead of mixing widths.
 - Language review (IT/EN): one spelling convention for English (British), “verify through a separate channel” instead of the calque “fuori banda” in public-facing text, “link” used consistently in the interface, thirteen long sentences split in the beginner guides, and a style test that keeps these conventions.
