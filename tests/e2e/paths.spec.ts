@@ -10,7 +10,7 @@ test('role paths list scenes, guides and terms and track only what was tried on 
   await expect(page.locator('section[aria-labelledby="overview-skills"]')).toHaveCount(0);
   await expect(paths.locator('details.path')).toHaveCount(4);
   const family = paths.locator('details[data-path="family"]');
-  await expect(family).toContainText('0 di 6 scene provate');
+  await expect(family).toContainText('0 di 7 scene provate');
   await family.locator('summary').click();
   await expect(family.getByRole('link', { name: 'Chat «nuovo numero»' })).toBeVisible();
   await expect(family.getByRole('link', { name: /Verifica fuori banda/ })).toBeVisible();
@@ -29,7 +29,7 @@ test('role paths list scenes, guides and terms and track only what was tried on 
   await app.getByRole('button', { name: 'Apri l’app della banca' }).click();
   await app.getByRole('button', { name: 'Conferma bonifico' }).click();
   await page.goto('/#overview');
-  await expect(page.locator('details[data-path="family"]')).toContainText('1 di 6 scene provate');
+  await expect(page.locator('details[data-path="family"]')).toContainText('1 di 7 scene provate');
 });
 
 test('the closing check of a path shows only its written cases and updates the path', async ({ page }) => {
