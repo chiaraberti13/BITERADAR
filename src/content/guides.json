@@ -1071,8 +1071,8 @@
       "en": "8 min"
     },
     "audience": {
-      "it": "Chi compra, vende o chatta online",
-      "en": "Anyone buying, selling or chatting online"
+      "it": "Tutti · Chi compra, vende o chatta online",
+      "en": "Everyone · Anyone buying, selling or chatting online"
     },
     "sourceLabel": "NCSC · Phishing and scam messages",
     "source": "https://www.ncsc.gov.uk/collection/phishing-scams",
@@ -1443,8 +1443,8 @@
       "en": "8 min"
     },
     "audience": {
-      "it": "Genitori, figli, anziani, colleghi, piccoli team",
-      "en": "Parents, children, older relatives, colleagues, small teams"
+      "it": "Fattore umano · Genitori, figli, anziani, colleghi, piccoli team",
+      "en": "Human factor · Parents, children, older relatives, colleagues, small teams"
     },
     "sourceLabel": "CISA · Secure Our World",
     "source": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
@@ -4610,8 +4610,8 @@
       "en": "9 min"
     },
     "audience": {
-      "it": "Chi usa app bancarie, email e profili social",
-      "en": "Anyone using banking apps, email and social profiles"
+      "it": "Difesa account · Chi usa app bancarie, email e profili social",
+      "en": "Account defense · Anyone using banking apps, email and social profiles"
     },
     "sourceLabel": "NIST SP 800-63B",
     "source": "https://pages.nist.gov/800-63-3/sp800-63b.html",
