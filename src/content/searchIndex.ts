@@ -88,7 +88,8 @@ const SIM_KEYWORDS: Partial<Record<(typeof PRACTICE_IDS)[number], string>> = {
   'br-015': 'lavoro offerta recruiter colloquio job offer',
   'br-016': 'direttore capo ceo urgente bonifico chat boss',
   'br-017': 'campagna sms telefonata email multicanale banca campaign channels',
-  'br-018': 'avviso pagamento pagopa spid pec ente pubblico multa bollo identità digitale notice payment authority tax'
+  'br-018': 'avviso pagamento pagopa spid pec ente pubblico multa bollo identità digitale notice payment authority tax',
+  'br-019': 'wifi wi-fi rete pubblica bar hotspot captive portal evil twin vpn https rete aperta public network café'
 };
 
 const text = (l: Localized | undefined, lang: Language) => (l ? l[lang] : '');

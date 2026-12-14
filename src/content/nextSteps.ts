@@ -400,5 +400,24 @@ export const NEXT_STEPS: Record<PracticeId, NextSteps> = {
       ),
       REPORT
     ]
+  },
+  'br-019': {
+    situation: bi(
+      'Ti sei collegato a un Wi-Fi pubblico e potresti aver inserito credenziali o i dati della carta in una pagina di accesso.',
+      'You joined a public Wi-Fi and may have entered credentials or card details in a sign-in page.'
+    ),
+    steps: [
+      bi(
+        'Dimentica quella rete dal dispositivo e, per ciò che ti serve, passa ai tuoi dati mobili o a una VPN; evita servizi sensibili su reti aperte.',
+        'Make the device forget that network and, for what you need, switch to your own mobile data or a VPN; avoid sensitive services on open networks.'
+      ),
+      PASSWORD,
+      CARD,
+      bi(
+        'Avvisa il personale del locale che gira una rete sosia con il loro nome, così possono avvertire gli altri clienti.',
+        'Tell the venue’s staff that an evil-twin network is using their name, so they can warn other customers.'
+      ),
+      REPORT
+    ]
   }
 };

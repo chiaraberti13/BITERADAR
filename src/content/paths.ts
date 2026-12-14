@@ -40,7 +40,8 @@ export const SCENE_STAGE: Record<PracticeId, Stage> = {
   'br-007': 2,
   'br-012': 3,
   'br-017': 3,
-  'br-018': 2
+  'br-018': 2,
+  'br-019': 2
 };
 
 export interface LearningPath {
@@ -63,7 +64,7 @@ export const LEARNING_PATHS: Record<PathId, LearningPath> = {
       'Per chi usa soprattutto WhatsApp, SMS e social e vuole proteggere sé e i propri cari da messaggi di conoscenti, falsi parenti e false occasioni.',
       'For people who mostly use WhatsApp, SMS and social media and want to protect themselves and their loved ones from messages from “acquaintances”, fake relatives and false opportunities.'
     ),
-    scenes: ['br-005', 'br-010', 'br-001', 'br-011', 'br-008', 'br-004'],
+    scenes: ['br-005', 'br-010', 'br-001', 'br-011', 'br-008', 'br-004', 'br-019'],
     guides: [
       'protecting-family-and-colleagues',
       'whatsapp-and-messaging-app-scams',

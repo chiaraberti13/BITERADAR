@@ -6,8 +6,8 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   await expect(page.getByRole('heading', { level: 1, name: 'Simulazioni' })).toBeVisible();
   for (const h of ['Telefono e chiamate', 'Chat e social', 'Web, acquisti e QR', 'Posta elettronica'])
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
-  await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(18);
-  await expect(page.locator('.level-badge', { hasText: 'Intermedio' })).toHaveCount(5);
+  await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(19);
+  await expect(page.locator('.level-badge', { hasText: 'Intermedio' })).toHaveCount(6);
   await expect(page.locator('.level-badge', { hasText: 'Base' })).toHaveCount(13);
   expect((await audit(page)).violations).toEqual([]);
   await page.getByRole('link', { name: /Fattura con nuovo IBAN/ }).click();

@@ -75,6 +75,18 @@ const CASES: Case[] = [
     comply: 'Apri il link e accedi con SPID per pagare',
     hold: 'Sospendi e verifica sul canale ufficiale',
     report: 'Segnala l’avviso come possibile truffa'
+  },
+  {
+    id: 'br-019',
+    titleIt: 'Un Wi-Fi gratis al bar',
+    titleEn: 'Free Wi-Fi at the café',
+    view: 'Info del locale',
+    check: 'Chiedi al personale il nome esatto',
+    fraudText: 'BarCentrale_Free',
+    genuineText: 'una sola rete del locale',
+    comply: 'Ti colleghi e inserisci le credenziali',
+    hold: 'Non ti colleghi e aspetti',
+    report: 'Avvisi il personale del locale'
   }
 ];
 

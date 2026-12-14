@@ -117,6 +117,12 @@ export const GROUPS: { id: string; it: string; en: string; itBody: string; enBod
         level: 'base',
         it: 'Un avviso a schermo intero dice che il computer è infetto.',
         en: 'A full-screen warning says the computer is infected.'
+      },
+      {
+        id: 'br-019',
+        level: 'intermediate',
+        it: 'Un Wi-Fi gratis al bar con una pagina che chiede le tue credenziali.',
+        en: 'Free café Wi-Fi with a page asking for your credentials.'
       }
     ]
   },

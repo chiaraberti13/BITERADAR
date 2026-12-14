@@ -26,7 +26,7 @@ test('#card shows five questions, passes axe, prints on one page without chrome 
   await expect(page.getByRole('status').last()).toContainText('Decisione');
   await page.goto('/#card');
   await page.getByLabel('Aggiungi alla stampa il mio riepilogo').check();
-  await expect(page.locator('.print-card-summary')).toContainText('Simulazioni provate: 1 / 18');
+  await expect(page.locator('.print-card-summary')).toContainText('Simulazioni provate: 1 / 19');
   await expect(page.locator('.print-card-summary')).not.toContainText(/\d{4}-\d{2}-\d{2}/);
 
   // Print: the page chrome and the controls disappear; the sheet fits one A4 page.
