@@ -33,5 +33,11 @@ export const SIMHUB_TEXT = {
     'Five cases where you separate what you see from what you infer, say how sure you are and only then decide. One of the cases is a genuine message.'
   ),
   'reason-cta': bi('Prova i cinque casi', 'Try the five cases'),
-  'quick-cta': bi('Apri Spot the Phish', 'Open Spot the Phish')
+  'quick-cta': bi('Apri Spot the Phish', 'Open Spot the Phish'),
+  'tools-title': bi('Analizza un messaggio vero', 'Analyze a real message'),
+  'tools-body': bi(
+    'Lo strumento di analisi legge intestazioni, link e allegati di un messaggio che incolli o carichi, tutto nel browser. Utile dopo le simulazioni, per applicare lo stesso metodo a un caso reale.',
+    'The analysis tool reads the headers, links and attachments of a message you paste or upload, entirely in the browser. Useful after the simulations, to apply the same method to a real case.'
+  ),
+  'tools-cta': bi('Apri l’analizzatore', 'Open the analyzer')
 };

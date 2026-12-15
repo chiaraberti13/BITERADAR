@@ -4,7 +4,7 @@ import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useStore } from '../store';
 import { simText } from '../i18n/simText';
 import { SIMHUB_TEXT } from '../i18n/ui/simHub';
-import { ArrowRightIcon, GlobeIcon, MailIcon, MessageIcon, PhoneIcon, SparklesIcon } from './icons';
+import { ArrowRightIcon, GlobeIcon, MailIcon, MessageIcon, PhoneIcon, ScanSearchIcon, SparklesIcon } from './icons';
 
 interface Entry {
   id: PracticeId;
@@ -228,6 +228,16 @@ export function SimHub({ lang }: { lang: Language }) {
         </div>
         <a className="ds-btn" href="#reason">
           {t('reason-cta')}
+        </a>
+      </section>
+      <section aria-labelledby="hub-tools" className="hub-quick">
+        <ScanSearchIcon className="hub-icon" />
+        <div>
+          <h2 id="hub-tools">{t('tools-title')}</h2>
+          <p>{t('tools-body')}</p>
+        </div>
+        <a className="ds-btn" href="#analyzer">
+          {t('tools-cta')}
         </a>
       </section>
       {GROUPS.map((g) => (

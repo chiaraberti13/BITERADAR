@@ -8,6 +8,19 @@
 export const SECTIONS = ['overview', 'guide', 'tools', 'simulations', 'glossary', 'assessment'] as const;
 export type Section = (typeof SECTIONS)[number];
 
+/**
+ * Sections shown in the top navigation. `tools` (the analyzer) is intentionally not here:
+ * it is reached from within the Simulations hub, keeping the main nav to five items.
+ * Its routes (`#analyzer`, aliases, samples) still resolve — only the top-nav button is gone.
+ */
+export const NAV_SECTIONS = [
+  'overview',
+  'guide',
+  'simulations',
+  'glossary',
+  'assessment'
+] as const satisfies readonly Section[];
+
 /** First hash segment as written in the URL (the previous route names are kept). */
 export type RouteKind =
   | 'overview'

@@ -7,7 +7,7 @@ import { BookOpen, ClipboardCheck, Fish, LayoutDashboard, Library, ScanSearch, t
 import { AppHeader } from './ds';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
-import { SECTIONS, SECTION_HASH, parseRoute, type Section } from './navigation';
+import { NAV_SECTIONS, SECTION_HASH, parseRoute, type Section } from './navigation';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
 const ReasonSteps = lazy(() => import('./components/ReasonSteps').then((m) => ({ default: m.ReasonSteps })));
 const SearchPage = lazy(() => import('./components/SearchPage').then((m) => ({ default: m.SearchPage })));
@@ -98,7 +98,7 @@ export default function App() {
           title: 'BiteRadar',
           href: '#overview'
         }}
-        items={SECTIONS.map((id) => ({
+        items={NAV_SECTIONS.map((id) => ({
           id,
           label: sectionLabels[id],
           icon: SECTION_ICONS[id],

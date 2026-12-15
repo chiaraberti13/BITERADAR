@@ -40,6 +40,7 @@ import {
   Mail,
   Radar,
   Search,
+  ScanSearch,
   ShieldAlert,
   ShieldCheck,
   Upload,
@@ -66,6 +67,7 @@ const make =
 export const RadarIcon = make(Radar);
 export const UploadIcon = make(Upload);
 export const SearchIcon = make(Search);
+export const ScanSearchIcon = make(ScanSearch);
 export const ShieldCheckIcon = make(ShieldCheck);
 export const RiskIcon = make(ShieldAlert);
 export const SuspiciousIcon = make(CircleAlert);

@@ -2,7 +2,7 @@ import { expect, test, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { audit as axeAudit, setScheme } from './helpers';
 
-const SECTIONS = ['Panoramica', 'Guida', 'Strumenti', 'Simulazioni', 'Glossario', 'Verifica'];
+const SECTIONS = ['Panoramica', 'Guida', 'Simulazioni', 'Glossario', 'Verifica'];
 
 async function audit(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -12,11 +12,14 @@ async function audit(page: Page) {
   expect(violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
 }
 
-test('the header exposes exactly the seven sections and no horizontal overflow at desktop width', async ({ page }) => {
+test('the header exposes exactly the five sections and no horizontal overflow at desktop width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#overview');
   const nav = page.locator('header.ds-header .ds-header-nav');
   for (const name of SECTIONS) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  // Tools is no longer a top-nav item: it lives inside the Simulations hub.
+  await expect(nav.getByRole('link', { name: 'Strumenti', exact: true })).toHaveCount(0);
+  await expect(nav.getByRole('link')).toHaveCount(SECTIONS.length);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -98,8 +101,9 @@ test('the language switch translates the section names and keeps the route', asy
     .first()
     .click();
   const nav = page.locator('header.ds-header .ds-header-nav');
-  for (const name of ['Overview', 'Guide', 'Tools', 'Simulations', 'Glossary', 'Assessment'])
+  for (const name of ['Overview', 'Guide', 'Simulations', 'Glossary', 'Assessment'])
     await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Tools', exact: true })).toHaveCount(0);
   await expect(page).toHaveURL(/#glossary$/);
 });
 
