@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://github.com/chiaraberti13/BITERADAR/actions/workflows/verify.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/status-v1.0.0-22D3EE?style=flat-square" alt="Stable version 1.0.0">
+  <img src="https://img.shields.io/badge/status-v1.1.0-22D3EE?style=flat-square" alt="Stable version 1.1.0">
   <img src="https://img.shields.io/badge/category-CYBERSECURITY-22D3EE?style=flat-square" alt="Cybersecurity">
   <img src="https://img.shields.io/badge/stack-React%20%2B%20TypeScript-8B949E?style=flat-square" alt="React and TypeScript">
   <img src="https://img.shields.io/badge/privacy-100%25%20client--side-2EA043?style=flat-square" alt="Client-side only">
@@ -117,9 +117,9 @@ npm run typecheck # TypeScript type-check
 npm run lint      # ESLint
 ```
 
-**Stable release v1.0.0** (current `main` includes unreleased v1.2.0 forensic engine, 32-guide hub and the new webmail simulation). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 111 Spot the Phish scenarios (58 email, 53 SMS, WhatsApp, Messenger and Telegram-style chats), the UTC challenge and offline mode are available. Build the Thunderbird package with `npm run package:thunderbird`.
+**Stable release v1.1.0** (v1.2.0 forensic engine, 32-guide hub and the webmail simulation). Local analysis, Markdown/HTML/IOC JSON reports and print to PDF, 111 Spot the Phish scenarios (58 email, 53 SMS, WhatsApp, Messenger and Telegram-style chats), the UTC challenge and offline mode are available. Build the Thunderbird package with `npm run package:thunderbird`.
 
-**Versions, kept distinct:** published release v1.0.0 · app package `1.1.0` (unreleased, on `main`) · rules engine `1.2.0`. A test compares these figures with the code.
+**Versions, kept distinct:** published release v1.1.0 (app package `1.1.0`) · rules engine `1.2.0`. A test compares these figures with the code.
 
 ## Ethics & safe use
 

@@ -4,6 +4,9 @@ All notable changes to BiteRadar are documented in this file. The project follow
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-15
+
+- Navigation streamlined (PR-04): the main menu drops to five sections; the analyzer is no longer a top-level menu item but a dedicated card inside the Simulations hub ("Analyze a real message"). All previous links (`#analyzer`, samples, aliases) keep working.
 - Guide editorial contract (AN-53): the metadata every guide already carried — level, reading time and the authoritative source it is anchored to — is now locked in by a test (`guideContract.test.ts`). Each guide must declare a level from a closed set, a reading time written as “<n> min” with matching Italian and English, an audience line in the form “facet · descriptor” whose facet comes from a shared bilingual map (so a new guide cannot invent an off-brand label and the two languages always agree), and a cited authority (a real label and an https source). “Technical review” here means a verifiable anchor to that cited authority, not a human sign-off. Three guides whose audience line lacked a facet were corrected.
 - New simulation — free café Wi-Fi (AN-52, BR-019): two almost identical open networks appear (“BarCentrale WiFi” and “BarCentrale_Free”) and the lookalike one opens a sign-in page that asks for your email password, a social login or a card “to activate” the Wi-Fi; its genuine twin is a single venue network whose name matches the counter sign and whose page only asks you to accept the terms. You compare the network names, read what the page asks, confirm the exact name with the staff (an independent source the attacker does not control) and check whether the connection is open, and learn the rule: a captive portal never needs your email/social password or card, an evil-twin name and a strong signal prove nothing, and for anything sensitive your own mobile data or a VPN are safer. Everything is invented and inert — no real network, no connection, no data sent. This completes AN-52: the remaining gaps are now covered (fake Wi-Fi by BR-019, synthetic voice by the BR-010 voice-note deepfake, multichannel SMS→call→email by BR-017).
 - New simulation — official payment notice (AN-13, BR-018): a message that looks like an official PagoPA/PEC notice pushes you to a link that asks for your SPID credentials and card; its genuine twin is a real notice that simply appears in the IO app you open yourself. You inspect the sender domain, the link’s page and the official channels, and learn the rule: an official notice is confirmed by opening the official app or portal yourself, never from the link in the message — the signal is the request to sign in or pay through a link, not the mention of PagoPA.
@@ -132,8 +135,6 @@ All notable changes to BiteRadar are documented in this file. The project follow
 - Reorganise the guide page into a progressive beginner → intermediate → advanced learning hub, each guide carrying a level badge and a one-line goal, reflected in the generated IT/EN static pages.
 - Add a bilingual project card (`docs/PORTFOLIO.md`) for CV and portfolio use and refresh the repository screenshots.
 - Resolve the critical `cross-spawn` dependency advisory (GHSA-ghv9-86vm-4v8m); `npm audit` reports zero vulnerabilities.
-
-## [1.1.0] — 2026-11-29
 
 ### Detection engine
 

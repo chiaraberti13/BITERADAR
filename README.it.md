@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://github.com/chiaraberti13/BITERADAR/actions/workflows/verify.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/status-v1.0.0-22D3EE?style=flat-square" alt="Versione stabile 1.0.0">
+  <img src="https://img.shields.io/badge/status-v1.1.0-22D3EE?style=flat-square" alt="Versione stabile 1.1.0">
   <img src="https://img.shields.io/badge/category-CYBERSECURITY-22D3EE?style=flat-square" alt="Cybersecurity">
   <img src="https://img.shields.io/badge/stack-React%20%2B%20TypeScript-8B949E?style=flat-square" alt="React e TypeScript">
   <img src="https://img.shields.io/badge/privacy-100%25%20client--side-2EA043?style=flat-square" alt="Solo lato client">
@@ -117,9 +117,9 @@ npm run typecheck # controllo dei tipi TypeScript
 npm run lint      # ESLint
 ```
 
-**Versione stabile v1.0.0** (il branch corrente include le migliorie non ancora rilasciate del motore `1.2.0`, dell'hub da 32 guide e della nuova simulazione webmail). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 111 scenari Spot the Phish (58 email, 53 chat SMS, WhatsApp, Messenger e Telegram), sfida UTC e modalità offline. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
+**Versione stabile v1.1.0** (motore `1.2.0`, hub da 32 guide e simulazione webmail). Sono disponibili analisi locale, report Markdown/HTML/IOC JSON e stampa PDF, 111 scenari Spot the Phish (58 email, 53 chat SMS, WhatsApp, Messenger e Telegram), sfida UTC e modalità offline. Il pacchetto Thunderbird si genera con `npm run package:thunderbird`.
 
-**Versioni, tenute distinte:** release pubblicata v1.0.0 · pacchetto applicazione `1.1.0` (non rilasciato, su `main`) · motore di regole `1.2.0`. Un test confronta questi dati con il codice.
+**Versioni, tenute distinte:** release pubblicata v1.1.0 (pacchetto applicazione `1.1.0`) · motore di regole `1.2.0`. Un test confronta questi dati con il codice.
 
 ## Etica e uso consapevole
 
