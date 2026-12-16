@@ -59,9 +59,7 @@ test('BR-017: a campaign across SMS, call and email, twin scene, EN, no network,
   await page.goto('/#overview');
   const skills = page.getByRole('region', { name: 'Le tue competenze' });
   await expect(skills).toContainText('Verifica su un canale separato');
-  await expect(skills.locator('li', { hasText: 'Verifica su un canale separato' })).toContainText(
-    '1 riconosciute da solo su 1 provate'
-  );
+  await expect(skills.locator('li', { hasText: 'Verifica su un canale separato' })).toContainText('1/1 da solo');
   expect((await audit(page)).violations).toEqual([]);
   expect(external).toEqual([]);
   await page.goto('/#sim/br-017');

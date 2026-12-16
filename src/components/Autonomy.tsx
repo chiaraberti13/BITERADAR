@@ -8,13 +8,18 @@ import { useStore, type PracticeEntry } from '../store';
  * behaviour on the FIRST attempt, before any feedback? Everything is derived from local progress
  * (id, tone, day) and nothing is sent anywhere. It is not a certification.
  */
-function status(entry: PracticeEntry | undefined, it: boolean) {
-  if (!entry) return it ? 'Non ancora provato' : 'Not tried yet';
+type StatusKind = 'solo' | 'later' | 'retry' | 'untried';
+
+function statusOf(entry: PracticeEntry | undefined, it: boolean): { kind: StatusKind; label: string } {
+  if (!entry) return { kind: 'untried', label: it ? 'Non provato' : 'Not tried' };
   if (entry.first === 'appropriate')
-    return it ? 'Riconosciuto da solo al primo tentativo' : 'Recognized on your own at the first attempt';
+    return { kind: 'solo', label: it ? 'Riconosciuto da solo' : 'Recognized on your own' };
   if (entry.last === 'appropriate')
-    return it ? `Riconosciuto dopo ${entry.attempts} tentativi` : `Recognized after ${entry.attempts} attempts`;
-  return it ? 'Da riprovare: il rischio non è ancora stato riconosciuto' : 'To retry: the risk is not yet recognized';
+    return {
+      kind: 'later',
+      label: it ? `Dopo ${entry.attempts} tentativi` : `After ${entry.attempts} attempts`
+    };
+  return { kind: 'retry', label: it ? 'Da riprovare' : 'To retry' };
 }
 
 export function Autonomy({ lang }: { lang: Language }) {
@@ -29,6 +34,7 @@ export function Autonomy({ lang }: { lang: Language }) {
   const aloneGenuine = triedGenuine.filter((id) => practice[id]?.first === 'appropriate').length;
   const answered = EXERCISES.filter((e) => assessment[e.id]);
   const aloneAnswers = answered.filter((e) => assessment[e.id]?.first).length;
+  const started = tried.length > 0 || answered.length > 0;
   return (
     <section className="card" aria-labelledby="overview-autonomy">
       <h2 id="overview-autonomy">{it ? 'Il tuo riconoscimento autonomo' : 'Your autonomous recognition'}</h2>
@@ -37,37 +43,53 @@ export function Autonomy({ lang }: { lang: Language }) {
           ? 'Nessun punteggio: conta se hai riconosciuto il rischio e scelto un comportamento sicuro da solo, al primo tentativo, prima di vedere il feedback.'
           : 'No score: what counts is whether you recognized the risk and chose a safe behaviour on your own, at the first attempt, before seeing any feedback.'}
       </p>
-      {tried.length === 0 && answered.length === 0 ? (
+      {!started ? (
         <p>
           {it
             ? 'Non hai ancora provato nulla: avvia una simulazione e decidi come se fosse reale.'
             : 'You have not tried anything yet: start a simulation and decide as if it were real.'}
         </p>
       ) : (
-        <ul>
-          <li>
-            {it
-              ? `Truffe riconosciute da solo: ${aloneFraud} su ${triedFraud.length} (${PRACTICE_IDS.length} simulazioni disponibili).`
-              : `Scams recognized on your own: ${aloneFraud} of ${triedFraud.length} (${PRACTICE_IDS.length} simulations available).`}
+        <ul className="stat-row">
+          <li className="stat-tile">
+            <span className="stat-num">
+              {aloneFraud}
+              <span className="stat-of"> / {triedFraud.length}</span>
+            </span>
+            <span className="stat-label">{it ? 'Truffe riconosciute da solo' : 'Scams recognized on your own'}</span>
           </li>
-          <li>
-            {it
-              ? `Comunicazioni vere riconosciute da solo, senza scambiarle per truffe: ${aloneGenuine} su ${triedGenuine.length}.`
-              : `Genuine communications recognized on your own, without mistaking them for scams: ${aloneGenuine} of ${triedGenuine.length}.`}
+          <li className="stat-tile">
+            <span className="stat-num">
+              {aloneGenuine}
+              <span className="stat-of"> / {triedGenuine.length}</span>
+            </span>
+            <span className="stat-label">
+              {it ? 'Comunicazioni vere non scambiate per truffe' : 'Genuine messages not mistaken for scams'}
+            </span>
           </li>
-          <li>
-            {it
-              ? `Verifica: ${aloneAnswers} su ${answered.length} risposte corrette al primo tentativo (${EXERCISES.length} esercizi).`
-              : `Assessment: ${aloneAnswers} of ${answered.length} answers right at the first attempt (${EXERCISES.length} exercises).`}
+          <li className="stat-tile">
+            <span className="stat-num">
+              {aloneAnswers}
+              <span className="stat-of"> / {answered.length}</span>
+            </span>
+            <span className="stat-label">
+              {it ? 'Verifica: corrette al primo tentativo' : 'Assessment: right at the first attempt'}
+            </span>
           </li>
         </ul>
       )}
-      <ul className="guide-list">
-        {PRACTICE_IDS.map((id) => (
-          <li key={id}>
-            <a href={PRACTICE_INFO[id].href}>{PRACTICE_INFO[id].title[lang]}</a>: {status(practice[id], it)}
-          </li>
-        ))}
+      <ul className="status-grid">
+        {PRACTICE_IDS.map((id) => {
+          const s = statusOf(practice[id], it);
+          return (
+            <li key={id}>
+              <a className="status-name" href={PRACTICE_INFO[id].href}>
+                {PRACTICE_INFO[id].title[lang]}
+              </a>
+              <span className={'status-badge is-' + s.kind}>{s.label}</span>
+            </li>
+          );
+        })}
       </ul>
       <p className="autonomy-note">
         <small>
@@ -76,7 +98,7 @@ export function Autonomy({ lang }: { lang: Language }) {
             : 'Progress stays on this device only (id, outcome and day) and is not a certification: it shows where you still need help.'}
         </small>
       </p>
-      {(tried.length > 0 || answered.length > 0) && (
+      {started && (
         <button type="button" className="ds-btn ds-btn--sm" onClick={reset}>
           {it ? 'Azzera i progressi' : 'Reset progress'}
         </button>

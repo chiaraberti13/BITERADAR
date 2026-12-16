@@ -170,10 +170,10 @@ test('overview has no learning-path list and shows autonomous recognition, not a
     .click();
   await page.goto('/#overview');
   const panel = page.locator('section[aria-labelledby="overview-autonomy"]');
-  await expect(panel).toContainText('QR sul parcometro: Riconosciuto dopo 2 tentativi');
-  await expect(panel).toContainText('Marketplace: Riconosciuto da solo al primo tentativo');
-  await expect(panel).toContainText('Truffe riconosciute da solo: 1 su 2');
-  await expect(panel).toContainText('Comunicazioni vere riconosciute da solo');
+  await expect(panel.locator('li', { hasText: 'QR sul parcometro' })).toContainText('Dopo 2 tentativi');
+  await expect(panel.locator('li', { hasText: 'Marketplace' })).toContainText('Riconosciuto da solo');
+  await expect(panel.locator('.stat-tile', { hasText: 'Truffe riconosciute da solo' })).toContainText('1 / 2');
+  await expect(panel).toContainText('Comunicazioni vere non scambiate per truffe');
   const stored = await page.evaluate(() => localStorage.getItem('biteradar.preferences') ?? '');
   expect(stored).not.toMatch(/mail|password|IBAN/i);
   await panel.getByRole('button', { name: 'Azzera i progressi' }).click();

@@ -17,7 +17,7 @@ export function Skills({ lang }: { lang: Language }) {
           ? 'Ogni scena e ogni esercizio allena una o più competenze. Qui vedi dove hai già deciso da solo e dove una scena in più può aiutare: non sono voti e restano su questo dispositivo.'
           : 'Each scene and exercise trains one or more skills. Here you see where you already decided on your own and where one more scene could help: they are not grades and stay on this device.'}
       </p>
-      <ul className="skill-list">
+      <ul className="skill-cards">
         {SKILL_IDS.map((id: SkillId) => {
           const scenes = PRACTICE_IDS.filter((p) => SIM_SKILLS[p].includes(id));
           const tried = scenes.filter((p) => practice[p]);
@@ -29,34 +29,39 @@ export function Skills({ lang }: { lang: Language }) {
             scenes.find((p) => !practice[p]) ?? scenes.find((p) => practice[p]?.first !== 'appropriate');
           const guide = Object.entries(GUIDE_SKILLS).find(([, s]) => s.includes(id))?.[0];
           return (
-            <li key={id}>
-              <strong>{SKILLS[id].name[lang]}</strong>
-              <br />
-              <small>{SKILLS[id].about[lang]}</small>
-              <br />
-              <span>
-                {it
-                  ? `Scene: ${alone.length} riconosciute da solo su ${tried.length} provate (${scenes.length} disponibili). Esercizi: ${aloneAnswers.length} su ${answered.length} corretti al primo tentativo (${exercises.length}).`
-                  : `Scenes: ${alone.length} recognised on your own of ${tried.length} tried (${scenes.length} available). Exercises: ${aloneAnswers.length} of ${answered.length} right at the first attempt (${exercises.length}).`}
-              </span>
-              <br />
-              {next && (
-                <a href={PRACTICE_INFO[next].href}>
-                  {practice[next]
-                    ? it
-                      ? `Riprova: ${PRACTICE_INFO[next].title[lang]}`
-                      : `Try again: ${PRACTICE_INFO[next].title[lang]}`
-                    : it
-                      ? `Allenala con: ${PRACTICE_INFO[next].title[lang]}`
-                      : `Practise it with: ${PRACTICE_INFO[next].title[lang]}`}
-                </a>
-              )}
-              {guide && (
-                <>
-                  {next ? ' · ' : ''}
-                  <a href={'#guide/' + guide}>{it ? 'Leggi la guida' : 'Read the guide'}</a>
-                </>
-              )}
+            <li key={id} className="card skill-card">
+              <h3 className="skill-card-title">{SKILLS[id].name[lang]}</h3>
+              <p className="skill-about">{SKILLS[id].about[lang]}</p>
+              <div className="skill-meta">
+                <span className="skill-stat">
+                  {it ? 'Scene' : 'Scenes'}:{' '}
+                  <strong>
+                    {alone.length}/{tried.length}
+                  </strong>{' '}
+                  {it ? 'da solo' : 'on your own'} · {scenes.length} {it ? 'disponibili' : 'available'}
+                </span>
+                <span className="skill-stat">
+                  {it ? 'Esercizi' : 'Exercises'}:{' '}
+                  <strong>
+                    {aloneAnswers.length}/{answered.length}
+                  </strong>{' '}
+                  · {exercises.length} {it ? 'totali' : 'total'}
+                </span>
+              </div>
+              <div className="skill-actions">
+                {next && (
+                  <a href={PRACTICE_INFO[next].href}>
+                    {practice[next]
+                      ? it
+                        ? `Riprova: ${PRACTICE_INFO[next].title[lang]}`
+                        : `Try again: ${PRACTICE_INFO[next].title[lang]}`
+                      : it
+                        ? `Allenala con: ${PRACTICE_INFO[next].title[lang]}`
+                        : `Practise it with: ${PRACTICE_INFO[next].title[lang]}`}
+                  </a>
+                )}
+                {guide && <a href={'#guide/' + guide}>{it ? 'Leggi la guida' : 'Read the guide'}</a>}
+              </div>
             </li>
           );
         })}
