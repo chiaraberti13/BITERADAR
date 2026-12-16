@@ -78,5 +78,5 @@ test('overview proposes a basic scene first, then a review of a scene not yet re
   await page.goto('/#overview');
   const next = page.getByRole('region', { name: 'Cosa fare dopo' });
   await expect(next.getByRole('link', { name: 'Fattura con nuovo IBAN' })).toBeVisible();
-  await expect(next).toContainText('da riprovare');
+  await expect(next).toContainText('Da riprovare');
 });

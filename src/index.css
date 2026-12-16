@@ -4429,3 +4429,18 @@ fieldset > legend {
   gap: 0.35rem 0.9rem;
   font-size: 0.9rem;
 }
+
+.next-card .next-card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-card .next-card-title:hover,
+.next-card .next-card-title:focus-visible {
+  text-decoration: underline;
+}
+.next-card .status-badge {
+  align-self: flex-start;
+}
