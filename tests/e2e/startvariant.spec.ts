@@ -16,8 +16,8 @@ test('a simulation can start from the genuine twin and the Overview separates sc
   await scene.getByRole('button', { name: 'Paga la fattura' }).click();
   await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
   await page.goto('/#overview');
-  await expect(
-    page.locator('.stat-tile', { hasText: 'Comunicazioni vere non scambiate per truffe' })
-  ).toContainText('1 / 1');
+  await expect(page.locator('.stat-tile', { hasText: 'Comunicazioni vere non scambiate per truffe' })).toContainText(
+    '1 / 1'
+  );
   await expect(page.locator('.stat-tile', { hasText: 'Truffe riconosciute da solo' })).toContainText('0 / 0');
 });
