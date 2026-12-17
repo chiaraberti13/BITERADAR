@@ -150,6 +150,28 @@
 }
 
 /* ==========================================================================
+   Section intro rail — the lighter command-center signature for sub-pages
+   (Simulations hub, Guide, Assessment): a thin accent->primary left rail with a
+   soft glow, echoing the hero without its wash/grid. Opt-in via `.intro`
+   (every page header already uses it). Additive; no layout of the copy changes.
+   ========================================================================== */
+.intro {
+  position: relative;
+  padding-left: clamp(0.9rem, 2vw, 1.25rem);
+}
+.intro::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--ds-accent), var(--ds-primary));
+  box-shadow: 0 0 14px -3px var(--ds-accent);
+}
+
+/* ==========================================================================
    Motion & focus — full-motion users only.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {

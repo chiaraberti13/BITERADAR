@@ -354,6 +354,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
   return (
     <>
       <header className="intro">
+        <p className="eyebrow">{it ? 'Base di conoscenza' : 'Knowledge base'}</p>
         <h1>{it ? 'Guida all’analisi' : 'Analysis guide'}</h1>
         <p className="lead">
           {it

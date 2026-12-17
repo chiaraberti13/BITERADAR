@@ -180,6 +180,7 @@ export function SimHub({ lang }: { lang: Language }) {
   return (
     <>
       <header className="intro">
+        <p className="eyebrow">{t('eyebrow')}</p>
         <h1>{t('title')}</h1>
         <p className="lead">{t('lead')}</p>
         {tried > 0 && (

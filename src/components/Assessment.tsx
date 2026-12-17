@@ -110,6 +110,7 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
   return (
     <>
       <header className="intro">
+        <p className="eyebrow">{it ? 'Mettiti alla prova' : 'Test yourself'}</p>
         <h1>
           {path
             ? (it ? 'Verifica di sintesi: ' : 'Closing check: ') + path.title[lang]
