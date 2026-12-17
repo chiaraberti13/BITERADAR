@@ -1,6 +1,7 @@
 import { bi } from '../../types';
 
 export const OVERVIEW_TEXT = {
+  eyebrow: bi('Radar antitruffe', 'Threat awareness radar'),
   h1: bi('Impara a riconoscere le truffe digitali', 'Learn to spot digital scams'),
   lead: bi(
     'SMS, telefonate, chat e siti falsi sembrano veri. Qui li provi in scene simulate, senza rischi, e impari come controllarli.',

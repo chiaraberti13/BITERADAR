@@ -31,6 +31,7 @@ export function Overview({ lang }: { lang: Language }) {
     <>
       <header className="hero">
         <div className="hero-copy">
+          <p className="eyebrow">{t('eyebrow')}</p>
           <h1>{t('h1')}</h1>
           <p className="lead">{t('lead')}</p>
           <div className="actions">
