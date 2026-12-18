@@ -53,6 +53,7 @@ export const PHONE_SIM_TEXT = {
     'Paste the link’s domain: no request is sent, data is synthetic.'
   ),
   home: bi('Home', 'Home'),
+  'observations-count': bi('Osservazioni', 'Observations'),
   'evidence-notebook': bi('Taccuino delle prove', 'Evidence notebook'),
   'use-the-phone-apps-to-collect': bi(
     'Usa le app del telefono per raccogliere osservazioni.',

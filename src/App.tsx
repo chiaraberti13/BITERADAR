@@ -55,6 +55,11 @@ export default function App() {
     const onHash = () => {
       const next = location.hash.slice(1) || 'overview';
       setRoute(next);
+      if (parseRoute(next).kind === 'sim') {
+        // Hash-based scene navigation must not strand focus/scroll at the previous debrief.
+        content.current?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
       if (parseRoute(next).section === 'tools') setAnalyzerVisited(true);
     };
     window.addEventListener('hashchange', onHash);
@@ -114,6 +119,11 @@ export default function App() {
         onNavigate={() => content.current?.focus()}
       />
       <main id="content" tabIndex={-1} ref={content}>
+        {parsed.kind === 'sim' && (
+          <a className="ds-btn ds-btn-ghost sim-return" href="#hub">
+            {it ? '← Torna ai Laboratori' : '← Return to Labs'}
+          </a>
+        )}
         <Suspense fallback={<p role="status">{it ? 'Caricamento…' : 'Loading…'}</p>}>
           {(current === 'tools' || analyzerVisited) && (
             <div hidden={current !== 'tools'} inert={current !== 'tools'}>
@@ -126,7 +136,7 @@ export default function App() {
             parsed.item === 'br-017' ? (
               <StorySim lang={lang} />
             ) : scenarioById(parsed.item) ? (
-              <ScenarioSim lang={lang} def={scenarioById(parsed.item)!} />
+              <ScenarioSim key={parsed.item} lang={lang} def={scenarioById(parsed.item)!} />
             ) : parsed.item === 'br-012' ? (
               <MailSim lang={lang} />
             ) : parsed.item === 'br-011' ? (

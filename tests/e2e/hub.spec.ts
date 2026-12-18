@@ -33,3 +33,22 @@ test('each simulation has back, previous and next links instead of a bar of twel
   await nav.getByRole('link', { name: 'Ai Laboratori' }).click();
   await expect(page).toHaveURL(/#hub$/);
 });
+
+test('lab catalogue filters combine, announce results and recover from empty state', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#hub');
+  const catalogue = page.getByRole('region', { name: 'Trova una scena' });
+  await catalogue.getByLabel('Canale').selectOption('mail');
+  await catalogue.getByLabel('Livello').selectOption('base');
+  await expect(catalogue.getByRole('status')).toContainText('0 / 19');
+  await expect(catalogue.getByText('Nessuna scena corrisponde.')).toBeVisible();
+  await catalogue.getByLabel('Livello').selectOption('intermediate');
+  await expect(catalogue.getByRole('status')).toContainText('3 / 19');
+  await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(3);
+  await catalogue.getByLabel('Stato personale').selectOption('retry');
+  await expect(catalogue.getByRole('status')).toContainText('0 / 19');
+  await catalogue.getByRole('button', { name: 'Azzera filtri' }).click();
+  await expect(catalogue.getByRole('status')).toContainText('19 / 19');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(19);
+});

@@ -1903,7 +1903,7 @@ h4 + ol li {
 }
 @media (prefers-reduced-motion: no-preference) {
   .is-hint {
-    animation: mm-pulse 1.8s ease-in-out infinite;
+    animation: mm-pulse 1.8s ease-in-out 2;
   }
   @keyframes mm-pulse {
     50% {
@@ -4443,4 +4443,74 @@ fieldset > legend {
 }
 .next-card .status-badge {
   align-self: flex-start;
+}
+
+/* Suite-aligned orientation and laboratory catalogue, no extra primary menu. */
+.sim-return {
+  margin-bottom: var(--ds-space-3);
+}
+.sim-nav a {
+  min-height: var(--ds-control-min);
+}
+.hub-catalog {
+  margin-block: var(--ds-space-4);
+}
+.hub-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  align-items: end;
+  gap: var(--ds-space-3);
+}
+.hub-filters label {
+  display: grid;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  font-weight: 600;
+}
+.hub-filters .ds-select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Current story step remains prominent; past choices and consequences follow. */
+.story-now {
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-stroke);
+  border-inline-start: 3px solid var(--ds-primary);
+  border-radius: var(--ds-radius-card);
+  scroll-margin-top: calc(var(--ds-header-h) + 1rem);
+}
+.story-current {
+  display: flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--ds-space-2);
+}
+.story-history {
+  margin-top: var(--ds-space-4);
+}
+.story-history .story-steps {
+  border-inline-start: 2px solid var(--ds-stroke);
+  margin-inline-start: var(--ds-space-2);
+}
+.story-now p:has(button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-now {
+    animation: story-step-in 180ms ease-out;
+  }
+  @keyframes story-step-in {
+    from {
+      opacity: 0.6;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }

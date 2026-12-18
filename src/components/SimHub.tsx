@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import type { Language } from '../types';
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useStore } from '../store';
@@ -161,6 +161,29 @@ export function SimHub({ lang }: { lang: Language }) {
   const practice = useStore((s) => s.practice);
   const all = GROUPS.flatMap((g) => g.items);
   const tried = all.filter((e) => practice[e.id]).length;
+  const [channel, setChannel] = useState('all');
+  const [level, setLevel] = useState('all');
+  const [progress, setProgress] = useState('all');
+  const filtered = GROUPS.filter((group) => channel === 'all' || group.id === channel)
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((entry) => {
+        if (level !== 'all' && entry.level !== level) return false;
+        const attempt = practice[entry.id];
+        if (progress === 'new') return !attempt;
+        if (progress === 'retry') return !!attempt && attempt.first !== 'appropriate';
+        if (progress === 'recognised') return attempt?.first === 'appropriate';
+        return true;
+      })
+    }))
+    .filter((group) => group.items.length > 0);
+  const filteredCount = filtered.reduce((count, group) => count + group.items.length, 0);
+  const filtersActive = channel !== 'all' || level !== 'all' || progress !== 'all';
+  function resetFilters() {
+    setChannel('all');
+    setLevel('all');
+    setProgress('all');
+  }
   const status = (id: PracticeId) => {
     const e = practice[id];
     if (!e) return null;
@@ -241,7 +264,47 @@ export function SimHub({ lang }: { lang: Language }) {
           {t('tools-cta')}
         </a>
       </section>
-      {GROUPS.map((g) => (
+      <section className="card hub-catalog" aria-labelledby="hub-filter-heading">
+        <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
+        <div className="hub-filters">
+          <label>
+            {t('filter-channel')}
+            <select className="ds-select" value={channel} onChange={(e) => setChannel(e.target.value)}>
+              <option value="all">{t('filter-all')}</option>
+              {GROUPS.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g[lang]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t('filter-level')}
+            <select className="ds-select" value={level} onChange={(e) => setLevel(e.target.value)}>
+              <option value="all">{t('filter-all')}</option>
+              <option value="base">{t('level-base')}</option>
+              <option value="intermediate">{t('level-intermediate')}</option>
+            </select>
+          </label>
+          <label>
+            {t('filter-status')}
+            <select className="ds-select" value={progress} onChange={(e) => setProgress(e.target.value)}>
+              <option value="all">{t('filter-all')}</option>
+              <option value="new">{t('filter-new')}</option>
+              <option value="retry">{t('status-retry')}</option>
+              <option value="recognised">{t('status-first-ok')}</option>
+            </select>
+          </label>
+          <button type="button" className="ds-btn" disabled={!filtersActive} onClick={resetFilters}>
+            {t('filter-reset')}
+          </button>
+        </div>
+        <p role="status">
+          {t('filter-results')}: {filteredCount} / {all.length}
+        </p>
+        {!filteredCount && <p>{t('filter-empty')}</p>}
+      </section>
+      {filtered.map((g) => (
         <section key={g.id} aria-labelledby={`hub-${g.id}`}>
           <h2 id={`hub-${g.id}`} className="hub-heading">
             {icons[g.id]} {it ? g.it : g.en}

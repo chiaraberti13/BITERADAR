@@ -124,3 +124,74 @@
   border: 1px solid #cbd5e1;
   border-radius: 8px;
 }
+
+/* BR-001: the active mock remains the first reading stop; observations are
+   beside it only when the workspace has enough room. No nested scroll. */
+.phone-session {
+  display: grid;
+  gap: var(--ds-space-4);
+  align-items: start;
+}
+.phone-session > .phone {
+  width: min(100%, 26rem);
+  margin: 0 auto;
+}
+.phone-notebook {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.phone-notebook-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+.phone-notebook-head h2 {
+  margin: 0;
+}
+.phone-notebook ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--ds-space-3);
+}
+.phone-observation {
+  border-inline-start: 3px solid var(--ds-accent);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface-subtle);
+  padding: var(--ds-space-3);
+}
+.phone-observation small {
+  display: block;
+  margin-top: var(--ds-space-2);
+}
+.phone-session .ph-sheet {
+  position: static;
+  margin-top: var(--ds-space-2);
+  box-shadow: none;
+}
+.phone-result {
+  scroll-margin-top: calc(var(--ds-header-h) + 1rem);
+}
+@media (min-width: 900px) {
+  .phone-session {
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phone-session .ph-sheet,
+  .phone-observation {
+    animation: phone-observation-in 180ms ease-out;
+  }
+  @keyframes phone-observation-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

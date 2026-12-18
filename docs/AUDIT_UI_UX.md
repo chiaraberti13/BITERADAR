@@ -127,3 +127,8 @@ Riusare BR-001 ed il gemello genuino. 1) Scena di una inbox sintetica come telef
 ### Priorità
 
 Prima isolare e verificare stato/navigazione (rischio P0), poi un pilot completo BR-001 con gerarchia e motion, quindi scorrimento/filtri e BR-017, poi repliche ragionate nei canali e analizzatore, infine manuale/glossario/verifica, audit e misurazione. Non introdurre nuove macrosezioni né rifare contenuti già validati; i residui AN-48, AN-53, AN-56, AN-21 e AN-45 sono dipendenze o evidenze da riusare, non vecchi task da chiudere per dichiarazione. Vedi gli ID `OSIUX-BR-*` nella [ROADMAP](ROADMAP.md).
+
+
+### Implementazione pilota successiva all'assessment (2026-12-18)
+
+Risolto il difetto P0 riprodotto durante la navigazione fra scenari generici; introdotti ritorno contestuale, filtro del catalogo, focus sul passo attivo/esito, taccuino BR-001 per osservazioni effettive e layout mobile-first, cronologia BR-017. Il codice non introduce nuovi verdict o timer, né cambia l'identità delle interfacce simulate; le transizioni dipendono da azioni del discente e sono disattivate con reduced motion. Tutti gli aggiornamenti di stato e le evidenze di test stanno nella ROADMAP canonica (OSIUX-BR-01…04). Restano le verifiche visuali/cross-browser e i residui funzionali esplicitati nella roadmap.

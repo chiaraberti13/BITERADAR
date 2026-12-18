@@ -41,6 +41,8 @@ test('BR-017: a campaign across SMS, call and email, twin scene, EN, no network,
   await expect(scene).toContainText('non risulta nessun ordine');
   await scene.getByRole('button', { name: /^Controllo gli ordini/ }).click();
   await expect(scene).toContainText('un pacco bloccato');
+  await expect(scene.locator('.story-now')).toBeFocused();
+  await expect(scene.getByRole('region', { name: 'Cronologia delle decisioni' })).toContainText('Hai scelto');
   await scene.getByRole('button', { name: /^Riaggancio e controllo/ }).click();
   await expect(scene).toContainText('Rimborso di 12 euro');
   await scene.getByRole('button', { name: /^Controllo nel mio account/ }).click();

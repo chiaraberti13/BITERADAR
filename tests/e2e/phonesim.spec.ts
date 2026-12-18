@@ -99,3 +99,30 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
   await expect(page.getByRole('button', { name: 'Repeat simulation' })).toBeVisible();
   expect(external).toEqual([]);
 });
+
+test('mobile phone pilot exposes observed evidence, restores focus and honors reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#sim/br-001');
+  const phone = page.getByRole('group', { name: 'Telefono simulato' });
+  const notebook = page.getByRole('complementary', { name: 'Taccuino delle prove' });
+  await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 0');
+  await phone
+    .getByRole('button', { name: /tocca per aprire Messaggi/ })
+    .first()
+    .click();
+  await phone.getByRole('button', { name: /info contatto/ }).click();
+  await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 1');
+  await phone.getByRole('button', { name: 'Visualizza dettagli' }).click();
+  const dialog = phone.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'Annulla' })).toBeFocused();
+  await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 2');
+  await dialog.getByRole('button', { name: 'Annulla' }).click();
+  await expect(phone.getByRole('button', { name: 'Visualizza dettagli' })).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await phone.getByRole('button', { name: 'Elimina conversazione' }).click();
+  await expect(page.locator('.phone-result')).toBeFocused();
+  await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
+  await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 0');
+  await expect(page.getByRole('link', { name: 'Torna ai Laboratori' })).toBeVisible();
+});

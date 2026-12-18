@@ -153,3 +153,29 @@ for (const c of CASES) {
     await expect(page.getByRole('heading', { level: 1 })).toContainText(c.titleEn);
   });
 }
+
+test('adjacent generic scenarios isolate evidence, outcome and progress without a reload', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/#sim/br-014');
+  await page.getByRole('button', { name: 'Registro pubblico' }).click();
+  await page.getByRole('button', { name: 'Cerca l’operatore nel registro' }).click();
+  await page.getByRole('link', { name: /Successiva:/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Un’offerta di lavoro da casa');
+  const scene = page.getByRole('group', { name: 'Scena simulata' });
+  await expect(scene).toContainText('deposito di 50 euro');
+  await page.getByRole('button', { name: 'Accetta e fai quanto richiesto' }).click();
+  await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
+  await page.getByRole('link', { name: /Successiva:/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Il direttore ti scrive in chat');
+  await expect(page.getByRole('group', { name: 'Scena simulata' })).toContainText('riunione riservata');
+  await page.goBack();
+  await expect(page.getByRole('button', { name: 'Accetta e fai quanto richiesto' })).toBeEnabled();
+  const practice = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('biteradar.preferences') ?? '{}').state.practice
+  );
+  expect(practice['br-014']).toBeUndefined();
+  expect(practice['br-015'].attempts).toBe(1);
+  expect(practice['br-016']).toBeUndefined();
+  expect(errors).toEqual([]);
+});

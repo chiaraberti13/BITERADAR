@@ -7,6 +7,18 @@ export const SIMHUB_TEXT = {
     'Scene finte con strumenti che imitano quelli veri: telefono, chat, browser, posta. Ogni scena ha una versione truffa e una autentica. Nessuna comunicazione viene inviata e nessun collegamento si apre.',
     'Fake scenes with tools that imitate the real ones: phone, chat, browser, mail. Each scene has a scam and a genuine version. Nothing is sent and no link opens.'
   ),
+  'catalog-heading': bi('Trova una scena', 'Find a scene'),
+  'filter-channel': bi('Canale', 'Channel'),
+  'filter-level': bi('Livello', 'Level'),
+  'filter-status': bi('Stato personale', 'Personal progress'),
+  'filter-all': bi('Tutti', 'All'),
+  'filter-new': bi('Da provare', 'Not tried'),
+  'filter-reset': bi('Azzera filtri', 'Clear filters'),
+  'filter-results': bi('Scene disponibili', 'Available scenes'),
+  'filter-empty': bi(
+    'Nessuna scena corrisponde. Cambia o azzera i filtri.',
+    'No scene matches. Change or clear the filters.'
+  ),
   progress: bi('Scene provate', 'Scenes tried'),
   'start-title': bi('Inizia da qui', 'Start here'),
   'start-lead': bi(

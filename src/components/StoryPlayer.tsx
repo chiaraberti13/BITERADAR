@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Language } from '../types';
 import { currentNode, pathTone, type Pick, type Story } from '../sim/story';
 import type { Tone } from '../sim/br001';
@@ -18,35 +18,33 @@ export function StoryPlayer({ story, lang, onEnd }: { story: Story; lang: Langua
   const [looked, setLooked] = useState<string[]>([]);
   const nodeId = currentNode(story, picks);
   const node = nodeId ? story.nodes[nodeId] : null;
+  const activeStep = useRef<HTMLDivElement>(null);
+  const endStep = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (picks.length > 0) (nodeId ? activeStep.current : endStep.current)?.focus();
+  }, [nodeId, picks.length]);
   useEffect(() => {
     if (picks.length > 0 && !nodeId) onEnd?.(pathTone(story, picks));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodeId, picks.length]);
   return (
     <div className="story">
-      <ol className="story-steps">
-        {picks.map((p, i) => {
-          const n = story.nodes[p.node];
-          const o = n.options[p.option];
-          return (
-            <li key={i}>
-              <strong>{n.channel[lang]}</strong>: {n.situation[lang]}
-              <br />
-              <em>
-                {t('you-chose')}: {o.label[lang]}
-              </em>{' '}
-              · <span>{TONE[o.tone][lang]}</span>
-              <p>{o.consequence[lang]}</p>
-              <p>{o.debrief[lang]}</p>
-            </li>
-          );
-        })}
-      </ol>
       {node && nodeId && (
-        <div className="story-now" role="group" aria-label={node.channel[lang]}>
-          <p>
-            <strong>{node.channel[lang]}</strong>: {node.situation[lang]}
-          </p>
+        <div
+          key={nodeId}
+          ref={activeStep}
+          className="story-now"
+          tabIndex={-1}
+          role="group"
+          aria-label={node.channel[lang]}
+        >
+          <div className="story-current">
+            <span className="ds-badge">
+              {t('current-step')} {picks.length + 1}
+            </span>
+            <strong>{node.channel[lang]}</strong>
+          </div>
+          <p>{node.situation[lang]}</p>
           {node.checks && (
             <p>
               {node.checks.map((c, i) => {
@@ -88,9 +86,32 @@ export function StoryPlayer({ story, lang, onEnd }: { story: Story; lang: Langua
         </div>
       )}
       {!node && picks.length > 0 && (
-        <p role="status">
+        <p role="status" tabIndex={-1} ref={endStep}>
           <strong>{t('end-of-the-story')}:</strong> {TONE[pathTone(story, picks)][lang]}.
         </p>
+      )}
+      {picks.length > 0 && (
+        <section className="story-history" aria-label={t('history')}>
+          <h2>{t('history')}</h2>
+          <ol className="story-steps">
+            {picks.map((p, i) => {
+              const n = story.nodes[p.node];
+              const o = n.options[p.option];
+              return (
+                <li key={i}>
+                  <strong>{n.channel[lang]}</strong>: {n.situation[lang]}
+                  <br />
+                  <em>
+                    {t('you-chose')}: {o.label[lang]}
+                  </em>{' '}
+                  · <span>{TONE[o.tone][lang]}</span>
+                  <p>{o.consequence[lang]}</p>
+                  <p>{o.debrief[lang]}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
       )}
     </div>
   );
