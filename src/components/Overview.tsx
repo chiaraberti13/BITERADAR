@@ -51,9 +51,14 @@ export function Overview({ lang }: { lang: Language }) {
           </div>
           <p className="hero-question">{t('sample-question')}</p>
           <ul className="hero-asks">
-            <li>{t('ask-who')}</li>
-            <li>{t('ask-what')}</li>
-            <li>{t('ask-hurry')}</li>
+            {(['who', 'what', 'hurry'] as const).map((question) => (
+              <li key={question}>
+                <details>
+                  <summary>{t(`ask-${question}`)}</summary>
+                  <p>{t(`answer-${question}`)}</p>
+                </details>
+              </li>
+            ))}
           </ul>
           <p className="hero-note">{t('sample-note')}</p>
         </figure>
@@ -72,6 +77,7 @@ export function Overview({ lang }: { lang: Language }) {
           ))}
         </ul>
       </section>
+      <HelpNow lang={lang} />
       <Paths lang={lang} />
       {started && (
         <>
@@ -81,7 +87,6 @@ export function Overview({ lang }: { lang: Language }) {
           <Skills lang={lang} />
         </>
       )}
-      <HelpNow lang={lang} />
       <section aria-labelledby="overview-explore">
         <h2 id="overview-explore" className="section-title">
           <CompassIcon className="icon" /> {t('explore-title')}

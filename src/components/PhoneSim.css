@@ -195,3 +195,21 @@
     }
   }
 }
+
+/* Keep the interactive phone high in the reading order on compact viewports. */
+@media (max-width: 560px) {
+  .mailmock.phone-pilot {
+    margin-top: 0;
+    padding-top: var(--ds-space-2);
+  }
+  .phone-pilot > h1,
+  .phone-pilot > p {
+    margin-bottom: var(--ds-space-2);
+  }
+  .phone-pilot .lab-tracks {
+    margin-bottom: var(--ds-space-2);
+  }
+  .phone-pilot .ph-lock {
+    padding-block: var(--ds-space-3);
+  }
+}

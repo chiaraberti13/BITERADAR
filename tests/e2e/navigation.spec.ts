@@ -61,7 +61,10 @@ test('overview links into the learning chain and has no coverage table', async (
   await page.goto('/#overview');
   await expect(page.getByRole('heading', { level: 1, name: 'Impara a riconoscere le truffe digitali' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Tabella di copertura' })).toHaveCount(0);
-  await page.getByRole('link', { name: /Manuale/ }).last().click();
+  await page
+    .getByRole('link', { name: /Manuale/ })
+    .last()
+    .click();
   await expect(page).toHaveURL(/#guide$/);
 });
 
@@ -200,4 +203,18 @@ test('"I already clicked: what now" is reachable from the overview, the guide li
   await page.getByRole('button', { name: 'EN' }).first().click();
   await page.goto('/#overview');
   await expect(page.getByRole('link', { name: 'I already clicked: what now' }).first()).toBeVisible();
+});
+
+test('overview example invites inspection without giving a verdict or opening a destination', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#overview');
+  const example = page.locator('.hero-sample');
+  await expect(example.locator('details[open]')).toHaveCount(0);
+  await example.getByText('Chi scrive davvero?').click();
+  await expect(example.getByText(/Un nome visualizzato non conferma/)).toBeVisible();
+  await example.getByText('Quanta fretta mette?').click();
+  await expect(example.getByText(/Il limite di 24 ore/)).toBeVisible();
+  await expect(example.getByRole('link')).toHaveCount(0);
+  await page.getByRole('button', { name: 'EN' }).first().click();
+  await expect(example.getByText(/A displayed name does not confirm/)).toBeVisible();
 });

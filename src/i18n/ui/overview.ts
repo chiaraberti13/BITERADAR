@@ -23,6 +23,18 @@ export const OVERVIEW_TEXT = {
   'ask-who': bi('Chi scrive davvero?', 'Who is really writing?'),
   'ask-what': bi('Che cosa mi chiede di fare?', 'What does it ask me to do?'),
   'ask-hurry': bi('Quanta fretta mette?', 'How much hurry does it add?'),
+  'answer-who': bi(
+    'Un nome visualizzato non conferma l’identità. Cerca un recapito indipendente da quello del messaggio.',
+    'A displayed name does not confirm identity. Find contact details independently of the message.'
+  ),
+  'answer-what': bi(
+    'Individua la richiesta di pagamento e il collegamento. Controlla se hai davvero una spedizione attesa.',
+    'Identify the payment request and link. Check whether you are actually expecting a delivery.'
+  ),
+  'answer-hurry': bi(
+    'Il limite di 24 ore può spingerti a saltare i controlli, ma non basta per stabilire se il messaggio sia una truffa.',
+    'The 24-hour limit may push you to skip checks, but does not establish whether the message is a scam.'
+  ),
   'doors-title': bi('Da dove vuoi partire?', 'Where do you want to start?'),
   'door-learn-title': bi('Voglio imparare a riconoscere le truffe', 'I want to learn to spot scams'),
   'door-learn-body': bi(
@@ -58,8 +70,8 @@ export const OVERVIEW_TEXT = {
   ),
   'card-sim-title': bi('Simulazioni', 'Simulations'),
   'card-sim-body': bi(
-    'Diciassette scene interattive e Spot the Phish, con 111 casi su webmail e smartphone simulati.',
-    'Seventeen interactive scenes and Spot the Phish, with 111 cases on simulated webmail and smartphone.'
+    'Diciannove scene interattive e Spot the Phish, con 111 casi su webmail e smartphone simulati.',
+    'Nineteen interactive scenes and Spot the Phish, with 111 cases on simulated webmail and smartphone.'
   ),
   'card-glossary-title': bi('Glossario', 'Glossary'),
   'card-glossary-body': bi(

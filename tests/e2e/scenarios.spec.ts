@@ -160,10 +160,14 @@ test('adjacent generic scenarios isolate evidence, outcome and progress without 
   await page.goto('/#sim/br-014');
   await page.getByRole('button', { name: 'Registro pubblico' }).click();
   await page.getByRole('button', { name: 'Cerca l’operatore nel registro' }).click();
+  const notebook = page.getByRole('complementary', { name: 'Taccuino delle osservazioni' });
+  await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 1');
+  await expect(notebook.getByText(/Limite della verifica/)).toBeVisible();
   await page.getByRole('link', { name: /Successiva:/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Un’offerta di lavoro da casa');
   const scene = page.getByRole('group', { name: 'Scena simulata' });
   await expect(scene).toContainText('deposito di 50 euro');
+  await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 0');
   await page.getByRole('button', { name: 'Accetta e fai quanto richiesto' }).click();
   await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
   await page.getByRole('link', { name: /Successiva:/ }).click();

@@ -55,80 +55,105 @@ export default function ScenarioSim({ lang, def }: { lang: Language; def: Scenar
       <PerspectiveSwitch lang={lang} mode={s.mode} onChange={(mode) => dispatch({ type: 'mode', mode })} />
       <p>{analyst ? def.analystNote[lang] : def.intro[lang]}</p>
 
-      <div className="bw ds-theme-day" role="group" aria-label={t('simulated-scene')}>
-        <div className="bw-bar" role="group" aria-label={t('tools')}>
-          <strong>{def.frame}</strong>
-          {def.views.map((v) => (
-            <button
-              key={v.id}
-              type="button"
-              className="ds-btn ds-btn--sm"
-              aria-pressed={s.view === v.id}
-              disabled={locked}
-              onClick={() => dispatch({ type: 'go', view: v.id })}
-            >
-              {v.label[lang]}
-            </button>
-          ))}
-        </div>
-        <div className="bw-page">
-          {heading && <h2>{heading[lang]}</h2>}
-          {scene.views[s.view].map((l, i) => (
-            <p key={i}>
-              {l.from ? <strong>{l.from[lang]}: </strong> : null}
-              <InlineTerms lang={lang} text={l.text[lang]} />
-            </p>
-          ))}
-          {here.length > 0 && (
-            <p>
-              {here.map((id) => (
-                <span key={id}>
-                  <button
-                    type="button"
-                    className="ds-btn ds-btn--sm"
-                    disabled={locked}
-                    onClick={() => dispatch({ type: 'inspect', id })}
-                  >
-                    {def.evidence[id].label[lang]}
-                  </button>{' '}
-                </span>
-              ))}
-            </p>
-          )}
-          {here
-            .filter((id) => s.evidence.includes(id))
-            .map((id) => (
-              <p key={id} role="status">
-                {scene.evidence[id].observation[lang]}
+      <div className="scenario-session">
+        <div className="bw ds-theme-day scenario-window" role="group" aria-label={t('simulated-scene')}>
+          <div className="bw-bar" role="group" aria-label={t('tools')}>
+            <strong className="scenario-frame">{def.frame}</strong>
+            {def.views.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                className="ds-btn ds-btn--sm"
+                aria-pressed={s.view === v.id}
+                disabled={locked}
+                onClick={() => dispatch({ type: 'go', view: v.id })}
+              >
+                {v.label[lang]}
+              </button>
+            ))}
+          </div>
+          <div className="bw-page scenario-view" key={s.view}>
+            {heading && <h2>{heading[lang]}</h2>}
+            {scene.views[s.view].map((l, i) => (
+              <p key={i} className={l.from ? 'scenario-message' : 'scenario-line'}>
+                {l.from ? <strong>{l.from[lang]}: </strong> : null}
+                <InlineTerms lang={lang} text={l.text[lang]} />
               </p>
             ))}
+            {here.length > 0 && (
+              <div className="scenario-inspect">
+                {here.map((id) => (
+                  <span key={id}>
+                    <button
+                      type="button"
+                      className="ds-btn ds-btn--sm"
+                      aria-pressed={s.evidence.includes(id)}
+                      disabled={locked}
+                      onClick={() => dispatch({ type: 'inspect', id })}
+                    >
+                      {def.evidence[id].label[lang]}
+                    </button>{' '}
+                  </span>
+                ))}
+              </div>
+            )}
+            {here
+              .filter((id) => s.evidence.includes(id))
+              .map((id) => (
+                <p key={id} className="scenario-observation" role="status">
+                  {scene.evidence[id].observation[lang]}
+                </p>
+              ))}
+          </div>
+          <div className="bw-bar" role="group" aria-label={t('what-you-do')}>
+            {ORDER.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="ds-btn ds-btn--sm"
+                disabled={!closable}
+                onClick={() => dispatch({ type: 'close', ending: id })}
+              >
+                {def.endings[id][lang]}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="bw-bar" role="group" aria-label={t('what-you-do')}>
-          {ORDER.map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="ds-btn ds-btn--sm"
-              disabled={!closable}
-              onClick={() => dispatch({ type: 'close', ending: id })}
-            >
-              {def.endings[id][lang]}
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {analyst && (
-        <AnalystNotebook
-          lang={lang}
-          evidence={s.evidence}
-          inspect={inspect}
-          hypothesis={s.hypothesis}
-          confidence={s.confidence}
-          ended={locked}
-          onHypothesis={(hypothesis, confidence) => dispatch({ type: 'hypothesize', hypothesis, confidence })}
-        />
-      )}
+        {analyst ? (
+          <AnalystNotebook
+            lang={lang}
+            evidence={s.evidence}
+            inspect={inspect}
+            hypothesis={s.hypothesis}
+            confidence={s.confidence}
+            ended={locked}
+            onHypothesis={(hypothesis, confidence) => dispatch({ type: 'hypothesize', hypothesis, confidence })}
+          />
+        ) : (
+          <aside className="card scenario-notebook" aria-label={t('notebook')}>
+            <h2>{t('notebook')}</h2>
+            <p role="status">
+              {t('observations')}: {s.evidence.length}
+            </p>
+            {s.evidence.length === 0 ? (
+              <p>{t('empty-notebook')}</p>
+            ) : (
+              <ul>
+                {s.evidence.map((id) => (
+                  <li key={id} className="scenario-observation">
+                    <strong>{inspect[id].title[lang]}</strong>
+                    <p>{inspect[id].observation[lang]}</p>
+                    <small>
+                      {t('limit')}: {inspect[id].limit[lang]}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </aside>
+        )}
+      </div>
       {text && (
         <OutcomeCard
           lang={lang}

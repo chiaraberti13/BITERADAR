@@ -95,13 +95,12 @@ export default function PhoneSim({ lang }: { lang: Language }) {
   }
 
   return (
-    <section className="mailmock phonesim" aria-labelledby="phonesim-title">
+    <section className="mailmock phonesim phone-pilot" aria-labelledby="phonesim-title">
       <p className="mm-ribbon" aria-hidden="true">
         {t('simulation')} · {BR001.id}
       </p>
       <h1 id="phonesim-title">{t('virtual-phone-delivery-sms')}</h1>
       <p>{t('a-fake-phone-with-invented-data')}</p>
-      <TermHelp lang={lang} ids={['smishing', 'url-shortener']} />
       <div role="group" aria-label={t('perspective')} className="lab-tracks">
         {(['citizen', 'analyst'] as const).map((m) => (
           <button
@@ -558,6 +557,7 @@ export default function PhoneSim({ lang }: { lang: Language }) {
               )}
             </fieldset>
           )}
+          <TermHelp lang={lang} ids={['smishing', 'url-shortener']} />
         </aside>
       </div>
 
