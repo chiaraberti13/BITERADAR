@@ -2,7 +2,7 @@ import { bi } from '../../types';
 
 export const SIMHUB_TEXT = {
   eyebrow: bi('Palestra antitruffe', 'Scam training ground'),
-  title: bi('Simulazioni', 'Simulations'),
+  title: bi('Laboratori', 'Labs'),
   lead: bi(
     'Scene finte con strumenti che imitano quelli veri: telefono, chat, browser, posta. Ogni scena ha una versione truffa e una autentica. Nessuna comunicazione viene inviata e nessun collegamento si apre.',
     'Fake scenes with tools that imitate the real ones: phone, chat, browser, mail. Each scene has a scam and a genuine version. Nothing is sent and no link opens.'

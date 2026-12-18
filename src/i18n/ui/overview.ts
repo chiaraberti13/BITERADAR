@@ -46,7 +46,7 @@ export const OVERVIEW_TEXT = {
     'Search guides, glossary, simulations and exercises'
   ),
   'explore-title': bi('Esplora il resto', 'Explore the rest'),
-  'card-guide-title': bi('Guida', 'Guide'),
+  'card-guide-title': bi('Manuale', 'Manual'),
   'card-guide-body': bi(
     '32 guide per livello, ciascuna con un caso di pratica, e la pagina privacy.',
     '32 guides by level, each with a practice case, and the privacy page.'

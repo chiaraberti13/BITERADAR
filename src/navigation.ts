@@ -17,8 +17,8 @@ export const NAV_SECTIONS = [
   'overview',
   'guide',
   'simulations',
-  'glossary',
-  'assessment'
+  'assessment',
+  'glossary'
 ] as const satisfies readonly Section[];
 
 /** First hash segment as written in the URL (the previous route names are kept). */

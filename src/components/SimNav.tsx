@@ -10,7 +10,7 @@ export function SimNav({ current, lang }: { current: PracticeId; lang: Language 
   const next = index >= 0 && index < SIM_ORDER.length - 1 ? SIM_ORDER[index + 1] : undefined;
   return (
     <nav className="sim-nav" aria-label={it ? 'Simulazioni interattive' : 'Interactive simulations'}>
-      <a href="#hub">{it ? '← Tutte le simulazioni' : '← All simulations'}</a>
+      <a href="#hub">{it ? '← Ai Laboratori' : '← Back to Labs'}</a>
       {prev && (
         <a href={PRACTICE_INFO[prev].href} rel="prev">
           {it ? 'Precedente' : 'Previous'}: {PRACTICE_INFO[prev].title[lang]}

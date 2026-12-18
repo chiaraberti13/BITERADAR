@@ -3,7 +3,7 @@ import { Overview } from './components/Overview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { BackToTop } from './components/BackToTop';
-import { BookOpen, ClipboardCheck, Fish, LayoutDashboard, Library, ScanSearch, type LucideIcon } from 'lucide-react';
+import { BookOpen, ClipboardCheck, FlaskConical, LayoutGrid, Library, ScanSearch, type LucideIcon } from 'lucide-react';
 import { AppHeader } from './ds';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
@@ -33,11 +33,15 @@ const PhoneSim = lazy(() => import('./components/PhoneSim'));
 const GlossaryPage = lazy(() => import('./components/GlossaryPage').then((m) => ({ default: m.GlossaryPage })));
 const Assessment = lazy(() => import('./components/Assessment').then((m) => ({ default: m.Assessment })));
 
+// The five canonical menu items share their icons across the ecosystem:
+// Panoramica → LayoutGrid, Manuale → BookOpen, Laboratori → FlaskConical,
+// Verifica → ClipboardCheck, Glossario → Library. `tools` (the analyzer) keeps
+// its own mark; it lives inside the Laboratori hub, not the top nav.
 const SECTION_ICONS: Record<Section, LucideIcon> = {
-  overview: LayoutDashboard,
+  overview: LayoutGrid,
   guide: BookOpen,
   tools: ScanSearch,
-  simulations: Fish,
+  simulations: FlaskConical,
   glossary: Library,
   assessment: ClipboardCheck
 };
@@ -103,7 +107,8 @@ export default function App() {
           label: sectionLabels[id],
           icon: SECTION_ICONS[id],
           href: SECTION_HASH[id],
-          current: current === id
+          // The analyzer (tools) lives inside the Laboratori hub, so Laboratori stays current there.
+          current: current === id || (id === 'simulations' && current === 'tools')
         }))}
         navLabel={it ? 'Navigazione principale' : 'Main navigation'}
         onNavigate={() => content.current?.focus()}

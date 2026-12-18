@@ -13,9 +13,9 @@ export const en: UiMessages = {
     analyzer: 'Analyzer',
     game: 'Spot the Phish',
     overview: 'Overview',
-    guide: 'Guide',
+    guide: 'Manual',
     tools: 'Tools',
-    simulations: 'Simulations',
+    simulations: 'Labs',
     glossary: 'Glossary',
     assessment: 'Assessment',
     language: 'Language'

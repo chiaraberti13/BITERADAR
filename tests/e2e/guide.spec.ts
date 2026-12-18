@@ -66,7 +66,7 @@ test('a guide opens its own synthetic example only after explicit replacement of
   await page.getByRole('button', { name: 'Report', exact: true }).click();
   const preview = page.getByRole('textbox', { name: 'Anteprima modificabile' });
   await preview.fill('Bozza di prova da conservare');
-  await page.getByRole('link', { name: 'Guida', exact: true }).click();
+  await page.getByRole('link', { name: 'Manuale', exact: true }).click();
   await expect(preview).toBeHidden();
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.print-report')).toBeHidden();

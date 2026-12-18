@@ -2,7 +2,7 @@ import { expect, test, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { audit as axeAudit, setScheme } from './helpers';
 
-const SECTIONS = ['Panoramica', 'Guida', 'Simulazioni', 'Glossario', 'Verifica'];
+const SECTIONS = ['Panoramica', 'Manuale', 'Laboratori', 'Verifica', 'Glossario'];
 
 async function audit(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -51,7 +51,7 @@ test('section aliases (#tools, #simulations) resolve to the legacy views', async
   await page.goto('/#tools');
   await expect(page.getByRole('button', { name: 'Conferma biblioteca' })).toBeVisible();
   await page.goto('/#simulations');
-  await expect(page.getByRole('heading', { level: 1, name: 'Simulazioni' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Laboratori' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Inizia da qui' })).toBeVisible();
   await page.getByRole('link', { name: 'Apri Spot the Phish' }).click();
   await expect(page.getByRole('button', { name: 'Legittima', exact: true })).toBeVisible();
@@ -61,7 +61,7 @@ test('overview links into the learning chain and has no coverage table', async (
   await page.goto('/#overview');
   await expect(page.getByRole('heading', { level: 1, name: 'Impara a riconoscere le truffe digitali' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Tabella di copertura' })).toHaveCount(0);
-  await page.getByRole('link', { name: /Guida/ }).last().click();
+  await page.getByRole('link', { name: /Manuale/ }).last().click();
   await expect(page).toHaveURL(/#guide$/);
 });
 
@@ -101,7 +101,7 @@ test('the language switch translates the section names and keeps the route', asy
     .first()
     .click();
   const nav = page.locator('header.ds-header .ds-header-nav');
-  for (const name of ['Overview', 'Guide', 'Simulations', 'Glossary', 'Assessment'])
+  for (const name of ['Overview', 'Manual', 'Labs', 'Assessment', 'Glossary'])
     await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Tools', exact: true })).toHaveCount(0);
   await expect(page).toHaveURL(/#glossary$/);

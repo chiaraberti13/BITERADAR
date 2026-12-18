@@ -13,9 +13,9 @@ export const it = {
     analyzer: 'Analizzatore',
     game: 'Spot the Phish',
     overview: 'Panoramica',
-    guide: 'Guida',
+    guide: 'Manuale',
     tools: 'Strumenti',
-    simulations: 'Simulazioni',
+    simulations: 'Laboratori',
     glossary: 'Glossario',
     assessment: 'Verifica',
     language: 'Lingua'

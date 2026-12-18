@@ -104,7 +104,7 @@ test('results, report and game expose accessible controls', async ({ page }) => 
   await expect(page.getByRole('textbox', { name: 'Anteprima modificabile' })).toBeVisible();
   await page.waitForTimeout(400); // let the pressed-button colour transition finish before measuring contrast
   await check();
-  await page.getByRole('link', { name: 'Simulazioni', exact: true }).click();
+  await page.getByRole('link', { name: 'Laboratori', exact: true }).click();
   await page.getByRole('link', { name: /Spot the Phish/ }).click();
   const choice = page.getByRole('button', { name: 'Legittima', exact: true });
   await choice.focus();
@@ -143,7 +143,7 @@ test('mobile navigation follows the keyboard and returns focus when dismissed', 
   await expect(page.getByRole('dialog').getByRole('button').first()).toBeFocused();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Guida', exact: true })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Manuale', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');

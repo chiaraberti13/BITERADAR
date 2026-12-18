@@ -3,7 +3,7 @@ import { audit } from './helpers';
 
 test('simulations hub groups scenes by channel, starts from the SMS and reaches every scene', async ({ page }) => {
   await page.goto('/#hub');
-  await expect(page.getByRole('heading', { level: 1, name: 'Simulazioni' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Laboratori' })).toBeVisible();
   for (const h of ['Telefono e chiamate', 'Chat e social', 'Web, acquisti e QR', 'Posta elettronica'])
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
   await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(19);
@@ -12,7 +12,7 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   expect((await audit(page)).violations).toEqual([]);
   await page.getByRole('link', { name: /Fattura con nuovo IBAN/ }).click();
   await expect(page).toHaveURL(/#sim\/br-012$/);
-  await page.getByRole('link', { name: 'Tutte le simulazioni' }).click();
+  await page.getByRole('link', { name: 'Ai Laboratori' }).click();
   await expect(page).toHaveURL(/#hub$/);
   await expect(page.getByRole('link', { name: /Inizia da qui/ })).toHaveCount(0);
   await page.locator('a.guide-card', { hasText: /^SMS di consegna/ }).click();
@@ -30,6 +30,6 @@ test('each simulation has back, previous and next links instead of a bar of twel
   await page.goto('/#sim/br-018');
   await expect(nav.getByRole('link')).toHaveCount(2);
   await expect(nav.getByRole('link', { name: /Precedente: Fattura con nuovo IBAN/ })).toBeVisible();
-  await nav.getByRole('link', { name: 'Tutte le simulazioni' }).click();
+  await nav.getByRole('link', { name: 'Ai Laboratori' }).click();
   await expect(page).toHaveURL(/#hub$/);
 });
