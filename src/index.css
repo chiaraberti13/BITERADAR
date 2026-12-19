@@ -4594,3 +4594,43 @@ fieldset > legend {
     animation: story-step-in 180ms ease-out;
   }
 }
+
+/* Analysis status is driven by actual worker events — never a percent timer. */
+.analysis-phase:empty {
+  display: none;
+}
+.analysis-phase {
+  display: flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  margin-top: var(--ds-space-3);
+  padding: var(--ds-space-3);
+  border-inline-start: 3px solid var(--ds-primary);
+  background: var(--ds-surface-subtle);
+  border-radius: var(--ds-radius-control);
+}
+.coverage-map {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--ds-space-2);
+}
+.coverage-map li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--ds-radius-control);
+}
+.coverage-map li[data-available='true'] {
+  border-inline-start: 3px solid var(--ds-info);
+}
+.coverage-map .ds-badge {
+  white-space: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  .analysis-phase .ds-spinner {
+    animation: none;
+  }
+}

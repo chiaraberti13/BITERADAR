@@ -183,6 +183,26 @@ test.describe('analysis recovery', () => {
     await expect(page.getByRole('alert')).toHaveCount(0);
   });
 
+  test('cancelling the worker preserves input, restores focus and permits a fresh result', async ({ page }) => {
+    await page.route('**/assets/parser.worker-*.js', () => {}, { times: 1 });
+    await page.goto('/#analyzer');
+    await page.getByRole('button', { name: 'Estratto incompleto' }).click();
+    await expect(page.locator('.analysis-phase')).toContainText('Elaborazione locale del messaggio e delle evidenze');
+    await page.getByRole('button', { name: 'Annulla elaborazione' }).click();
+    await expect(page.getByRole('status')).toContainText('Elaborazione annullata');
+    await expect(page.getByLabel('Email grezza o header originali')).toHaveValue('Puoi verificare questo messaggio?');
+    const retry = page.getByRole('button', { name: 'Analizza messaggio' });
+    await expect(retry).toBeFocused();
+    await expect(page.getByRole('region', { name: 'Risultato' })).toHaveCount(0);
+    await retry.click();
+    await expect(
+      page.getByRole('region', { name: 'Risultato' }).getByRole('heading', { name: /Dati insufficienti/ })
+    ).toBeVisible();
+    await expect(page.locator('.coverage-map')).toContainText('Non richiesta');
+    await expect(page.locator('.coverage-map')).toContainText('Dati assenti o non disponibili');
+    await expect(page.getByRole('button', { name: 'Annulla elaborazione' })).toHaveCount(0);
+  });
+
   test('an analysis timeout preserves the input and re-enables analysis', async ({ page }) => {
     await page.route('**/assets/parser.worker-*.js', () => {});
     await page.goto('/#analyzer');

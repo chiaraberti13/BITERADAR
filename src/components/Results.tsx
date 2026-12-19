@@ -9,16 +9,7 @@ import { domainOf } from '../lib/trustModel';
 import { ruleGuideSlug } from '../rules';
 import { Glossary } from './Glossary';
 import { Report } from './Report';
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  CircleIcon,
-  DiamondIcon,
-  EyeIcon,
-  MinusIcon,
-  TriangleIcon,
-  UnknownIcon
-} from './icons';
+import { ArrowRightIcon, CheckIcon, CircleIcon, DiamondIcon, EyeIcon, TriangleIcon, UnknownIcon } from './icons';
 import { simText } from '../i18n/simText';
 import { RESULTS_TEXT } from '../i18n/ui/results';
 
@@ -106,22 +97,31 @@ export function Results({
       </div>
       <section className="card">
         <h3>{t('analysis-coverage')}</h3>
-        <ul className="coverage">
+        <p>{t('coverage-not-verdict')}</p>
+        <ul className="coverage coverage-map">
           {[
-            [c.hasFullHeaders, 'From + Received'],
-            [c.recipientAuthResults, t('receiver-authentication')],
-            [c.hasHtmlBody, t('html-body')],
-            [c.attachmentsAnalyzed, t('attachment-metadata')],
-            [!!c.extractedLinks, 'URL · ' + c.extractedLinks],
-            [
-              [dns, posture].some(
+            { available: c.hasFullHeaders, label: 'From + Received' },
+            { available: c.recipientAuthResults, label: t('receiver-authentication') },
+            { available: c.hasHtmlBody, label: t('html-body') },
+            { available: c.attachmentsAnalyzed, label: t('attachment-metadata') },
+            { available: !!c.extractedLinks, label: 'URL', detail: t('links-extracted') + ': ' + c.extractedLinks },
+            {
+              available: [dns, posture].some(
                 (check) => check.status === 'success' && check.records.some((row) => row.status !== 'unavailable')
               ),
-              t('dns-lookup')
-            ]
-          ].map(([ok, label]) => (
-            <li key={String(label)}>
-              {ok ? <CheckIcon className="icon" /> : <MinusIcon className="icon" />} {label}
+              label: t('dns-lookup'),
+              detail: [dns, posture].some((check) => check.status === 'loading')
+                ? t('coverage-in-progress')
+                : [dns, posture].every((check) => check.status === 'idle')
+                  ? t('coverage-not-requested')
+                  : undefined
+            }
+          ].map(({ available, label, detail }) => (
+            <li key={label} data-available={available}>
+              <strong>{label}</strong>
+              <span className="ds-badge" data-kind={available ? 'info' : undefined}>
+                {detail ?? t(available ? 'coverage-available' : 'coverage-limited')}
+              </span>
             </li>
           ))}
         </ul>

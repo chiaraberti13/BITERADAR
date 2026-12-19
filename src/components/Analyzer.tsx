@@ -28,14 +28,16 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
     [file, setFile] = useState<File | null>(null),
     [receiver, setReceiver] = useState(''),
     [mode, setMode] = useState('file'),
-    [status, setStatus] = useState<'' | 'busy' | AnalysisError>(''),
+    [status, setStatus] = useState<'' | 'reading' | 'busy' | 'cancelled' | AnalysisError>(''),
     [over, setOver] = useState(false);
   const result = useStore((s) => s.analysis),
     setResult = useStore((s) => s.setAnalysis);
   const worker = useRef<Worker | null>(null),
     generation = useRef(0),
     timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined),
-    picker = useRef<HTMLInputElement>(null);
+    picker = useRef<HTMLInputElement>(null),
+    analyzeButton = useRef<HTMLButtonElement>(null);
+  const working = status === 'reading' || status === 'busy';
   function stop() {
     generation.current++;
     worker.current?.terminate();
@@ -82,7 +84,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
   }, []);
   const sample = examples.find((example) => example.id === sampleId);
   const sampleMessages = uiMessages(lang).samples;
-  const hasPreviousInput = Boolean(raw || file || receiver || result || status === 'busy');
+  const hasPreviousInput = Boolean(raw || file || receiver || result || working);
 
   function finishSampleNavigation() {
     location.hash = 'analyzer';
@@ -101,7 +103,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
   async function run(source: string | File, receivingHost = receiver) {
     reset();
     const id = generation.current;
-    setStatus('busy');
+    setStatus(typeof source === 'string' ? 'busy' : 'reading');
     function finish(error: AnalysisError | '' = '') {
       if (id !== generation.current) return;
       stop();
@@ -122,6 +124,7 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
       if (id !== generation.current) return;
       const w = new Worker(new URL('../worker/parser.worker.ts', import.meta.url), { type: 'module' });
       worker.current = w;
+      setStatus('busy');
       timer.current = setTimeout(() => finish('timeout'), 6000);
       w.onerror = () => finish('unavailable');
       w.onmessage = ({ data }: MessageEvent<ParseResponse>) => {
@@ -141,17 +144,28 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
       finish('unavailable');
     }
   }
+  const phaseText =
+    status === 'reading'
+      ? t('reading-file')
+      : status === 'busy'
+        ? t('processing-locally')
+        : status === 'cancelled'
+          ? t('analysis-cancelled')
+          : result
+            ? t('analysis-complete')
+            : '';
   return (
     <>
       <p className="sr-only" role="status" aria-atomic="true">
-        {result &&
-          [
-            outcomes[result.outcome][lang],
-            result.coverage.hasFullHeaders ? t('from-and-received-present') : t('from-or-received-missing'),
-            result.coverage.recipientAuthResults
-              ? t('receiver-authentication-available')
-              : t('receiver-authentication-unavailable')
-          ].join(' ')}
+        {result
+          ? [
+              outcomes[result.outcome][lang],
+              result.coverage.hasFullHeaders ? t('from-and-received-present') : t('from-or-received-missing'),
+              result.coverage.recipientAuthResults
+                ? t('receiver-authentication-available')
+                : t('receiver-authentication-unavailable')
+            ].join(' ')
+          : phaseText}
       </p>
       <header className="intro">
         <h1>{t('analyze-an-email')}</h1>
@@ -358,11 +372,26 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
           <div className="actions">
             <button
               className="ds-btn ds-btn-primary"
-              disabled={status === 'busy' || !(mode === 'file' ? file : raw.trim())}
+              ref={analyzeButton}
+              disabled={working || !(mode === 'file' ? file : raw.trim())}
               onClick={() => void run(mode === 'file' ? file! : raw)}
             >
-              {status === 'busy' ? t('analyzing') : t('analyze-message')} <ArrowRightIcon className="icon" />
+              {working ? t('analyzing') : t('analyze-message')} <ArrowRightIcon className="icon" />
             </button>
+            {working && (
+              <button
+                type="button"
+                className="ds-btn"
+                onClick={() => {
+                  stop();
+                  setResult(null);
+                  setStatus('cancelled');
+                  requestAnimationFrame(() => analyzeButton.current?.focus());
+                }}
+              >
+                {t('cancel-analysis')}
+              </button>
+            )}
             <button
               className="ds-btn"
               onClick={() => {
@@ -375,7 +404,13 @@ export function Analyzer({ lang, sampleId }: { lang: Language; sampleId?: string
               {t('clear-analysis')}
             </button>
           </div>
-          {status && status !== 'busy' && <p role="alert">{uiMessages(lang).analysisErrors[status]}</p>}
+          <div className="analysis-phase" aria-hidden="true">
+            {working && <span className="ds-spinner" />}
+            {phaseText}
+          </div>
+          {status && status !== 'busy' && status !== 'reading' && status !== 'cancelled' && (
+            <p role="alert">{uiMessages(lang).analysisErrors[status]}</p>
+          )}
         </section>
         <aside className="card examples">
           <h2>{t('try-a-sample')}</h2>

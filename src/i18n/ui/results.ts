@@ -17,6 +17,15 @@ export const RESULTS_TEXT = {
     'An absence of obvious signals does not guarantee authenticity.'
   ),
   'analysis-coverage': bi('Copertura dell’analisi', 'Analysis coverage'),
+  'coverage-not-verdict': bi(
+    'Questa mappa descrive quali dati sono disponibili, non la sicurezza del messaggio.',
+    'This map describes which data is available, not whether the message is safe.'
+  ),
+  'coverage-available': bi('Dati disponibili', 'Data available'),
+  'coverage-limited': bi('Dati assenti o non disponibili', 'Data absent or unavailable'),
+  'links-extracted': bi('Collegamenti estratti', 'Links extracted'),
+  'coverage-in-progress': bi('Consultazione in corso', 'Lookup in progress'),
+  'coverage-not-requested': bi('Non richiesta', 'Not requested'),
   'receiver-authentication': bi('Autenticazione del ricevente', 'Receiver authentication'),
   'html-body': bi('Corpo HTML', 'HTML body'),
   'attachment-metadata': bi('Metadati allegati', 'Attachment metadata'),

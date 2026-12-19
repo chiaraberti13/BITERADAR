@@ -82,6 +82,20 @@ export const ANALYZER_TEXT = {
     'Use a hostname supplied by your mail administrator.'
   ),
   analyzing: bi('Analisi in corso…', 'Analyzing…'),
+  'reading-file': bi('Lettura del file nella memoria del browser…', 'Reading the file into browser memory…'),
+  'processing-locally': bi(
+    'Elaborazione locale del messaggio e delle evidenze…',
+    'Processing the message and evidence locally…'
+  ),
+  'cancel-analysis': bi('Annulla elaborazione', 'Cancel processing'),
+  'analysis-cancelled': bi(
+    'Elaborazione annullata. Il messaggio resta pronto per un nuovo tentativo.',
+    'Processing cancelled. The message remains available for another attempt.'
+  ),
+  'analysis-complete': bi(
+    'Analisi completata. Consulta le evidenze e i limiti.',
+    'Analysis complete. Review the evidence and its limits.'
+  ),
   'analyze-message': bi('Analizza messaggio', 'Analyze message'),
   'open-analysis-note': bi(
     'Analisi aperta solo in questa scheda: il messaggio non è stato inviato a nessuno. Chiudendo la scheda o cancellando, sparisce.',
