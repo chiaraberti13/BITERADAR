@@ -1,4 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
+import { LEARNING_TEXT } from '../i18n/ui/learning';
+import { simText } from '../i18n/simText';
 import type { Language } from '../types';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { isDeepDive, DEEP_DIVE_LABEL } from '../content/deepDive';
@@ -17,12 +19,21 @@ const levelName: Record<Level, { it: string; en: string }> = {
 };
 
 export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) {
+  return <GlossaryExplorer key={term ?? 'all'} lang={lang} term={term} />;
+}
+
+function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
   const it = lang === 'it';
+  const t = simText(LEARNING_TEXT, lang);
   const inputId = useId();
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState<Level | null>(null);
   useEffect(() => {
-    if (term) document.getElementById('term-' + term)?.scrollIntoView({ block: 'center' });
+    if (term) {
+      const entry = document.getElementById('term-' + term);
+      entry?.scrollIntoView({ block: 'center' });
+      entry?.focus({ preventScroll: true });
+    }
   }, [term]);
   const entries = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -98,6 +109,27 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
         <p role="status">
           {it ? `${count} ${count === 1 ? 'termine' : 'termini'}` : `${count} ${count === 1 ? 'term' : 'terms'}`}
         </p>
+        {!query.trim() && level === null && !term && (
+          <details className="gl-compare">
+            <summary>{t('compare-concepts')}</summary>
+            <p>{t('compare-hint')}</p>
+            <div className="gl-compare-grid">
+              {['spf', 'dkim', 'dmarc'].map((id) => {
+                const entry = termIndex.get(id);
+                return (
+                  entry && (
+                    <div key={id} className="gl-compare-card">
+                      <a href={'#glossary/' + id}>
+                        <strong>{entry.term}</strong>
+                      </a>
+                      <p>{entry.definition[lang]}</p>
+                    </div>
+                  )
+                );
+              })}
+            </div>
+          </details>
+        )}
         {count > 0 && (
           <nav className="gl-alpha" aria-label={it ? 'Vai alla lettera' : 'Jump to letter'}>
             {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((letter) =>
@@ -123,7 +155,12 @@ export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) 
               </h2>
               <dl className="glossary-list">
                 {items.map((entry) => (
-                  <div key={entry.id} id={'term-' + entry.id} aria-current={term === entry.id ? 'true' : undefined}>
+                  <div
+                    key={entry.id}
+                    id={'term-' + entry.id}
+                    tabIndex={-1}
+                    aria-current={term === entry.id ? 'true' : undefined}
+                  >
                     <dt>
                       <strong>{entry.term}</strong>
                       {entry.name ? <span> — {entry.name}</span> : null}{' '}

@@ -4634,3 +4634,102 @@ fieldset > legend {
     animation: none;
   }
 }
+
+/* Learning paths preserve the complete underlying text, with user-controlled exploration. */
+.learning-path,
+.gl-compare-grid,
+.evidence-path-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--ds-space-3);
+}
+.learning-path {
+  margin-block: var(--ds-space-3) var(--ds-space-5);
+}
+.learning-path .ds-btn {
+  min-height: 44px;
+  height: auto;
+  justify-content: flex-start;
+  align-items: flex-start;
+  white-space: normal;
+  text-align: start;
+}
+.learning-path .ds-btn[aria-current='step'],
+.guide-step-title:focus {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 3px;
+}
+.guide-task-list,
+.evidence-path-steps {
+  list-style: none;
+  padding: 0;
+  margin-block: var(--ds-space-3);
+}
+.guide-task-list li + li {
+  margin-block-start: var(--ds-space-2);
+}
+.guide-task-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3);
+  min-height: 44px;
+  background: var(--ds-surface-subtle);
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--ds-radius-control);
+}
+.guide-task-list input {
+  flex: 0 0 auto;
+}
+.guide-task-footer {
+  display: flex;
+  gap: var(--ds-space-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.guide-task-footer p {
+  margin: 0;
+}
+.gl-compare-card,
+.evidence-path-steps li {
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-stroke);
+  border-inline-start: 3px solid var(--ds-primary);
+  border-radius: var(--ds-radius-control);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gl-compare-card p,
+.evidence-path-steps p {
+  margin: var(--ds-space-2) 0 0;
+}
+.evidence-path select {
+  max-width: 100%;
+  width: 100%;
+}
+.term-guide-link {
+  display: inline-block;
+  padding-block: var(--ds-space-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .evidence-path-steps {
+    animation: story-step-in 180ms ease-out;
+  }
+}
+.evidence-notebook > ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--ds-space-2);
+}
+.evidence-notebook > ul > li {
+  border-inline-start: 3px solid var(--ds-primary);
+  background: var(--ds-surface-subtle);
+  border-radius: var(--ds-radius-control);
+  padding: var(--ds-space-3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .evidence-notebook > ul > li:last-child {
+    animation: story-step-in 180ms ease-out;
+  }
+}

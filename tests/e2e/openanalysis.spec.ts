@@ -21,6 +21,6 @@ test('Essential view hides raw details; Technical view reveals them', async ({ p
   await expect(raw).toBeHidden();
   await group.getByRole('button', { name: 'Tecnica' }).click();
   await expect(group.getByRole('button', { name: 'Tecnica' })).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('.result details > summary').first().click();
+  await raw.locator('xpath=ancestor::details[1]').locator('summary').click();
   await expect(raw).toBeVisible();
 });

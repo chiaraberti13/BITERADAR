@@ -11,7 +11,53 @@ import { Glossary } from './Glossary';
 import { Report } from './Report';
 import { ArrowRightIcon, CheckIcon, CircleIcon, DiamondIcon, EyeIcon, TriangleIcon, UnknownIcon } from './icons';
 import { simText } from '../i18n/simText';
+import { LEARNING_TEXT } from '../i18n/ui/learning';
 import { RESULTS_TEXT } from '../i18n/ui/results';
+
+function EvidencePath({ result, lang }: { result: AnalysisResult; lang: Language }) {
+  const t = simText(LEARNING_TEXT, lang);
+  const [picked, setPicked] = useState('');
+  const signal = result.signals.find((s) => s.rule.id === picked) ?? result.signals[0];
+  return (
+    <details className="evidence-path">
+      <summary>{t('evidence-path')}</summary>
+      {!signal ? (
+        <p>{t('no-path')}</p>
+      ) : (
+        <>
+          <p>{t('evidence-path-hint')}</p>
+          <label>
+            {t('choose-signal')}
+            <select value={signal.rule.id} onChange={(event) => setPicked(event.target.value)}>
+              {result.signals.map((s) => (
+                <option key={s.rule.id} value={s.rule.id}>
+                  {s.rule.evidence[lang]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <ol className="evidence-path-steps" key={signal.rule.id}>
+            <li>
+              <strong>{t('observation')}</strong>
+              <p>{signal.rule.evidence[lang]}</p>
+            </li>
+            <li>
+              <strong>{t('interpretation')}</strong>
+              <p>{signal.rule.interpretation[lang]}</p>
+            </li>
+            <li>
+              <strong>{t('limitations')}</strong>
+              <p>
+                {signal.rule.limits[lang]} {signal.rule.legitimateExplanations[lang].join(' ')}
+              </p>
+            </li>
+          </ol>
+          <a href={'#guide/' + ruleGuideSlug(signal.rule.id)}>{t('open-guide')}</a>
+        </>
+      )}
+    </details>
+  );
+}
 
 export function Results({
   result: r,
@@ -126,6 +172,7 @@ export function Results({
           ))}
         </ul>
         <Glossary lang={lang} />
+        <EvidencePath result={r} lang={lang} />
       </section>
       <div className="view-switch" role="group" aria-label={t('view-label')}>
         <span>{t('view-label')}</span>

@@ -13,6 +13,7 @@ import type { SceneVariant } from '../sim/variant';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { useStore } from '../store';
 import { simText } from '../i18n/simText';
+import { LEARNING_TEXT } from '../i18n/ui/learning';
 import { SIM_PARTS_TEXT, citedSummary } from '../i18n/sim/simParts';
 
 /** Contextual glossary: links from a simulation to the terms it exercises. */
@@ -56,7 +57,12 @@ export function TermHelp({ lang, ids }: { lang: Language; ids: string[] }) {
               <a href={'#glossary/' + term.id}>{term.term}</a>
               {term.name ? <small> · {term.name}</small> : null}
             </dt>
-            <dd>{(term.plain ?? term.definition)[lang]}</dd>
+            <dd>
+              {(term.plain ?? term.definition)[lang]}{' '}
+              <a className="term-guide-link" href={'#guide/' + term.guide}>
+                {simText(LEARNING_TEXT, lang)('open-guide')}: {term.term}
+              </a>
+            </dd>
           </div>
         ))}
       </dl>
@@ -104,9 +110,11 @@ export function AnalystNotebook<E extends string>({
   hypothesis,
   confidence,
   ended,
-  onHypothesis
+  onHypothesis,
+  analyst = true
 }: {
   lang: Language;
+  analyst?: boolean;
   evidence: E[];
   inspect: Record<E, Inspect>;
   hypothesis?: Hypothesis;
@@ -131,7 +139,7 @@ export function AnalystNotebook<E extends string>({
   const all = Object.keys(inspect) as E[];
   const missed = all.filter((e) => !evidence.includes(e));
   return (
-    <div className="card">
+    <div className="card evidence-notebook">
       <h2>{t('evidence-notebook')}</h2>
       {evidence.length === 0 ? (
         <p>{t('use-the-tools-to-collect-observations')}</p>
@@ -147,7 +155,7 @@ export function AnalystNotebook<E extends string>({
           ))}
         </ul>
       )}
-      {evidence.length > 0 && !ended && (
+      {analyst && evidence.length > 0 && !ended && (
         <fieldset>
           <legend>{t('hypothesis')}</legend>
           {hypotheses.map((h) => (
@@ -191,7 +199,7 @@ export function AnalystNotebook<E extends string>({
           )}
         </fieldset>
       )}
-      {ended && evidence.length > 0 && (
+      {analyst && ended && evidence.length > 0 && (
         <section aria-labelledby="analyst-compare">
           <h3 id="analyst-compare">{t('compare-your-reasoning')}</h3>
           {note.trim() ? (

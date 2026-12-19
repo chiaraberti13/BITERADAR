@@ -182,8 +182,10 @@ export default function EmailQrSim({ lang }: { lang: Language }) {
         </div>
       </div>
 
-      {analyst && (
+      {(analyst || s.evidence.length > 0) && (
         <AnalystNotebook
+          key={s.mode}
+          analyst={analyst}
           lang={lang}
           evidence={s.evidence}
           inspect={emailQrInspect(s.variant)}

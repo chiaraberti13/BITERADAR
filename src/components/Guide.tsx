@@ -8,6 +8,8 @@ import { RescueTriage } from './RescueTriage';
 import guideData from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
 import { startHere } from '../content/onboarding';
+import { LEARNING_TEXT } from '../i18n/ui/learning';
+import { simText } from '../i18n/simText';
 import { ArrowLeftIcon, ArrowRightIcon, ExternalIcon, SearchIcon } from './icons';
 
 type Localized = Record<Language, string>;
@@ -43,6 +45,62 @@ const levelLabel: Record<Level, { it: string; en: string }> = {
   intermediate: { it: 'Intermedio', en: 'Intermediate' },
   advanced: { it: 'Avanzato', en: 'Advanced' }
 };
+
+function GuideReadingPath({ sections, lang }: { sections: GuideSection[]; lang: Language }) {
+  const t = simText(LEARNING_TEXT, lang);
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <nav className="learning-path" aria-label={t('learning-map')}>
+      {sections.map((section, i) => (
+        <button
+          className="ds-btn"
+          type="button"
+          key={i}
+          aria-current={active === i ? 'step' : undefined}
+          onClick={() => {
+            setActive(i);
+            const el = document.getElementById('g-step-' + i);
+            el?.scrollIntoView({ block: 'center' });
+            el?.focus({ preventScroll: true });
+          }}
+        >
+          <span className="ds-badge">{i + 1}</span> {section.heading[lang].replace(/^\d+\.\s+/, '')}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+function GuideChecklist({ items, lang }: { items: string[]; lang: Language }) {
+  const t = simText(LEARNING_TEXT, lang);
+  const [checked, setChecked] = useState<number[]>([]);
+  return (
+    <div className="guide-interactive-checklist">
+      <ul className="guide-task-list">
+        {items.map((item, i) => (
+          <li key={i}>
+            <label>
+              <input
+                type="checkbox"
+                checked={checked.includes(i)}
+                onChange={() => setChecked((prev) => (prev.includes(i) ? prev.filter((n) => n !== i) : [...prev, i]))}
+              />
+              <span>{item}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div className="guide-task-footer">
+        <p role="status">
+          {t('checklist-progress')}: {checked.length}/{items.length}
+        </p>
+        <button type="button" className="ds-btn" onClick={() => setChecked([])} disabled={!checked.length}>
+          {t('reset-checklist')}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function PrivacyPage({ it }: { it: boolean }) {
   return (
@@ -171,6 +229,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
 
         <section className="card" id="g-steps">
           <h2>{it ? 'Passo per passo' : 'Step by step'}</h2>
+          <GuideReadingPath sections={selected.sections} lang={lang} />
           <ol className="steps steps-stack">
             {selected.sections.map((section, i) => (
               <li key={i}>
@@ -178,7 +237,9 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                   {i + 1}
                 </span>
                 <div className="guide-step-body">
-                  <h3 className="guide-step-title">{section.heading[lang].replace(/^\d+\.\s+/, '')}</h3>
+                  <h3 className="guide-step-title" tabIndex={-1} id={'g-step-' + i}>
+                    {section.heading[lang].replace(/^\d+\.\s+/, '')}
+                  </h3>
                   <p>{section[lang]}</p>
                   {section.example && (
                     <figure className="guide-example">
@@ -265,11 +326,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           {selected.checklist && selected.checklist[lang].length > 0 && (
             <>
               <h2 id="checklist-heading">{it ? 'Checklist operativa rapida' : 'Quick verification checklist'}</h2>
-              <ul className="guide-checklist">
-                {selected.checklist[lang].map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
+              <GuideChecklist key={selected.slug} items={selected.checklist[lang]} lang={lang} />
             </>
           )}
           {selected.references && selected.references.length > 0 && (
