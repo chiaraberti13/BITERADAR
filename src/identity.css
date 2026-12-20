@@ -80,30 +80,19 @@
 }
 
 /* ==========================================================================
-   HUD eyebrow — a short monospace "technical" kicker with an accent dash, the
-   signature label of the suite's command-center surfaces. Aligns BITERADAR's
-   section intros with the shared identity. Opt-in: add `.eyebrow` to a small
-   label element; harmless if unused. Body text stays in Inter for reading.
+   Eyebrow — aligns BITERADAR's section intros with the shared identity: a quiet
+   sentence-case accent kicker in the body
+   face (kit v2.1.0 page standard), no monospace caps and no decorative tick.
    ========================================================================== */
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 0.6rem;
-  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ds-ink-muted);
-}
-.eyebrow::before {
-  content: '';
-  width: 16px;
-  height: 2px;
-  flex: none;
-  border-radius: 2px;
-  background: var(--ds-accent);
+  display: block;
+  margin: 0 0 var(--ds-space-3);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ds-accent);
 }
 
 /* ==========================================================================
@@ -150,25 +139,38 @@
 }
 
 /* ==========================================================================
-   Section intro rail — the lighter command-center signature for sub-pages
-   (Simulations hub, Guide, Assessment): a thin accent->primary left rail with a
-   soft glow, echoing the hero without its wash/grid. Opt-in via `.intro`
-   (every page header already uses it). Additive; no layout of the copy changes.
+   Section intro — sub-page heads sit on the canvas without a side rail: the rail
+   belongs to the overview hero only (kit v2.1.0 page standard). Title 30/40 px,
+   lead at a readable measure.
    ========================================================================== */
-.intro {
-  position: relative;
-  padding-left: clamp(0.9rem, 2vw, 1.25rem);
+.intro h1 {
+  font-size: var(--ds-text-3xl);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-.intro::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.15em;
-  bottom: 0.15em;
-  width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--ds-accent), var(--ds-primary));
-  box-shadow: 0 0 14px -3px var(--ds-accent);
+.intro > h1 + p,
+.intro > .lead {
+  max-width: 62ch;
+  color: var(--ds-ink-2);
+  text-wrap: pretty;
+}
+.intro > .eyebrow {
+  color: var(--ds-accent);
+}
+.intro {
+  margin-bottom: var(--ds-space-8);
+}
+@media (min-width: 640px) {
+  .intro > h1 + p,
+  .intro > .lead {
+    font-size: var(--ds-text-lg);
+  }
+}
+@media (min-width: 1024px) {
+  .intro h1 {
+    font-size: 40px;
+  }
 }
 
 /* ==========================================================================
@@ -218,4 +220,7 @@
   .ds-callout:hover {
     box-shadow: inset 3px 0 18px -6px var(--_ink);
   }
+}
+.intro > .lead {
+  margin-bottom: var(--ds-space-6);
 }

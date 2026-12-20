@@ -146,11 +146,24 @@ h2 {
   outline-offset: 2px;
 }
 
-main,
-footer {
-  max-width: 1160px;
+/* One content column, the header's (kit v2.1.0): the content's edges line up with the brand mark
+   and the last header control; the footer hairline spans exactly the same column. */
+main {
+  box-sizing: border-box;
+  max-width: var(--ds-content-max);
   margin: auto;
-  padding-inline: clamp(16px, 4vw, 48px);
+  padding-inline: var(--ds-space-4);
+}
+footer {
+  margin: auto var(--ds-space-4) 0;
+}
+@media (min-width: 640px) {
+  main {
+    padding-inline: var(--ds-space-6);
+  }
+  footer {
+    margin-inline: max(var(--ds-space-6), calc((100% - var(--ds-content-max)) / 2 + var(--ds-space-6)));
+  }
 }
 
 .skip {
@@ -1526,13 +1539,24 @@ details.card.onboarding-panel > section {
   list-style: none;
 }
 
+/* Recommended path: one row per step (title link + one-line purpose), hairline between rows. */
+.start-steps {
+  gap: 0;
+}
 .start-steps li {
   display: grid;
   gap: 0.15rem;
+  padding-block: var(--ds-space-3);
 }
-
+.start-steps li + li {
+  border-top: 1px solid var(--ds-stroke);
+}
 .start-steps a {
   font-weight: 600;
+}
+.start-steps span {
+  color: var(--ds-ink-muted);
+  font-size: 15px;
 }
 
 h4 + ol {
@@ -2247,7 +2271,6 @@ input[type='checkbox'] {
   }
 }
 
-.start-steps a,
 /* ---- BR-59: in-page navigation, progress, Trainer hierarchy, residual fixes ---- */
 .guide-toc {
   display: flex;
@@ -3349,6 +3372,12 @@ h4 {
 
 .glossary-list dt {
   margin: 0;
+  color: var(--ds-ink-muted);
+}
+/* The term leads the row; the alias and level stay secondary. */
+.glossary-list dt strong {
+  color: var(--ds-ink);
+  font-size: 16px;
 }
 
 .glossary-list dd {
@@ -4004,7 +4033,14 @@ fieldset > legend {
   line-height: 1.55;
 }
 .explore-list {
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+.ds-section-head .section-title {
+  margin: 0;
+}
+/* A closed disclosure takes no space: only its summary is laid out. */
+.hero-asks details:not([open]) > :not(summary) {
+  display: none;
 }
 @media (max-width: 850px) {
   .hero,
@@ -4522,6 +4558,11 @@ fieldset > legend {
   gap: var(--ds-space-1);
 }
 .hero-asks details {
+  /* Overrides the generic disclosure rule (top border, padding, first-of-type margin): each
+     question is one row with a single hairline below it. */
+  margin: 0;
+  padding: 0;
+  border-top: 0;
   border-block-end: 1px solid var(--ds-stroke);
 }
 .hero-asks summary {
@@ -4732,4 +4773,12 @@ fieldset > legend {
   .evidence-notebook > ul > li:last-child {
     animation: story-step-in 180ms ease-out;
   }
+}
+/* Kit search field: the generic input rule above is unlayered, so restate the icon inset. */
+.ds-search > input {
+  padding-left: 40px;
+}
+.ds-search > svg {
+  top: 50%;
+  transform: translateY(-50%);
 }

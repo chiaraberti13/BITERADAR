@@ -412,7 +412,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
     <>
       <header className="intro">
         <p className="eyebrow">{it ? 'Base di conoscenza' : 'Knowledge base'}</p>
-        <h1>{it ? 'Guida all’analisi' : 'Analysis guide'}</h1>
+        <h1>{it ? 'Manuale' : 'Manual'}</h1>
         <p className="lead">
           {it
             ? 'Parti dalle basi oppure scegli un tema di triage avanzato. Ogni guida propone un caso sintetico con una domanda e una soluzione da confrontare con il tuo ragionamento.'

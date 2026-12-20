@@ -5,6 +5,7 @@ import type { Language } from '../types';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { isDeepDive, DEEP_DIVE_LABEL } from '../content/deepDive';
 import guides from '../content/guides.json';
+import { SearchIcon } from './icons';
 
 type Level = 'base' | 'intermediate' | 'advanced';
 const guideList = guides as { slug: string; level: Level; title: Record<Language, string> }[];
@@ -77,14 +78,19 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
       </header>
       <section className="card">
         <label htmlFor={inputId}>{it ? 'Cerca un termine' : 'Search a term'}</label>
-        <input
-          id={inputId}
-          type="search"
-          value={query}
-          maxLength={80}
-          autoComplete="off"
-          onChange={(event) => setQuery(event.target.value)}
-        />
+        <div className="ds-search">
+          <SearchIcon aria-hidden="true" />
+          <input
+            id={inputId}
+            type="search"
+            className="ds-input"
+            value={query}
+            placeholder={it ? 'Es. phishing, SPF, smishing' : 'E.g. phishing, SPF, smishing'}
+            maxLength={80}
+            autoComplete="off"
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
         <div role="group" aria-label={it ? 'Livello' : 'Level'} className="gl-filters">
           <button
             type="button"

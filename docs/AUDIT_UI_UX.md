@@ -132,3 +132,21 @@ Prima isolare e verificare stato/navigazione (rischio P0), poi un pilot completo
 ### Implementazione pilota successiva all'assessment (2026-12-18)
 
 Risolto il difetto P0 riprodotto durante la navigazione fra scenari generici; introdotti ritorno contestuale, filtro del catalogo, focus sul passo attivo/esito, taccuino BR-001 per osservazioni effettive e layout mobile-first, cronologia BR-017. Il codice non introduce nuovi verdict o timer, né cambia l'identità delle interfacce simulate; le transizioni dipendono da azioni del discente e sono disattivate con reduced motion. Tutti gli aggiornamenti di stato e le evidenze di test stanno nella ROADMAP canonica (OSIUX-BR-01…04). Restano le verifiche visuali/cross-browser e i residui funzionali esplicitati nella roadmap.
+
+## Standard di pagina del kit v2.1.0 — 2026-12-20
+
+Richiesta dell'utente: qualità visiva di fascia alta nelle cinque app dell'ecosistema. Prospettive applicate dallo stesso assistente (Visual/UI Designer, Design System Specialist, Accessibility, QA); nessuna revisione umana.
+
+| Rilievo (Chromium 1440 chiaro/scuro e 390 scuro) | Causa | Intervento |
+|---|---|---|
+| Capsula di navigazione allungata | Kit canonico | Kit v2.1.0 sincronizzato (`ds:sync`) |
+| Contenuto a 1064 px, non allineato all'header | `main`/`footer` a 1160 px con padding fluido | Colonna `--ds-content-max` con padding 16/24 px; linea del piè di pagina limitata alla colonna |
+| Fisarmonica del banner con bande vuote e doppi separatori | Regola generica `details` (bordo, padding, margine `:first-of-type`) sommata a quella del banner | Regola del banner che azzera bordo, padding e margine; i `details` chiusi non occupano spazio |
+| Occhiello monospazio maiuscolo con trattino | `identity.css` | Occhiello in accento, sans 14 px, senza maiuscoletto né trattino |
+| Barra laterale su tutte le intestazioni interne | `.intro::before` | Rimossa (la barra resta solo sul banner); titolo 30/40 px, lead 18 px a 62ch |
+| «Percorso consigliato» con riquadri incorniciati alternati a testo | Selettore orfano `.start-steps a,` attaccato a `.guide-toc` | Selettore rimosso; elenco a righe con separatori |
+| Glossario: nome del termine grigio (gerarchia invertita), ricerca senza icona | Colore di `dt` | Termine in inchiostro pieno, alias e livello secondari; `.ds-search` con icona e segnaposto IT/EN |
+| «Esplora il resto»: collegamento di ricerca orfano e quinta scheda isolata | Griglia `minmax(15rem)` | Collegamento a destra nel `.ds-section-head`; griglia `minmax(12rem)` (5 colonne a 1440) |
+| Titolo «Guida all'analisi» diverso dalla navigazione | — | «Manuale» / «Manual» |
+
+Verifiche: `typecheck`, `lint` (0 errori, 1 avviso preesistente), Prettier, `ds:check` v2.1.0, `ds:contrast` 110/110, vitest 403/403, Playwright Chromium 256 passati e 1 fallito nella suite completa (`DNS evidence…`, mock di fetch dai worker), che ripetuto da solo passa 3/3 sia prima sia dopo la modifica: instabilità sotto carico, non regressione. Snapshot visivi rigenerati e riverificati 32/32. Limiti: solo Chromium locale, nessun lettore di schermo né dispositivo reale; legenda dei fieldset di Verifica lasciata nello stile nativo.

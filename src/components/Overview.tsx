@@ -88,12 +88,14 @@ export function Overview({ lang }: { lang: Language }) {
         </>
       )}
       <section aria-labelledby="overview-explore">
-        <h2 id="overview-explore" className="section-title">
-          <CompassIcon className="icon" /> {t('explore-title')}
-        </h2>
-        <p>
-          <a href="#search">{t('search-link')}</a>
-        </p>
+        <div className="ds-section-head">
+          <h2 id="overview-explore" className="section-title">
+            <CompassIcon className="icon" /> {t('explore-title')}
+          </h2>
+          <a className="explore-search" href="#search">
+            {t('search-link')}
+          </a>
+        </div>
         <ol className="guide-list explore-list">
           {cards.map((card) => (
             <li key={card.section}>
