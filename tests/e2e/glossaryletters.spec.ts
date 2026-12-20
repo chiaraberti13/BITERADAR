@@ -19,7 +19,7 @@ test('glossary has an A–Z jump bar and every page offers a back-to-top button'
   await page.getByLabel('Cerca un termine').fill('zzzzqqq');
   await expect(alpha).toHaveCount(0);
   await page.goto('/#guide');
-  await expect(page.getByRole('heading', { level: 1, name: 'Guida' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Manuale' })).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.getByRole('button', { name: 'Torna su' })).toBeVisible();
 });
