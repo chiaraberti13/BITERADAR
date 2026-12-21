@@ -1,11 +1,32 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LEARNING_TEXT } from '../i18n/ui/learning';
 import { simText } from '../i18n/simText';
 import type { Language } from '../types';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { isDeepDive, DEEP_DIVE_LABEL } from '../content/deepDive';
 import guides from '../content/guides.json';
-import { SearchIcon } from './icons';
+import { SearchIcon, CloseIcon } from './icons';
+
+/** Highlights every case-insensitive occurrence of the query inside the text. */
+function Highlight({ text, query }: { text: string; query: string }) {
+  const needle = query.trim();
+  if (!needle) return <>{text}</>;
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = text.split(new RegExp(`(${escaped})`, 'ig'));
+  return (
+    <>
+      {parts.map((part, index) =>
+        part && part.toLowerCase() === needle.toLowerCase() ? (
+          <mark key={index} className="gl-mark">
+            {part}
+          </mark>
+        ) : (
+          part
+        )
+      )}
+    </>
+  );
+}
 
 type Level = 'base' | 'intermediate' | 'advanced';
 const guideList = guides as { slug: string; level: Level; title: Record<Language, string> }[];
@@ -27,8 +48,10 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
   const it = lang === 'it';
   const t = simText(LEARNING_TEXT, lang);
   const inputId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState<Level | null>(null);
+  const hasFilters = query.trim().length > 0 || level !== null;
   useEffect(() => {
     if (term) {
       const entry = document.getElementById('term-' + term);
@@ -78,11 +101,12 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
       </header>
       <section className="card">
         <label htmlFor={inputId}>{it ? 'Cerca un termine' : 'Search a term'}</label>
-        <div className="ds-search">
+        <div className={'ds-search' + (query ? ' gl-search--clearable' : '')}>
           <SearchIcon aria-hidden="true" />
           <input
             id={inputId}
-            type="search"
+            ref={inputRef}
+            type="text"
             className="ds-input"
             value={query}
             placeholder={it ? 'Es. phishing, SPF, smishing' : 'E.g. phishing, SPF, smishing'}
@@ -90,6 +114,19 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
             autoComplete="off"
             onChange={(event) => setQuery(event.target.value)}
           />
+          {query && (
+            <button
+              type="button"
+              className="gl-search-clear"
+              aria-label={it ? 'Cancella la ricerca' : 'Clear the search'}
+              onClick={() => {
+                setQuery('');
+                inputRef.current?.focus();
+              }}
+            >
+              <CloseIcon aria-hidden="true" />
+            </button>
+          )}
         </div>
         <div role="group" aria-label={it ? 'Livello' : 'Level'} className="gl-filters">
           <button
@@ -112,9 +149,26 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
             </button>
           ))}
         </div>
-        <p role="status">
-          {it ? `${count} ${count === 1 ? 'termine' : 'termini'}` : `${count} ${count === 1 ? 'term' : 'terms'}`}
-        </p>
+        <div className="gl-status">
+          <p role="status">
+            {it
+              ? `${count} di ${GLOSSARY_TERMS.length} ${GLOSSARY_TERMS.length === 1 ? 'termine' : 'termini'}`
+              : `${count} of ${GLOSSARY_TERMS.length} ${GLOSSARY_TERMS.length === 1 ? 'term' : 'terms'}`}
+          </p>
+          {hasFilters && (
+            <button
+              type="button"
+              className="ds-btn ds-btn--sm"
+              onClick={() => {
+                setQuery('');
+                setLevel(null);
+                inputRef.current?.focus();
+              }}
+            >
+              {it ? 'Azzera filtri' : 'Reset filters'}
+            </button>
+          )}
+        </div>
         {!query.trim() && level === null && !term && (
           <details className="gl-compare">
             <summary>{t('compare-concepts')}</summary>
@@ -168,8 +222,15 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
                     aria-current={term === entry.id ? 'true' : undefined}
                   >
                     <dt>
-                      <strong>{entry.term}</strong>
-                      {entry.name ? <span> — {entry.name}</span> : null}{' '}
+                      <strong>
+                        <Highlight text={entry.term} query={query} />
+                      </strong>
+                      {entry.name ? (
+                        <span>
+                          {' '}
+                          — <Highlight text={entry.name} query={query} />
+                        </span>
+                      ) : null}{' '}
                       <small>({levelName[entry.level ?? levelOf.get(entry.guide) ?? 'base'][lang]})</small>
                       {isDeepDive(entry.guide) ? (
                         <>
@@ -183,9 +244,12 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
                     <dd>
                       {entry.plain ? (
                         <>
-                          <span className="gl-plain">{entry.plain[lang]}</span>{' '}
+                          <span className="gl-plain">
+                            <Highlight text={entry.plain[lang]} query={query} />
+                          </span>{' '}
                           <span className="gl-extra">
-                            <em>{it ? 'In termini tecnici' : 'In technical terms'}:</em> {entry.definition[lang]}
+                            <em>{it ? 'In termini tecnici' : 'In technical terms'}:</em>{' '}
+                            <Highlight text={entry.definition[lang]} query={query} />
                           </span>
                           {entry.example ? (
                             <span className="gl-extra">
@@ -194,7 +258,9 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
                           ) : null}
                         </>
                       ) : (
-                        <>{entry.definition[lang]} </>
+                        <>
+                          <Highlight text={entry.definition[lang]} query={query} />{' '}
+                        </>
                       )}
                       {entry.differs ? (
                         <span className="gl-extra">
@@ -223,6 +289,11 @@ function GlossaryExplorer({ lang, term }: { lang: Language; term?: string }) {
               </dl>
             </section>
           ))
+        )}
+        {count > 0 && (
+          <p className="gl-footer">
+            {GLOSSARY_TERMS.length} {it ? 'termini' : 'terms'} · IT/EN
+          </p>
         )}
       </section>
     </>

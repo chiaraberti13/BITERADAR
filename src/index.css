@@ -3783,6 +3783,57 @@ fieldset > legend {
   scroll-margin-top: 5rem;
 }
 
+/* Glossary search clear button (sits inside the .ds-search wrapper). */
+.gl-search--clearable > input {
+  padding-right: 42px;
+}
+.gl-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  color: var(--ds-ink-muted);
+  cursor: pointer;
+}
+.gl-search-clear:hover {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+}
+.gl-search-clear > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Count + reset row, match highlight, footer count. */
+.gl-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.gl-mark {
+  background: var(--ds-accent-soft);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.gl-footer {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ds-ink-muted);
+}
+
 /* Breathing room between the logo and the main navigation (the kit stays untouched). */
 .ds-header .ds-header-nav {
   margin-left: var(--ds-space-6);
