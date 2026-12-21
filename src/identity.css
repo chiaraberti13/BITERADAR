@@ -237,3 +237,81 @@
   .ds-header-nav .ds-tab{ padding-left: 7px; padding-right: 7px; }
   .ds-header-utilities .ds-btn-label{ display: none; }
 }
+
+/* "Da dove iniziare": the concise, numbered recommended path on the home,
+   aligned with the sibling apps (OSI's where-to-start, COMPTIA's overview).
+   Tinted container with plain step cards, built only on the shared tokens. */
+.start-path {
+  background: var(--ds-accent-soft);
+  border-color: var(--ds-accent);
+}
+.start-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+@media (min-width: 720px) {
+  .start-head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .start-head > .ds-btn {
+    flex: 0 0 auto;
+  }
+}
+.start-head .eyebrow {
+  margin-bottom: var(--ds-space-2);
+}
+.start-steps {
+  list-style: none;
+  padding: 0;
+  margin: 1.1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+@media (max-width: 640px) {
+  .start-steps {
+    grid-template-columns: 1fr;
+  }
+}
+.start-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--ds-radius-card);
+  background: var(--panel);
+}
+.start-step-k {
+  font-weight: 650;
+  color: var(--ds-accent);
+  font-size: 14px;
+}
+.start-step-b {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.start-step-link {
+  margin-top: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--ds-accent);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+.start-step-link:hover,
+.start-step-link:focus-visible {
+  text-decoration: underline;
+}
+.start-note {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}

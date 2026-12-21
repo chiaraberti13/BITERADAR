@@ -63,6 +63,38 @@ export function Overview({ lang }: { lang: Language }) {
           <p className="hero-note">{t('sample-note')}</p>
         </figure>
       </header>
+      <section className="card start-path" aria-labelledby="overview-start">
+        <div className="start-head">
+          <div>
+            <p className="eyebrow">{t('start-eyebrow')}</p>
+            <h2 id="overview-start">{t('start-title')}</h2>
+            <p>{t('start-lead')}</p>
+          </div>
+          <a className="ds-btn ds-btn-primary" href={SECTION_HASH.guide}>
+            {t('start-cta')}
+          </a>
+        </div>
+        <ol className="start-steps">
+          {(
+            [
+              { n: 1, name: t('start-1-name'), body: t('start-1-body'), cta: t('start-1-cta'), href: '#hub' },
+              { n: 2, name: t('start-2-name'), body: t('start-2-body'), cta: t('start-2-cta'), href: '#guide/message-scam-field-guide' },
+              { n: 3, name: t('start-3-name'), body: t('start-3-body'), cta: t('start-3-cta'), href: SECTION_HASH.assessment }
+            ]
+          ).map((step) => (
+            <li key={step.n} className="start-step">
+              <span className="start-step-k">
+                {t('start-word')} {step.n} · {step.name}
+              </span>
+              <span className="start-step-b">{step.body}</span>
+              <a className="start-step-link" href={step.href}>
+                {step.cta} <ArrowRightIcon className="icon" />
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p className="start-note">{t('start-note')}</p>
+      </section>
       <section aria-labelledby="overview-doors" className="doors-section">
         <h2 id="overview-doors">{t('doors-title')}</h2>
         <ul className="door-list">

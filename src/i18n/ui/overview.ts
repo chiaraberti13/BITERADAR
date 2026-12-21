@@ -35,7 +35,31 @@ export const OVERVIEW_TEXT = {
     'Il limite di 24 ore può spingerti a saltare i controlli, ma non basta per stabilire se il messaggio sia una truffa.',
     'The 24-hour limit may push you to skip checks, but does not establish whether the message is a scam.'
   ),
-  'doors-title': bi('Da dove vuoi partire?', 'Where do you want to start?'),
+  'start-eyebrow': bi('Percorso consigliato', 'Recommended path'),
+  'start-title': bi('Da dove iniziare', 'Where to start'),
+  'start-lead': bi(
+    'Se è la prima volta, segui questi tre passi in ordine.',
+    'New here? Follow these three steps in order.'
+  ),
+  'start-cta': bi('Continua dal Manuale', 'Continue with the Manual'),
+  'start-word': bi('Passo', 'Step'),
+  'start-1-name': bi('Prova', 'Try'),
+  'start-1-body': bi(
+    'Guarda una scena simulata e nota i segnali.',
+    'Watch a simulated scene and notice the signals.'
+  ),
+  'start-1-cta': bi('Apri le simulazioni', 'Open the simulations'),
+  'start-2-name': bi('Controlla', 'Check'),
+  'start-2-body': bi(
+    'Impara a verificare chi scrive e cosa chiede.',
+    'Learn to verify who is writing and what they ask.'
+  ),
+  'start-2-cta': bi('Leggi la guida', 'Read the guide'),
+  'start-3-name': bi('Mettiti alla prova', 'Test yourself'),
+  'start-3-body': bi('Affronta gli esercizi di verifica.', 'Work through the assessment exercises.'),
+  'start-3-cta': bi('Apri la verifica', 'Open the assessment'),
+  'start-note': bi('I progressi restano solo su questo dispositivo.', 'Progress stays on this device only.'),
+  'doors-title': bi('In base al tuo obiettivo', 'By your goal'),
   'door-learn-title': bi('Voglio imparare a riconoscere le truffe', 'I want to learn to spot scams'),
   'door-learn-body': bi(
     'Scene realistiche di SMS, chiamate, chat e posta, con una versione truffa e una vera.',
