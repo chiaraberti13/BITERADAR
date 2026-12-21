@@ -29,12 +29,12 @@ export function BackToTop({ lang, onTop }: { lang: Language; onTop: () => void }
     // The page grows when a route or its async content changes without any
     // scroll, so recompute whenever the document's height does — otherwise the
     // "jump to bottom" button is missing at the top of a freshly opened page.
-    const ro = new ResizeObserver(update);
-    ro.observe(document.documentElement);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    ro?.observe(document.documentElement);
     return () => {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
-      ro.disconnect();
+      ro?.disconnect();
     };
   }, []);
   if (!canUp && !canDown) return null;
