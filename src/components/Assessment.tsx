@@ -60,17 +60,22 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
         </button>
       ) : (
         <div aria-live="polite">
-          <p role="status">
-            <strong>
-              {choice === exercise.answer
-                ? it
-                  ? 'Risposta corretta.'
-                  : 'Correct answer.'
-                : it
-                  ? 'Risposta non corretta.'
-                  : 'Incorrect answer.'}
-            </strong>
-          </p>
+          <div className={`assess-verdict ${choice === exercise.answer ? 'is-correct' : 'is-wrong'}`}>
+            <span aria-hidden="true" className="assess-verdict-mark">
+              {choice === exercise.answer ? '✓' : '✗'}
+            </span>
+            <p role="status">
+              <strong>
+                {choice === exercise.answer
+                  ? it
+                    ? 'Risposta corretta.'
+                    : 'Correct answer.'
+                  : it
+                    ? 'Risposta non corretta.'
+                    : 'Incorrect answer.'}
+              </strong>
+            </p>
+          </div>
           <h3>{it ? 'Spiegazione di ogni opzione' : 'Explanation of every option'}</h3>
           <ul>
             {exercise.options.map((option, index) => (

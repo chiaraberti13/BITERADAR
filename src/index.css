@@ -3438,6 +3438,38 @@ h4 {
   margin: 0.5rem 0;
   font-size: 14px;
 }
+/* Immediate correct/incorrect verdict: colour + an icon (never colour alone),
+   with a one-shot pulse confined to full-motion users. */
+.assess-verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.assess-verdict-mark {
+  font-weight: 700;
+  flex: none;
+}
+.assess-verdict.is-correct {
+  color: var(--ds-success);
+}
+.assess-verdict.is-wrong {
+  color: var(--ds-danger);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .assess-verdict-mark {
+    animation: assess-pop 200ms ease-out both;
+  }
+  @keyframes assess-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
 
 fieldset + .ds-btn {
   margin-top: 0.75rem;
