@@ -292,3 +292,10 @@ Su richiesta dell'utente (menu inline uguale in tutte le app: inline da ≥1024p
 **READY_TO_CLOSE** · Priorità alta · dipendenze: Studio DS 2.1.1. Contatori dashboard derivati dai cataloghi effettivi; linea del flusso non attraversa la prima icona; tema Light iniziale con preferenza esplicita conservata.
 
 Criteri: nessun dataset o motore modificato, mantenere deep link e preferenze, kit integro e test. Typecheck PASS, 403/403 Vitest, build PASS. Verifica visuale completa e deployment live da confermare; nessuna migrazione distruttiva.
+
+
+### DS-ALIGN-2026-12-22-FINAL — Consolidamento della Verifica
+
+**READY_TO_CLOSE — priorità alta.** Verifica guidata a esercizio singolo per default, indice completo opzionale; risposta e correzione conservate tra le domande. Test interattivo di navigazione e verifica PASS (1).
+- Build Vite e typecheck PASS. Nessuna modifica agli archivi didattici, identificativi o schema dei progressi.
+- Criterio di chiusura: pubblicazione su main, deploy confermato e audit responsive visuale; quest’ultimo resta da verificare su tutte le larghezze.

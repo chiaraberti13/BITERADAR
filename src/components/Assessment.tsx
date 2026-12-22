@@ -1,4 +1,5 @@
 import '../ecosystem-layout.css';
+import { EcosystemQuestionNav } from './EcosystemQuestionNav';
 import { useState } from 'react';
 import type { Language } from '../types';
 import { EXERCISES, type Exercise } from '../assessment/catalog';
@@ -19,7 +20,7 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
   const name = 'exercise-' + exercise.id;
   const deepDive = isDeepDive(exercise.guide);
   return (
-    <article className="card" aria-labelledby={name + '-q'}>
+    <article className="card eco-question-card" aria-labelledby={name + '-q'}>
       <p>
         <small>{domainName.get(exercise.domain)?.[lang]}</small>
         {deepDive ? (
@@ -110,11 +111,14 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
   const resetAssessment = useStore((s) => s.resetAssessment);
   // Changing the key remounts the cards, clearing their local choices after a reset.
   const [round, setRound] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [all, setAll] = useState(false);
+  const current = Math.min(index, Math.max(0, shown.length - 1));
   const answered = EXERCISES.filter((e) => progress[e.id]);
   const correct = answered.filter((e) => progress[e.id]?.correct).length;
   const wrong = answered.filter((e) => progress[e.id] && !progress[e.id]?.correct);
   return (
-    <>
+    <div className="eco-assessment-shell">
       <header className="eco-assessment-head intro">
         <p className="eyebrow">{it ? 'Mettiti alla prova' : 'Test yourself'}</p>
         <h1>
@@ -156,11 +160,16 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
           onClick={() => {
             resetAssessment();
             setRound((value) => value + 1);
+            setIndex(0);
           }}
         >
           {it ? 'Azzera' : 'Reset'}
         </button>
       </section>
+      <EcosystemQuestionNav lang={lang} count={shown.length} index={current} onChange={setIndex} all={all} onAllChange={setAll} answered={shown.filter(e => progress[e.id]).length} labels={shown.map(e => domainName.get(e.domain)?.[lang] ?? '')}/>
+      {shown.map((exercise, n) => (
+        <div key={exercise.id + round} hidden={!all && n !== current}><ExerciseCard exercise={exercise} lang={lang} /></div>
+      ))}
       <section className="card" aria-label={it ? 'Ripasso' : 'Review'}>
         <h2>{it ? 'Ripasso' : 'Review'}</h2>
         {wrong.length === 0 ? (
@@ -185,9 +194,6 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
           </>
         )}
       </section>
-      {shown.map((exercise) => (
-        <ExerciseCard key={exercise.id + round} exercise={exercise} lang={lang} />
-      ))}
-    </>
+    </div>
   );
 }
