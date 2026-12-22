@@ -206,8 +206,8 @@ export function SimHub({ lang }: { lang: Language }) {
   ];
   return (
     <>
-      <header className="eco-hero">
-        <div>
+      <header className="intro">
+        <p className="eyebrow">{it ? 'Scene interattive' : 'Interactive scenes'}</p>
         <h1>{t('title')}</h1>
         <p className="lead">{t('lead')}</p>
         {tried > 0 && (
@@ -215,7 +215,6 @@ export function SimHub({ lang }: { lang: Language }) {
             {t('progress')}: <strong>{tried}</strong> / {all.length}
           </p>
         )}
-        </div>
       </header>
       <section className="eco-controls hub-catalog" aria-labelledby="hub-filter-heading">
         <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
