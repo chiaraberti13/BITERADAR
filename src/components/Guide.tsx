@@ -404,6 +404,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             ? 'Parti dalle basi oppure scegli un tema di triage avanzato. Ogni guida propone un caso sintetico con una domanda e una soluzione da confrontare con il tuo ragionamento.'
             : 'Start with the basics or explore an advanced triage topic. Each guide includes a synthetic case, a question and a worked answer to compare with your reasoning.'}
         </p>
+        <p className="intro-meta">{curriculum.length} {it ? 'guide' : 'guides'}</p>
       </header>
       <ol className="eco-grid guide-list">
         {curriculum.map((guide, i) => (

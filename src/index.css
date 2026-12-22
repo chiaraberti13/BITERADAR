@@ -212,6 +212,11 @@ p {
   margin: 0;
 }
 
+.intro .intro-meta {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
 .lead {
   color: var(--muted);
   font-size: 16px;
