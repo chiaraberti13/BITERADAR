@@ -15,7 +15,7 @@ export const it = {
     overview: 'Dashboard',
     guide: 'Manuale',
     tools: 'Strumenti',
-    simulations: 'Laboratori',
+    simulations: 'Pratica',
     glossary: 'Glossario',
     assessment: 'Verifica',
     language: 'Lingua'

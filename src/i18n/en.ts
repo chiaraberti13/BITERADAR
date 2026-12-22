@@ -15,7 +15,7 @@ export const en: UiMessages = {
     overview: 'Dashboard',
     guide: 'Manual',
     tools: 'Tools',
-    simulations: 'Labs',
+    simulations: 'Practice',
     glossary: 'Glossary',
     assessment: 'Assessment',
     language: 'Language'
