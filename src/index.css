@@ -893,6 +893,15 @@ footer {
   color: var(--accent);
 }
 
+.guide-card-n {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
 .guide-card .guide-more {
   display: inline-flex;
   align-items: center;

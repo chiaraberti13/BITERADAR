@@ -1,13 +1,10 @@
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
-import { GUIDE_THEMES } from '../content/guideThemes';
 import type { Language } from '../types';
-import { HelpNow } from './HelpNow';
 import { RescueTriage } from './RescueTriage';
 import guideData from '../content/guides.json';
 import guidePractice from '../content/guide-practice.json';
-import { startHere } from '../content/onboarding';
 import { LEARNING_TEXT } from '../i18n/ui/learning';
 import { simText } from '../i18n/simText';
 import { ArrowLeftIcon, ArrowRightIcon, ExternalIcon, SearchIcon } from './icons';
@@ -127,8 +124,6 @@ function PrivacyPage({ it }: { it: boolean }) {
 
 export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; privacy: boolean; path?: string }) {
   const it = lang === 'it';
-  const [levelFilter, setLevelFilter] = useState<'all' | Level>('all');
-  const lastGuide = useStore((st) => st.lastGuide);
   const setLastGuide = useStore((st) => st.setLastGuide);
 
   const slug = path.startsWith('guide/') ? path.slice(6).replace(/\/+$/, '') : '';
@@ -377,16 +372,6 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
     );
   }
 
-  const resume = guides.find((g) => g.slug === lastGuide);
-  const ordered = curriculum.filter((g) => levelFilter === 'all' || g.level === levelFilter);
-
-  const counts = {
-    all: guides.length,
-    base: guides.filter((g) => g.level === 'base').length,
-    intermediate: guides.filter((g) => g.level === 'intermediate').length,
-    advanced: guides.filter((g) => g.level === 'advanced').length
-  };
-
   const pillars = [
     {
       title: it ? 'Isolamento e parsing sicuro' : 'Isolation and safe parsing',
@@ -418,77 +403,24 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             ? 'Parti dalle basi oppure scegli un tema di triage avanzato. Ogni guida propone un caso sintetico con una domanda e una soluzione da confrontare con il tuo ragionamento.'
             : 'Start with the basics or explore an advanced triage topic. Each guide includes a synthetic case, a question and a worked answer to compare with your reasoning.'}
         </p>
-        <HelpNow lang={lang} />
-        <div className="guide-filters" role="group" aria-label={it ? 'Filtra per livello' : 'Filter by level'}>
-          {(
-            [
-              ['all', `${it ? 'Tutti' : 'All'} (${counts.all})`],
-              ['base', `${levelLabel.base[lang]} (${counts.base})`],
-              ['intermediate', `${levelLabel.intermediate[lang]} (${counts.intermediate})`],
-              ['advanced', `${levelLabel.advanced[lang]} (${counts.advanced})`]
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              className="ds-btn ds-btn--sm"
-              key={key}
-              aria-pressed={levelFilter === key}
-              onClick={() => setLevelFilter(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
       </header>
-      <section className="card start-here" aria-labelledby="start-here-heading">
-        <h2 id="start-here-heading">{startHere.title[lang]}</h2>
-        <ol className="start-steps">
-          {startHere.steps.map((step) => (
-            <li key={step.href}>
-              <a href={step.href}>{step.label[lang]}</a>
-              <span>{step.def[lang]}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-      {resume && (
-        <p className="guide-resume">
-          <a className="ds-btn" href={'#guide/' + resume.slug}>
-            {it ? 'Riprendi da dove eri: ' : 'Pick up where you left off: '}
-            {resume.title[lang]} <ArrowRightIcon className="icon" />
-          </a>
-        </p>
-      )}
-      {GUIDE_THEMES.map((theme) => {
-        const items = ordered.filter((g) => theme.slugs.includes(g.slug));
-        if (items.length === 0) return null;
-        return (
-          <section key={theme.id} aria-labelledby={'theme-' + theme.id} className="guide-theme">
-            <h2 id={'theme-' + theme.id}>{theme.title[lang]}</h2>
-            <p>{theme.lead[lang]}</p>
-            <ol className="guide-list">
-              {items.map((guide) => {
-                const level = guide.level as Level;
-                return (
-                  <li key={guide.slug}>
-                    <a className="card guide-card" href={'#guide/' + guide.slug}>
-                      <span className={'level-badge level-' + level}>
-                        {levelLabel[level][lang]} · {guide.readingTime[lang]}
-                      </span>
-                      <span className="guide-card-title">{guide.title[lang]}</span>
-                      <span className="guide-goal">{guide.goal[lang]}</span>
-                      <span className="guide-audience">{guide.audience[lang]}</span>
-                      <span className="guide-more">
-                        {it ? 'Leggi la guida' : 'Read the guide'}
-                        <ArrowLeftIcon className="icon flip" />
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        );
-      })}
+      <ol className="guide-list">
+        {curriculum.map((guide, i) => (
+          <li key={guide.slug}>
+            <a className="card guide-card" href={'#guide/' + guide.slug}>
+              <span className="guide-card-n" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="guide-card-title">{guide.title[lang]}</span>
+              <span className="guide-goal">{guide.goal[lang]}</span>
+              <span className="guide-more">
+                {it ? 'Leggi la guida' : 'Read the guide'}
+                <ArrowLeftIcon className="icon flip" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
       <section className="card guide-arch" aria-labelledby="arch-heading">
         <h2 id="arch-heading">
           {it ? 'Architettura tecnica e principi forensi' : 'Technical architecture & forensic principles'}
