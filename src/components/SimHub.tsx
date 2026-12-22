@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { useState, type ReactElement } from 'react';
 import type { Language } from '../types';
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
@@ -161,6 +162,7 @@ export function SimHub({ lang }: { lang: Language }) {
   const practice = useStore((s) => s.practice);
   const all = GROUPS.flatMap((g) => g.items);
   const tried = all.filter((e) => practice[e.id]).length;
+  const [query, setQuery] = useState('');
   const [channel, setChannel] = useState('all');
   const [level, setLevel] = useState('all');
   const [progress, setProgress] = useState('all');
@@ -168,6 +170,7 @@ export function SimHub({ lang }: { lang: Language }) {
     .map((group) => ({
       ...group,
       items: group.items.filter((entry) => {
+        if (query.trim() && !(PRACTICE_INFO[entry.id].title[lang]+' '+entry[lang]).toLowerCase().includes(query.trim().toLowerCase())) return false;
         if (level !== 'all' && entry.level !== level) return false;
         const attempt = practice[entry.id];
         if (progress === 'new') return !attempt;
@@ -178,8 +181,9 @@ export function SimHub({ lang }: { lang: Language }) {
     }))
     .filter((group) => group.items.length > 0);
   const filteredCount = filtered.reduce((count, group) => count + group.items.length, 0);
-  const filtersActive = channel !== 'all' || level !== 'all' || progress !== 'all';
+  const filtersActive = !!query || channel !== 'all' || level !== 'all' || progress !== 'all';
   function resetFilters() {
+    setQuery('');
     setChannel('all');
     setLevel('all');
     setProgress('all');
@@ -202,8 +206,8 @@ export function SimHub({ lang }: { lang: Language }) {
   ];
   return (
     <>
-      <header className="intro">
-        <p className="eyebrow">{t('eyebrow')}</p>
+      <header className="eco-hero">
+        <div>
         <h1>{t('title')}</h1>
         <p className="lead">{t('lead')}</p>
         {tried > 0 && (
@@ -211,7 +215,79 @@ export function SimHub({ lang }: { lang: Language }) {
             {t('progress')}: <strong>{tried}</strong> / {all.length}
           </p>
         )}
+        </div>
       </header>
+      <section className="eco-controls hub-catalog" aria-labelledby="hub-filter-heading">
+        <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
+        <div className="eco-pills" role="group" aria-label={t('filter-channel')}>{[{id:'all',it:'Tutti',en:'All'},...GROUPS].map(g=><button className="ds-btn" key={g.id} aria-pressed={channel===g.id} onClick={()=>setChannel(g.id)}>{g[lang]}</button>)}</div>
+        <div className="eco-searchrow"><label>{t('catalog-search')}<input value={query} onChange={e=>setQuery(e.target.value)}/></label></div>
+        <div className="hub-filters">
+          <label>
+            {t('filter-channel')}
+            <select className="ds-select" value={channel} onChange={(e) => setChannel(e.target.value)}>
+              <option value="all">{t('filter-all')}</option>
+              {GROUPS.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g[lang]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t('filter-level')}
+            <select className="ds-select" value={level} onChange={(e) => setLevel(e.target.value)}>
+              <option value="all">{t('filter-all')}</option>
+              <option value="base">{t('level-base')}</option>
+              <option value="intermediate">{t('level-intermediate')}</option>
+            </select>
+          </label>
+          <label>
+            {t('filter-status')}
+            <select className="ds-select" value={progress} onChange={(e) => setProgress(e.target.value)}>
+              <option value="all">{t('filter-all')}</option>
+              <option value="new">{t('filter-new')}</option>
+              <option value="retry">{t('status-retry')}</option>
+              <option value="recognised">{t('status-first-ok')}</option>
+            </select>
+          </label>
+          <button type="button" className="ds-btn" disabled={!filtersActive} onClick={resetFilters}>
+            {t('filter-reset')}
+          </button>
+        </div>
+        <p role="status">
+          {t('filter-results')}: {filteredCount} / {all.length}
+        </p>
+        {!filteredCount && <p>{t('filter-empty')}</p>}
+      </section>
+      {filtered.map((g) => (
+        <section key={g.id} aria-labelledby={`hub-${g.id}`}>
+          <h2 id={`hub-${g.id}`} className="hub-heading">
+            {icons[g.id]} {it ? g.it : g.en}
+          </h2>
+          <p>{it ? g.itBody : g.enBody}</p>
+          <ul className="eco-grid guide-list hub-grid">
+            {g.items.map((e) => {
+              const st = status(e.id);
+              return (
+                <li key={e.id}>
+                  <a className="card guide-card" href={PRACTICE_INFO[e.id].href}>
+                    <span className="guide-card-title">{PRACTICE_INFO[e.id].title[lang]}</span>
+                    <span className="guide-goal">{it ? e.it : e.en}</span>
+                    <span className="hub-meta">
+                      <span className={'level-badge level-' + e.level}>
+                        {e.level === 'base' ? t('level-base') : t('level-intermediate')}
+                      </span>
+                      <span>{e.level === 'base' ? t('minutes-base') : t('minutes-intermediate')}</span>
+                      {st && <span className="hub-status">{st}</span>}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+      <details className="eco-controls"><summary>{t('other-paths')}</summary>
       <section aria-labelledby="hub-start" className="hub-start">
         <h2 id="hub-start">{t('start-title')}</h2>
         <p>{t('start-lead')}</p>
@@ -264,74 +340,7 @@ export function SimHub({ lang }: { lang: Language }) {
           {t('tools-cta')}
         </a>
       </section>
-      <section className="card hub-catalog" aria-labelledby="hub-filter-heading">
-        <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
-        <div className="hub-filters">
-          <label>
-            {t('filter-channel')}
-            <select className="ds-select" value={channel} onChange={(e) => setChannel(e.target.value)}>
-              <option value="all">{t('filter-all')}</option>
-              {GROUPS.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g[lang]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {t('filter-level')}
-            <select className="ds-select" value={level} onChange={(e) => setLevel(e.target.value)}>
-              <option value="all">{t('filter-all')}</option>
-              <option value="base">{t('level-base')}</option>
-              <option value="intermediate">{t('level-intermediate')}</option>
-            </select>
-          </label>
-          <label>
-            {t('filter-status')}
-            <select className="ds-select" value={progress} onChange={(e) => setProgress(e.target.value)}>
-              <option value="all">{t('filter-all')}</option>
-              <option value="new">{t('filter-new')}</option>
-              <option value="retry">{t('status-retry')}</option>
-              <option value="recognised">{t('status-first-ok')}</option>
-            </select>
-          </label>
-          <button type="button" className="ds-btn" disabled={!filtersActive} onClick={resetFilters}>
-            {t('filter-reset')}
-          </button>
-        </div>
-        <p role="status">
-          {t('filter-results')}: {filteredCount} / {all.length}
-        </p>
-        {!filteredCount && <p>{t('filter-empty')}</p>}
-      </section>
-      {filtered.map((g) => (
-        <section key={g.id} aria-labelledby={`hub-${g.id}`}>
-          <h2 id={`hub-${g.id}`} className="hub-heading">
-            {icons[g.id]} {it ? g.it : g.en}
-          </h2>
-          <p>{it ? g.itBody : g.enBody}</p>
-          <ul className="guide-list hub-grid">
-            {g.items.map((e) => {
-              const st = status(e.id);
-              return (
-                <li key={e.id}>
-                  <a className="card guide-card" href={PRACTICE_INFO[e.id].href}>
-                    <span className="guide-card-title">{PRACTICE_INFO[e.id].title[lang]}</span>
-                    <span className="guide-goal">{it ? e.it : e.en}</span>
-                    <span className="hub-meta">
-                      <span className={'level-badge level-' + e.level}>
-                        {e.level === 'base' ? t('level-base') : t('level-intermediate')}
-                      </span>
-                      <span>{e.level === 'base' ? t('minutes-base') : t('minutes-intermediate')}</span>
-                      {st && <span className="hub-status">{st}</span>}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+      </details>
     </>
   );
 }

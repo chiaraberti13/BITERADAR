@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
@@ -404,10 +405,10 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             : 'Start with the basics or explore an advanced triage topic. Each guide includes a synthetic case, a question and a worked answer to compare with your reasoning.'}
         </p>
       </header>
-      <ol className="guide-list">
+      <ol className="eco-grid guide-list">
         {curriculum.map((guide, i) => (
           <li key={guide.slug}>
-            <a className="card guide-card" href={'#guide/' + guide.slug}>
+            <a className="eco-card card guide-card" href={'#guide/' + guide.slug}>
               <span className="guide-card-n" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>

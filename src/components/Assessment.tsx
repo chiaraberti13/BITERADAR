@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { useState } from 'react';
 import type { Language } from '../types';
 import { EXERCISES, type Exercise } from '../assessment/catalog';
@@ -114,7 +115,7 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
   const wrong = answered.filter((e) => progress[e.id] && !progress[e.id]?.correct);
   return (
     <>
-      <header className="intro">
+      <header className="eco-assessment-head intro">
         <p className="eyebrow">{it ? 'Mettiti alla prova' : 'Test yourself'}</p>
         <h1>
           {path

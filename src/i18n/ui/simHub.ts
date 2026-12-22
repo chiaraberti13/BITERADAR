@@ -8,6 +8,8 @@ export const SIMHUB_TEXT = {
     'Fake scenes with tools that imitate the real ones: phone, chat, browser, mail. Each scene has a scam and a genuine version. Nothing is sent and no link opens.'
   ),
   'catalog-heading': bi('Trova una scena', 'Find a scene'),
+  'catalog-search': bi('Cerca attività', 'Search activities'),
+  'other-paths': bi('Percorsi consigliati e altri strumenti', 'Recommended paths and other tools'),
   'filter-channel': bi('Canale', 'Channel'),
   'filter-level': bi('Livello', 'Level'),
   'filter-status': bi('Stato personale', 'Personal progress'),
