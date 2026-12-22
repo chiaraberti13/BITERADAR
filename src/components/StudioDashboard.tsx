@@ -14,6 +14,10 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { Language } from '../types';
+import { SCENARIOS } from '../content/dailyChallenge';
+import { SIM_ORDER } from '../content/simOrder';
+import { GUIDE_TITLES } from '../content/guideTitles';
+import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { SECTION_HASH } from '../navigation';
 
 /**
@@ -232,19 +236,19 @@ export function StudioDashboard({ lang }: { lang: Language }) {
 
         <div className="stats">
           <div className="stat">
-            <strong>111</strong>
+            <strong>{SCENARIOS.length}</strong>
             <span>{tx(T.statScenarios)}</span>
           </div>
           <div className="stat">
-            <strong>17</strong>
+            <strong>{SIM_ORDER.length}</strong>
             <span>{tx(T.statSims)}</span>
           </div>
           <div className="stat">
-            <strong>32</strong>
+            <strong>{Object.keys(GUIDE_TITLES).length}</strong>
             <span>{tx(T.statGuides)}</span>
           </div>
           <div className="stat">
-            <strong>108</strong>
+            <strong>{GLOSSARY_TERMS.length}</strong>
             <span>{tx(T.statTerms)}</span>
           </div>
         </div>
