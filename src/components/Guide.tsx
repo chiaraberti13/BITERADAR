@@ -126,6 +126,7 @@ function PrivacyPage({ it }: { it: boolean }) {
 export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; privacy: boolean; path?: string }) {
   const it = lang === 'it';
   const setLastGuide = useStore((st) => st.setLastGuide);
+  const [manualQuery, setManualQuery] = useState('');
 
   const slug = path.startsWith('guide/') ? path.slice(6).replace(/\/+$/, '') : '';
   const selected = guides.find((g) => g.slug === slug);
@@ -396,18 +397,66 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
 
   return (
     <>
-      <header className="intro">
+      <header className="eco-manual-head">
         <p className="eyebrow">{it ? 'Base di conoscenza' : 'Knowledge base'}</p>
         <h1>{it ? 'Manuale' : 'Manual'}</h1>
-        <p className="lead">
+        <p>
           {it
             ? 'Parti dalle basi oppure scegli un tema di triage avanzato. Ogni guida propone un caso sintetico con una domanda e una soluzione da confrontare con il tuo ragionamento.'
             : 'Start with the basics or explore an advanced triage topic. Each guide includes a synthetic case, a question and a worked answer to compare with your reasoning.'}
         </p>
-        <p className="intro-meta">{curriculum.length} {it ? 'guide' : 'guides'}</p>
       </header>
-      <ol className="eco-grid guide-list">
-        {curriculum.map((guide, i) => (
+      {(() => {
+        const levelCount = new Set(guides.map((g) => g.level)).size;
+        const simCount = new Set(guides.flatMap((g) => g.simulations ?? [])).size;
+        return (
+          <div className="eco-stats">
+            {(
+              [
+                [curriculum.length, it ? 'Guide' : 'Guides'],
+                [levelCount, it ? 'Livelli' : 'Levels'],
+                [simCount, it ? 'Simulazioni collegate' : 'Linked simulations']
+              ] as [number, string][]
+            ).map(([n, label]) => (
+              <div className="eco-stat" key={label}>
+                <strong>{n}</strong>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        );
+      })()}
+      <section className="eco-controls">
+        <div className="eco-searchrow">
+          <label>
+            {it ? 'Cerca nel manuale' : 'Search the manual'}
+            <input
+              value={manualQuery}
+              onChange={(e) => setManualQuery(e.target.value)}
+              placeholder={it ? 'Titolo o descrizione…' : 'Title or description…'}
+            />
+          </label>
+        </div>
+      </section>
+      {(() => {
+        const fold = (s: string) =>
+          s
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+        const q = manualQuery.trim();
+        const shown = curriculum.filter(
+          (g) => !q || fold(g.title[lang] + ' ' + g.goal[lang]).includes(fold(q))
+        );
+        return (
+          <>
+            <p className="eco-count" role="status">
+              {shown.length + ' ' + (it ? 'di' : 'of') + ' ' + curriculum.length + ' ' + (it ? 'guide' : 'guides')}
+            </p>
+            <ol className="eco-grid guide-list">
+              {shown.map((guide) => {
+                const i = curriculum.indexOf(guide);
+                return (
           <li key={guide.slug}>
             <a className="eco-card card guide-card" href={'#guide/' + guide.slug}>
               <span className="guide-card-n" aria-hidden="true">
@@ -421,8 +470,12 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
               </span>
             </a>
           </li>
-        ))}
-      </ol>
+                );
+              })}
+            </ol>
+          </>
+        );
+      })()}
       <section className="card guide-arch" aria-labelledby="arch-heading">
         <h2 id="arch-heading">
           {it ? 'Architettura tecnica e principi forensi' : 'Technical architecture & forensic principles'}
