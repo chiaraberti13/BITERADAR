@@ -216,6 +216,11 @@ export function SimHub({ lang }: { lang: Language }) {
           </p>
         )}
       </header>
+      <div className="eco-stats">
+        <div className="eco-stat"><strong>{all.length}</strong><span>{it ? 'Scene' : 'Scenes'}</span></div>
+        <div className="eco-stat"><strong>{GROUPS.length}</strong><span>{it ? 'Canali' : 'Channels'}</span></div>
+        <div className="eco-stat"><strong>2</strong><span>{it ? 'Livelli' : 'Levels'}</span></div>
+      </div>
       <section className="eco-controls hub-catalog" aria-labelledby="hub-filter-heading">
         <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
         <div className="eco-pills" role="group" aria-label={t('filter-channel')}>{[{id:'all',it:'Tutti',en:'All'},...GROUPS].map(g=><button className="ds-btn" key={g.id} aria-pressed={channel===g.id} onClick={()=>setChannel(g.id)}>{g[lang]}</button>)}</div>
