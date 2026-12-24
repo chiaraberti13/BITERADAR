@@ -120,7 +120,7 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
   return (
     <div className="eco-assessment-shell">
       <header className="eco-assessment-head intro">
-        <p className="eyebrow">{it ? 'Mettiti alla prova' : 'Test yourself'}</p>
+        <p className="eyebrow">BiteRadar</p>
         <h1>
           {path
             ? (it ? 'Verifica di sintesi: ' : 'Closing check: ') + path.title[lang]
