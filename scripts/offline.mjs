@@ -14,7 +14,7 @@ await writeFile(
   [
     'const name=' + JSON.stringify(cache) + ';',
     'const files=' + JSON.stringify(files) + ';',
-    "self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(files))));",
+    "self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(name).then(c=>c.addAll(files)));});",
     "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('biteradar-assets-') && k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));",
     "self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||u.search)return;const key=u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname;if(files.includes(key))e.respondWith(caches.open(name).then(c=>c.match(key)).then(hit=>hit||fetch(e.request)));});"
   ].join('\n')
