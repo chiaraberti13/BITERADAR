@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import Onboarding from './components/Onboarding';
 import { BackToTop } from './components/BackToTop';
-import { BookOpen, ClipboardCheck, FlaskConical, LayoutGrid, Library, ScanSearch, type LucideIcon } from 'lucide-react';
+import { BookOpen, ClipboardCheck, FlaskConical, HelpCircle, LayoutGrid, Library, ScanSearch, type LucideIcon } from 'lucide-react';
 import { AppHeader } from './ds';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
@@ -125,6 +125,18 @@ export default function App() {
         }))}
         navLabel={it ? 'Navigazione principale' : 'Main navigation'}
         onNavigate={() => content.current?.focus()}
+        actions={
+          <button
+            type="button"
+            className="ds-btn ds-btn-ghost ds-btn--sm"
+            onClick={() => setShowOnboarding(true)}
+            aria-label={it ? 'Aiuto' : 'Help'}
+            title={it ? 'Aiuto' : 'Help'}
+          >
+            <HelpCircle size={16} aria-hidden="true" />
+            <span className="ds-btn-label">{it ? 'Aiuto' : 'Help'}</span>
+          </button>
+        }
       />
       <main id="content" tabIndex={-1} ref={content}>
         {parsed.kind === 'sim' && (
