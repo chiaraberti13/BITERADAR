@@ -207,8 +207,8 @@ export function SimHub({ lang }: { lang: Language }) {
   return (
     <>
       <header className="intro">
-        <p className="eyebrow">{it ? 'Scene interattive' : 'Interactive scenes'}</p>
-        <h1>{t('title')}</h1>
+        <p className="eyebrow">BiteRadar</p>
+        <h1>{it ? 'Pratica' : 'Practice'}</h1>
         <p className="lead">{t('lead')}</p>
         {tried > 0 && (
           <p className="hub-progress">
