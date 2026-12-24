@@ -128,7 +128,7 @@ export default function App() {
         actions={
           <button
             type="button"
-            className="ds-btn ds-btn-ghost ds-btn--sm"
+            className="ds-btn"
             onClick={() => setShowOnboarding(true)}
             aria-label={it ? 'Aiuto' : 'Help'}
             title={it ? 'Aiuto' : 'Help'}
