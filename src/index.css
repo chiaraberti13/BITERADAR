@@ -4027,7 +4027,7 @@ fieldset > legend {
 .hero h1 {
   /* Kit v2.1.0 page standard: 30 px, 40 px from 1024 px (same as the other apps). */
   font-size: var(--ds-text-3xl);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.025em;
   text-wrap: balance;
