@@ -441,6 +441,13 @@ p {
   min-width: 0;
 }
 
+/* The HelpNow block follows the Studio dashboard as a sibling, so it needs the
+   same inter-section spacing the Studio sections use (it was touching the row
+   above with no gap). */
+.help-now {
+  margin-top: 20px;
+}
+
 .card h2,
 .verdict h2 {
   font-size: 18px;
