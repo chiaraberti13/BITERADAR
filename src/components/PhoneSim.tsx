@@ -293,6 +293,8 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                     type="button"
                     className="ph-link"
                     disabled={locked}
+                    aria-expanded={s.linkSheet}
+                    aria-controls="ph-link-sheet"
                     onClick={() => dispatch({ type: 'preview-link' })}
                   >
                     {BR001.linkLabel[lang]}
@@ -342,7 +344,18 @@ export default function PhoneSim({ lang }: { lang: Language }) {
                 </button>
               </div>
               {s.linkSheet && (
-                <div className="ph-sheet" role="dialog" aria-label={t('link-preview')}>
+                <div
+                  className="ph-sheet"
+                  id="ph-link-sheet"
+                  role="group"
+                  aria-label={t('link-preview')}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      e.stopPropagation();
+                      dispatch({ type: 'close-sheet' });
+                    }
+                  }}
+                >
                   <p>
                     <strong>{t('open-this-link')}</strong>
                   </p>
