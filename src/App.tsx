@@ -209,13 +209,9 @@ export default function App() {
           ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
           : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
         <div className="eco-footer-meta">
-          <span>{it ? 'Costruito da Chiara Berti © 2026 · ' : 'Built by Chiara Berti © 2026 · '}<a href="https://github.com/chiaraberti13/BITERADAR" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-          <span>{it ? 'Licenza GPL-3.0' : 'GPL-3.0 license'} · <a href="#privacy">Privacy</a></span>
+          <span>{it ? 'Costruito da Chiara Berti © 2026' : 'Built by Chiara Berti © 2026'} · <a href="https://github.com/chiaraberti13/BITERADAR" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+          <span><a href="https://github.com/chiaraberti13/BITERADAR/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a> · {it ? 'Progressi salvati nel browser' : 'Progress stays in this browser'}</span>
         </div>
-        <nav aria-label={it ? 'Altre pagine' : 'More pages'} className="eco-footer-meta" style={{ justifyContent: 'flex-start' }}>
-          <a href="#search">{it ? 'Cerca' : 'Search'}</a>
-          <a href="#groups">{it ? 'Per scuole, famiglie e PMI' : 'For schools, families and businesses'}</a>
-        </nav>
       </footer>
       {showOnboarding && <Onboarding language={lang} onDone={dismissOnboarding} />}
     </>
