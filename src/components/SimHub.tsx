@@ -230,7 +230,7 @@ export function SimHub({ lang }: { lang: Language }) {
           <span>{it ? 'Canali' : 'Channels'}</span>
         </div>
         <div className="eco-stat">
-          <strong>2</strong>
+          <strong>{new Set(all.map((e) => e.level)).size}</strong>
           <span>{it ? 'Livelli' : 'Levels'}</span>
         </div>
       </div>
@@ -250,17 +250,6 @@ export function SimHub({ lang }: { lang: Language }) {
           </label>
         </div>
         <div className="hub-filters">
-          <label>
-            {t('filter-channel')}
-            <select className="ds-select" value={channel} onChange={(e) => setChannel(e.target.value)}>
-              <option value="all">{t('filter-all')}</option>
-              {GROUPS.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g[lang]}
-                </option>
-              ))}
-            </select>
-          </label>
           <label>
             {t('filter-level')}
             <select className="ds-select" value={level} onChange={(e) => setLevel(e.target.value)}>
