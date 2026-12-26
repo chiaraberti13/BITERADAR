@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { Language } from '../types';
 import { SCENARIOS } from '../content/dailyChallenge';
+import { PRACTICE_INFO } from '../content/practice';
 import { SIM_ORDER } from '../content/simOrder';
 import { GUIDE_TITLES } from '../content/guideTitles';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
@@ -103,7 +104,7 @@ const TILES: { icon: LucideIcon; href: string; title: keyof typeof T; desc: keyo
 const MISSIONS: { icon: LucideIcon; href: string; title: BI; desc: BI }[] = [
   {
     icon: Smartphone,
-    href: SECTION_HASH.simulations,
+    href: PRACTICE_INFO['br-001'].href,
     title: bi('SMS: consegna sospesa', 'SMS: delivery on hold'),
     desc: bi('Riconosci urgenza, dominio e richiesta.', 'Identify urgency, domain and request.')
   },
@@ -115,16 +116,16 @@ const MISSIONS: { icon: LucideIcon; href: string; title: BI; desc: BI }[] = [
   },
   {
     icon: MonitorPlay,
-    href: SECTION_HASH.simulations,
+    href: PRACTICE_INFO['br-002'].href,
     title: bi('Chiamata della banca', 'Bank call'),
     desc: bi("Verifica l'identità del chiamante.", "Verify the caller's identity.")
   }
 ];
 
-const MODULES: BI[] = [
-  bi('Fermati e osserva', 'Pause and observe'),
-  bi('Verifica il mittente', 'Verify the sender'),
-  bi('Scegli e segnala', 'Decide and report')
+const MODULES: { text: BI; href: string }[] = [
+  { text: bi('Fermati e osserva', 'Pause and observe'), href: '#guide/message-scam-field-guide' },
+  { text: bi('Verifica il mittente', 'Verify the sender'), href: '#guide/links-and-spoofing' },
+  { text: bi('Scegli e segnala', 'Decide and report'), href: '#guide/incident-reporting' }
 ];
 
 export function StudioDashboard({ lang }: { lang: Language }) {
@@ -303,12 +304,12 @@ export function StudioDashboard({ lang }: { lang: Language }) {
               <h2>{tx(T.pathTitle)}</h2>
             </div>
             {MODULES.map((m, i) => (
-              <div key={m.en} className="module-row">
+              <div key={m.text.en} className="module-row">
                 <span>{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <strong>{tx(m)}</strong>
+                  <strong>{tx(m.text)}</strong>
                 </div>
-                <a className="st-btn" href={SECTION_HASH.guide}>
+                <a className="st-btn" href={m.href}>
                   {tx(T.open)}
                 </a>
               </div>
