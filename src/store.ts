@@ -117,6 +117,8 @@ interface State extends Preferences {
   recordAnswer: (id: ExerciseId, correct: boolean) => void;
   recordPractice: (id: PracticeId, tone: PracticeTone, variant?: 'fraud' | 'genuine', decision?: string) => void;
   resetAssessment: () => void;
+  /** Clear only the given exercises, so resetting one learning path keeps the others. */
+  resetAssessmentFor: (ids: ExerciseId[]) => void;
   resetPractice: () => void;
   clearAnalysis: () => void;
 }
@@ -158,6 +160,12 @@ export const useStore = create<State>()(
           return { practice: { ...state.practice, [id]: decisions ? { ...next, decisions } : next } };
         }),
       resetAssessment: () => set({ assessment: {} }),
+      resetAssessmentFor: (ids) =>
+        set((state) => {
+          const next = { ...state.assessment };
+          for (const id of ids) delete next[id];
+          return { assessment: next };
+        }),
       resetPractice: () => set({ assessment: {}, practice: {} }),
       clearAnalysis: () => set({ analysis: null })
     }),

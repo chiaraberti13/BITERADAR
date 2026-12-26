@@ -109,12 +109,15 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
   const shown = path ? EXERCISES.filter((e) => path.synthesis.includes(e.id)) : EXERCISES;
   const progress = useStore((s) => s.assessment);
   const resetAssessment = useStore((s) => s.resetAssessment);
+  const resetAssessmentFor = useStore((s) => s.resetAssessmentFor);
   // Changing the key remounts the cards, clearing their local choices after a reset.
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
   const [all, setAll] = useState(false);
   const current = Math.min(index, Math.max(0, shown.length - 1));
-  const answered = EXERCISES.filter((e) => progress[e.id]);
+  // Scope the counters and the review to the cases on screen: on a path's closing
+  // check they cover only that path, so one path never shows or clears another's results.
+  const answered = shown.filter((e) => progress[e.id]);
   const correct = answered.filter((e) => progress[e.id]?.correct).length;
   const wrong = answered.filter((e) => progress[e.id] && !progress[e.id]?.correct);
   return (
@@ -144,8 +147,8 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
       <section className="card" aria-label={it ? 'Progressi' : 'Progress'}>
         <p role="status">
           {it
-            ? `${answered.length} di ${EXERCISES.length} svolti · ${correct} corretti`
-            : `${answered.length} of ${EXERCISES.length} done · ${correct} correct`}
+            ? `${answered.length} di ${shown.length} svolti · ${correct} corretti`
+            : `${answered.length} of ${shown.length} done · ${correct} correct`}
         </p>
         <p>
           <small>
@@ -158,12 +161,24 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
           type="button"
           className="ds-btn ds-btn--sm"
           onClick={() => {
-            resetAssessment();
+            const message = path
+              ? it
+                ? `Azzerare le risposte di «${path.title[lang]}»? Gli altri percorsi restano.`
+                : `Reset the answers for “${path.title[lang]}”? The other paths are kept.`
+              : it
+                ? 'Azzerare TUTTE le risposte della Verifica?'
+                : 'Reset ALL assessment answers?';
+            if (!window.confirm(message)) return;
+            if (path) {
+              resetAssessmentFor(shown.map((e) => e.id));
+            } else {
+              resetAssessment();
+            }
             setRound((value) => value + 1);
             setIndex(0);
           }}
         >
-          {it ? 'Azzera' : 'Reset'}
+          {path ? (it ? 'Azzera questo percorso' : 'Reset this path') : it ? 'Azzera tutto' : 'Reset all'}
         </button>
       </section>
       <EcosystemQuestionNav
