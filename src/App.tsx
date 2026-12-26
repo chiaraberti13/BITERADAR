@@ -204,13 +204,18 @@ export default function App() {
         </Suspense>
       </main>
       <BackToTop lang={lang} onTop={() => content.current?.focus({ preventScroll: true })} />
-      <footer>
-        <span>{t.app.footer}</span>
-        <a href="#guide/i-clicked-what-now">{it ? 'Ho già cliccato: che fare' : 'I already clicked: what now'}</a>
-        <a href="#groups">{it ? 'Per scuole, famiglie e PMI' : 'For schools, families and businesses'}</a>
-        <a href="#search">{it ? 'Cerca' : 'Search'}</a>
-        <a href="#card">{it ? 'Scheda da stampare' : 'Printable card'}</a>
-        <a href="#privacy">Privacy</a>
+      <footer className="eco-footer">
+        <p className="eco-footer-note">{it
+          ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
+          : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
+        <div className="eco-footer-meta">
+          <span>{it ? 'Costruito da Chiara Berti © 2026 · ' : 'Built by Chiara Berti © 2026 · '}<a href="https://github.com/chiaraberti13/BITERADAR" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+          <span>{it ? 'Licenza GPL-3.0' : 'GPL-3.0 license'} · <a href="#privacy">Privacy</a></span>
+        </div>
+        <nav aria-label={it ? 'Altre pagine' : 'More pages'} className="eco-footer-meta" style={{ justifyContent: 'flex-start' }}>
+          <a href="#search">{it ? 'Cerca' : 'Search'}</a>
+          <a href="#groups">{it ? 'Per scuole, famiglie e PMI' : 'For schools, families and businesses'}</a>
+        </nav>
       </footer>
       {showOnboarding && <Onboarding language={lang} onDone={dismissOnboarding} />}
     </>

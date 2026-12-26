@@ -1,5 +1,4 @@
 import type { Language } from '../types';
-import { HelpNow } from './HelpNow';
 import { StudioDashboard } from './StudioDashboard';
 
 /**
@@ -12,7 +11,6 @@ export function Overview({ lang }: { lang: Language }) {
   return (
     <>
       <StudioDashboard lang={lang} />
-      <HelpNow lang={lang} />
     </>
   );
 }
