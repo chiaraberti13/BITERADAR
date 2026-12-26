@@ -1,6 +1,6 @@
 import '../ecosystem-layout.css';
 import { EcosystemQuestionNav } from './EcosystemQuestionNav';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Language } from '../types';
 import { EXERCISES, type Exercise } from '../assessment/catalog';
 import { isDeepDive, DEEP_DIVE_LABEL, DEEP_DIVE_NOTE } from '../content/deepDive';
@@ -20,7 +20,7 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
   const name = 'exercise-' + exercise.id;
   const deepDive = isDeepDive(exercise.guide);
   return (
-    <article className="card eco-question-card" aria-labelledby={name + '-q'}>
+    <article id={name} tabIndex={-1} className="card eco-question-card" aria-labelledby={name + '-q'}>
       <p>
         <small>{domainName.get(exercise.domain)?.[lang]}</small>
         {deepDive ? (
@@ -115,6 +115,19 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
   const [index, setIndex] = useState(0);
   const [all, setAll] = useState(false);
   const current = Math.min(index, Math.max(0, shown.length - 1));
+  const pendingFocus = useRef(false);
+  // Move focus to the exercise the learner navigated to, so keyboard and screen-reader
+  // users land on the new question. Only on explicit navigation (prev/next/select),
+  // never on first render or when switching view mode, so it does not fight their place.
+  useEffect(() => {
+    if (!pendingFocus.current || all) {
+      pendingFocus.current = false;
+      return;
+    }
+    pendingFocus.current = false;
+    const target = shown[current];
+    if (target) document.getElementById('exercise-' + target.id)?.focus();
+  }, [current, all, shown]);
   // Scope the counters and the review to the cases on screen: on a path's closing
   // check they cover only that path, so one path never shows or clears another's results.
   const answered = shown.filter((e) => progress[e.id]);
@@ -185,7 +198,10 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
         lang={lang}
         count={shown.length}
         index={current}
-        onChange={setIndex}
+        onChange={(i) => {
+          pendingFocus.current = true;
+          setIndex(i);
+        }}
         all={all}
         onAllChange={setAll}
         answered={shown.filter((e) => progress[e.id]).length}
