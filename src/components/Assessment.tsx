@@ -166,9 +166,20 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
           {it ? 'Azzera' : 'Reset'}
         </button>
       </section>
-      <EcosystemQuestionNav lang={lang} count={shown.length} index={current} onChange={setIndex} all={all} onAllChange={setAll} answered={shown.filter(e => progress[e.id]).length} labels={shown.map(e => domainName.get(e.domain)?.[lang] ?? '')}/>
+      <EcosystemQuestionNav
+        lang={lang}
+        count={shown.length}
+        index={current}
+        onChange={setIndex}
+        all={all}
+        onAllChange={setAll}
+        answered={shown.filter((e) => progress[e.id]).length}
+        labels={shown.map((e) => domainName.get(e.domain)?.[lang] ?? '')}
+      />
       {shown.map((exercise, n) => (
-        <div key={exercise.id + round} hidden={!all && n !== current}><ExerciseCard exercise={exercise} lang={lang} /></div>
+        <div key={exercise.id + round} hidden={!all && n !== current}>
+          <ExerciseCard exercise={exercise} lang={lang} />
+        </div>
       ))}
       <section className="card" aria-label={it ? 'Ripasso' : 'Review'}>
         <h2>{it ? 'Ripasso' : 'Review'}</h2>

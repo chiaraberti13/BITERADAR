@@ -445,9 +445,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             .replace(/[\u0300-\u036f]/g, '')
             .toLowerCase();
         const q = manualQuery.trim();
-        const shown = curriculum.filter(
-          (g) => !q || fold(g.title[lang] + ' ' + g.goal[lang]).includes(fold(q))
-        );
+        const shown = curriculum.filter((g) => !q || fold(g.title[lang] + ' ' + g.goal[lang]).includes(fold(q)));
         return (
           <>
             <p className="eco-count" role="status">
@@ -457,19 +455,19 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
               {shown.map((guide) => {
                 const i = curriculum.indexOf(guide);
                 return (
-          <li key={guide.slug}>
-            <a className="eco-card card guide-card" href={'#guide/' + guide.slug}>
-              <span className="guide-card-n" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="guide-card-title">{guide.title[lang]}</span>
-              <span className="guide-goal">{guide.goal[lang]}</span>
-              <span className="guide-more">
-                {it ? 'Leggi la guida' : 'Read the guide'}
-                <ArrowLeftIcon className="icon flip" />
-              </span>
-            </a>
-          </li>
+                  <li key={guide.slug}>
+                    <a className="eco-card card guide-card" href={'#guide/' + guide.slug}>
+                      <span className="guide-card-n" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="guide-card-title">{guide.title[lang]}</span>
+                      <span className="guide-goal">{guide.goal[lang]}</span>
+                      <span className="guide-more">
+                        {it ? 'Leggi la guida' : 'Read the guide'}
+                        <ArrowLeftIcon className="icon flip" />
+                      </span>
+                    </a>
+                  </li>
                 );
               })}
             </ol>

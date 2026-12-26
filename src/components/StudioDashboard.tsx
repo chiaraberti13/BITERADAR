@@ -11,7 +11,7 @@ import {
   Search,
   ShieldCheck,
   Smartphone,
-  type LucideIcon,
+  type LucideIcon
 } from 'lucide-react';
 import type { Language } from '../types';
 import { SCENARIOS } from '../content/dailyChallenge';
@@ -36,13 +36,13 @@ const T = {
   title: bi('Riconosci le truffe digitali', 'Spot digital scams'),
   desc: bi(
     'Impara a riconoscere messaggi, chiamate e siti sospetti. Analizza i segnali e verifica prima di agire.',
-    'Learn to recognize suspicious messages, calls and websites. Examine the clues and verify before acting.',
+    'Learn to recognize suspicious messages, calls and websites. Examine the clues and verify before acting.'
   ),
   start: bi('Prova una scena', 'Try a scene'),
   openGuide: bi('Leggi prima le basi', 'Read the basics first'),
   hint: bi(
     'Ambiente didattico · dati sintetici · collegamenti inerti',
-    'Educational environment · synthetic data · inert links',
+    'Educational environment · synthetic data · inert links'
   ),
   flowTitle: bi('Flusso di apprendimento', 'Learning flow'),
   localDemo: bi('Demo locale', 'Local demo'),
@@ -66,41 +66,38 @@ const T = {
   tSim: bi('Prova le simulazioni', 'Try the simulations'),
   tSimD: bi('Scene realistiche di SMS, chat e chiamate.', 'Realistic scenes of texts, chats and calls.'),
   tVerify: bi('Mettiti alla prova', 'Put yourself to the test'),
-  tVerifyD: bi('Esercizi su scenari, con spiegazione.', 'Scenario exercises, each explained.'),
+  tVerifyD: bi('Esercizi su scenari, con spiegazione.', 'Scenario exercises, each explained.')
 } satisfies Record<string, BI>;
 
 const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
   {
     icon: Mail,
     name: bi('Ricevi', 'Receive'),
-    caption: bi(
-      'Osserva il messaggio senza aprire i collegamenti.',
-      'Observe the message without opening any links.',
-    ),
+    caption: bi('Osserva il messaggio senza aprire i collegamenti.', 'Observe the message without opening any links.')
   },
   {
     icon: Search,
     name: bi('Analizza', 'Inspect'),
     caption: bi(
       'Confronta mittente, richiesta e contesto; cerca incongruenze.',
-      'Compare sender, request and context; look for inconsistencies.',
-    ),
+      'Compare sender, request and context; look for inconsistencies.'
+    )
   },
   {
     icon: ShieldCheck,
     name: bi('Verifica', 'Verify'),
     caption: bi(
       'Usa un canale indipendente e scegli un comportamento sicuro.',
-      'Use an independent channel and choose a safe action.',
-    ),
-  },
+      'Use an independent channel and choose a safe action.'
+    )
+  }
 ];
 
 const TILES: { icon: LucideIcon; href: string; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, href: SECTION_HASH.guide, title: 'tStudia', desc: 'tStudiaD' },
   { icon: ScanSearch, href: SECTION_HASH.tools, title: 'tTools', desc: 'tToolsD' },
   { icon: Smartphone, href: SECTION_HASH.simulations, title: 'tSim', desc: 'tSimD' },
-  { icon: ClipboardCheck, href: SECTION_HASH.assessment, title: 'tVerify', desc: 'tVerifyD' },
+  { icon: ClipboardCheck, href: SECTION_HASH.assessment, title: 'tVerify', desc: 'tVerifyD' }
 ];
 
 const MISSIONS: { icon: LucideIcon; href: string; title: BI; desc: BI }[] = [
@@ -108,26 +105,26 @@ const MISSIONS: { icon: LucideIcon; href: string; title: BI; desc: BI }[] = [
     icon: Smartphone,
     href: SECTION_HASH.simulations,
     title: bi('SMS: consegna sospesa', 'SMS: delivery on hold'),
-    desc: bi('Riconosci urgenza, dominio e richiesta.', 'Identify urgency, domain and request.'),
+    desc: bi('Riconosci urgenza, dominio e richiesta.', 'Identify urgency, domain and request.')
   },
   {
     icon: ScanSearch,
     href: SECTION_HASH.tools,
     title: bi('Analizzatore email', 'Email analyzer'),
-    desc: bi('Confronta mittente, header e link.', 'Compare sender, headers and links.'),
+    desc: bi('Confronta mittente, header e link.', 'Compare sender, headers and links.')
   },
   {
     icon: MonitorPlay,
     href: SECTION_HASH.simulations,
     title: bi('Chiamata della banca', 'Bank call'),
-    desc: bi("Verifica l'identità del chiamante.", "Verify the caller's identity."),
-  },
+    desc: bi("Verifica l'identità del chiamante.", "Verify the caller's identity.")
+  }
 ];
 
 const MODULES: BI[] = [
   bi('Fermati e osserva', 'Pause and observe'),
   bi('Verifica il mittente', 'Verify the sender'),
-  bi('Scegli e segnala', 'Decide and report'),
+  bi('Scegli e segnala', 'Decide and report')
 ];
 
 export function StudioDashboard({ lang }: { lang: Language }) {

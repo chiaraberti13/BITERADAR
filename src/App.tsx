@@ -4,7 +4,16 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import Onboarding from './components/Onboarding';
 import { BackToTop } from './components/BackToTop';
-import { BookOpen, ClipboardCheck, FlaskConical, HelpCircle, LayoutGrid, Library, ScanSearch, type LucideIcon } from 'lucide-react';
+import {
+  BookOpen,
+  ClipboardCheck,
+  FlaskConical,
+  HelpCircle,
+  LayoutGrid,
+  Library,
+  ScanSearch,
+  type LucideIcon
+} from 'lucide-react';
 import { AppHeader } from './ds';
 import { uiMessages } from './i18n';
 import { Analyzer } from './components/Analyzer';
@@ -50,10 +59,18 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
 export default function App() {
   const { language: lang, setLanguage } = useStore();
   const [showOnboarding, setShowOnboarding] = useState(() => {
-    try { return !localStorage.getItem('biteradar-onboarded'); } catch { return false; }
+    try {
+      return !localStorage.getItem('biteradar-onboarded');
+    } catch {
+      return false;
+    }
   });
   const dismissOnboarding = () => {
-    try { localStorage.setItem('biteradar-onboarded', '1'); } catch { /* ignore */ }
+    try {
+      localStorage.setItem('biteradar-onboarded', '1');
+    } catch {
+      /* ignore */
+    }
     setShowOnboarding(false);
   };
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'overview');
@@ -205,12 +222,28 @@ export default function App() {
       </main>
       <BackToTop lang={lang} onTop={() => content.current?.focus({ preventScroll: true })} />
       <footer className="eco-footer">
-        <p className="eco-footer-note">{it
-          ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
-          : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
+        <p className="eco-footer-note">
+          {it
+            ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
+            : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}
+        </p>
         <div className="eco-footer-meta">
-          <span>{it ? 'Costruito da Chiara Berti © 2026' : 'Built by Chiara Berti © 2026'} · <a href="https://github.com/chiaraberti13/BITERADAR" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-          <span><a href="https://github.com/chiaraberti13/BITERADAR/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a> · {it ? 'Progressi salvati nel browser' : 'Progress stays in this browser'}</span>
+          <span>
+            {it ? 'Costruito da Chiara Berti © 2026' : 'Built by Chiara Berti © 2026'} ·{' '}
+            <a href="https://github.com/chiaraberti13/BITERADAR" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </span>
+          <span>
+            <a
+              href="https://github.com/chiaraberti13/BITERADAR/blob/main/PRIVACY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy
+            </a>{' '}
+            · {it ? 'Progressi salvati nel browser' : 'Progress stays in this browser'}
+          </span>
         </div>
       </footer>
       {showOnboarding && <Onboarding language={lang} onDone={dismissOnboarding} />}

@@ -44,10 +44,7 @@ export const OVERVIEW_TEXT = {
   'start-cta': bi('Continua dal Manuale', 'Continue with the Manual'),
   'start-word': bi('Passo', 'Step'),
   'start-1-name': bi('Prova', 'Try'),
-  'start-1-body': bi(
-    'Guarda una scena simulata e nota i segnali.',
-    'Watch a simulated scene and notice the signals.'
-  ),
+  'start-1-body': bi('Guarda una scena simulata e nota i segnali.', 'Watch a simulated scene and notice the signals.'),
   'start-1-cta': bi('Apri le simulazioni', 'Open the simulations'),
   'start-2-name': bi('Controlla', 'Check'),
   'start-2-body': bi(

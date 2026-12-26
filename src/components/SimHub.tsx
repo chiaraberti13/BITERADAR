@@ -170,7 +170,11 @@ export function SimHub({ lang }: { lang: Language }) {
     .map((group) => ({
       ...group,
       items: group.items.filter((entry) => {
-        if (query.trim() && !(PRACTICE_INFO[entry.id].title[lang]+' '+entry[lang]).toLowerCase().includes(query.trim().toLowerCase())) return false;
+        if (
+          query.trim() &&
+          !(PRACTICE_INFO[entry.id].title[lang] + ' ' + entry[lang]).toLowerCase().includes(query.trim().toLowerCase())
+        )
+          return false;
         if (level !== 'all' && entry.level !== level) return false;
         const attempt = practice[entry.id];
         if (progress === 'new') return !attempt;
@@ -217,14 +221,34 @@ export function SimHub({ lang }: { lang: Language }) {
         )}
       </header>
       <div className="eco-stats">
-        <div className="eco-stat"><strong>{all.length}</strong><span>{it ? 'Scene' : 'Scenes'}</span></div>
-        <div className="eco-stat"><strong>{GROUPS.length}</strong><span>{it ? 'Canali' : 'Channels'}</span></div>
-        <div className="eco-stat"><strong>2</strong><span>{it ? 'Livelli' : 'Levels'}</span></div>
+        <div className="eco-stat">
+          <strong>{all.length}</strong>
+          <span>{it ? 'Scene' : 'Scenes'}</span>
+        </div>
+        <div className="eco-stat">
+          <strong>{GROUPS.length}</strong>
+          <span>{it ? 'Canali' : 'Channels'}</span>
+        </div>
+        <div className="eco-stat">
+          <strong>2</strong>
+          <span>{it ? 'Livelli' : 'Levels'}</span>
+        </div>
       </div>
       <section className="eco-controls hub-catalog" aria-labelledby="hub-filter-heading">
         <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
-        <div className="eco-pills" role="group" aria-label={t('filter-channel')}>{[{id:'all',it:'Tutti',en:'All'},...GROUPS].map(g=><button className="ds-btn" key={g.id} aria-pressed={channel===g.id} onClick={()=>setChannel(g.id)}>{g[lang]}</button>)}</div>
-        <div className="eco-searchrow"><label>{t('catalog-search')}<input value={query} onChange={e=>setQuery(e.target.value)}/></label></div>
+        <div className="eco-pills" role="group" aria-label={t('filter-channel')}>
+          {[{ id: 'all', it: 'Tutti', en: 'All' }, ...GROUPS].map((g) => (
+            <button className="ds-btn" key={g.id} aria-pressed={channel === g.id} onClick={() => setChannel(g.id)}>
+              {g[lang]}
+            </button>
+          ))}
+        </div>
+        <div className="eco-searchrow">
+          <label>
+            {t('catalog-search')}
+            <input value={query} onChange={(e) => setQuery(e.target.value)} />
+          </label>
+        </div>
         <div className="hub-filters">
           <label>
             {t('filter-channel')}
@@ -291,59 +315,60 @@ export function SimHub({ lang }: { lang: Language }) {
           </ul>
         </section>
       ))}
-      <details className="eco-controls"><summary>{t('other-paths')}</summary>
-      <section aria-labelledby="hub-start" className="hub-start">
-        <h2 id="hub-start">{t('start-title')}</h2>
-        <p>{t('start-lead')}</p>
-        <ul className="hub-start-list">
-          {starters.map((st, i) => (
-            <li key={st.id}>
-              <a className="hub-start-card" href={PRACTICE_INFO[st.id].href}>
-                <span className="hub-step" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="guide-card-title">{PRACTICE_INFO[st.id].title[lang]}</span>
-                <span className="guide-goal">{t(st.k)}</span>
-                <span className="guide-more">
-                  {t('minutes-base')} <ArrowRightIcon className="icon" />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="hub-quick" className="hub-quick">
-        <SparklesIcon className="hub-icon" />
-        <div>
-          <h2 id="hub-quick">{t('quick-title')}</h2>
-          <p>
-            <strong>{t('quick-name')}.</strong> {t('quick-body')}
-          </p>
-        </div>
-        <a className="ds-btn" href="#game">
-          {t('quick-cta')}
-        </a>
-      </section>
-      <section aria-labelledby="hub-reason" className="hub-quick">
-        <SparklesIcon className="hub-icon" />
-        <div>
-          <h2 id="hub-reason">{t('reason-title')}</h2>
-          <p>{t('reason-body')}</p>
-        </div>
-        <a className="ds-btn" href="#reason">
-          {t('reason-cta')}
-        </a>
-      </section>
-      <section aria-labelledby="hub-tools" className="hub-quick">
-        <ScanSearchIcon className="hub-icon" />
-        <div>
-          <h2 id="hub-tools">{t('tools-title')}</h2>
-          <p>{t('tools-body')}</p>
-        </div>
-        <a className="ds-btn" href="#analyzer">
-          {t('tools-cta')}
-        </a>
-      </section>
+      <details className="eco-controls">
+        <summary>{t('other-paths')}</summary>
+        <section aria-labelledby="hub-start" className="hub-start">
+          <h2 id="hub-start">{t('start-title')}</h2>
+          <p>{t('start-lead')}</p>
+          <ul className="hub-start-list">
+            {starters.map((st, i) => (
+              <li key={st.id}>
+                <a className="hub-start-card" href={PRACTICE_INFO[st.id].href}>
+                  <span className="hub-step" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="guide-card-title">{PRACTICE_INFO[st.id].title[lang]}</span>
+                  <span className="guide-goal">{t(st.k)}</span>
+                  <span className="guide-more">
+                    {t('minutes-base')} <ArrowRightIcon className="icon" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="hub-quick" className="hub-quick">
+          <SparklesIcon className="hub-icon" />
+          <div>
+            <h2 id="hub-quick">{t('quick-title')}</h2>
+            <p>
+              <strong>{t('quick-name')}.</strong> {t('quick-body')}
+            </p>
+          </div>
+          <a className="ds-btn" href="#game">
+            {t('quick-cta')}
+          </a>
+        </section>
+        <section aria-labelledby="hub-reason" className="hub-quick">
+          <SparklesIcon className="hub-icon" />
+          <div>
+            <h2 id="hub-reason">{t('reason-title')}</h2>
+            <p>{t('reason-body')}</p>
+          </div>
+          <a className="ds-btn" href="#reason">
+            {t('reason-cta')}
+          </a>
+        </section>
+        <section aria-labelledby="hub-tools" className="hub-quick">
+          <ScanSearchIcon className="hub-icon" />
+          <div>
+            <h2 id="hub-tools">{t('tools-title')}</h2>
+            <p>{t('tools-body')}</p>
+          </div>
+          <a className="ds-btn" href="#analyzer">
+            {t('tools-cta')}
+          </a>
+        </section>
       </details>
     </>
   );
