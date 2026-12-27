@@ -127,6 +127,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
   const it = lang === 'it';
   const setLastGuide = useStore((st) => st.setLastGuide);
   const [manualQuery, setManualQuery] = useState('');
+  const [manualLevel, setManualLevel] = useState<'all' | Level>('all');
 
   const slug = path.startsWith('guide/') ? path.slice(6).replace(/\/+$/, '') : '';
   const selected = guides.find((g) => g.slug === slug);
@@ -427,15 +428,43 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
         );
       })()}
       <section className="eco-controls">
+        <div className="eco-pills" role="group" aria-label={it ? 'Livello' : 'Level'}>
+          {(
+            [
+              ['all', it ? 'Tutti' : 'All'],
+              ...(Object.keys(order) as Level[]).map((l) => [l, levelLabel[l][lang]] as [string, string])
+            ] as [string, string][]
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className="ds-btn"
+              aria-pressed={manualLevel === id}
+              onClick={() => setManualLevel(id as 'all' | Level)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <div className="eco-searchrow">
           <label>
             {it ? 'Cerca nel manuale' : 'Search the manual'}
             <input
               value={manualQuery}
               onChange={(e) => setManualQuery(e.target.value)}
-              placeholder={it ? 'Titolo o descrizione…' : 'Title or description…'}
+              placeholder={it ? 'Titolo, obiettivo o contenuto…' : 'Title, goal or content…'}
             />
           </label>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => {
+              setManualLevel('all');
+              setManualQuery('');
+            }}
+          >
+            {it ? 'Azzera filtri' : 'Reset filters'}
+          </button>
         </div>
       </section>
       {(() => {
@@ -445,7 +474,18 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             .replace(/[\u0300-\u036f]/g, '')
             .toLowerCase();
         const q = manualQuery.trim();
-        const shown = curriculum.filter((g) => !q || fold(g.title[lang] + ' ' + g.goal[lang]).includes(fold(q)));
+        const guideText = (g: GuideShape) =>
+          fold(
+            [
+              g.title[lang],
+              g.goal[lang],
+              (g.plain as Localized | undefined)?.[lang] ?? '',
+              ...g.sections.flatMap((s) => [s.heading[lang], s[lang]])
+            ].join(' ')
+          );
+        const shown = curriculum.filter(
+          (g) => (manualLevel === 'all' || g.level === manualLevel) && (!q || guideText(g).includes(fold(q)))
+        );
         return (
           <>
             <p className="eco-count" role="status">
@@ -471,6 +511,13 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                 );
               })}
             </ol>
+            {!shown.length && (
+              <p className="eco-count" role="status">
+                {it
+                  ? 'Nessuna guida corrisponde. Prova un altro termine o azzera i filtri.'
+                  : 'No guide matches. Try another term or reset the filters.'}
+              </p>
+            )}
           </>
         );
       })()}
