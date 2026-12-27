@@ -80,12 +80,14 @@ export default function App() {
     const onHash = () => {
       const next = location.hash.slice(1) || 'overview';
       setRoute(next);
-      if (parseRoute(next).kind === 'sim') {
-        // Hash-based scene navigation must not strand focus/scroll at the previous debrief.
-        content.current?.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-      }
-      if (parseRoute(next).section === 'tools') setAnalyzerVisited(true);
+      const p = parseRoute(next);
+      // Any route change (in-page link, deep link, back/forward) moves focus to the
+      // content region so keyboard and screen-reader users land on the new view
+      // instead of being stranded on the old one. preventScroll keeps the scroll
+      // position; only a scene resets to the top (it opens its own fresh context).
+      content.current?.focus({ preventScroll: true });
+      if (p.kind === 'sim') window.scrollTo(0, 0);
+      if (p.section === 'tools') setAnalyzerVisited(true);
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
