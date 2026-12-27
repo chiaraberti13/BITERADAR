@@ -200,6 +200,7 @@ export function StudioDashboard({ lang }: { lang: Language }) {
                     key={i}
                     type="button"
                     className={`flow-node${step === i ? ' active' : ''}`}
+                    aria-pressed={step === i}
                     onClick={() => {
                       stop();
                       setStep(i);
@@ -216,11 +217,19 @@ export function StudioDashboard({ lang }: { lang: Language }) {
             <div className="flow-caption" aria-live="polite">
               {tx(FLOW[step].caption)}
             </div>
-            <div className="line" aria-hidden="true">
-              <span style={{ width: `${((step + 1) * 100) / 3}%` }} />
+            <div
+              className="line"
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={3}
+              aria-valuenow={step + 1}
+              aria-label={lang === 'it' ? 'Avanzamento del flusso' : 'Flow progress'}
+              aria-valuetext={(lang === 'it' ? 'Passo ' : 'Step ') + (step + 1) + (lang === 'it' ? ' di 3' : ' of 3')}
+            >
+              <span aria-hidden="true" style={{ width: `${((step + 1) * 100) / 3}%` }} />
             </div>
             <div className="flow-bottom">
-              <button type="button" className="st-btn" onClick={play}>
+              <button type="button" className="st-btn" aria-pressed={playing} onClick={play}>
                 {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
                 {playing ? tx(T.pause) : tx(T.play)}
               </button>
