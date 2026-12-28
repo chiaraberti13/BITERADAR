@@ -4224,6 +4224,8 @@ fieldset > legend {
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 .guide-list > li {
   display: flex;
@@ -4875,4 +4877,11 @@ fieldset > legend {
 .ds-search > svg {
   top: 50%;
   transform: translateY(-50%);
+}
+
+/* SimHub section headings: align to the ecosystem section scale (17.6px) */
+main h2[id^='hub-'] {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
