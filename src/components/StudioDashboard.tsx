@@ -277,6 +277,29 @@ export function StudioDashboard({ lang }: { lang: Language }) {
           </div>
         </div>
 
+        <div className="sectionhead">
+          <h2>{tx(T.choose)}</h2>
+          <span>{tx(T.chooseSub)}</span>
+        </div>
+        <div className="eco-dashboard-grid">
+          {TILES.map((tile) => {
+            const Icon = tile.icon;
+            return (
+              <a key={tile.title} className="eco-card eco-dashboard-card" href={tile.href}>
+                <span className="eco-tile" aria-hidden="true">
+                  <Icon />
+                </span>
+                <h3>{tx(T[tile.title])}</h3>
+                <p>{tx(T[tile.desc])}</p>
+                <span className="eco-actions">
+                  {tx(T.open)}
+                  <ArrowRight aria-hidden="true" />
+                </span>
+              </a>
+            );
+          })}
+        </div>
+
         <section className="panel" aria-label={lang === 'it' ? 'Il tuo percorso' : 'Your learning path'}>
           <div className="panelhead">
             <h2>{lang === 'it' ? 'I tuoi progressi' : 'Your progress'}</h2>
@@ -314,29 +337,6 @@ export function StudioDashboard({ lang }: { lang: Language }) {
             </a>
           </div>
         </section>
-
-        <div className="sectionhead">
-          <h2>{tx(T.choose)}</h2>
-          <span>{tx(T.chooseSub)}</span>
-        </div>
-        <div className="eco-dashboard-grid">
-          {TILES.map((tile) => {
-            const Icon = tile.icon;
-            return (
-              <a key={tile.title} className="eco-card eco-dashboard-card" href={tile.href}>
-                <span className="eco-tile" aria-hidden="true">
-                  <Icon />
-                </span>
-                <h3>{tx(T[tile.title])}</h3>
-                <p>{tx(T[tile.desc])}</p>
-                <span className="eco-actions">
-                  {tx(T.open)}
-                  <ArrowRight aria-hidden="true" />
-                </span>
-              </a>
-            );
-          })}
-        </div>
 
         <div className="split">
           <section className="panel">
