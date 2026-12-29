@@ -100,8 +100,8 @@ const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
 const TILES: { icon: LucideIcon; href: string; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, href: SECTION_HASH.guide, title: 'tStudia', desc: 'tStudiaD' },
   { icon: Smartphone, href: SECTION_HASH.simulations, title: 'tSim', desc: 'tSimD' },
-  { icon: LibraryBig, href: SECTION_HASH.glossary, title: 'tGlossary', desc: 'tGlossaryD' },
-  { icon: ClipboardCheck, href: SECTION_HASH.assessment, title: 'tVerify', desc: 'tVerifyD' }
+  { icon: ClipboardCheck, href: SECTION_HASH.assessment, title: 'tVerify', desc: 'tVerifyD' },
+  { icon: LibraryBig, href: SECTION_HASH.glossary, title: 'tGlossary', desc: 'tGlossaryD' }
 ];
 
 const MISSIONS: { icon: LucideIcon; href: string; title: BI; desc: BI }[] = [
