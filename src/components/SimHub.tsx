@@ -1,7 +1,7 @@
 import '../ecosystem-layout.css';
 import { useState, type ReactElement } from 'react';
 import type { Language } from '../types';
-import { PRACTICE_INFO, type PracticeId } from '../content/practice';
+import { PRACTICE_IDS, PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useStore } from '../store';
 import { simText } from '../i18n/simText';
 import { SIMHUB_TEXT } from '../i18n/ui/simHub';
@@ -162,18 +162,25 @@ export function SimHub({ lang }: { lang: Language }) {
   const practice = useStore((s) => s.practice);
   const all = GROUPS.flatMap((g) => g.items);
   const tried = all.filter((e) => practice[e.id]).length;
+  const nextId =
+    PRACTICE_IDS.find((id) => !practice[id]) ??
+    PRACTICE_IDS.find((id) => practice[id]?.first !== 'appropriate') ??
+    PRACTICE_IDS[0];
+  const next = all.find((e) => e.id === nextId)!;
   const [query, setQuery] = useState('');
   const [channel, setChannel] = useState('all');
   const [level, setLevel] = useState('all');
   const [progress, setProgress] = useState('all');
+  const fold = (value: string) =>
+    value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
   const filtered = GROUPS.filter((group) => channel === 'all' || group.id === channel)
     .map((group) => ({
       ...group,
       items: group.items.filter((entry) => {
-        if (
-          query.trim() &&
-          !(PRACTICE_INFO[entry.id].title[lang] + ' ' + entry[lang]).toLowerCase().includes(query.trim().toLowerCase())
-        )
+        if (query.trim() && !fold(PRACTICE_INFO[entry.id].title[lang] + ' ' + entry[lang]).includes(fold(query.trim())))
           return false;
         if (level !== 'all' && entry.level !== level) return false;
         const attempt = practice[entry.id];
@@ -233,7 +240,21 @@ export function SimHub({ lang }: { lang: Language }) {
           <strong>{new Set(all.map((e) => e.level)).size}</strong>
           <span>{it ? 'Livelli' : 'Levels'}</span>
         </div>
+        <div className="eco-stat">
+          <strong>
+            {tried}/{all.length}
+          </strong>
+          <span>{it ? 'Scene provate' : 'Scenes attempted'}</span>
+        </div>
       </div>
+      <section className="eco-card">
+        <h2>{it ? 'Attività consigliata' : 'Recommended activity'}</h2>
+        <h3>{PRACTICE_INFO[next.id].title[lang]}</h3>
+        <p>{next[lang]}</p>
+        <a className="ds-btn ds-btn-primary" href={PRACTICE_INFO[next.id].href}>
+          {it ? 'Apri attività' : 'Open activity'} <ArrowRightIcon className="icon" />
+        </a>
+      </section>
       <section className="eco-controls hub-catalog" aria-labelledby="hub-filter-heading">
         <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
         <div className="eco-pills" role="group" aria-label={t('filter-channel')}>
@@ -287,7 +308,7 @@ export function SimHub({ lang }: { lang: Language }) {
               const st = status(e.id);
               return (
                 <li key={e.id}>
-                  <a className="card guide-card" href={PRACTICE_INFO[e.id].href}>
+                  <a className="eco-card guide-card" href={PRACTICE_INFO[e.id].href}>
                     <span className="guide-card-title">{PRACTICE_INFO[e.id].title[lang]}</span>
                     <span className="guide-goal">{it ? e.it : e.en}</span>
                     <span className="hub-meta">

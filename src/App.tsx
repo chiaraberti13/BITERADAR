@@ -160,7 +160,7 @@ export default function App() {
       <main id="content" tabIndex={-1} ref={content}>
         {parsed.kind === 'sim' && (
           <a className="ds-btn ds-btn-ghost sim-return" href="#hub">
-            {it ? '← Torna ai Laboratori' : '← Return to Labs'}
+            {it ? '← Torna alla Pratica' : '← Return to Practice'}
           </a>
         )}
         <Suspense fallback={<p role="status">{it ? 'Caricamento…' : 'Loading…'}</p>}>

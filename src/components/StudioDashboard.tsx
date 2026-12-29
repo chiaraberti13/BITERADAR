@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   ClipboardCheck,
+  LibraryBig,
   Mail,
   MonitorPlay,
   Play,
@@ -15,11 +16,13 @@ import {
 } from 'lucide-react';
 import type { Language } from '../types';
 import { SCENARIOS } from '../content/dailyChallenge';
-import { PRACTICE_INFO } from '../content/practice';
+import { PRACTICE_IDS, PRACTICE_INFO } from '../content/practice';
 import { SIM_ORDER } from '../content/simOrder';
 import { GUIDE_TITLES } from '../content/guideTitles';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { SECTION_HASH } from '../navigation';
+import { useStore } from '../store';
+import { EXERCISE_IDS } from '../assessment/ids';
 
 /**
  * BiteRadar home rebuilt to the ecosystem "impostazione" (shared composition from
@@ -60,13 +63,13 @@ const T = {
   statSims: bi('Simulazioni', 'Simulations'),
   statGuides: bi('Guide', 'Guides'),
   statTerms: bi('Termini', 'Terms'),
-  tStudia: bi('Studia e consulta', 'Study and review'),
+  tStudia: bi('Manuale', 'Manual'),
   tStudiaD: bi('Guide per livello, con un caso di pratica.', 'Guides by level, each with a practice case.'),
-  tTools: bi('Usa gli strumenti', 'Use the tools'),
-  tToolsD: bi('Analizza email: mittente, header e link.', 'Analyze email: sender, headers and links.'),
-  tSim: bi('Prova le simulazioni', 'Try the simulations'),
+  tGlossary: bi('Glossario', 'Glossary'),
+  tGlossaryD: bi('Consulta i termini e riconosci i segnali di rischio.', 'Look up terms and recognize risk signals.'),
+  tSim: bi('Pratica', 'Practice'),
   tSimD: bi('Scene realistiche di SMS, chat e chiamate.', 'Realistic scenes of texts, chats and calls.'),
-  tVerify: bi('Mettiti alla prova', 'Put yourself to the test'),
+  tVerify: bi('Verifica', 'Assessment'),
   tVerifyD: bi('Esercizi su scenari, con spiegazione.', 'Scenario exercises, each explained.')
 } satisfies Record<string, BI>;
 
@@ -96,8 +99,8 @@ const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
 
 const TILES: { icon: LucideIcon; href: string; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, href: SECTION_HASH.guide, title: 'tStudia', desc: 'tStudiaD' },
-  { icon: ScanSearch, href: SECTION_HASH.tools, title: 'tTools', desc: 'tToolsD' },
   { icon: Smartphone, href: SECTION_HASH.simulations, title: 'tSim', desc: 'tSimD' },
+  { icon: LibraryBig, href: SECTION_HASH.glossary, title: 'tGlossary', desc: 'tGlossaryD' },
   { icon: ClipboardCheck, href: SECTION_HASH.assessment, title: 'tVerify', desc: 'tVerifyD' }
 ];
 
@@ -130,6 +133,17 @@ const MODULES: { text: BI; href: string }[] = [
 
 export function StudioDashboard({ lang }: { lang: Language }) {
   const tx = (b: BI) => (lang === 'it' ? b.it : b.en);
+  const practice = useStore((state) => state.practice);
+  const assessment = useStore((state) => state.assessment);
+  const lastGuide = useStore((state) => state.lastGuide);
+  const nextId =
+    PRACTICE_IDS.find((id) => !practice[id]) ??
+    PRACTICE_IDS.find((id) => practice[id]?.first !== 'appropriate') ??
+    PRACTICE_IDS[0];
+  const nextScene = PRACTICE_INFO[nextId];
+  const tried = PRACTICE_IDS.filter((id) => practice[id]).length;
+  const correct = EXERCISE_IDS.filter((id) => assessment[id]?.correct).length;
+  const attempted = EXERCISE_IDS.filter((id) => assessment[id]).length;
   const [step, setStep] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -174,11 +188,14 @@ export function StudioDashboard({ lang }: { lang: Language }) {
             <h1>{tx(T.title)}</h1>
             <p>{tx(T.desc)}</p>
             <div className="actions">
-              <a className="st-btn primary" href={SECTION_HASH.simulations}>
+              <a className="st-btn primary" href={nextScene.href}>
                 <Play aria-hidden="true" />
                 {tx(T.start)}
               </a>
-              <a className="st-btn" href="#guide/what-is-phishing">
+              <a
+                className="st-btn"
+                href={lastGuide && lastGuide in GUIDE_TITLES ? `#guide/${lastGuide}` : '#guide/what-is-phishing'}
+              >
                 {tx(T.openGuide)}
               </a>
             </div>
@@ -260,21 +277,59 @@ export function StudioDashboard({ lang }: { lang: Language }) {
           </div>
         </div>
 
+        <section className="panel" aria-label={lang === 'it' ? 'Il tuo percorso' : 'Your learning path'}>
+          <div className="panelhead">
+            <h2>{lang === 'it' ? 'I tuoi progressi' : 'Your progress'}</h2>
+          </div>
+          <div className="eco-stats">
+            <div className="eco-stat">
+              <strong>
+                {tried}/{PRACTICE_IDS.length}
+              </strong>
+              <span>{lang === 'it' ? 'Scene provate' : 'Scenes attempted'}</span>
+            </div>
+            <div className="eco-stat">
+              <strong>
+                {attempted}/{EXERCISE_IDS.length}
+              </strong>
+              <span>{lang === 'it' ? 'Verifiche svolte' : 'Assessment attempts'}</span>
+            </div>
+            <div className="eco-stat">
+              <strong>
+                {correct}/{EXERCISE_IDS.length}
+              </strong>
+              <span>{lang === 'it' ? 'Risposte corrette' : 'Correct answers'}</span>
+            </div>
+          </div>
+          <div className="mission-row">
+            <span className="tile-icon">
+              <Smartphone aria-hidden="true" />
+            </span>
+            <div>
+              <h3>{nextScene.title[lang]}</h3>
+              <p>{tx(T.recommended)}</p>
+            </div>
+            <a className="st-btn primary" href={nextScene.href}>
+              {tx(T.open)} <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
         <div className="sectionhead">
           <h2>{tx(T.choose)}</h2>
           <span>{tx(T.chooseSub)}</span>
         </div>
-        <div className="cardgrid">
-          {TILES.map((tile, i) => {
+        <div className="eco-dashboard-grid">
+          {TILES.map((tile) => {
             const Icon = tile.icon;
             return (
-              <a key={tile.title} className="card" style={{ ['--i' as string]: i }} href={tile.href}>
-                <span className="tile-icon" aria-hidden="true">
+              <a key={tile.title} className="eco-card eco-dashboard-card" href={tile.href}>
+                <span className="eco-tile" aria-hidden="true">
                   <Icon />
                 </span>
                 <h3>{tx(T[tile.title])}</h3>
                 <p>{tx(T[tile.desc])}</p>
-                <span className="arrow">
+                <span className="eco-actions">
                   {tx(T.open)}
                   <ArrowRight aria-hidden="true" />
                 </span>
@@ -288,6 +343,22 @@ export function StudioDashboard({ lang }: { lang: Language }) {
             <div className="panelhead">
               <h2>{tx(T.recommended)}</h2>
               <span className="tag">{tx(T.example)}</span>
+            </div>
+            <div className="mission-row">
+              <span className="tile-icon">
+                <ShieldCheck aria-hidden="true" />
+              </span>
+              <div>
+                <h3>{lang === 'it' ? 'Ho cliccato: cosa faccio?' : 'I clicked: what now?'}</h3>
+                <p>
+                  {lang === 'it'
+                    ? 'Consulta le azioni sicure dopo un clic sospetto.'
+                    : 'Review safe actions after a suspicious click.'}
+                </p>
+              </div>
+              <a className="st-btn" href="#guide/i-clicked-what-now">
+                {tx(T.open)} <ArrowRight aria-hidden="true" />
+              </a>
             </div>
             {MISSIONS.map((m) => {
               const Icon = m.icon;

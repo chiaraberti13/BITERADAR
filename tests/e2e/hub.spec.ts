@@ -12,7 +12,7 @@ test('simulations hub groups scenes by channel, starts from the SMS and reaches 
   expect((await audit(page)).violations).toEqual([]);
   await page.getByRole('link', { name: /Fattura con nuovo IBAN/ }).click();
   await expect(page).toHaveURL(/#sim\/br-012$/);
-  await page.getByRole('link', { name: 'Ai Laboratori' }).click();
+  await page.getByRole('link', { name: 'Alla Pratica' }).click();
   await expect(page).toHaveURL(/#hub$/);
   await expect(page.getByRole('link', { name: /Inizia da qui/ })).toHaveCount(0);
   await page.locator('a.guide-card', { hasText: /^SMS di consegna/ }).click();
@@ -30,7 +30,7 @@ test('each simulation has back, previous and next links instead of a bar of twel
   await page.goto('/#sim/br-018');
   await expect(nav.getByRole('link')).toHaveCount(2);
   await expect(nav.getByRole('link', { name: /Precedente: Fattura con nuovo IBAN/ })).toBeVisible();
-  await nav.getByRole('link', { name: 'Ai Laboratori' }).click();
+  await nav.getByRole('link', { name: 'Alla Pratica' }).click();
   await expect(page).toHaveURL(/#hub$/);
 });
 

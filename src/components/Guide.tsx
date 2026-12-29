@@ -189,7 +189,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             ['g-steps', it ? 'Passi' : 'Steps'],
             practice ? ['g-practice', it ? 'Pratica' : 'Practice'] : null,
             selected.myths && selected.myths.length > 0 ? ['g-myths', it ? 'Miti' : 'Myths'] : null,
-            ['g-checklist', it ? 'Fonti' : 'Sources']
+            ['g-checklist', it ? 'Checklist e fonti' : 'Checklist and sources']
           ].map((entry) =>
             entry ? (
               <button
@@ -201,8 +201,9 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                   if (!el) return;
                   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                   el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-                  el.querySelector<HTMLElement>('h2')?.setAttribute('tabindex', '-1');
-                  el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+                  const target = el.querySelector<HTMLElement>('h2') ?? el;
+                  target.setAttribute('tabindex', '-1');
+                  target.focus({ preventScroll: true });
                 }}
               >
                 {entry[1]}
@@ -320,7 +321,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           </section>
         )}
 
-        <section className="card" id="g-checklist" aria-labelledby="checklist-heading">
+        <section className="card" id="g-checklist" aria-label={it ? 'Checklist e fonti' : 'Checklist and sources'}>
           {selected.checklist && selected.checklist[lang].length > 0 && (
             <>
               <h2 id="checklist-heading">{it ? 'Checklist operativa rapida' : 'Quick verification checklist'}</h2>

@@ -124,5 +124,5 @@ test('mobile phone pilot exposes observed evidence, restores focus and honors re
   await expect(page.locator('.phone-result')).toBeFocused();
   await page.getByRole('button', { name: 'Ripeti simulazione' }).click();
   await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 0');
-  await expect(page.getByRole('link', { name: 'Torna ai Laboratori' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Torna alla Pratica' })).toBeVisible();
 });
