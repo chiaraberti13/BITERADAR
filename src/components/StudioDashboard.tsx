@@ -1,15 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
   ClipboardCheck,
   LibraryBig,
-  Mail,
   MonitorPlay,
   Play,
-  Pause,
   ScanSearch,
-  Search,
   ShieldCheck,
   Smartphone,
   type LucideIcon
@@ -21,6 +17,7 @@ import { SIM_ORDER } from '../content/simOrder';
 import { GUIDE_TITLES } from '../content/guideTitles';
 import { GLOSSARY_TERMS } from '../content/glossaryTerms';
 import { SECTION_HASH } from '../navigation';
+import { GROUPS } from './SimHub';
 import { useStore } from '../store';
 import { EXERCISE_IDS } from '../assessment/ids';
 
@@ -48,11 +45,16 @@ const T = {
     'Ambiente didattico · dati sintetici · collegamenti inerti',
     'Educational environment · synthetic data · inert links'
   ),
-  flowTitle: bi('Flusso di apprendimento', 'Learning flow'),
-  localDemo: bi('Demo locale', 'Local demo'),
-  play: bi('Riproduci', 'Play'),
-  pause: bi('Pausa', 'Pause'),
-  next: bi('Passo successivo', 'Next step'),
+  previewTitle: bi('Anteprima pratica', 'Practice preview'),
+  previewTag: bi('Scenario sintetico', 'Synthetic scenario'),
+  previewScenario: bi('Scenario', 'Scenario'),
+  previewChannel: bi('Canale', 'Channel'),
+  previewLevel: bi('Livello', 'Level'),
+  previewCap: bi(
+    'Osserva il messaggio, verifica il mittente e scegli un comportamento sicuro.',
+    'Observe the message, verify the sender and choose a safe action.'
+  ),
+  previewCta: bi('Prova lo scenario', 'Try the scenario'),
   choose: bi('Scegli cosa fare', 'Choose an activity'),
   chooseSub: bi('Osserva → verifica → decidi', 'Observe → verify → decide'),
   open: bi('Apri', 'Open'),
@@ -72,30 +74,6 @@ const T = {
   tVerify: bi('Verifica', 'Assessment'),
   tVerifyD: bi('Esercizi su scenari, con spiegazione.', 'Scenario exercises, each explained.')
 } satisfies Record<string, BI>;
-
-const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
-  {
-    icon: Mail,
-    name: bi('Ricevi', 'Receive'),
-    caption: bi('Osserva il messaggio senza aprire i collegamenti.', 'Observe the message without opening any links.')
-  },
-  {
-    icon: Search,
-    name: bi('Analizza', 'Inspect'),
-    caption: bi(
-      'Confronta mittente, richiesta e contesto; cerca incongruenze.',
-      'Compare sender, request and context; look for inconsistencies.'
-    )
-  },
-  {
-    icon: ShieldCheck,
-    name: bi('Verifica', 'Verify'),
-    caption: bi(
-      'Usa un canale indipendente e scegli un comportamento sicuro.',
-      'Use an independent channel and choose a safe action.'
-    )
-  }
-];
 
 const TILES: { icon: LucideIcon; href: string; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, href: SECTION_HASH.guide, title: 'tStudia', desc: 'tStudiaD' },
@@ -144,39 +122,19 @@ export function StudioDashboard({ lang }: { lang: Language }) {
   const tried = PRACTICE_IDS.filter((id) => practice[id]).length;
   const correct = EXERCISE_IDS.filter((id) => assessment[id]?.correct).length;
   const attempted = EXERCISE_IDS.filter((id) => assessment[id]).length;
-  const [step, setStep] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [playing, setPlaying] = useState(false);
-
-  const stop = () => {
-    if (timer.current) {
-      clearInterval(timer.current);
-      timer.current = null;
+  let recGroup: (typeof GROUPS)[number] | undefined;
+  let recLevel: 'base' | 'intermediate' = 'base';
+  for (const g of GROUPS) {
+    const e = g.items.find((it) => it.id === nextId);
+    if (e) {
+      recGroup = g;
+      recLevel = e.level;
+      break;
     }
-    setPlaying(false);
-  };
-  useEffect(() => () => stop(), []);
-
-  const play = () => {
-    if (timer.current) {
-      stop();
-      return;
-    }
-    setStep(0);
-    setPlaying(true);
-    timer.current = setInterval(() => {
-      setStep((s) => {
-        if (s >= 2) {
-          stop();
-          return s;
-        }
-        return s + 1;
-      });
-    }, 1300);
-  };
-  const advance = () => {
-    stop();
-    setStep((s) => (s + 1) % 3);
+  }
+  const LVL: Record<string, BI> = {
+    base: bi('Base', 'Base'),
+    intermediate: bi('Intermedio', 'Intermediate')
   };
 
   return (
@@ -201,60 +159,30 @@ export function StudioDashboard({ lang }: { lang: Language }) {
             </div>
             <div className="hint">{tx(T.hint)}</div>
           </div>
-          <div className="flow">
+          <div className="flow prac-preview">
             <div className="flow-top">
-              <span>{tx(T.flowTitle)}</span>
-              <span className="status">
-                <i className="dot" aria-hidden="true" />
-                {tx(T.localDemo)}
-              </span>
+              <span>{tx(T.previewTitle)}</span>
+              <span className="status">{tx(T.previewTag)}</span>
             </div>
-            <div className="flow-lane">
-              {FLOW.map((f, i) => {
-                const Icon = f.icon;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={`flow-node${step === i ? ' active' : ''}`}
-                    aria-pressed={step === i}
-                    onClick={() => {
-                      stop();
-                      setStep(i);
-                    }}
-                  >
-                    <span className="flow-icon" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <span>{tx(f.name)}</span>
-                  </button>
-                );
-              })}
+            <div className="prac-tiles">
+              <div className="prac-tile active">
+                <span>{tx(T.previewScenario)}</span>
+                <strong>{tx(nextScene.title)}</strong>
+              </div>
+              <div className="prac-tile">
+                <span>{tx(T.previewChannel)}</span>
+                <strong>{recGroup ? (lang === 'it' ? recGroup.it : recGroup.en) : '—'}</strong>
+              </div>
+              <div className="prac-tile">
+                <span>{tx(T.previewLevel)}</span>
+                <strong>{tx(LVL[recLevel])}</strong>
+              </div>
             </div>
-            <div className="flow-caption" aria-live="polite">
-              {tx(FLOW[step].caption)}
-            </div>
-            <div
-              className="line"
-              role="progressbar"
-              aria-valuemin={1}
-              aria-valuemax={3}
-              aria-valuenow={step + 1}
-              aria-label={lang === 'it' ? 'Avanzamento del flusso' : 'Flow progress'}
-              aria-valuetext={(lang === 'it' ? 'Passo ' : 'Step ') + (step + 1) + (lang === 'it' ? ' di 3' : ' of 3')}
-            >
-              <span aria-hidden="true" style={{ width: `${((step + 1) * 100) / 3}%` }} />
-            </div>
-            <div className="flow-bottom">
-              <button type="button" className="st-btn" aria-pressed={playing} onClick={play}>
-                {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-                {playing ? tx(T.pause) : tx(T.play)}
-              </button>
-              <button type="button" className="st-btn" onClick={advance}>
-                {tx(T.next)}
-                <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
+            <p className="prac-cap">{tx(T.previewCap)}</p>
+            <a className="st-btn primary" href={nextScene.href}>
+              {tx(T.previewCta)}
+              <ArrowRight aria-hidden="true" />
+            </a>
           </div>
         </section>
 
