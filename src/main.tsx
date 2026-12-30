@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import './identity.css';
+import './ecosystem-layout.css';
 import { initTheme } from './ds';
 import { readLegacyTheme } from './store';
 

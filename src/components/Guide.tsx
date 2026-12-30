@@ -1,4 +1,3 @@
-import '../ecosystem-layout.css';
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
@@ -150,13 +149,13 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
 
     return (
       <article className="guide-article" key={selected.slug}>
-        <p>
-          <a className="guide-back" href="#guide">
+        <div className="eco-actions">
+          <a className="ds-btn" href="#guide">
             <ArrowLeftIcon className="icon" />
             {it ? 'Tutte le guide' : 'All guides'}
           </a>
-        </p>
-        <header className="intro">
+        </div>
+        <header className="eco-manual-head">
           <p className={'level-badge level-' + level}>
             {levelLabel[level][lang]} · {selected.readingTime[lang]}
           </p>
@@ -164,214 +163,222 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           <h1>{selected.title[lang]}</h1>
           <p className="lead">{selected.goal[lang]}</p>
         </header>
-        {selected.slug === 'i-clicked-what-now' && <RescueTriage lang={lang} />}
-        <aside className="card guide-plain" aria-labelledby="g-plain">
-          <h2 id="g-plain">{it ? 'In parole semplici' : 'In plain words'}</h2>
-          <p>{selected.plain[lang]}</p>
-          <p>
-            {it ? 'Mettilo in pratica: ' : 'Try it in a simulation: '}
-            {selected.simulations.map((id, i) => {
-              const info = PRACTICE_INFO[id as PracticeId];
-              return (
-                <span key={id}>
-                  {i > 0 ? ' · ' : ''}
-                  <a href={info.href}>{info.title[lang]}</a>
-                </span>
-              );
-            })}
-          </p>
-        </aside>
+        <div className="eco-manual-reader">
+          <nav className="eco-manual-rail" aria-label={it ? 'In questa pagina' : 'On this page'}>
+            <h2 className="eco-subhead">{it ? 'In questa pagina' : 'On this page'}</h2>
+            {[
+              ['g-plain', it ? 'In parole semplici' : 'In plain words'],
+              selected.keyTerms && selected.keyTerms.length > 0 ? ['g-terms', it ? 'Concetti' : 'Concepts'] : null,
+              ['g-steps', it ? 'Passi' : 'Steps'],
+              practice ? ['g-practice', it ? 'Pratica' : 'Practice'] : null,
+              selected.myths && selected.myths.length > 0 ? ['g-myths', it ? 'Miti' : 'Myths'] : null,
+              ['g-checklist', it ? 'Checklist e fonti' : 'Checklist and sources']
+            ].map((entry) =>
+              entry ? (
+                <button
+                  className="eco-manual-jump"
+                  key={entry[0]}
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById(entry[0]);
+                    if (!el) return;
+                    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+                    const target = el.querySelector<HTMLElement>('h2') ?? el;
+                    target.setAttribute('tabindex', '-1');
+                    target.focus({ preventScroll: true });
+                  }}
+                >
+                  {entry[1]}
+                </button>
+              ) : null
+            )}
+          </nav>
+          <div className="eco-manual-body">
+            {selected.slug === 'i-clicked-what-now' && <RescueTriage lang={lang} />}
+            <aside className="card eco-manual-panel guide-plain" aria-labelledby="g-plain">
+              <h2 id="g-plain">{it ? 'In parole semplici' : 'In plain words'}</h2>
+              <p>{selected.plain[lang]}</p>
+              <p>
+                {it ? 'Mettilo in pratica: ' : 'Try it in a simulation: '}
+                {selected.simulations.map((id, i) => {
+                  const info = PRACTICE_INFO[id as PracticeId];
+                  return (
+                    <span key={id}>
+                      {i > 0 ? ' · ' : ''}
+                      <a href={info.href}>{info.title[lang]}</a>
+                    </span>
+                  );
+                })}
+              </p>
+            </aside>
 
-        <nav className="guide-toc" aria-label={it ? 'In questa pagina' : 'On this page'}>
-          <span className="guide-toc-title">{it ? 'In questa pagina' : 'On this page'}</span>
-          {[
-            selected.keyTerms && selected.keyTerms.length > 0 ? ['g-terms', it ? 'Concetti' : 'Concepts'] : null,
-            ['g-steps', it ? 'Passi' : 'Steps'],
-            practice ? ['g-practice', it ? 'Pratica' : 'Practice'] : null,
-            selected.myths && selected.myths.length > 0 ? ['g-myths', it ? 'Miti' : 'Myths'] : null,
-            ['g-checklist', it ? 'Checklist e fonti' : 'Checklist and sources']
-          ].map((entry) =>
-            entry ? (
-              <button
-                className="ds-btn ds-btn--sm"
-                key={entry[0]}
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById(entry[0]);
-                  if (!el) return;
-                  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                  el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-                  const target = el.querySelector<HTMLElement>('h2') ?? el;
-                  target.setAttribute('tabindex', '-1');
-                  target.focus({ preventScroll: true });
-                }}
-              >
-                {entry[1]}
-              </button>
-            ) : null
-          )}
-        </nav>
-
-        {selected.keyTerms && selected.keyTerms.length > 0 && (
-          <section className="card" id="g-terms" aria-labelledby="key-terms-heading">
-            <h2 id="key-terms-heading">{it ? 'Concetti chiave' : 'Key concepts'}</h2>
-            <dl className="guide-terms">
-              {selected.keyTerms.map((item) => (
-                <div className="guide-term-card" key={item.term}>
-                  <dt>{item.term}</dt>
-                  <dd>{item.def[lang]}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
-
-        <section className="card" id="g-steps">
-          <h2>{it ? 'Passo per passo' : 'Step by step'}</h2>
-          <GuideReadingPath sections={selected.sections} lang={lang} />
-          <ol className="steps steps-stack">
-            {selected.sections.map((section, i) => (
-              <li key={i}>
-                <span className="step-n" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div className="guide-step-body">
-                  <h3 className="guide-step-title" tabIndex={-1} id={'g-step-' + i}>
-                    {section.heading[lang].replace(/^\d+\.\s+/, '')}
-                  </h3>
-                  <p>{section[lang]}</p>
-                  {section.example && (
-                    <figure className="guide-example">
-                      <figcaption>{section.example.title[lang]}</figcaption>
-                      <pre tabIndex={0}>
-                        <code>{section.example.code}</code>
-                      </pre>
-                      <p>{section.example.note[lang]}</p>
-                    </figure>
-                  )}
-                  {section.pro && <p className="guide-pro">{section.pro[lang]}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {practice && (
-          <section className="card" id="g-practice" aria-labelledby="guide-practice-heading">
-            <h2 id="guide-practice-heading">{guidePractice.labels.title[lang]}</h2>
-            <p>{practice.scenario[lang]}</p>
-            {practice.evidence && (
-              <>
-                <h3>{guidePractice.labels.evidence[lang]}</h3>
-                <dl>
-                  {practice.evidence.map(({ label, value }) => (
-                    <div key={label.en}>
-                      <dt>{label[lang]}</dt>
-                      <dd>{value[lang]}</dd>
+            {selected.keyTerms && selected.keyTerms.length > 0 && (
+              <section className="card eco-manual-panel" id="g-terms" aria-labelledby="key-terms-heading">
+                <h2 id="key-terms-heading">{it ? 'Concetti chiave' : 'Key concepts'}</h2>
+                <dl className="guide-terms">
+                  {selected.keyTerms.map((item) => (
+                    <div className="guide-term-card" key={item.term}>
+                      <dt>{item.term}</dt>
+                      <dd>{item.def[lang]}</dd>
                     </div>
                   ))}
                 </dl>
-              </>
+              </section>
             )}
-            <p>
-              <strong>{practice.question[lang]}</strong>
-            </p>
-            {practice.options && (
-              <ol className="guide-checklist list-decimal">
-                {practice.options.map((option) => (
-                  <li key={option.en}>{option[lang]}</li>
-                ))}
-              </ol>
-            )}
-            <details>
-              <summary>{guidePractice.labels.solution[lang]}</summary>
-              <p>{practice.solution[lang]}</p>
-              {related && <a href={'#guide/' + related.slug}>{related.title[lang]}</a>}
-            </details>
-            {practice.analyzerExample && (
-              <div className="guide-meta">
-                <p>{practice.analyzerExample.prompt[lang]}</p>
-                <a
-                  className="guide-cta"
-                  href={'#analyzer/sample/' + practice.analyzerExample.id}
-                  onClick={(event) => {
-                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                    document.getElementById('content')?.focus();
-                  }}
-                >
-                  <SearchIcon className="icon" />
-                  {guidePractice.labels.analyzerExample[lang]}
-                </a>
-              </div>
-            )}
-          </section>
-        )}
 
-        {selected.myths && selected.myths.length > 0 && (
-          <section className="card" id="g-myths" aria-labelledby="myths-heading">
-            <h2 id="myths-heading">{it ? 'Errori comuni e falsi miti' : 'Common myths vs reality'}</h2>
-            <div className="guide-myths">
-              {selected.myths.map((m, idx) => (
-                <div className="guide-myth-item" key={idx}>
-                  <p className="myth-claim">{m.myth[lang]}</p>
-                  <p className="myth-reality">{m.reality[lang]}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section className="card" id="g-checklist" aria-label={it ? 'Checklist e fonti' : 'Checklist and sources'}>
-          {selected.checklist && selected.checklist[lang].length > 0 && (
-            <>
-              <h2 id="checklist-heading">{it ? 'Checklist operativa rapida' : 'Quick verification checklist'}</h2>
-              <GuideChecklist key={selected.slug} items={selected.checklist[lang]} lang={lang} />
-            </>
-          )}
-          {selected.references && selected.references.length > 0 && (
-            <>
-              <h2 id="references-heading">{it ? 'Riferimenti tecnici' : 'Technical references'}</h2>
-              <ul className="guide-checklist guide-refs" aria-labelledby="references-heading">
-                {selected.references.map((ref) => (
-                  <li key={ref.url}>
-                    <a href={ref.url} rel="noreferrer">
-                      {ref.label}
-                    </a>
+            <section className="card eco-manual-panel" id="g-steps">
+              <h2>{it ? 'Passo per passo' : 'Step by step'}</h2>
+              <GuideReadingPath sections={selected.sections} lang={lang} />
+              <ol className="steps steps-stack">
+                {selected.sections.map((section, i) => (
+                  <li key={i}>
+                    <span className="step-n" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <div className="guide-step-body">
+                      <h3 className="guide-step-title" tabIndex={-1} id={'g-step-' + i}>
+                        {section.heading[lang].replace(/^\d+\.\s+/, '')}
+                      </h3>
+                      <p>{section[lang]}</p>
+                      {section.example && (
+                        <figure className="guide-example">
+                          <figcaption>{section.example.title[lang]}</figcaption>
+                          <pre tabIndex={0}>
+                            <code>{section.example.code}</code>
+                          </pre>
+                          <p>{section.example.note[lang]}</p>
+                        </figure>
+                      )}
+                      {section.pro && <p className="guide-pro">{section.pro[lang]}</p>}
+                    </div>
                   </li>
                 ))}
-              </ul>
-            </>
-          )}
-          <p className="guide-meta">
-            <a className="guide-source" href={selected.source} rel="noreferrer">
-              <ExternalIcon className="icon" />
-              {selected.sourceLabel || (it ? 'Fonte ufficiale' : 'Authoritative source')}
-            </a>
-            <a className="guide-cta" href="#analyzer">
-              <SearchIcon className="icon" />
-              {it ? 'Apri l’analizzatore' : 'Open the analyzer'}
-            </a>
-            <a className="guide-cta" href="#game">
-              {it ? 'Allenati in Spot the Phish' : 'Practice in Spot the Phish'} <ArrowRightIcon className="icon" />
-            </a>
-          </p>
-          {(prevGuide || nextGuide) && (
-            <nav className="guide-pager" aria-label={it ? 'Percorso tra le guide' : 'Guide navigation'}>
-              {prevGuide ? (
-                <a href={'#guide/' + prevGuide.slug}>
-                  <ArrowLeftIcon className="icon" /> {prevGuide.title[lang]}
-                </a>
-              ) : (
-                <span aria-hidden="true" />
+              </ol>
+            </section>
+
+            {practice && (
+              <section className="card eco-manual-panel" id="g-practice" aria-labelledby="guide-practice-heading">
+                <h2 id="guide-practice-heading">{guidePractice.labels.title[lang]}</h2>
+                <p>{practice.scenario[lang]}</p>
+                {practice.evidence && (
+                  <>
+                    <h3>{guidePractice.labels.evidence[lang]}</h3>
+                    <dl>
+                      {practice.evidence.map(({ label, value }) => (
+                        <div key={label.en}>
+                          <dt>{label[lang]}</dt>
+                          <dd>{value[lang]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </>
+                )}
+                <p>
+                  <strong>{practice.question[lang]}</strong>
+                </p>
+                {practice.options && (
+                  <ol className="guide-checklist list-decimal">
+                    {practice.options.map((option) => (
+                      <li key={option.en}>{option[lang]}</li>
+                    ))}
+                  </ol>
+                )}
+                <details>
+                  <summary>{guidePractice.labels.solution[lang]}</summary>
+                  <p>{practice.solution[lang]}</p>
+                  {related && <a href={'#guide/' + related.slug}>{related.title[lang]}</a>}
+                </details>
+                {practice.analyzerExample && (
+                  <div className="guide-meta">
+                    <p>{practice.analyzerExample.prompt[lang]}</p>
+                    <a
+                      className="guide-cta"
+                      href={'#analyzer/sample/' + practice.analyzerExample.id}
+                      onClick={(event) => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                        document.getElementById('content')?.focus();
+                      }}
+                    >
+                      <SearchIcon className="icon" />
+                      {guidePractice.labels.analyzerExample[lang]}
+                    </a>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {selected.myths && selected.myths.length > 0 && (
+              <section className="card eco-manual-panel" id="g-myths" aria-labelledby="myths-heading">
+                <h2 id="myths-heading">{it ? 'Errori comuni e falsi miti' : 'Common myths vs reality'}</h2>
+                <div className="guide-myths">
+                  {selected.myths.map((m, idx) => (
+                    <div className="guide-myth-item" key={idx}>
+                      <p className="myth-claim">{m.myth[lang]}</p>
+                      <p className="myth-reality">{m.reality[lang]}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section
+              className="card eco-manual-panel"
+              id="g-checklist"
+              aria-label={it ? 'Checklist e fonti' : 'Checklist and sources'}
+            >
+              {selected.checklist && selected.checklist[lang].length > 0 && (
+                <>
+                  <h2 id="checklist-heading">{it ? 'Checklist operativa rapida' : 'Quick verification checklist'}</h2>
+                  <GuideChecklist key={selected.slug} items={selected.checklist[lang]} lang={lang} />
+                </>
               )}
-              {nextGuide && (
-                <a href={'#guide/' + nextGuide.slug}>
-                  {nextGuide.title[lang]} <ArrowRightIcon className="icon" />
-                </a>
+              {selected.references && selected.references.length > 0 && (
+                <>
+                  <h2 id="references-heading">{it ? 'Riferimenti tecnici' : 'Technical references'}</h2>
+                  <ul className="guide-checklist guide-refs" aria-labelledby="references-heading">
+                    {selected.references.map((ref) => (
+                      <li key={ref.url}>
+                        <a href={ref.url} rel="noreferrer">
+                          {ref.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               )}
-            </nav>
-          )}
-        </section>
+              <p className="guide-meta">
+                <a className="guide-source" href={selected.source} rel="noreferrer">
+                  <ExternalIcon className="icon" />
+                  {selected.sourceLabel || (it ? 'Fonte ufficiale' : 'Authoritative source')}
+                </a>
+                <a className="guide-cta" href="#analyzer">
+                  <SearchIcon className="icon" />
+                  {it ? 'Apri l’analizzatore' : 'Open the analyzer'}
+                </a>
+                <a className="guide-cta" href="#game">
+                  {it ? 'Allenati in Spot the Phish' : 'Practice in Spot the Phish'} <ArrowRightIcon className="icon" />
+                </a>
+              </p>
+              {(prevGuide || nextGuide) && (
+                <nav className="guide-pager" aria-label={it ? 'Percorso tra le guide' : 'Guide navigation'}>
+                  {prevGuide ? (
+                    <a href={'#guide/' + prevGuide.slug}>
+                      <ArrowLeftIcon className="icon" /> {prevGuide.title[lang]}
+                    </a>
+                  ) : (
+                    <span aria-hidden="true" />
+                  )}
+                  {nextGuide && (
+                    <a href={'#guide/' + nextGuide.slug}>
+                      {nextGuide.title[lang]} <ArrowRightIcon className="icon" />
+                    </a>
+                  )}
+                </nav>
+              )}
+            </section>
+          </div>
+        </div>
       </article>
     );
   }
@@ -451,6 +458,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           <label>
             {it ? 'Cerca nel manuale' : 'Search the manual'}
             <input
+              type="search"
               value={manualQuery}
               onChange={(e) => setManualQuery(e.target.value)}
               placeholder={it ? 'Titolo, obiettivo o contenuto…' : 'Title, goal or content…'}
@@ -498,7 +506,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                 return (
                   <li key={guide.slug}>
                     <a className="eco-manual-card guide-card" href={'#guide/' + guide.slug}>
-                      <span className="guide-card-n" aria-hidden="true">
+                      <span className="eco-tile" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <h2>{guide.title[lang]}</h2>

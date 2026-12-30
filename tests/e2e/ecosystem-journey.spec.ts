@@ -57,7 +57,7 @@ for (const width of [390, 1440]) {
         await expect(page.locator('.studio .prac-preview a.primary')).toHaveAttribute('href', '#sim/br-003');
         await fit();
         await tiles.first().click();
-        await page.getByRole('textbox', { name: it ? 'Cerca nel manuale' : 'Search the manual' }).fill('phishing');
+        await page.getByRole('searchbox', { name: it ? 'Cerca nel manuale' : 'Search the manual' }).fill('phishing');
         await page.locator('.guide-list a').first().click();
         await page
           .getByRole('navigation', { name: it ? 'In questa pagina' : 'On this page' })
@@ -65,7 +65,7 @@ for (const width of [390, 1440]) {
           .click();
         await expect(page.locator('#g-steps h2')).toBeFocused();
         await fit();
-        await page.locator('a.guide-back').click();
+        await page.getByRole('link', { name: it ? 'Tutte le guide' : 'All guides' }).click();
         await expect(page.getByRole('heading', { name: it ? 'Manuale' : 'Manual', exact: true })).toBeVisible();
         await page.goto('/#hub');
         await expect(page.getByRole('heading', { name: it ? 'Pratica' : 'Practice', exact: true })).toBeVisible();

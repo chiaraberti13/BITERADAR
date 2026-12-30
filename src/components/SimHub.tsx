@@ -1,4 +1,3 @@
-import '../ecosystem-layout.css';
 import { useState, type ReactElement } from 'react';
 import type { Language } from '../types';
 import { PRACTICE_IDS, PRACTICE_INFO, type PracticeId } from '../content/practice';
