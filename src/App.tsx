@@ -1,7 +1,7 @@
 import { scenarioById } from './content/scenarios';
 import { Overview } from './components/Overview';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { useStore } from './store';
+import { hasSeenOnboarding, markOnboardingSeen, useStore } from './store';
 import Onboarding from './components/Onboarding';
 import { BackToTop } from './components/BackToTop';
 import {
@@ -58,19 +58,9 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
 
 export default function App() {
   const { language: lang, setLanguage } = useStore();
-  const [showOnboarding, setShowOnboarding] = useState(() => {
-    try {
-      return !localStorage.getItem('biteradar-onboarded');
-    } catch {
-      return false;
-    }
-  });
+  const [showOnboarding, setShowOnboarding] = useState(() => !hasSeenOnboarding());
   const dismissOnboarding = () => {
-    try {
-      localStorage.setItem('biteradar-onboarded', '1');
-    } catch {
-      /* ignore */
-    }
+    markOnboardingSeen();
     setShowOnboarding(false);
   };
   const [route, setRoute] = useState(() => location.hash.slice(1) || 'overview');

@@ -1,3 +1,4 @@
+import { useStore } from '../store';
 import { EcosystemGlossary, sourceExpansion } from './EcosystemGlossary';
 import { LEARNING_TEXT } from '../i18n/ui/learning';
 import { simText } from '../i18n/simText';
@@ -19,11 +20,15 @@ const levelName: Record<Level, { it: string; en: string }> = {
 export function GlossaryPage({ lang, term }: { lang: Language; term?: string }) {
   const it = lang === 'it',
     t = simText(LEARNING_TEXT, lang);
+  const glossarySaved = useStore((s) => s.glossarySaved);
+  const setGlossarySaved = useStore((s) => s.setGlossarySaved);
   return (
     <EcosystemGlossary
       key={term ?? 'all'}
       lang={lang}
       project="biteradar"
+      saved={glossarySaved}
+      onSavedChange={setGlossarySaved}
       focusId={term}
       description={
         it

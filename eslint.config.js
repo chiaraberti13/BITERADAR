@@ -97,5 +97,11 @@ export default tseslint.config(
     rules: {
       'no-restricted-syntax': 'off'
     }
+  },
+  {
+    // CommonJS browser-test harnesses: Node at the top level, page code inside evaluate().
+    files: ['scripts/**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } },
+    rules: { '@typescript-eslint/no-require-imports': 'off' }
   }
 );

@@ -14,7 +14,7 @@ describe('assessment progress store', () => {
     expect(Object.keys(entry ?? {}).sort()).toEqual(['at', 'correct', 'first']);
     expect(entry?.at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const raw = localStorage.getItem('biteradar.preferences') ?? '';
-    expect(Object.keys(JSON.parse(raw).state).sort()).toEqual(['assessment', 'language', 'lastGuide', 'practice']);
+    expect(Object.keys(JSON.parse(raw).state).sort()).toEqual(['assessment', 'glossarySaved', 'language', 'lastGuide', 'practice']);
   });
 
   it('drops malformed or unknown entries when rehydrating', async () => {

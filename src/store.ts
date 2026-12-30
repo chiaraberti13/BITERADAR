@@ -49,6 +49,50 @@ function sanitizeDecisions(value: unknown): Record<string, number> | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
+/** Bookmarked glossary term ids: strings of a safe shape, de-duplicated and bounded. */
+export function sanitizeGlossarySaved(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const ids = value.filter(
+    (x): x is string =>
+      typeof x === 'string' &&
+      x.length > 0 &&
+      x.length <= 120 &&
+      x.trim() === x &&
+      ![...x].some((c) => c.charCodeAt(0) < 32)
+  );
+  return [...new Set(ids)].slice(0, 500);
+}
+
+/** One-time move of the bookmarks the glossary stored under its own key before they joined the store. */
+function takeLegacyGlossarySaved(): string[] {
+  try {
+    const key = 'biteradar.glossary.saved';
+    const raw = localStorage.getItem(key);
+    if (raw === null) return [];
+    localStorage.removeItem(key);
+    return sanitizeGlossarySaved(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
+
+const ONBOARDING_KEY = 'biteradar-onboarded';
+/** Whether the first-visit welcome has been seen (its own non-sensitive key, read on start). */
+export function hasSeenOnboarding(): boolean {
+  try {
+    return localStorage.getItem(ONBOARDING_KEY) !== null;
+  } catch {
+    return true;
+  }
+}
+export function markOnboardingSeen(): void {
+  try {
+    localStorage.setItem(ONBOARDING_KEY, '1');
+  } catch {
+    /* storage unavailable: the welcome simply shows again next time */
+  }
+}
+
 const sanitizeGuideSlug = (v: unknown): string => (typeof v === 'string' && /^[a-z0-9-]{1,80}$/.test(v) ? v : '');
 
 const TONES: readonly PracticeTone[] = ['risky', 'incomplete', 'appropriate'];
@@ -61,6 +105,8 @@ interface Preferences {
   practice: Partial<Record<PracticeId, PracticeEntry>>;
   /** Slug of the guide opened last (a kebab-case word, never content); empty when none. */
   lastGuide: string;
+  /** Glossary bookmarks (term ids): non-sensitive, bounded and validated. */
+  glossarySaved: string[];
 }
 
 /** Keep only well-formed progress entries for known exercises; drop everything else. */
@@ -114,6 +160,7 @@ interface State extends Preferences {
   setLanguage: (language: Language) => void;
   setAnalysis: (analysis: AnalysisResult | null) => void;
   setLastGuide: (slug: string) => void;
+  setGlossarySaved: (ids: string[]) => void;
   recordAnswer: (id: ExerciseId, correct: boolean) => void;
   recordPractice: (id: PracticeId, tone: PracticeTone, variant?: 'fraud' | 'genuine', decision?: string) => void;
   resetAssessment: () => void;
@@ -130,10 +177,12 @@ export const useStore = create<State>()(
       assessment: {},
       practice: {},
       lastGuide: '',
+      glossarySaved: [],
       analysis: null,
       setLanguage: (language) => set({ language }),
       setAnalysis: (analysis) => set({ analysis }),
       setLastGuide: (slug) => set({ lastGuide: sanitizeGuideSlug(slug) }),
+      setGlossarySaved: (ids) => set({ glossarySaved: sanitizeGlossarySaved(ids) }),
       recordAnswer: (id, correct) =>
         set((state) => ({
           assessment: {
@@ -183,18 +232,22 @@ export const useStore = create<State>()(
           language: s?.language === 'en' ? 'en' : 'it',
           assessment: sanitizeAssessment(s?.assessment),
           practice: sanitizePractice(s?.practice),
-          lastGuide: sanitizeGuideSlug(s?.lastGuide)
+          lastGuide: sanitizeGuideSlug(s?.lastGuide),
+          glossarySaved: sanitizeGlossarySaved(s?.glossarySaved)
         };
       },
       // The persisted state is re-validated on every load, not only on version changes.
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<Preferences>;
+        const saved = sanitizeGlossarySaved(p.glossarySaved);
         return {
           ...current,
           language: p.language === 'en' ? 'en' : p.language === 'it' ? 'it' : current.language,
           assessment: sanitizeAssessment(p.assessment),
           practice: sanitizePractice(p.practice),
-          lastGuide: sanitizeGuideSlug(p.lastGuide)
+          lastGuide: sanitizeGuideSlug(p.lastGuide),
+          // Bookmarks used to live under their own key; carry them over once.
+          glossarySaved: saved.length ? saved : takeLegacyGlossarySaved()
         };
       },
       // Allowlist: only the UI language and the assessment progress persist; the analysis stays in memory.
@@ -202,7 +255,8 @@ export const useStore = create<State>()(
         language: state.language,
         assessment: state.assessment,
         practice: state.practice,
-        lastGuide: state.lastGuide
+        lastGuide: state.lastGuide,
+        glossarySaved: state.glossarySaved
       })
     }
   )
