@@ -19,6 +19,8 @@ for (const scheme of ['light', 'dark'] as const)
     for (const { route, width, height } of shots)
       test(`${route} ${width}px ${scheme} ${lang}`, async ({ browser }) => {
         const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+        // This test builds its own context, so it skips the first-visit welcome like the shared fixtures do.
+        await ctx.addInitScript(() => localStorage.setItem('biteradar-onboarded', '1'));
         const page = await ctx.newPage();
         await setScheme(page, scheme);
         await page.goto('/' + route);

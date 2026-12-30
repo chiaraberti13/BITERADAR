@@ -8,7 +8,10 @@ import { expect, type Page } from '@playwright/test';
  */
 export async function setScheme(page: Page, scheme: 'light' | 'dark') {
   await page.goto('/#analyzer');
+  // The kit starts in Light (approved prototype); Dark is an explicit, saved choice.
   await page.emulateMedia({ colorScheme: scheme });
+  await page.evaluate((t) => localStorage.setItem('ds-theme', t), scheme);
+  await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
 }
 

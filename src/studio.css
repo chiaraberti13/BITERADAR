@@ -272,8 +272,11 @@
   margin: 25px 0 13px;
 }
 .studio .sectionhead h2 {
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  letter-spacing: -0.025em;
+  /* Same scale as the shared .eco-subhead (prototype h2: 24px / 680). */
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  line-height: 1.27;
+  font-weight: 680;
+  letter-spacing: -0.028em;
   color: var(--ds-ink);
   margin: 0;
 }
@@ -363,7 +366,10 @@
   margin-bottom: 13px;
 }
 .studio .panelhead h2 {
-  font-size: 1.1rem;
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  line-height: 1.27;
+  font-weight: 680;
+  letter-spacing: -0.028em;
   color: var(--ds-ink);
   margin: 0;
 }
@@ -512,4 +518,13 @@
 .studio .flow-icon { position: relative; isolation: isolate; }
 @media (prefers-reduced-motion: reduce) {
   .studio .flow-icon, .studio .card { transition: none; transform: none; }
+}
+
+/* Dashboard rhythm (approved prototype): 24px between the activity cards and the next block,
+   and room between the progress figures and the recommended-activity row below them. */
+.studio .eco-dashboard-grid + * {
+  margin-top: 24px;
+}
+.studio .eco-stats + .mission-row {
+  margin-top: 16px;
 }
