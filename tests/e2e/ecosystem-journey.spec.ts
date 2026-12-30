@@ -33,12 +33,28 @@ for (const width of [390, 1440]) {
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         };
         await page.goto('/');
+        const navLabels = it
+          ? ['Dashboard', 'Manuale', 'Pratica', 'Glossario', 'Verifica']
+          : ['Dashboard', 'Manual', 'Practice', 'Glossary', 'Assessment'];
+        const menu = page.getByRole('button', { name: it ? 'Apri il menu' : 'Open menu' });
+        if (await menu.isVisible()) {
+          await menu.click();
+          const drawer = page.getByRole('dialog');
+          await expect(drawer.getByRole('navigation').getByRole('link')).toHaveText(navLabels);
+          await page.keyboard.press('Escape');
+          await expect(drawer).not.toBeVisible();
+        } else {
+          await expect(
+            page.getByRole('navigation', { name: it ? 'Navigazione principale' : 'Main navigation' }).getByRole('link')
+          ).toHaveText(navLabels);
+        }
         const tiles = page.locator('.studio .eco-dashboard-grid > a');
         await expect(tiles).toHaveCount(4);
         await expect(tiles.nth(1)).toHaveAttribute('href', '#hub');
         await expect(tiles.nth(2)).toHaveAttribute('href', '#glossary');
         await expect(page.getByText('2/19', { exact: true })).toBeVisible();
-        await expect(page.locator('.studio .hero a.primary')).toHaveAttribute('href', '#sim/br-003');
+        await expect(page.locator('.studio .hero .actions a.primary')).toHaveAttribute('href', '#sim/br-003');
+        await expect(page.locator('.studio .prac-preview a.primary')).toHaveAttribute('href', '#sim/br-003');
         await fit();
         await tiles.first().click();
         await page.getByRole('textbox', { name: it ? 'Cerca nel manuale' : 'Search the manual' }).fill('phishing');

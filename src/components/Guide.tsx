@@ -492,17 +492,17 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             <p className="eco-count" role="status">
               {shown.length + ' ' + (it ? 'di' : 'of') + ' ' + curriculum.length + ' ' + (it ? 'guide' : 'guides')}
             </p>
-            <ol className="eco-grid guide-list">
+            <ol className="eco-manual-grid guide-list">
               {shown.map((guide) => {
                 const i = curriculum.indexOf(guide);
                 return (
                   <li key={guide.slug}>
-                    <a className="eco-card card guide-card" href={'#guide/' + guide.slug}>
+                    <a className="eco-manual-card guide-card" href={'#guide/' + guide.slug}>
                       <span className="guide-card-n" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span className="guide-card-title">{guide.title[lang]}</span>
-                      <span className="guide-goal">{guide.goal[lang]}</span>
+                      <h2>{guide.title[lang]}</h2>
+                      <p>{guide.goal[lang]}</p>
                       <span className="guide-more">
                         {it ? 'Leggi la guida' : 'Read the guide'}
                         <ArrowLeftIcon className="icon flip" />

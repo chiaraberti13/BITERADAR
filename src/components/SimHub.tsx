@@ -309,8 +309,8 @@ export function SimHub({ lang }: { lang: Language }) {
               return (
                 <li key={e.id}>
                   <a className="eco-card guide-card" href={PRACTICE_INFO[e.id].href}>
-                    <span className="guide-card-title">{PRACTICE_INFO[e.id].title[lang]}</span>
-                    <span className="guide-goal">{it ? e.it : e.en}</span>
+                    <h3>{PRACTICE_INFO[e.id].title[lang]}</h3>
+                    <p>{it ? e.it : e.en}</p>
                     <span className="hub-meta">
                       <span className={'level-badge level-' + e.level}>
                         {e.level === 'base' ? t('level-base') : t('level-intermediate')}
@@ -330,15 +330,15 @@ export function SimHub({ lang }: { lang: Language }) {
         <section aria-labelledby="hub-start" className="hub-start">
           <h2 id="hub-start">{t('start-title')}</h2>
           <p>{t('start-lead')}</p>
-          <ul className="hub-start-list">
+          <ul className="eco-grid hub-start-list">
             {starters.map((st, i) => (
               <li key={st.id}>
-                <a className="hub-start-card" href={PRACTICE_INFO[st.id].href}>
+                <a className="eco-card hub-start-card" href={PRACTICE_INFO[st.id].href}>
                   <span className="hub-step" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <span className="guide-card-title">{PRACTICE_INFO[st.id].title[lang]}</span>
-                  <span className="guide-goal">{t(st.k)}</span>
+                  <h3>{PRACTICE_INFO[st.id].title[lang]}</h3>
+                  <p>{t(st.k)}</p>
                   <span className="guide-more">
                     {t('minutes-base')} <ArrowRightIcon className="icon" />
                   </span>

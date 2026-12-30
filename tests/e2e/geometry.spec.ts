@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 // AN-48: equivalent cards that share a row must have the same height, so a row never looks ragged.
 // Overflow is covered by responsive.spec.ts; this guards the alignment of the card grids.
 const grids = [
-  { route: '#overview', selector: 'a.door', min: 3 },
+  { route: '#overview', selector: 'a.eco-dashboard-card', min: 4 },
   { route: '#hub', selector: 'a.guide-card', min: 3 },
   { route: '#guide', selector: 'a.guide-card', min: 6 }
 ];
