@@ -12,3 +12,7 @@ A ogni sessione riesamina tutte le attività residue, applica i criteri di chius
 **Principio delle simulazioni (permanente):** ogni simulazione deve riprodurre gli strumenti e il flusso di lavoro reali del ruolo (es. per il SOC: ticketing/ITSM, email security, SIEM con query, threat intelligence, playbook, azioni di risposta), con dati inventati e conseguenze simulate. Non ridurre mai una simulazione a un form o a un quiz con cornice. Prima di costruirla, esplicitare quali strumenti reali imita.
 
 **Principio permanente del progetto (formazione):** formare un analista capace di ragionare e prendere decisioni professionali, non un utente capace soltanto di risolvere quiz. Ogni contenuto, simulazione e verifica va valutato su questo criterio: privilegiare ipotesi, evidenze, calibrazione della confidenza, verifica indipendente e conseguenze delle decisioni rispetto alla risposta "giusta" memorizzabile.
+
+@./docs/DESIGN_SYSTEM_CANONICO.md
+
+**Obbligatorio:** consultare il prototipo HTML canonico indicato nel mandato prima di modificare UI/UX.
