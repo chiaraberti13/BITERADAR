@@ -216,8 +216,8 @@ export function SimHub({ lang }: { lang: Language }) {
     { id: 'br-006' as PracticeId, k: 'start-2' as const }
   ];
   return (
-    <>
-      <header className="intro">
+    <div className="eco-catalog-stack">
+      <header className="eco-manual-head">
         <p className="eyebrow">BiteRadar</p>
         <h1>{it ? 'Pratica' : 'Practice'}</h1>
         <p className="lead">{t('lead')}</p>
@@ -312,17 +312,20 @@ export function SimHub({ lang }: { lang: Language }) {
         {!filteredCount && <p>{t('filter-empty')}</p>}
       </section>
       {filtered.map((g) => (
-        <section key={g.id} aria-labelledby={`hub-${g.id}`}>
+        <section key={g.id} className="eco-dashboard-section" aria-labelledby={`hub-${g.id}`}>
           <h2 id={`hub-${g.id}`} className="hub-heading">
             {icons[g.id]} {it ? g.it : g.en}
           </h2>
           <p>{it ? g.itBody : g.enBody}</p>
-          <ul className="eco-grid guide-list hub-grid">
+          <ul className="eco-grid eco-practice-grid">
             {g.items.map((e) => {
               const st = status(e.id);
               return (
                 <li key={e.id}>
-                  <a className="eco-card guide-card" href={PRACTICE_INFO[e.id].href}>
+                  <a className="eco-card" href={PRACTICE_INFO[e.id].href}>
+                    <span className="eco-tile" aria-hidden="true">
+                      {icons[g.id]}
+                    </span>
                     <h3>{PRACTICE_INFO[e.id].title[lang]}</h3>
                     <p>{it ? e.it : e.en}</p>
                     <span className="hub-meta">
@@ -331,6 +334,9 @@ export function SimHub({ lang }: { lang: Language }) {
                       </span>
                       <span>{e.level === 'base' ? t('minutes-base') : t('minutes-intermediate')}</span>
                       {st && <span className="hub-status">{st}</span>}
+                    </span>
+                    <span className="eco-actions">
+                      {it ? 'Apri' : 'Open'} <ArrowRightIcon />
                     </span>
                   </a>
                 </li>
@@ -394,6 +400,6 @@ export function SimHub({ lang }: { lang: Language }) {
           </a>
         </section>
       </details>
-    </>
+    </div>
   );
 }
