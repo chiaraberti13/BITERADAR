@@ -1,3 +1,4 @@
+import { MonitorPlay, Layers, GraduationCap, ClipboardCheck } from 'lucide-react';
 import { useState, type ReactElement } from 'react';
 import type { Language } from '../types';
 import { PRACTICE_IDS, PRACTICE_INFO, type PracticeId } from '../content/practice';
@@ -228,31 +229,45 @@ export function SimHub({ lang }: { lang: Language }) {
       </header>
       <div className="eco-stats">
         <div className="eco-stat">
-          <strong>{all.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{all.length}</strong>
+            <MonitorPlay className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Scene' : 'Scenes'}</span>
         </div>
         <div className="eco-stat">
-          <strong>{GROUPS.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{GROUPS.length}</strong>
+            <Layers className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Canali' : 'Channels'}</span>
         </div>
         <div className="eco-stat">
-          <strong>{new Set(all.map((e) => e.level)).size}</strong>
+          <div className="eco-stat-top">
+            <strong>{new Set(all.map((e) => e.level)).size}</strong>
+            <GraduationCap className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Livelli' : 'Levels'}</span>
         </div>
         <div className="eco-stat">
-          <strong>
-            {tried}/{all.length}
-          </strong>
+          <div className="eco-stat-top">
+            <strong>
+              {tried}/{all.length}
+            </strong>
+            <ClipboardCheck className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Scene provate' : 'Scenes attempted'}</span>
         </div>
       </div>
-      <section className="eco-card">
-        <h2>{it ? 'Attività consigliata' : 'Recommended activity'}</h2>
+      <section className="eco-controls">
+        <h2 className="eco-subhead">{it ? 'Attività consigliata' : 'Recommended activity'}</h2>
         <h3>{PRACTICE_INFO[next.id].title[lang]}</h3>
         <p>{next[lang]}</p>
-        <a className="ds-btn ds-btn-primary" href={PRACTICE_INFO[next.id].href}>
-          {it ? 'Apri attività' : 'Open activity'} <ArrowRightIcon className="icon" />
-        </a>
+        <div className="eco-actions">
+          <a className="ds-btn ds-btn-primary" href={PRACTICE_INFO[next.id].href}>
+            {it ? 'Apri attività' : 'Open activity'} <ArrowRightIcon className="icon" />
+          </a>
+        </div>
       </section>
       <section className="eco-controls hub-catalog" aria-labelledby="hub-filter-heading">
         <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>

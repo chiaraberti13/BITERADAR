@@ -14,8 +14,12 @@ describe('Guided assessment', () => {
     render(<Assessment lang="it" />);
     expect(screen.getAllByRole('article')).toHaveLength(1);
     const first = screen.getByRole('article');
+    expect(first.querySelectorAll('.eco-assessment-options .eco-assessment-option')).toHaveLength(
+      EXERCISES[0]!.options.length
+    );
     fireEvent.click(within(first).getAllByRole('radio')[EXERCISES[0]!.answer]!);
     fireEvent.click(within(first).getByRole('button', { name: 'Rispondi' }));
+    expect(first.querySelector('.eco-assessment-feedback[data-correct=true] [role=status]')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Successivo' }));
     expect(screen.getAllByRole('article')).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Precedente' }));

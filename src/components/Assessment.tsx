@@ -19,7 +19,7 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
   const name = 'exercise-' + exercise.id;
   const deepDive = isDeepDive(exercise.guide);
   return (
-    <article id={name} tabIndex={-1} className="card eco-question-card" aria-labelledby={name + '-q'}>
+    <article id={name} tabIndex={-1} className="eco-question-card" aria-labelledby={name + '-q'}>
       <p>
         <small>{domainName.get(exercise.domain)?.[lang]}</small>
         {deepDive ? (
@@ -37,10 +37,10 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
         </p>
       ) : null}
       <p>{exercise.scenario[lang]}</p>
-      <fieldset disabled={done}>
+      <fieldset className="eco-assessment-options" disabled={done}>
         <legend id={name + '-q'}>{exercise.question[lang]}</legend>
         {exercise.options.map((option, index) => (
-          <label key={index} className="assess-option">
+          <label key={index} className="eco-assessment-option">
             <input type="radio" name={name} checked={choice === index} onChange={() => setChoice(index)} />{' '}
             <span>{option.text[lang]}</span>
           </label>
@@ -61,10 +61,8 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
         </button>
       ) : (
         <div aria-live="polite">
-          <div className={`assess-verdict ${choice === exercise.answer ? 'is-correct' : 'is-wrong'}`}>
-            <span aria-hidden="true" className="assess-verdict-mark">
-              {choice === exercise.answer ? '✓' : '✗'}
-            </span>
+          <div className="eco-assessment-feedback" data-correct={choice === exercise.answer}>
+            <span aria-hidden="true">{choice === exercise.answer ? '✓' : '✗'}</span>
             <p role="status">
               <strong>
                 {choice === exercise.answer
@@ -80,7 +78,7 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
           <h3>{it ? 'Spiegazione di ogni opzione' : 'Explanation of every option'}</h3>
           <ul>
             {exercise.options.map((option, index) => (
-              <li key={index} className="assess-why">
+              <li key={index} className="eco-assessment-feedback" data-correct={index === exercise.answer}>
                 <strong>
                   {index === exercise.answer ? '✓ ' : '✗ '}
                   {index === choice ? (it ? 'La tua scelta: ' : 'Your choice: ') : ''}
@@ -156,7 +154,7 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
             : 'Scenario-based exercises on synthetic data. Pick an answer: every option is explained and mistakes land in the review list.'}
         </p>
       </header>
-      <section className="card" aria-label={it ? 'Progressi' : 'Progress'}>
+      <section className="eco-controls" aria-label={it ? 'Progressi' : 'Progress'}>
         <p role="status">
           {it
             ? `${answered.length} di ${shown.length} svolti · ${correct} corretti`
@@ -211,7 +209,7 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
           <ExerciseCard exercise={exercise} lang={lang} />
         </div>
       ))}
-      <section className="card" aria-label={it ? 'Ripasso' : 'Review'}>
+      <section className="eco-assessment-review" aria-label={it ? 'Ripasso' : 'Review'}>
         <h2>{it ? 'Ripasso' : 'Review'}</h2>
         {wrong.length === 0 ? (
           <p>

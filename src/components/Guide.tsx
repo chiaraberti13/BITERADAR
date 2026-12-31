@@ -1,3 +1,4 @@
+import { BookOpen, GraduationCap, MonitorPlay, ArrowRight } from 'lucide-react';
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
@@ -405,7 +406,7 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
   ];
 
   return (
-    <>
+    <div className="eco-catalog-stack">
       <header className="eco-manual-head">
         <p className="eyebrow">BiteRadar</p>
         <h1>{it ? 'Manuale' : 'Manual'}</h1>
@@ -426,12 +427,18 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                 [levelCount, it ? 'Livelli' : 'Levels'],
                 [simCount, it ? 'Simulazioni collegate' : 'Linked simulations']
               ] as [number, string][]
-            ).map(([n, label]) => (
-              <div className="eco-stat" key={label}>
-                <strong>{n}</strong>
-                <span>{label}</span>
-              </div>
-            ))}
+            ).map(([n, label], index) => {
+              const StatIcon = [BookOpen, GraduationCap, MonitorPlay][index]!;
+              return (
+                <div className="eco-stat" key={label}>
+                  <div className="eco-stat-top">
+                    <strong>{n}</strong>
+                    <StatIcon className="eco-stat-icon" aria-hidden="true" />
+                  </div>
+                  <span>{label}</span>
+                </div>
+              );
+            })}
           </div>
         );
       })()}
@@ -500,20 +507,19 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
             <p className="eco-count" role="status">
               {shown.length + ' ' + (it ? 'di' : 'of') + ' ' + curriculum.length + ' ' + (it ? 'guide' : 'guides')}
             </p>
-            <ol className="eco-manual-grid guide-list">
+            <ol className="eco-manual-grid">
               {shown.map((guide) => {
-                const i = curriculum.indexOf(guide);
                 return (
                   <li key={guide.slug}>
-                    <a className="eco-manual-card guide-card" href={'#guide/' + guide.slug}>
+                    <a className="eco-card eco-manual-card" href={'#guide/' + guide.slug}>
                       <span className="eco-tile" aria-hidden="true">
-                        {String(i + 1).padStart(2, '0')}
+                        <BookOpen />
                       </span>
                       <h2>{guide.title[lang]}</h2>
                       <p>{guide.goal[lang]}</p>
-                      <span className="guide-more">
+                      <span className="eco-actions">
                         {it ? 'Leggi la guida' : 'Read the guide'}
-                        <ArrowLeftIcon className="icon flip" />
+                        <ArrowRight aria-hidden="true" />
                       </span>
                     </a>
                   </li>
@@ -548,6 +554,6 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }
