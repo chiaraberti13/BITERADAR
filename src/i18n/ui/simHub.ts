@@ -15,7 +15,7 @@ export const SIMHUB_TEXT = {
   'filter-status': bi('Stato personale', 'Personal progress'),
   'filter-all': bi('Tutti', 'All'),
   'filter-new': bi('Da provare', 'Not tried'),
-  'filter-reset': bi('Azzera filtri', 'Clear filters'),
+  'filter-reset': bi('Azzera filtri', 'Reset filters'),
   'filter-results': bi('Scene disponibili', 'Available scenes'),
   'filter-empty': bi(
     'Nessuna scena corrisponde. Cambia o azzera i filtri.',
