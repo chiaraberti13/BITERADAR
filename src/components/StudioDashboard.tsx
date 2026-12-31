@@ -188,19 +188,31 @@ export function StudioDashboard({ lang }: { lang: Language }) {
 
         <div className="stats">
           <div className="stat">
-            <strong>{SCENARIOS.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{SCENARIOS.length}</strong>
+              <ScanSearch className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statScenarios)}</span>
           </div>
           <div className="stat">
-            <strong>{SIM_ORDER.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{SIM_ORDER.length}</strong>
+              <Smartphone className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statSims)}</span>
           </div>
           <div className="stat">
-            <strong>{Object.keys(GUIDE_TITLES).length}</strong>
+            <div className="eco-stat-top">
+              <strong>{Object.keys(GUIDE_TITLES).length}</strong>
+              <BookOpen className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statGuides)}</span>
           </div>
           <div className="stat">
-            <strong>{GLOSSARY_TERMS.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{GLOSSARY_TERMS.length}</strong>
+              <LibraryBig className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statTerms)}</span>
           </div>
         </div>
