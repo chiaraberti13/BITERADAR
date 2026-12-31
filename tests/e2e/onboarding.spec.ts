@@ -23,12 +23,6 @@ test('Spot the Phish explains itself, its clue fields and its answers to a first
   await expect(page.getByRole('button', { name: 'Close the explanation' })).toHaveAttribute('aria-expanded', 'true');
 });
 
-test('the guide hub starts with a suggested path for newcomers', async ({ page }) => {
-  await page.goto('/#guide');
-  await expect(page.getByRole('heading', { name: 'Nuovo qui? Un percorso consigliato' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Allenati con Spot the Phish/ })).toHaveAttribute('href', '#game');
-});
-
 for (const hash of ['#game', '#guide'])
   for (const width of [390, 1280])
     test(`help content stays accessible and fits at ${width}px on ${hash}`, async ({ page }) => {
@@ -168,7 +162,7 @@ test('guide article has an in-page contents nav that moves to the section', asyn
   await page.goto('/#guide/what-is-phishing');
   const nav = page.getByRole('navigation', { name: /In questa pagina|On this page/ });
   await expect(nav).toBeVisible();
-  await nav.getByRole('button', { name: 'Fonti', exact: true }).click();
+  await nav.getByRole('button', { name: 'Checklist e fonti', exact: true }).click();
   await expect(page.locator('#g-checklist h2').first()).toBeFocused();
   await expect(page).toHaveURL(/#guide\/what-is-phishing$/);
 });
@@ -373,22 +367,15 @@ test('dark theme keeps the simulated webmail and phone readable', async ({ brows
 
 test('on a phone, cards of the same list share one size and stage boxes share one width', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
-  const sizes = async (selector: string) =>
-    page.evaluate(
-      (s) => [
-        ...new Set(
-          [...document.querySelectorAll(s)].map((e) => {
-            const r = e.getBoundingClientRect();
-            return `${Math.round(r.width)}x${Math.round(r.height)}`;
-          })
-        )
-      ],
-      selector
-    );
+
   await page.goto('/#overview');
-  await page.waitForSelector('.door');
-  expect(await sizes('.door')).toHaveLength(1);
-  expect(await sizes('.explore-list .card')).toHaveLength(1);
+  await page.waitForSelector('.eco-dashboard-card');
+  const cardWidths = await page.evaluate(() => [
+    ...new Set(
+      [...document.querySelectorAll('.eco-dashboard-card')].map((e) => Math.round(e.getBoundingClientRect().width))
+    )
+  ]);
+  expect(cardWidths).toHaveLength(1);
   await page.goto('/#game');
   await page.waitForSelector('.mailmock');
   const widths = await page.evaluate(() =>

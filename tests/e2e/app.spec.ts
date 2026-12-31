@@ -104,8 +104,9 @@ test('results, report and game expose accessible controls', async ({ page }) => 
   await expect(page.getByRole('textbox', { name: 'Anteprima modificabile' })).toBeVisible();
   await page.waitForTimeout(400); // let the pressed-button colour transition finish before measuring contrast
   await check();
-  await page.getByRole('link', { name: 'Laboratori', exact: true }).click();
-  await page.getByRole('link', { name: /Spot the Phish/ }).click();
+  await page.getByRole('link', { name: 'Pratica', exact: true }).click();
+  await page.getByText('Percorsi consigliati e altri strumenti').click();
+  await page.getByRole('link', { name: 'Apri Spot the Phish' }).click();
   const choice = page.getByRole('button', { name: 'Legittima', exact: true });
   await choice.focus();
   await page.keyboard.press('Enter');
@@ -136,7 +137,7 @@ test('mobile navigation follows the keyboard and returns focus when dismissed', 
   // The drawer moves focus to its first control (close) once it has opened.
   await expect(page.getByRole('dialog').getByRole('button').first()).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Panoramica' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Dashboard' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
   await page.keyboard.press('Enter');

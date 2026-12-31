@@ -31,10 +31,8 @@ test('#groups lists three sessions whose links all resolve, offers the kit and p
     await expect(page.getByText(/non trovat|not found/i)).toHaveCount(0);
   }
 
-  // Reachable from the Overview and the footer, and available in English.
-  await page.goto('/#overview');
-  await page.getByRole('link', { name: 'Per scuole, famiglie e PMI' }).first().click();
-  await expect(page).toHaveURL(/#groups$/);
+  // Available in English.
+  await page.goto('/#groups');
   await page.getByRole('button', { name: 'EN' }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('For schools, families and small businesses');
   expect((await audit(page)).violations).toEqual([]);

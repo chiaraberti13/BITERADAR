@@ -24,7 +24,9 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
     .first()
     .click();
   await phone.getByRole('button', { name: 'Visualizza dettagli' }).click();
-  await expect(phone.getByRole('dialog')).toContainText('consegna-demo[.]example');
+  await expect(phone.getByRole('group', { name: /Anteprima del collegamento|Link preview/ })).toContainText(
+    'consegna-demo[.]example'
+  );
   await phone.getByRole('button', { name: 'Apri', exact: true }).click();
   await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
   await restart(page);
@@ -62,7 +64,9 @@ test('virtual phone BR-001: real-tool paths, analyst scanner, retry, EN, no netw
     .click();
   await expect(phone).toContainText('NX-482910');
   await phone.getByRole('button', { name: 'Visualizza dettagli' }).click();
-  await expect(phone.getByRole('dialog')).toContainText('nordexpress[.]example');
+  await expect(phone.getByRole('group', { name: /Anteprima del collegamento|Link preview/ })).toContainText(
+    'nordexpress[.]example'
+  );
   await phone.getByRole('button', { name: 'Annulla' }).click();
   await phone.getByRole('button', { name: /Home/ }).click();
   await phone.getByRole('button', { name: 'Browser' }).click();
@@ -114,7 +118,7 @@ test('mobile phone pilot exposes observed evidence, restores focus and honors re
   await phone.getByRole('button', { name: /info contatto/ }).click();
   await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 1');
   await phone.getByRole('button', { name: 'Visualizza dettagli' }).click();
-  const dialog = phone.getByRole('dialog');
+  const dialog = phone.getByRole('group', { name: /Anteprima del collegamento|Link preview/ });
   await expect(dialog.getByRole('button', { name: 'Annulla' })).toBeFocused();
   await expect(notebook.getByRole('status')).toHaveText('Osservazioni: 2');
   await dialog.getByRole('button', { name: 'Annulla' }).click();

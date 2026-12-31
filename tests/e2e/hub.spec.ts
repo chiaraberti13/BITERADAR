@@ -3,7 +3,7 @@ import { audit } from './helpers';
 
 test('simulations hub groups scenes by channel, starts from the SMS and reaches every scene', async ({ page }) => {
   await page.goto('/#hub');
-  await expect(page.getByRole('heading', { level: 1, name: 'Laboratori' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Pratica' })).toBeVisible();
   for (const h of ['Telefono e chiamate', 'Chat e social', 'Web, acquisti e QR', 'Posta elettronica'])
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
   await expect(page.locator('a.guide-card:has(.level-badge)')).toHaveCount(19);
@@ -38,7 +38,7 @@ test('lab catalogue filters combine, announce results and recover from empty sta
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#hub');
   const catalogue = page.getByRole('region', { name: 'Trova una scena' });
-  await catalogue.getByLabel('Canale').selectOption('mail');
+  await catalogue.getByRole('group', { name: 'Canale' }).getByRole('button', { name: 'Posta elettronica' }).click();
   await catalogue.getByLabel('Livello').selectOption('base');
   await expect(catalogue.getByRole('status')).toContainText('0 / 19');
   await expect(catalogue.getByText('Nessuna scena corrisponde.')).toBeVisible();

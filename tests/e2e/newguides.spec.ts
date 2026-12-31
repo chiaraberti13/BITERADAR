@@ -30,10 +30,10 @@ test('glossary basic terms show a plain sentence, the technical text and an ever
   const entry = page.locator('#term-phishing');
   await expect(entry).toContainText('Un messaggio che finge di venire da qualcuno di cui ti fidi');
   await expect(entry).toContainText('In termini tecnici:');
-  await expect(entry).toContainText('Un esempio:');
+  await expect(entry.locator('.eco-tip')).toBeVisible();
   // Advanced terms keep the technical definition only.
   await page.goto('/#glossary/dkim');
-  await expect(page.locator('#term-dkim')).not.toContainText('Un esempio:');
+  await expect(page.locator('#term-dkim .eco-tip')).toHaveCount(0);
   expect((await audit(page)).violations).toEqual([]);
   await page.getByRole('button', { name: 'EN' }).first().click();
   await page.goto('/#glossary/phishing');

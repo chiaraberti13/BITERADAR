@@ -20,9 +20,3 @@ test('search shows a helpful message when nothing matches and passes axe', async
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 });
-
-test('the overview links to the search', async ({ page }) => {
-  await page.goto('/#overview');
-  await page.getByRole('link', { name: /Cerca in guide, glossario/ }).click();
-  await expect(page).toHaveURL(/#search/);
-});

@@ -132,20 +132,14 @@ test('guides carry worked examples and technical references that stay readable a
   await expect(page.getByRole('link', { name: /RFC 6376/ })).toBeVisible();
 });
 
-test('guides are grouped by theme and the guide list offers to pick up where you left off', async ({ page }) => {
+test('the guide catalogue filters by level and recovers with one click', async ({ page }) => {
   await page.goto('/#guide');
-  for (const h of [
-    'Le truffe di tutti i giorni',
-    'Proteggere te e gli altri',
-    'Se è già successo',
-    'Lavoro, pagamenti e aziende'
-  ])
-    await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Riprendi da dove eri/ })).toHaveCount(0);
-  await page.goto('/#guide/qr-codes-and-quishing');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.goto('/#guide');
-  await expect(page.getByRole('link', { name: /Riprendi da dove eri/ })).toContainText(/QR/);
-  await page.getByRole('button', { name: /^Avanzato/ }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Se è già successo' })).toHaveCount(0);
+  const cards = page.locator('main h2');
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(10);
+  const levels = page.getByRole('group', { name: 'Livello' });
+  await levels.getByRole('button', { name: 'Avanzato' }).click();
+  await expect.poll(() => cards.count()).toBeLessThan(total);
+  await page.getByRole('button', { name: 'Azzera filtri' }).click();
+  await expect.poll(() => cards.count()).toBe(total);
 });

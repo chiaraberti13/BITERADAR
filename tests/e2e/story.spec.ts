@@ -57,28 +57,8 @@ test('BR-017: a campaign across SMS, call and email, twin scene, EN, no network,
   await scene.getByRole('button', { name: /^Seguo le istruzioni/ }).click();
   await expect(page.getByRole('status').last()).toContainText('incompleta');
   await expect(page.getByRole('region', { name: 'Cosa fare adesso' })).toHaveCount(0);
-  // The skills view on the overview counts it.
-  await page.goto('/#overview');
-  const skills = page.getByRole('region', { name: 'Le tue competenze' });
-  await expect(skills).toContainText('Verifica su un canale separato');
-  await expect(skills.locator('li', { hasText: 'Verifica su un canale separato' })).toContainText('1/1 da solo');
-  expect((await audit(page)).violations).toEqual([]);
   expect(external).toEqual([]);
   await page.goto('/#sim/br-017');
   await page.getByRole('button', { name: 'EN' }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('A campaign across channels');
-});
-
-test('overview proposes a basic scene first, then a review of a scene not yet recognised on your own', async ({
-  page
-}) => {
-  await page.goto('/#overview');
-  await expect(page.getByRole('region', { name: 'Cosa fare dopo' })).toHaveCount(0);
-  await page.goto('/#sim/br-012');
-  await page.getByRole('group', { name: 'Scena simulata' }).getByRole('button', { name: 'Paga la fattura' }).click();
-  await expect(page.getByRole('status').last()).toContainText('potenzialmente rischiosa');
-  await page.goto('/#overview');
-  const next = page.getByRole('region', { name: 'Cosa fare dopo' });
-  await expect(next.getByRole('link', { name: 'Fattura con nuovo IBAN' })).toBeVisible();
-  await expect(next).toContainText('Da riprovare');
 });

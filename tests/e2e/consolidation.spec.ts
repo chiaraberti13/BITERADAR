@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 /**
  * EV-05 consolidation evidence: the surfaces that tie the product together — global search,
- * the role paths and the autonomous-recognition overview — stay accessible (axe) and reachable
+ * and the dashboard progress summary — stay accessible (axe) and reachable
  * by keyboard, in both themes and at phone and desktop widths, including when local progress
  * is present. Progress is seeded in localStorage to exercise the progress displays; it carries
  * only scene ids, outcome tones and a day, never any message content.
@@ -61,9 +61,7 @@ for (const theme of ['day', 'night'] as const)
       await seedProgress(context, theme);
       const page = await context.newPage();
       await page.goto('/#overview');
-      await page.waitForSelector('section[aria-labelledby="overview-autonomy"]');
-      // Open the role paths so their seeded progress is on screen during the scan.
-      for (const summary of await page.locator('.path > summary').all()) await summary.click();
+      await page.getByRole('heading', { name: 'I tuoi progressi' }).waitFor();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const scan = await new AxeBuilder({ page }).withTags(WCAG).analyze();
       expect(scan.violations).toEqual([]);
@@ -94,7 +92,7 @@ test('progress stays on the device and carries no message content', async ({ pag
     );
   });
   await page.goto('/#overview');
-  await expect(page.locator('section[aria-labelledby="overview-autonomy"]')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'I tuoi progressi' })).toBeVisible();
   const stored = await page.evaluate(() => localStorage.getItem('biteradar.preferences') ?? '');
   // Only ids, tones and a day are kept; the persisted blob is small and free of free text.
   expect(stored).toContain('br-001');

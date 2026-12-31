@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('a simulation can start from the genuine twin and the Overview separates scams from genuine messages', async ({
-  page
-}) => {
+test('a simulation can start from the genuine twin and records which twin it started from', async ({ page }) => {
   await page.addInitScript(() => {
     window.__biteradarVariant = 'genuine';
   });
@@ -15,9 +13,9 @@ test('a simulation can start from the genuine twin and the Overview separates sc
   await scene.getByRole('button', { name: 'Messaggio' }).click();
   await scene.getByRole('button', { name: 'Paga la fattura' }).click();
   await expect(page.getByRole('status').last()).toContainText('Decisione appropriata');
-  await page.goto('/#overview');
-  await expect(page.locator('.stat-tile', { hasText: 'Comunicazioni vere non scambiate per truffe' })).toContainText(
-    '1 / 1'
+  // The outcome is stored with the twin it started from (ids, tones and a day only).
+  const practice = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('biteradar.preferences') ?? '{}').state.practice['br-012']
   );
-  await expect(page.locator('.stat-tile', { hasText: 'Truffe riconosciute da solo' })).toContainText('0 / 0');
+  expect(practice).toMatchObject({ first: 'appropriate', firstVariant: 'genuine' });
 });

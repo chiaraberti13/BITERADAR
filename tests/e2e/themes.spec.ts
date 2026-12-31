@@ -76,7 +76,7 @@ for (const scheme of ['light', 'dark'] as const)
     expect((await run()).violations).toEqual([]);
     // Overview with progress, glossary.
     await page.goto('/#overview');
-    await expect(page.getByRole('heading', { name: 'Il tuo riconoscimento autonomo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'I tuoi progressi' })).toBeVisible();
     expect((await run()).violations).toEqual([]);
     await page.goto('/#glossary/quishing');
     await expect(page.locator('#term-quishing')).toBeVisible();

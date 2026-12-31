@@ -21,7 +21,7 @@ test('glossary comparison uses technical definitions and jumps to a term', async
   await page.goto('/#glossary');
   const comparison = page.locator('.gl-compare');
   await comparison.locator('summary').click();
-  await expect(comparison.locator('.gl-compare-card')).toHaveCount(3);
+  await expect(comparison.locator('.eco-card')).toHaveCount(3);
   await comparison.getByRole('link', { name: 'DMARC', exact: true }).click();
   await expect(page.locator('#term-dmarc')).toBeFocused();
   await expect(page.locator('#term-dmarc')).toHaveAttribute('aria-current', 'true');
