@@ -72,7 +72,7 @@ for (const width of [390, 1280])
     await page.goto('/#guide');
     await page.locator('main h1:visible').first().waitFor();
     const gap = await page.evaluate(() => {
-      const list = document.querySelector('.guide-list')!.getBoundingClientRect();
+      const list = document.querySelector('.eco-manual-grid')!.getBoundingClientRect();
       const next = document.querySelector('.guide-arch')!.getBoundingClientRect();
       return next.top - list.bottom;
     });

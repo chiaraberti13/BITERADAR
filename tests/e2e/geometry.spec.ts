@@ -4,8 +4,8 @@ import { expect, test } from './fixtures';
 // Overflow is covered by responsive.spec.ts; this guards the alignment of the card grids.
 const grids = [
   { route: '#overview', selector: 'a.eco-dashboard-card', min: 4 },
-  { route: '#hub', selector: 'a.guide-card', min: 3 },
-  { route: '#guide', selector: 'a.guide-card', min: 6 }
+  { route: '#hub', selector: '.eco-catalog-stack > section .eco-practice-grid a.eco-card', min: 3 },
+  { route: '#guide', selector: '.eco-manual-grid a.eco-manual-card', min: 6 }
 ];
 const widths = [360, 768, 1024, 1280, 1920];
 

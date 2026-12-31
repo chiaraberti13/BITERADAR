@@ -1,5 +1,5 @@
 import { MonitorPlay, Layers, GraduationCap, ClipboardCheck } from 'lucide-react';
-import { useState, type ReactElement } from 'react';
+import { useState } from 'react';
 import type { Language } from '../types';
 import { PRACTICE_IDS, PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useStore } from '../store';
@@ -204,11 +204,11 @@ export function SimHub({ lang }: { lang: Language }) {
     if (!e) return null;
     return e.first === 'appropriate' ? t('status-first-ok') : t('status-retry');
   };
-  const icons: Record<string, ReactElement> = {
-    phone: <PhoneIcon className="hub-icon" />,
-    chat: <MessageIcon className="hub-icon" />,
-    web: <GlobeIcon className="hub-icon" />,
-    mail: <MailIcon className="hub-icon" />
+  const icons: Record<string, typeof PhoneIcon> = {
+    phone: PhoneIcon,
+    chat: MessageIcon,
+    web: GlobeIcon,
+    mail: MailIcon
   };
   const starters = [
     { id: 'br-001' as PracticeId, k: 'start-0' as const },
@@ -269,8 +269,10 @@ export function SimHub({ lang }: { lang: Language }) {
           </a>
         </div>
       </section>
-      <section className="eco-controls hub-catalog" aria-labelledby="hub-filter-heading">
-        <h2 id="hub-filter-heading">{t('catalog-heading')}</h2>
+      <section className="eco-controls" aria-labelledby="hub-filter-heading">
+        <h2 className="eco-subhead" id="hub-filter-heading">
+          {t('catalog-heading')}
+        </h2>
         <div className="eco-pills" role="group" aria-label={t('filter-channel')}>
           {[{ id: 'all', it: 'Tutti', en: 'All' }, ...GROUPS].map((g) => (
             <button className="ds-btn" key={g.id} aria-pressed={channel === g.id} onClick={() => setChannel(g.id)}>
@@ -281,10 +283,8 @@ export function SimHub({ lang }: { lang: Language }) {
         <div className="eco-searchrow">
           <label>
             {t('catalog-search')}
-            <input value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
-        </div>
-        <div className="hub-filters">
           <label>
             {t('filter-level')}
             <select className="ds-select" value={level} onChange={(e) => setLevel(e.target.value)}>
@@ -306,34 +306,37 @@ export function SimHub({ lang }: { lang: Language }) {
             {t('filter-reset')}
           </button>
         </div>
-        <p role="status">
+        <p role="status" className="eco-count">
           {t('filter-results')}: {filteredCount} / {all.length}
         </p>
         {!filteredCount && <p>{t('filter-empty')}</p>}
       </section>
       {filtered.map((g) => (
         <section key={g.id} className="eco-dashboard-section" aria-labelledby={`hub-${g.id}`}>
-          <h2 id={`hub-${g.id}`} className="hub-heading">
-            {icons[g.id]} {it ? g.it : g.en}
+          <h2 id={`hub-${g.id}`} className="eco-subhead">
+            {it ? g.it : g.en}
           </h2>
           <p>{it ? g.itBody : g.enBody}</p>
           <ul className="eco-grid eco-practice-grid">
             {g.items.map((e) => {
               const st = status(e.id);
+              const TileIcon = icons[g.id] ?? MonitorPlay;
               return (
                 <li key={e.id}>
                   <a className="eco-card" href={PRACTICE_INFO[e.id].href}>
                     <span className="eco-tile" aria-hidden="true">
-                      {icons[g.id]}
+                      <TileIcon />
                     </span>
                     <h3>{PRACTICE_INFO[e.id].title[lang]}</h3>
                     <p>{it ? e.it : e.en}</p>
-                    <span className="hub-meta">
-                      <span className={'level-badge level-' + e.level}>
+                    <span className="eco-pills">
+                      <span className="eco-tag eco-tag--area">
                         {e.level === 'base' ? t('level-base') : t('level-intermediate')}
                       </span>
-                      <span>{e.level === 'base' ? t('minutes-base') : t('minutes-intermediate')}</span>
-                      {st && <span className="hub-status">{st}</span>}
+                      <span className="eco-tag">
+                        {e.level === 'base' ? t('minutes-base') : t('minutes-intermediate')}
+                      </span>
+                      {st && <span className="eco-tag eco-tag--cat">{st}</span>}
                     </span>
                     <span className="eco-actions">
                       {it ? 'Apri' : 'Open'} <ArrowRightIcon />
@@ -347,25 +350,36 @@ export function SimHub({ lang }: { lang: Language }) {
       ))}
       <details className="eco-controls">
         <summary>{t('other-paths')}</summary>
-        <section aria-labelledby="hub-start" className="hub-start">
-          <h2 id="hub-start">{t('start-title')}</h2>
+        <section aria-labelledby="hub-start" className="eco-dashboard-section">
+          <h2 className="eco-subhead" id="hub-start">
+            {t('start-title')}
+          </h2>
           <p>{t('start-lead')}</p>
-          <ul className="eco-grid hub-start-list">
-            {starters.map((st, i) => (
-              <li key={st.id}>
-                <a className="eco-card hub-start-card" href={PRACTICE_INFO[st.id].href}>
-                  <span className="hub-step" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3>{PRACTICE_INFO[st.id].title[lang]}</h3>
-                  <p>{t(st.k)}</p>
-                  <span className="guide-more">
-                    {t('minutes-base')} <ArrowRightIcon className="icon" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ol className="eco-grid eco-practice-grid">
+            {starters.map((st, i) => {
+              const TileIcon = icons[GROUPS.find((g) => g.items.some((e) => e.id === st.id))?.id ?? ''] ?? MonitorPlay;
+              return (
+                <li key={st.id}>
+                  <a className="eco-card" href={PRACTICE_INFO[st.id].href}>
+                    <span className="eco-tile" aria-hidden="true">
+                      <TileIcon />
+                    </span>
+                    <h3>{PRACTICE_INFO[st.id].title[lang]}</h3>
+                    <p>{t(st.k)}</p>
+                    <span className="eco-pills">
+                      <span className="eco-tag">
+                        {it ? 'Passo' : 'Step'} {i + 1}
+                      </span>
+                      <span className="eco-tag">{t('minutes-base')}</span>
+                    </span>
+                    <span className="eco-actions">
+                      {it ? 'Apri' : 'Open'} <ArrowRightIcon />
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
         </section>
         <section aria-labelledby="hub-quick" className="hub-quick">
           <SparklesIcon className="hub-icon" />

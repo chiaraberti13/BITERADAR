@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { assertCatalogCards, assertDashboardRhythm, assertStats } from '../../scripts/eco-rendered';
 
-for (const width of [390, 1440]) {
+for (const width of [390, 768, 1440]) {
   for (const language of ['it', 'en'] as const) {
     for (const theme of ['light', 'dark']) {
       test(`ecosystem journey ${width} ${language} ${theme}`, async ({ page }) => {
@@ -50,6 +51,7 @@ for (const width of [390, 1440]) {
         }
         const tiles = page.locator('.studio .eco-dashboard-grid > a');
         await expect(tiles).toHaveCount(4);
+        await assertDashboardRhythm(page, width);
         await expect(tiles.nth(1)).toHaveAttribute('href', '#hub');
         await expect(tiles.nth(2)).toHaveAttribute('href', '#glossary');
         await expect(page.getByText('2/19', { exact: true })).toBeVisible();
@@ -57,8 +59,10 @@ for (const width of [390, 1440]) {
         await expect(page.locator('.studio .prac-preview a.primary')).toHaveAttribute('href', '#sim/br-003');
         await fit();
         await tiles.first().click();
+        await assertCatalogCards(page, '.eco-manual-grid .eco-manual-card', width);
+        await assertStats(page, width);
         await page.getByRole('searchbox', { name: it ? 'Cerca nel manuale' : 'Search the manual' }).fill('phishing');
-        await page.locator('.guide-list a').first().click();
+        await page.locator('.eco-manual-grid .eco-manual-card').first().click();
         await page
           .getByRole('navigation', { name: it ? 'In questa pagina' : 'On this page' })
           .getByRole('button', { name: it ? 'Passi' : 'Steps' })
@@ -71,11 +75,13 @@ for (const width of [390, 1440]) {
         await expect(page.getByRole('heading', { name: it ? 'Pratica' : 'Practice', exact: true })).toBeVisible();
         const open = page.getByRole('link', { name: it ? 'Apri attività' : 'Open activity' });
         await expect(open).toHaveAttribute('href', '#sim/br-003');
-        const search = page.locator('.hub-catalog input');
+        const search = page.locator('section[aria-labelledby="hub-filter-heading"] input[type=search]');
         await search.fill('zzzz-unmatched');
-        await expect(page.locator('.hub-grid a')).toHaveCount(0);
-        await page.locator('.hub-filters button').click();
-        await expect(page.locator('.hub-grid a')).toHaveCount(19);
+        await expect(page.locator('.eco-catalog-stack > section .eco-practice-grid a')).toHaveCount(0);
+        await page.getByRole('button', { name: it ? 'Azzera filtri' : 'Reset filters' }).click();
+        await expect(page.locator('.eco-catalog-stack > section .eco-practice-grid a')).toHaveCount(19);
+        await assertCatalogCards(page, '.eco-catalog-stack > section .eco-practice-grid .eco-card', width);
+        await assertStats(page, width);
         await fit();
         await open.click();
         await expect(page).toHaveURL(/#sim\/br-003$/);
