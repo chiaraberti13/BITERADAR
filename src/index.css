@@ -154,10 +154,17 @@ main {
   max-width: var(--ds-content-max);
   margin: auto;
   padding-inline: var(--ds-space-4);
+  /* Same top/bottom rhythm as the prototype (.wrap) and the other apps of the suite. */
+  padding-block: var(--ds-space-5) var(--ds-space-8);
 }
 @media (min-width: 640px) {
   main {
     padding-inline: var(--ds-space-6);
+  }
+}
+@media (min-width: 768px) {
+  main {
+    padding-block: var(--ds-space-8) var(--ds-space-12);
   }
 }
 
@@ -4072,7 +4079,7 @@ fieldset > legend {
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.2rem;
-  margin: 0 0 1.8rem;
+  margin: var(--ds-space-6) 0;
   border: 1px solid var(--line);
   border-radius: var(--ds-radius-card);
   background: var(--field);
@@ -4596,4 +4603,9 @@ main h2[id^='hub-'] {
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.3;
+}
+
+/* The assessment header is a card inside a gap-driven shell: the page-intro margins doubled the spacing. */
+.eco-assessment-head.intro {
+  margin: 0;
 }
