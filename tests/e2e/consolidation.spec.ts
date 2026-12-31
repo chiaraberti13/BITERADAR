@@ -57,7 +57,8 @@ test('global search: results are keyboard-reachable and pass axe', async ({ page
 for (const theme of ['day', 'night'] as const)
   for (const width of [390, 1280])
     test(`overview with progress is accessible at ${width}px in ${theme} theme`, async ({ browser }) => {
-      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      // Reduced motion: axe must read the settled colours, not a card halfway through its entrance animation.
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       await seedProgress(context, theme);
       const page = await context.newPage();
       await page.goto('/#overview');

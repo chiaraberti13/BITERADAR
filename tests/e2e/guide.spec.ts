@@ -135,8 +135,8 @@ test('guides carry worked examples and technical references that stay readable a
 test('the guide catalogue filters by level and recovers with one click', async ({ page }) => {
   await page.goto('/#guide');
   const cards = page.locator('main h2');
+  await expect.poll(() => cards.count()).toBeGreaterThan(10);
   const total = await cards.count();
-  expect(total).toBeGreaterThan(10);
   const levels = page.getByRole('group', { name: 'Livello' });
   await levels.getByRole('button', { name: 'Avanzato' }).click();
   await expect.poll(() => cards.count()).toBeLessThan(total);

@@ -20,7 +20,8 @@ for (const route of [...pages, '#sim/br-006'])
   test(`${route} stays usable in forced-colors mode`, async ({ page }) => {
     await page.setViewportSize({ width: 1100, height: 900 });
     await page.goto('/' + route);
-    await page.emulateMedia({ forcedColors: 'active' });
+    // Reduced motion: the cards' entrance animation would otherwise be measured half-faded.
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
     await page.locator('main h1:visible').first().waitFor();
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()).violations).toEqual(
       []

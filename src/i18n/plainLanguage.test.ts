@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { OVERVIEW_TEXT } from './ui/overview';
+import { DASHBOARD_TEXT } from './ui/dashboard';
 import { SIMHUB_TEXT } from './ui/simHub';
 import { GAME_TEXT } from './ui/game';
 
@@ -8,7 +8,7 @@ const JARGON_IT = /telemetri|evidenz|cittadino|scorciatoie tasti|triage|forens|\
 const JARGON_EN = /telemetry|evidence|citizen|triage|forensic|\bIOC\b|payload/i;
 
 it('keeps the first screens free of analyst jargon in both languages', () => {
-  const firstScreens = { ...OVERVIEW_TEXT, ...SIMHUB_TEXT } as Record<string, { it: string; en: string }>;
+  const firstScreens = { ...DASHBOARD_TEXT, ...SIMHUB_TEXT } as Record<string, { it: string; en: string }>;
   for (const k of [
     'practise-spotting-a-scam-in-email',
     'level-based-practice-1-beginner-3',
