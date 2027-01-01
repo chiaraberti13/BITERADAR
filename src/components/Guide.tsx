@@ -1,4 +1,78 @@
-import { BookOpen, GraduationCap, MonitorPlay, ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  GraduationCap,
+  MonitorPlay,
+  Bot,
+  Brain,
+  Bug,
+  Cloud,
+  Code,
+  Database,
+  Download,
+  FileArchive,
+  Fish,
+  Globe,
+  HeartHandshake,
+  History,
+  KeyRound,
+  Landmark,
+  Link,
+  ListChecks,
+  Mail,
+  MessageCircle,
+  Microscope,
+  MousePointerClick,
+  Network,
+  Package,
+  PhoneOff,
+  QrCode,
+  Radar,
+  Scale,
+  ShieldCheck,
+  ShoppingBag,
+  Siren,
+  Smartphone,
+  UserX,
+  Users
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+/** Topic icon for each guide: the card tile shows what the guide is about. */
+const GUIDE_ICON: Record<string, LucideIcon> = {
+  'what-is-phishing': Fish,
+  'message-scam-field-guide': ListChecks,
+  'sms-voice-and-messaging-scams': Smartphone,
+  'whatsapp-and-messaging-app-scams': MessageCircle,
+  'delivery-bank-and-authority-messages': Package,
+  'i-clicked-what-now': MousePointerClick,
+  'social-media-and-marketplace-scams': ShoppingBag,
+  'job-investment-and-romance-scams': HeartHandshake,
+  'protecting-family-and-colleagues': Users,
+  headers: Mail,
+  'social-engineering': Brain,
+  'passwords-and-mfa': KeyRound,
+  'incident-reporting': Siren,
+  'links-and-spoofing': Link,
+  payments: Landmark,
+  'pec-and-legal-notices': Scale,
+  'oauth-and-cloud-phishing': Cloud,
+  authentication: ShieldCheck,
+  'forensic-triage': Microscope,
+  'attachment-and-container-analysis': FileArchive,
+  'infrastructure-and-detection': Network,
+  'html-email-tracking-and-hidden-content': Code,
+  'lookalike-domains-and-brand-impersonation': Globe,
+  'ai-generated-phishing-and-deepfakes': Bot,
+  'qr-codes-and-quishing': QrCode,
+  'fake-updates-and-malicious-downloads': Download,
+  'data-breaches-and-privacy': Database,
+  'sim-swap-and-account-takeover': PhoneOff,
+  'malware-and-device-hygiene': Bug,
+  'blackmail-money-mules-and-identity-theft': UserX,
+  'from-alert-to-incident-soc-cases': Radar,
+  'reconstructing-a-mail-incident': History
+};
 import { PRACTICE_INFO, type PracticeId } from '../content/practice';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
@@ -513,7 +587,10 @@ export function Guide({ lang, privacy, path = 'guide' }: { lang: Language; priva
                   <li key={guide.slug}>
                     <a className="eco-card eco-manual-card" href={'#guide/' + guide.slug}>
                       <span className="eco-tile" aria-hidden="true">
-                        <BookOpen />
+                        {(() => {
+                          const Icon = GUIDE_ICON[guide.slug] ?? BookOpen;
+                          return <Icon />;
+                        })()}
                       </span>
                       <h2>{guide.title[lang]}</h2>
                       <p>{guide.goal[lang]}</p>
