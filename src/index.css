@@ -2066,7 +2066,7 @@ summary:hover {
   .guide-back,
   .guide-refs a,
   footer a {
-    min-height: 44px;
+    min-height: var(--ds-control-min);
   }
 
   .guide-list a,
@@ -2264,7 +2264,7 @@ input[type='checkbox'] {
   }
 
   .mm-menu button {
-    min-height: 44px;
+    min-height: var(--ds-control-min);
   }
 }
 
@@ -2447,7 +2447,7 @@ input[type='checkbox'] {
   display: grid;
   gap: 0.15rem;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   padding: 0.55rem 1.4rem 0.55rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -2504,7 +2504,7 @@ input[type='checkbox'] {
 .ph-who {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2537,8 +2537,8 @@ input[type='checkbox'] {
 }
 
 .ph-more {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--ds-control-min);
+  min-width: var(--ds-control-min);
   font-size: 20px;
 }
 
@@ -2690,7 +2690,7 @@ input[type='checkbox'] {
 
 .ph-field {
   flex: 1;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   padding: 0.3rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -3430,7 +3430,7 @@ fieldset:not(.eco-assessment-options) + .ds-btn {
 .game-more .ds-btn {
   text-decoration: none;
   height: auto;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   text-align: left;
 }
 
@@ -3510,7 +3510,7 @@ fieldset:not(.eco-assessment-options) + .ds-btn {
 /* Shared by the browser/phone/chat simulations (kept global so a fresh load of any
    simulation does not depend on the SOC chunk having been fetched). */
 .soc-row-sel {
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   background: none;
   border: 0;
   color: var(--accent);
@@ -3652,8 +3652,8 @@ fieldset:not(.eco-assessment-options) > legend {
   gap: 0.5rem;
 }
 .scroll-dock-btn {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--ds-control-min);
+  min-height: var(--ds-control-min);
   padding: 0.6rem;
   border-radius: 999px;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
@@ -3787,7 +3787,7 @@ fieldset:not(.eco-assessment-options) > legend {
 .path summary {
   cursor: pointer;
   padding: 0.4rem 0;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   display: flex;
   align-items: center;
 }
@@ -3930,7 +3930,7 @@ fieldset:not(.eco-assessment-options) > legend {
 }
 .hero .actions .ds-btn {
   text-decoration: none;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   height: auto;
 }
 .hero-sample {
@@ -4093,7 +4093,7 @@ fieldset:not(.eco-assessment-options) > legend {
 }
 .hub-quick .ds-btn {
   text-decoration: none;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   height: auto;
   white-space: normal;
 }
@@ -4150,7 +4150,7 @@ fieldset:not(.eco-assessment-options) > legend {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.015em;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   display: flex;
   align-items: center;
 }
@@ -4172,7 +4172,7 @@ fieldset:not(.eco-assessment-options) > legend {
 .guide-resume .ds-btn {
   text-decoration: none;
   height: auto;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   white-space: normal;
 }
 
@@ -4186,7 +4186,7 @@ fieldset:not(.eco-assessment-options) > legend {
   display: flex;
   gap: 0.5rem;
   align-items: flex-start;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   padding: 0.35rem 0;
 }
 .rescue-option input {
@@ -4503,7 +4503,7 @@ fieldset:not(.eco-assessment-options) > legend {
   margin-block: var(--ds-space-3) var(--ds-space-5);
 }
 .learning-path .ds-btn {
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   height: auto;
   justify-content: flex-start;
   align-items: flex-start;
@@ -4529,7 +4529,7 @@ fieldset:not(.eco-assessment-options) > legend {
   align-items: flex-start;
   gap: var(--ds-space-3);
   padding: var(--ds-space-3);
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   background: var(--ds-surface-subtle);
   border: 1px solid var(--ds-stroke);
   border-radius: var(--ds-radius-control);
