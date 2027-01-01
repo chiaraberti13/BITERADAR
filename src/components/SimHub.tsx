@@ -1,4 +1,28 @@
-import { MonitorPlay, Layers, GraduationCap, ClipboardCheck } from 'lucide-react';
+import {
+  MonitorPlay,
+  Layers,
+  GraduationCap,
+  ClipboardCheck,
+  Package,
+  PhoneCall,
+  AudioLines,
+  Smartphone,
+  Link2,
+  HeartHandshake,
+  Headset,
+  TrendingUp,
+  BriefcaseBusiness,
+  Crown,
+  Megaphone,
+  Store,
+  QrCode,
+  MonitorX,
+  Wifi,
+  ScanLine,
+  FileText,
+  Landmark,
+  type LucideIcon
+} from 'lucide-react';
 import { useState } from 'react';
 import type { Language } from '../types';
 import { PRACTICE_IDS, PRACTICE_INFO, type PracticeId } from '../content/practice';
@@ -13,6 +37,29 @@ interface Entry {
   it: string;
   en: string;
 }
+/** Icona legata all'argomento di ogni scena; il canale resta il ripiego. */
+const SCENE_ICON: Readonly<Record<string, LucideIcon>> = {
+  'br-001': Package,
+  'br-002': PhoneCall,
+  'br-010': AudioLines,
+  'br-017': Layers,
+  'br-005': Smartphone,
+  'br-011': Link2,
+  'br-008': HeartHandshake,
+  'br-009': Headset,
+  'br-014': TrendingUp,
+  'br-015': BriefcaseBusiness,
+  'br-016': Crown,
+  'br-003': Megaphone,
+  'br-004': Store,
+  'br-006': QrCode,
+  'br-013': MonitorX,
+  'br-019': Wifi,
+  'br-007': ScanLine,
+  'br-012': FileText,
+  'br-018': Landmark
+};
+
 export const GROUPS: { id: string; it: string; en: string; itBody: string; enBody: string; items: Entry[] }[] = [
   {
     id: 'phone',
@@ -320,7 +367,7 @@ export function SimHub({ lang }: { lang: Language }) {
           <ul className="eco-grid eco-practice-grid">
             {g.items.map((e) => {
               const st = status(e.id);
-              const TileIcon = icons[g.id] ?? MonitorPlay;
+              const TileIcon = SCENE_ICON[e.id] ?? icons[g.id] ?? MonitorPlay;
               return (
                 <li key={e.id}>
                   <a className="eco-card" href={PRACTICE_INFO[e.id].href}>
@@ -357,7 +404,10 @@ export function SimHub({ lang }: { lang: Language }) {
           <p>{t('start-lead')}</p>
           <ol className="eco-grid eco-practice-grid">
             {starters.map((st, i) => {
-              const TileIcon = icons[GROUPS.find((g) => g.items.some((e) => e.id === st.id))?.id ?? ''] ?? MonitorPlay;
+              const TileIcon =
+                SCENE_ICON[st.id] ??
+                icons[GROUPS.find((g) => g.items.some((e) => e.id === st.id))?.id ?? ''] ??
+                MonitorPlay;
               return (
                 <li key={st.id}>
                   <a className="eco-card" href={PRACTICE_INFO[st.id].href}>
