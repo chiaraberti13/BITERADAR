@@ -10,6 +10,18 @@ beforeEach(() => {
   useStore.getState().resetAssessment();
 });
 describe('Guided assessment', () => {
+  it('uses the ecosystem heading and keeps controls outside the intro', () => {
+    render(<Assessment lang="it" />);
+    const header = screen.getByRole('heading', { level: 1 }).closest('header');
+    expect(header?.className).toBe('eco-assessment-head');
+    expect(header?.querySelector('.ds-eyebrow')).toBeTruthy();
+    expect(header?.querySelector('.ds-lead')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Progressi' }).closest('header')).toBeNull();
+    expect(within(screen.getByRole('article')).getByRole('button', { name: 'Rispondi' }).parentElement?.className).toBe(
+      'eco-actions'
+    );
+  });
+
   it('keeps the answer while navigating and exposes the complete index', () => {
     render(<Assessment lang="it" />);
     expect(screen.getAllByRole('article')).toHaveLength(1);

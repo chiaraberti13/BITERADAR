@@ -573,7 +573,7 @@ small {
   margin-top: 1rem;
 }
 
-label {
+label:not(:where(.eco-controls *, .eco-question-nav *, .eco-question-card *)) {
   display: block;
   margin: 0.7rem 0;
   color: var(--ink);
@@ -582,8 +582,8 @@ label {
 }
 
 textarea:not(.ds-input):not(.ds-textarea),
-input:not([type='checkbox']):not([type='radio']):not(.ds-input),
-select:not(.ds-input):not(.ds-select) {
+input:not([type='checkbox']):not([type='radio']):not(.ds-input):not(:where(.eco-controls *, .eco-question-nav *)),
+select:not(.ds-input):not(.ds-select):not(:where(.eco-controls *, .eco-question-nav *)) {
   display: block;
   width: 100%;
   background: var(--field);
@@ -606,7 +606,7 @@ input[type='checkbox'] {
   margin-right: 0.55rem;
 }
 
-input[type='radio'] {
+input[type='radio']:not(:where(.eco-question-card *)) {
   flex: none;
   width: 1.15rem;
   height: 1.15rem;
@@ -626,7 +626,7 @@ textarea {
   line-height: 1.55;
 }
 
-fieldset {
+fieldset:not(.eco-assessment-options) {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.6rem 1rem;
@@ -3377,7 +3377,7 @@ h4 {
   }
 }
 
-fieldset + .ds-btn {
+fieldset:not(.eco-assessment-options) + .ds-btn {
   margin-top: 0.75rem;
 }
 
@@ -3585,7 +3585,7 @@ fieldset + .ds-btn {
 }
 
 .assess-card legend,
-fieldset > legend {
+fieldset:not(.eco-assessment-options) > legend {
   font-weight: 600;
 }
 
@@ -4603,9 +4603,4 @@ main h2[id^='hub-'] {
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.3;
-}
-
-/* The assessment header is a card inside a gap-driven shell: the page-intro margins doubled the spacing. */
-.eco-assessment-head.intro {
-  margin: 0;
 }

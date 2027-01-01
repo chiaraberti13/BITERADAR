@@ -354,3 +354,10 @@ In BITERADAR: il contenuto era incollato all'intestazione in tutte le sezioni (0
 ### Icone delle schede statistiche più grandi (ecosistema, 2026-12-31)
 Su richiesta della proprietaria («le icone delle statistiche sono troppo piccole, riproporziona ma non farle troppo grandi»): nel foglio condiviso `ecosystem-layout.css`, identico nei sei repository, `.eco-stat-icon` passa da 18 a 24 px, e sotto 355 px da 15 a 20 px. Così l'icona sta in rapporto 3 a 4 con il numero da 32 px e resta più piccola di lui. Nuova impronta `f0effea4…` aggiornata in tutti i controlli. Verificato in Chromium nelle sei app a 1440 e 340 px: icone a 24 e 20 px centrate sul numero, nessuno scorrimento orizzontale; test unitari e build superati in tutte e sei. Baseline visive aggiornate dove cambiate (OSI: 6 schermate del glossario; SOC: 3 schermate a 390 px); invariate in CRACKLAB, BITERADAR e HEXSMITH.
 
+### 2027-01-01 — Allineamento puntuale UI/UX (componenti comuni)
+
+Contratto comune: tile 23 × 23 px, azioni 18 × 18 px, icone di suggerimento 16 × 16 px, stroke 1.75; tipografia chip non sovrascritta dal glossario; titoli secondari Verifica gerarchizzati; hover solo su puntatore fine, selezione ferma, rispetto di prefers-reduced-motion. Le metriche mantengono 24/20 px. Fixture CSS a 320/355/356/390/768/1024/1440/1920 px, due temi; assert DOM per icone e geometria (SOC nel proprio browser journey). Nessun cambiamento ai contenuti didattici o alle interfacce operative specifiche.
+
+Rimozione degli override su ricerca, input, select, radio e legend dei componenti eco; intestazione e CTA Verifica canonici; regressioni del markup.
+
+Shared CSS SHA-256: `988ccbc03942b679f49a5f08bb50e5bdf5c0216ab4da6ca1c9e37b995690c25c`.

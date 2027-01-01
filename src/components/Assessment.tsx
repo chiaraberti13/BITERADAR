@@ -47,18 +47,20 @@ function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Language }
         ))}
       </fieldset>
       {!done ? (
-        <button
-          type="button"
-          className="ds-btn ds-btn-primary"
-          disabled={choice === null}
-          onClick={() => {
-            if (choice === null) return;
-            setDone(true);
-            recordAnswer(exercise.id, choice === exercise.answer);
-          }}
-        >
-          {it ? 'Rispondi' : 'Answer'}
-        </button>
+        <div className="eco-actions">
+          <button
+            type="button"
+            className="ds-btn ds-btn-primary"
+            disabled={choice === null}
+            onClick={() => {
+              if (choice === null) return;
+              setDone(true);
+              recordAnswer(exercise.id, choice === exercise.answer);
+            }}
+          >
+            {it ? 'Rispondi' : 'Answer'}
+          </button>
+        </div>
       ) : (
         <div aria-live="polite">
           <div className="eco-assessment-feedback" data-correct={choice === exercise.answer}>
@@ -132,9 +134,9 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
   const wrong = answered.filter((e) => progress[e.id] && !progress[e.id]?.correct);
   return (
     <div className="eco-assessment-shell">
-      <header className="eco-assessment-head intro">
-        <p className="eyebrow">BiteRadar</p>
-        <h1>
+      <header className="eco-assessment-head">
+        <p className="ds-eyebrow">BiteRadar</p>
+        <h1 className="ds-h1">
           {path
             ? (it ? 'Verifica di sintesi: ' : 'Closing check: ') + path.title[lang]
             : it
@@ -148,7 +150,7 @@ export function Assessment({ lang, focus }: { lang: Language; focus?: string | u
             <a href="#assessment">{it ? 'Tutta la Verifica' : 'Whole assessment'}</a>
           </p>
         )}
-        <p className="lead">
+        <p className="ds-lead">
           {it
             ? 'Esercizi basati su scenari con dati sintetici. Scegli una risposta: ogni opzione ha una spiegazione e gli errori finiscono nel ripasso.'
             : 'Scenario-based exercises on synthetic data. Pick an answer: every option is explained and mistakes land in the review list.'}
